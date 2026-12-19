@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST+BOS K6-E5 — Quản Lý Lệnh Bitget Demo</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121824;
+      --panel-2: #182030;
+      --border: #243045;
+      --text: #e6edf7;
+      --muted: #8a9bb5;
+      --green: #00c896;
+      --green-bg: rgba(0, 200, 150, 0.14);
+      --red: #ff4d6a;
+      --red-bg: rgba(255, 77, 106, 0.14);
+      --gold: #f5b731;
+      --gold-bg: rgba(245, 183, 49, 0.15);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13.5px;
+      line-height: 1.45;
+      padding: 18px 22px 40px;
+    }
+    .container { max-width: 1420px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .brand-dot.paused { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .badge-demo { background: var(--gold-bg); color: var(--gold); border-color: rgba(245,183,49,0.35); }
+    .badge-live { background: var(--red-bg); color: var(--red); border-color: rgba(255,77,106,0.35); }
+    .badge-long { background: var(--green-bg); color: var(--green); }
+    .badge-short { background: var(--red-bg); color: var(--red); }
+    .badge-trail { background: var(--gold-bg); color: var(--gold); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-muted { background: rgba(138,155,181,0.12); color: var(--muted); }
+
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .countdown {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .countdown b { color: var(--blue); font-variant-numeric: tabular-nums; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--blue); background: #1e293d; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.45); color: var(--blue); }
+    .btn-warn { background: var(--gold-bg); border-color: rgba(245,183,49,0.45); color: var(--gold); }
+    .btn-success { background: var(--green-bg); border-color: rgba(0,200,150,0.45); color: var(--green); }
+    .btn-danger { background: var(--red-bg); border-color: rgba(255,77,106,0.45); color: var(--red); }
+    .btn-sm { padding: 4px 9px; font-size: 11.5px; border-radius: 6px; }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 1024px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 13px 15px;
+    }
+    .kpi .label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi .val { font-size: 21px; font-weight: 700; margin-top: 5px; font-variant-numeric: tabular-nums; }
+    .kpi .meta { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    /* Panels */
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.015);
+    }
+    .card-head h2 { font-size: 14px; font-weight: 700; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td {
+      padding: 10px 13px;
+      text-align: left;
+      border-bottom: 1px solid rgba(36, 48, 69, 0.65);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      background: rgba(255,255,255,0.01);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(56, 189, 248, 0.03); }
+    .empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions-cell { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+    /* Bottom 2 columns */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1024px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .tabs { display: flex; gap: 6px; }
+    .tab-btn {
+      padding: 5px 11px; font-size: 12px; border-radius: 7px;
+      background: transparent; border-color: transparent; color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--panel-2); border-color: var(--border); color: var(--text);
+    }
+
+    /* Logs */
+    .log-box {
+      font-family: Consolas, "JetBrains Mono", "Cascadia Code", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      height: 360px;
+      overflow-y: auto;
+      background: #080b11;
+    }
+    .log-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
+    .log-info { color: #b9c8df; }
+    .log-warn { color: var(--gold); }
+    .log-err { color: var(--red); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(5, 8, 14, 0.72);
+      display: none; align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 380px;
+      max-width: 92vw;
+      padding: 18px 20px;
+    }
+    .modal h3 { font-size: 15px; margin-bottom: 10px; }
+    .modal p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+    .modal input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: var(--panel-2);
+      border: 1px solid var(--blue);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 1000;
+    }
+    .toast.err { border-color: var(--red); color: #ffd5dc; }
+    .toast.ok { border-color: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="brand">
+        <div id="statusDot" class="brand-dot"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h1>ST+BOS K6-E5 · Quản Lý Lệnh</h1>
+            <span id="modeBadge" class="badge badge-demo">BITGET DEMO</span>
+            <span id="runBadge" class="badge badge-long">ĐANG CHẠY</span>
+          </div>
+          <div class="sub">ATR 21 · Nén ≤ 1.35 · SL 2.2/2.2% (E5 1.5%) · Khóa Kép 2H (ST 3.9 + DC 30) · BE 1.4R (+0.2R) · TD 4h</div>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="countdown">Nến M15 kế tiếp: <b id="nextScan">--:--</b></div>
+        <button id="pauseBtn" class="btn-warn" onclick="togglePause()">Tạm dừng vào lệnh</button>
+        <button class="btn-primary" onclick="fetchData(true)">Làm mới</button>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Equity Futures (USDT)</div>
+        <div id="kpiEquity" class="val">--</div>
+        <div id="kpiFree" class="meta">Khả dụng: --</div>
+      </div>
+      <div class="kpi">
+        <div class="label">PnL Chưa Chốt</div>
+        <div id="kpiPnl" class="val">$0.00</div>
+        <div id="kpiPnlPct" class="meta">0.00% Equity</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Vị Thế Đang Mở</div>
+        <div id="kpiOpenCount" class="val">0 / 4</div>
+        <div class="meta">Tối đa 1 lệnh / coin (One-Way)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Rủi Ro 1R / Lệnh</div>
+        <div id="kpiRisk1R" class="val">--</div>
+        <div class="meta">Fixed 0.5% Equity · Trần 10x</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Lịch Sử Đã Đóng</div>
+        <div id="kpiHistR" class="val">0.00R</div>
+        <div id="kpiHistCount" class="meta">0 lệnh (0W / 0L)</div>
+      </div>
+    </div>
+
+    <!-- OPEN POSITIONS TABLE -->
+    <div class="card">
+      <div class="card-head">
+        <h2>Vị Thế Đang Mở (Đồng Bộ Trực Tiếp Bitget + K6-E5)</h2>
+        <span id="lastUpdated" style="font-size:12px;color:var(--muted);">Đang tải...</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cặp Coin</th>
+              <th>Hướng</th>
+              <th>Khối Lượng</th>
+              <th>Entry / Mark</th>
+              <th>PnL (USDT / R)</th>
+              <th>SL Gốc → SL Hiện Tại</th>
+              <th>Trạng Thái K6-E5</th>
+              <th>Thao Tác Quản Lý</th>
+            </tr>
+          </thead>
+          <tbody id="positionsBody">
+            <tr><td colspan="8" class="empty">Đang tải dữ liệu từ Bitget...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BOTTOM 2-COLUMN SECTION -->
+    <div class="grid-2">
+      <!-- Watchlist & History -->
+      <div class="card">
+        <div class="card-head">
+          <div class="tabs">
+            <button id="tabWatch" class="tab-btn active" onclick="switchTab('watch')">Theo Dõi Cặp Coin</button>
+            <button id="tabHist" class="tab-btn" onclick="switchTab('hist')">Lịch Sử Đã Đóng</button>
+          </div>
+          <span style="font-size:12px;color:var(--muted);">Tự động cập nhật 5s</span>
+        </div>
+
+        <div id="panelWatch" class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cặp Coin</th>
+                <th>Giá Đóng M15</th>
+                <th>Trạng Thái</th>
+                <th>Nến M15 Gần Nhất</th>
+              </tr>
+            </thead>
+            <tbody id="watchlistBody">
+              <tr><td colspan="4" class="empty">Chưa có dữ liệu quét...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="panelHist" class="table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời Gian</th>
+                <th>Cặp</th>
+                <th>Hướng</th>
+                <th>Entry → Đóng</th>
+                <th>Kết Quả (R)</th>
+                <th>Lý Do</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Logs -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Nhật Ký Bot Trực Tiếp (bot.log)</h2>
+          <span style="font-size:12px;color:var(--muted);">80 dòng mới nhất</span>
+        </div>
+        <div id="logBox" class="log-box">Đang tải log...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL MOVE SL -->
+  <div id="slModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="slModalTitle">Dời Stop Loss</h3>
+      <p id="slModalSub">Nhập mức giá Stop Loss mới (hủy SL trigger cũ và đặt SL trigger mới trên Bitget).</p>
+      <input id="slInput" type="number" step="any" placeholder="Nhập giá SL mới..." />
+      <div class="modal-actions">
+        <button onclick="closeSlModal()">Hủy</button>
+        <button class="btn-primary" onclick="submitMoveSl()">Xác nhận dời SL</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let currentData = null;
+    let activeSlSymbol = null;
+    let countdownSec = 0;
+
+    function fmtNum(v, dec = 2) {
+      if (v === null || v === undefined || isNaN(v)) return "--";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+    function fmtPrice(v) {
+      if (v === null || v === undefined || isNaN(v) || Number(v) === 0) return "--";
+      const n = Number(v);
+      if (n >= 1000) return fmtNum(n, 2);
+      if (n >= 10) return fmtNum(n, 3);
+      if (n >= 1) return fmtNum(n, 4);
+      return fmtNum(n, 5);
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast " + type;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 4200);
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabWatch").classList.toggle("active", tab === "watch");
+      document.getElementById("tabHist").classList.toggle("active", tab === "hist");
+      document.getElementById("panelWatch").style.display = tab === "watch" ? "block" : "none";
+      document.getElementById("panelHist").style.display = tab === "hist" ? "block" : "none";
+    }
+
+    function openSlModal(sym, currentSl, entry) {
+      activeSlSymbol = sym;
+      document.getElementById("slModalTitle").textContent = "Dời SL — " + sym;
+      document.getElementById("slModalSub").textContent =
+        `Entry: ${fmtPrice(entry)} | SL hiện tại: ${fmtPrice(currentSl)}. Nhập giá SL mới để cập nhật lệnh trigger trên Bitget:`;
+      document.getElementById("slInput").value = currentSl || "";
+      document.getElementById("slModal").classList.add("open");
+      document.getElementById("slInput").focus();
+    }
+
+    function closeSlModal() {
+      document.getElementById("slModal").classList.remove("open");
+      activeSlSymbol = null;
+    }
+
+    async function apiPost(url, body) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {})
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) throw new Error(data.error || "Yêu cầu thất bại");
+      return data;
+    }
+
+    async function togglePause() {
+      try {
+        const paused = !(currentData && currentData.paused);
+        const res = await apiPost("/api/toggle_pause", { paused });
+        showToast(res.message, "ok");
+        fetchData(false);
+      } catch (e) {
+        showToast(e.message, "err");
+      }
+    }
+
+    async function closePosition(sym, side) {
+      if (!confirm(`Xác nhận ĐÓNG MARKET toàn bộ vị thế ${side.toUpperCase()} của ${sym} trên Bitget?`)) return;
+      try {
+        const res = await apiPost("/api/close_position", { symbol: sym });
+        showToast(res.message, "ok");
+        fetchData(false);
+      } catch (e) {
+        showToast("Lỗi đóng lệnh: " + e.message, "err");
+      }
+    }
+
+    async function lockBe(sym) {
+      if (!confirm(`Dời SL của ${sym} lên mức khóa sàn dương (+0.2R)?`)) return;
+      try {
+        const res = await apiPost("/api/move_sl", { symbol: sym, mode: "be" });
+        showToast(res.message, "ok");
+        fetchData(false);
+      } catch (e) {
+        showToast("Lỗi khóa BE: " + e.message, "err");
+      }
+    }
+
+    async function submitMoveSl() {
+      const val = parseFloat(document.getElementById("slInput").value);
+      if (!activeSlSymbol || isNaN(val) || val <= 0) {
+        showToast("Giá SL không hợp lệ", "err");
+        return;
+      }
+      try {
+        const res = await apiPost("/api/move_sl", { symbol: activeSlSymbol, sl_price: val });
+        closeSlModal();
+        showToast(res.message, "ok");
+        fetchData(false);
+      } catch (e) {
+        showToast("Lỗi dời SL: " + e.message, "err");
+      }
+    }
+
+    function render(data) {
+      currentData = data;
+      countdownSec = Math.max(0, Math.floor(data.next_m15_sec || 0));
+
+      // Header badges
+      const modeBadge = document.getElementById("modeBadge");
+      modeBadge.textContent = data.mode_label;
+      modeBadge.className = "badge " + (data.demo_mode || data.dry_run ? "badge-demo" : "badge-live");
+
+      const dot = document.getElementById("statusDot");
+      const runBadge = document.getElementById("runBadge");
+      const pauseBtn = document.getElementById("pauseBtn");
+      if (data.paused) {
+        dot.className = "brand-dot paused";
+        runBadge.textContent = "TẠM DỪNG VÀO LỆNH";
+        runBadge.className = "badge badge-trail";
+        pauseBtn.textContent = "Tiếp tục vào lệnh";
+        pauseBtn.className = "btn-success";
+      } else {
+        dot.className = "brand-dot";
+        runBadge.textContent = "ĐANG CHẠY";
+        runBadge.className = "badge badge-long";
+        pauseBtn.textContent = "Tạm dừng vào lệnh";
+        pauseBtn.className = "btn-warn";
+      }
+
+      // KPIs
+      const eq = Number(data.account.equity || 0);
+      const free = Number(data.account.free || 0);
+      const pnl = Number(data.account.unrealized_pnl || 0);
+      document.getElementById("kpiEquity").textContent = fmtNum(eq, 2) + " USDT";
+      document.getElementById("kpiFree").textContent = "Khả dụng: " + fmtNum(free, 2) + " USDT";
+
+      const pnlEl = document.getElementById("kpiPnl");
+      pnlEl.textContent = (pnl >= 0 ? "+" : "") + fmtNum(pnl, 2) + " USDT";
+      pnlEl.className = "val " + (pnl > 0 ? "pos" : (pnl < 0 ? "neg" : ""));
+      const pnlPct = eq > 0 ? (pnl / eq * 100) : 0;
+      document.getElementById("kpiPnlPct").textContent = (pnlPct >= 0 ? "+" : "") + fmtNum(pnlPct, 2) + "% Equity";
+
+      document.getElementById("kpiOpenCount").textContent = `${data.positions.length} / ${data.symbols.length}`;
+      const risk1r = (data.account.risk_equity || eq) * (data.strategy.risk_pct / 100);
+      document.getElementById("kpiRisk1R").textContent = fmtNum(risk1r, 2) + " USDT";
+
+      const hist = data.history || [];
+      const totalR = hist.reduce((acc, h) => acc + (Number(h.r_multiple) || 0), 0);
+      const wins = hist.filter(h => Number(h.r_multiple) >= 0).length;
+      const losses = hist.length - wins;
+      const histEl = document.getElementById("kpiHistR");
+      histEl.textContent = (totalR >= 0 ? "+" : "") + fmtNum(totalR, 2) + "R";
+      histEl.className = "val " + (totalR > 0 ? "pos" : (totalR < 0 ? "neg" : ""));
+      document.getElementById("kpiHistCount").textContent = `${hist.length} lệnh (${wins}W / ${losses}L)`;
+
+      document.getElementById("lastUpdated").textContent = "Cập nhật: " + data.updated_at;
+
+      // Positions table
+      const pBody = document.getElementById("positionsBody");
+      if (!data.positions.length) {
+        pBody.innerHTML = '<tr><td colspan="8" class="empty">Hiện chưa có vị thế nào đang mở. Bot đang canh tín hiệu đóng nến M15...</td></tr>';
+      } else {
+        pBody.innerHTML = data.positions.map(p => {
+          const isLong = p.side === "long";
+          const sideBadge = isLong
+            ? '<span class="badge badge-long">▲ LONG</span>'
+            : '<span class="badge badge-short">▼ SHORT</span>';
+          const pnlCls = p.unrealized_pnl > 0 ? "pos" : (p.unrealized_pnl < 0 ? "neg" : "");
+          const rStr = p.current_r !== null && p.current_r !== undefined
+            ? ` (${p.current_r >= 0 ? "+" : ""}${fmtNum(p.current_r, 2)}R)` : "";
+
+          let stageBadge = '<span class="badge badge-muted">SL Gốc</span>';
+          if (p.trail_on) stageBadge = '<span class="badge badge-trail">★ Khóa Kép 2H</span>';
+          else if (p.td_triggered) stageBadge = '<span class="badge badge-blue">⏱ Time-Decay 4h</span>';
+          else if (!p.managed_by_bot) stageBadge = '<span class="badge badge-muted">Mở thủ công</span>';
+
+          const peakTxt = p.managed_by_bot
+            ? `<div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Peak: +${fmtNum(p.max_r, 2)}R · ${p.bars_held} nến M15</div>`
+            : "";
+
+          const beBtn = p.managed_by_bot
+            ? `<button class="btn-sm btn-warn" onclick="lockBe('${p.symbol}')">Khóa BE</button>`
+            : "";
+
+          return `
+            <tr>
+              <td><b>${p.symbol.replace(":USDT", "")}</b></td>
+              <td>${sideBadge}</td>
+              <td>${p.contracts}<div style="font-size:11.5px;color:var(--muted);">≈ ${fmtNum(p.notional, 1)} USDT</div></td>
+              <td>${fmtPrice(p.entry_price)}<div style="font-size:11.5px;color:var(--muted);">Mark: ${fmtPrice(p.mark_price)}</div></td>
+              <td class="${pnlCls}"><b>${p.unrealized_pnl >= 0 ? "+" : ""}${fmtNum(p.unrealized_pnl, 2)} USDT</b>${rStr}</td>
+              <td>${fmtPrice(p.init_sl)} → <b style="color:var(--gold);">${fmtPrice(p.active_sl)}</b></td>
+              <td>${stageBadge}${peakTxt}</td>
+              <td>
+                <div class="actions-cell">
+                  ${beBtn}
+                  <button class="btn-sm btn-primary" onclick="openSlModal('${p.symbol}', ${p.active_sl || 0}, ${p.entry_price || 0})">Sửa SL</button>
+                  <button class="btn-sm btn-danger" onclick="closePosition('${p.symbol}', '${p.side}')">Đóng lệnh</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Watchlist table
+      const wBody = document.getElementById("watchlistBody");
+      if (!data.watchlist.length) {
+        wBody.innerHTML = '<tr><td colspan="4" class="empty">Chưa có dữ liệu quét.</td></tr>';
+      } else {
+        wBody.innerHTML = data.watchlist.map(w => {
+          const stBadge = w.in_position
+            ? `<span class="badge ${w.pos_side === 'long' ? 'badge-long' : 'badge-short'}">Đang giữ ${w.pos_side.toUpperCase()}</span>`
+            : '<span class="badge badge-muted">Đứng ngoài</span>';
+          return `
+            <tr>
+              <td><b>${w.symbol.replace(":USDT", "")}</b></td>
+              <td>${fmtPrice(w.last_close)}</td>
+              <td>${stBadge}</td>
+              <td style="color:var(--muted);">${w.last_bar_time || "--"}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // History table
+      const hBody = document.getElementById("historyBody");
+      if (!hist.length) {
+        hBody.innerHTML = '<tr><td colspan="6" class="empty">Chưa có lệnh nào đóng trong phiên.</td></tr>';
+      } else {
+        hBody.innerHTML = hist.slice().reverse().map(h => {
+          const rVal = Number(h.r_multiple || 0);
+          const cls = rVal >= 0 ? "pos" : "neg";
+          return `
+            <tr>
+              <td style="color:var(--muted);">${h.closed_at || "--"}</td>
+              <td><b>${(h.symbol || "").replace(":USDT", "")}</b></td>
+              <td>${(h.side || "").toUpperCase()}</td>
+              <td>${fmtPrice(h.entry_price)} → ${fmtPrice(h.exit_price)}</td>
+              <td class="${cls}"><b>${rVal >= 0 ? "+" : ""}${fmtNum(rVal, 2)}R</b></td>
+              <td style="color:var(--muted);">${h.reason || "--"}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // Logs
+      const logBox = document.getElementById("logBox");
+      const wasBottom = logBox.scrollTop + logBox.clientHeight >= logBox.scrollHeight - 24;
+      logBox.innerHTML = (data.logs || []).map(line => {
+        let cls = "log-info";
+        if (line.includes("[ERROR]")) cls = "log-err";
+        else if (line.includes("[WARNING]")) cls = "log-warn";
+        const safe = line.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `<div class="log-line ${cls}">${safe}</div>`;
+      }).join("");
+      if (wasBottom) logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    async function fetchData(manual = false) {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        render(data);
+        if (manual) showToast("Đã làm mới dữ liệu từ Bitget", "ok");
+      } catch (e) {
+        if (manual) showToast("Không kết nối được tới bot server", "err");
+      }
+    }
+
+    setInterval(() => {
+      if (countdownSec > 0) countdownSec--;
+      const m = String(Math.floor(countdownSec / 60)).padStart(2, "0");
+      const s = String(countdownSec % 60).padStart(2, "0");
+      document.getElementById("nextScan").textContent = `${m}:${s}`;
+    }, 1000);
+
+    fetchData(false);
+    setInterval(() => fetchData(false), 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+{
+  "positions": {
+    "BTC/USDT:USDT": {
+      "side": "long",
+      "entry_price": 47225.3,
+      "init_sl": 46609.5,
+      "active_sl": 46609.5,
+      "risk_unit": 615.8474364971189,
+      "qty": 0.0811,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.37152058519783415,
+      "bars_held": 11,
+      "entry_order_id": "1518091770263601153",
+      "sl_order_id": "1518091771421671424",
+      "opened_at_utc": "2026-12-19T08:00:04.164447+00:00"
+    }
+  },
+  "last_bar_ts": {
+    "BTC/USDT:USDT": 1797695100000,
+    "ETH/USDT:USDT": 1797695100000,
+    "SOL/USDT:USDT": 1797695100000,
+    "BNB/USDT:USDT": 1797695100000,
+    "XRP/USDT:USDT": 1797695100000,
+    "ADA/USDT:USDT": 1797695100000,
+    "DOGE/USDT:USDT": 1797695100000,
+    "LINK/USDT:USDT": 1797695100000,
+    "DOT/USDT:USDT": 1797695100000,
+    "UNI/USDT:USDT": 1797695100000,
+    "AVAX/USDT:USDT": 1797695100000,
+    "BCH/USDT:USDT": 1797695100000,
+    "LTC/USDT:USDT": 1797695100000,
+    "NEAR/USDT:USDT": 1797695100000,
+    "PEPE/USDT:USDT": 1797695100000,
+    "TRX/USDT:USDT": 1797695100000
+  },
+  "watchlist": {
+    "BTC/USDT:USDT": {
+      "last_close": 47259.3,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "ETH/USDT:USDT": {
+      "last_close": 1563.56,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "SOL/USDT:USDT": {
+      "last_close": 60.007,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "BNB/USDT:USDT": {
+      "last_close": 455.55,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "XRP/USDT:USDT": {
+      "last_close": 0.7981,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "ADA/USDT:USDT": {
+      "last_close": 0.1342,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "DOGE/USDT:USDT": {
+      "last_close": 0.05035,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "LINK/USDT:USDT": {
+      "last_close": 7.959,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "DOT/USDT:USDT": {
+      "last_close": 0.594,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "UNI/USDT:USDT": {
+      "last_close": 4.54,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "AVAX/USDT:USDT": {
+      "last_close": 6.167,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "BCH/USDT:USDT": {
+      "last_close": 185.69,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "LTC/USDT:USDT": {
+      "last_close": 44.51,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "NEAR/USDT:USDT": {
+      "last_close": 2.388,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "PEPE/USDT:USDT": {
+      "last_close": 4.1321e-06,
+      "last_bar_time": "2026-12-19 23:00"
+    },
+    "TRX/USDT:USDT": {
+      "last_close": 0.28332,
+      "last_bar_time": "2026-12-19 23:00"
+    }
+  },
+  "history": [],
+  "paused": false
+}
