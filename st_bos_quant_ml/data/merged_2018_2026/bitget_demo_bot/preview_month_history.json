@@ -1,0 +1,402 @@
+[
+  {
+    "symbol": "XRP/USDT:USDT",
+    "side": "long",
+    "entry_price": 0.9615,
+    "exit_price": 0.947754,
+    "r_multiple": -1.08,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-01 21:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "DOGE/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.0581,
+    "exit_price": 0.059361,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-02 12:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "BTC/USDT:USDT",
+    "side": "short",
+    "entry_price": 59664.101562,
+    "exit_price": 60713.233716,
+    "r_multiple": -1.07,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-02 15:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "SOL/USDT:USDT",
+    "side": "short",
+    "entry_price": 72.128998,
+    "exit_price": 73.67702,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-02 15:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "BCH/USDT:USDT",
+    "side": "short",
+    "entry_price": 212.389999,
+    "exit_price": 215.807233,
+    "r_multiple": -1.07,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-02 23:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "BNB/USDT:USDT",
+    "side": "long",
+    "entry_price": 566.890015,
+    "exit_price": 558.669892,
+    "r_multiple": -1.08,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-03 06:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "XRP/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.9353,
+    "exit_price": 0.934119,
+    "r_multiple": 0.0,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-03 08:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "short",
+    "entry_price": 6.373,
+    "exit_price": 6.354531,
+    "r_multiple": 0.12,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-03 23:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "ETH/USDT:USDT",
+    "side": "short",
+    "entry_price": 1660.459961,
+    "exit_price": 1655.383929,
+    "r_multiple": 0.12,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-04 04:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "LTC/USDT:USDT",
+    "side": "short",
+    "entry_price": 43.150002,
+    "exit_price": 35.889999,
+    "r_multiple": 11.42,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-08 11:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "short",
+    "entry_price": 5.569,
+    "exit_price": 5.675302,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-08 12:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "TRX/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.30457,
+    "exit_price": 0.26697,
+    "r_multiple": 23.85,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-08 15:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "short",
+    "entry_price": 5.651,
+    "exit_price": 5.761813,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-09 01:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "ETH/USDT:USDT",
+    "side": "short",
+    "entry_price": 1404.199951,
+    "exit_price": 1433.910172,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-09 14:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "BTC/USDT:USDT",
+    "side": "short",
+    "entry_price": 59336.699219,
+    "exit_price": 48743.300781,
+    "r_multiple": 12.14,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-09 17:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "DOT/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.526,
+    "exit_price": 0.524967,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-09 17:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "ADA/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.147,
+    "exit_price": 0.1324,
+    "r_multiple": 5.53,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-09 21:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "DOGE/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.05862,
+    "exit_price": 0.05077,
+    "r_multiple": 7.65,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-09 21:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "side": "short",
+    "entry_price": 9.064,
+    "exit_price": 7.622333,
+    "r_multiple": 8.63,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-09 21:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "SOL/USDT:USDT",
+    "side": "short",
+    "entry_price": 71.910004,
+    "exit_price": 62.93,
+    "r_multiple": 7.76,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-09 21:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "short",
+    "entry_price": 5.665,
+    "exit_price": 5.653905,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-11 07:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "DOGE/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.0477,
+    "exit_price": 0.047609,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-11 11:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "UNI/USDT:USDT",
+    "side": "short",
+    "entry_price": 3.672,
+    "exit_price": 3.736317,
+    "r_multiple": -1.07,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-11 16:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "ETH/USDT:USDT",
+    "side": "short",
+    "entry_price": 1457.51001,
+    "exit_price": 1454.754255,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-11 17:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "side": "short",
+    "entry_price": 7.139,
+    "exit_price": 7.12445,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-11 17:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "BCH/USDT:USDT",
+    "side": "short",
+    "entry_price": 184.149994,
+    "exit_price": 183.367124,
+    "r_multiple": 0.14,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-11 22:30",
+    "is_preview": true
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "side": "short",
+    "entry_price": 6.943,
+    "exit_price": 7.094279,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-11 23:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "DOGE/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.04619,
+    "exit_price": 0.047183,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-12 00:45",
+    "is_preview": true
+  },
+  {
+    "symbol": "BTC/USDT:USDT",
+    "side": "short",
+    "entry_price": 46488.199219,
+    "exit_price": 47442.970812,
+    "r_multiple": -1.06,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-12 08:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "BNB/USDT:USDT",
+    "side": "short",
+    "entry_price": 556.179993,
+    "exit_price": 453.140015,
+    "r_multiple": 17.52,
+    "reason": "[Mô phỏng T12] Trailing Kép 2H",
+    "closed_at": "2026-12-12 21:30",
+    "is_preview": true
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "side": "short",
+    "entry_price": 7.19,
+    "exit_price": 7.182304,
+    "r_multiple": -0.01,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-13 03:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "NEAR/USDT:USDT",
+    "side": "short",
+    "entry_price": 2.5291,
+    "exit_price": 2.524125,
+    "r_multiple": 0.04,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-13 12:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "SOL/USDT:USDT",
+    "side": "short",
+    "entry_price": 58.825001,
+    "exit_price": 58.597923,
+    "r_multiple": 0.14,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-13 12:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "XRP/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.7916,
+    "exit_price": 0.788637,
+    "r_multiple": 0.14,
+    "reason": "[Mô phỏng T12] Khóa BE / TD 4h",
+    "closed_at": "2026-12-13 12:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "long",
+    "entry_price": 5.87,
+    "exit_price": 5.803443,
+    "r_multiple": -1.11,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-13 19:00",
+    "is_preview": true
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "side": "short",
+    "entry_price": 5.686,
+    "exit_price": 5.77314,
+    "r_multiple": -1.08,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-14 09:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "side": "short",
+    "entry_price": 7.167,
+    "exit_price": 7.272798,
+    "r_multiple": -1.08,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-14 09:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "XRP/USDT:USDT",
+    "side": "short",
+    "entry_price": 0.7793,
+    "exit_price": 0.791573,
+    "r_multiple": -1.08,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-14 09:15",
+    "is_preview": true
+  },
+  {
+    "symbol": "ETH/USDT:USDT",
+    "side": "short",
+    "entry_price": 1458.119995,
+    "exit_price": 1482.68718,
+    "r_multiple": -1.07,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-14 09:30",
+    "is_preview": true
+  },
+  {
+    "symbol": "SOL/USDT:USDT",
+    "side": "short",
+    "entry_price": 56.924999,
+    "exit_price": 57.972614,
+    "r_multiple": -1.07,
+    "reason": "[Mô phỏng T12] Dừng lỗ SL",
+    "closed_at": "2026-12-14 09:30",
+    "is_preview": true
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "param": "slBufferAtr",
+    "value": 0.1,
+    "trades": 1390,
+    "win_rate": 36.26,
+    "profit_factor": 0.988,
+    "net_profit_pct": -12.12,
+    "max_dd_pct": 59.88,
+    "expectancy_r": -0.0052
+  },
+  {
+    "param": "slBufferAtr",
+    "value": 0.25,
+    "trades": 1251,
+    "win_rate": 34.61,
+    "profit_factor": 0.925,
+    "net_profit_pct": -64.26,
+    "max_dd_pct": 92.79,
+    "expectancy_r": -0.0519
+  },
+  {
+    "param": "slBufferAtr",
+    "value": 0.4,
+    "trades": 1059,
+    "win_rate": 34.09,
+    "profit_factor": 0.905,
+    "net_profit_pct": -68.31,
+    "max_dd_pct": 91.78,
+    "expectancy_r": -0.065
+  },
+  {
+    "param": "retestRatio",
+    "value": 0.0,
+    "trades": 1390,
+    "win_rate": 36.26,
+    "profit_factor": 0.988,
+    "net_profit_pct": -12.12,
+    "max_dd_pct": 59.88,
+    "expectancy_r": -0.0052
+  },
+  {
+    "param": "retestRatio",
+    "value": 0.2,
+    "trades": 1417,
+    "win_rate": 35.29,
+    "profit_factor": 0.956,
+    "net_profit_pct": -43.24,
+    "max_dd_pct": 79.41,
+    "expectancy_r": -0.0311
+  },
+  {
+    "param": "retestRatio",
+    "value": 0.4,
+    "trades": 1452,
+    "win_rate": 35.4,
+    "profit_factor": 0.962,
+    "net_profit_pct": -39.7,
+    "max_dd_pct": 80.21,
+    "expectancy_r": -0.0251
+  },
+  {
+    "param": "swingLen",
+    "value": 4,
+    "trades": 1420,
+    "win_rate": 35.63,
+    "profit_factor": 0.957,
+    "net_profit_pct": -41.91,
+    "max_dd_pct": 53.82,
+    "expectancy_r": -0.0247
+  },
+  {
+    "param": "swingLen",
+    "value": 5,
+    "trades": 1390,
+    "win_rate": 36.26,
+    "profit_factor": 0.988,
+    "net_profit_pct": -12.12,
+    "max_dd_pct": 59.88,
+    "expectancy_r": -0.0052
+  },
+  {
+    "param": "swingLen",
+    "value": 6,
+    "trades": 1388,
+    "win_rate": 35.59,
+    "profit_factor": 0.965,
+    "net_profit_pct": -32.49,
+    "max_dd_pct": 71.15,
+    "expectancy_r": -0.0264
+  },
+  {
+    "param": "rrRatio",
+    "value": 1.5,
+    "trades": 1400,
+    "win_rate": 43.14,
+    "profit_factor": 0.98,
+    "net_profit_pct": -17.06,
+    "max_dd_pct": 52.33,
+    "expectancy_r": -0.0125
+  },
+  {
+    "param": "rrRatio",
+    "value": 2.0,
+    "trades": 1390,
+    "win_rate": 36.26,
+    "profit_factor": 0.988,
+    "net_profit_pct": -12.12,
+    "max_dd_pct": 59.88,
+    "expectancy_r": -0.0052
+  },
+  {
+    "param": "rrRatio",
+    "value": 2.5,
+    "trades": 1354,
+    "win_rate": 31.09,
+    "profit_factor": 1.0,
+    "net_profit_pct": 0.25,
+    "max_dd_pct": 65.8,
+    "expectancy_r": -0.0056
+  }
+]

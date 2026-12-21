@@ -1,0 +1,27 @@
+{
+  "tree_text": "|--- rsi_14 <= 23.444\n|   |--- class: 1\n|--- rsi_14 >  23.444\n|   |--- btc_ret_1h <= 1.779\n|   |   |--- adx_14 <= 40.384\n|   |   |   |--- class: 0\n|   |   |--- adx_14 >  40.384\n|   |   |   |--- class: 0\n|   |--- btc_ret_1h >  1.779\n|   |   |--- class: 0\n",
+  "wf_metrics": {
+    "total_trades": 94,
+    "win_rate": 30.85,
+    "profit_factor": 0.963,
+    "net_profit_pct": -2.07,
+    "max_drawdown_pct": 20.49,
+    "expectancy_r": -0.1438,
+    "avg_r_win": 1.946,
+    "avg_r_loss": -1.076,
+    "avg_mae_r": 0.918,
+    "avg_mfe_r": 1.407
+  },
+  "vault_metrics": {
+    "total_trades": 61,
+    "win_rate": 16.39,
+    "profit_factor": 0.253,
+    "net_profit_pct": -27.54,
+    "max_drawdown_pct": 28.63,
+    "expectancy_r": -0.5767,
+    "avg_r_win": 1.93,
+    "avg_r_loss": -1.068,
+    "avg_mae_r": 1.162,
+    "avg_mfe_r": 0.834
+  }
+}

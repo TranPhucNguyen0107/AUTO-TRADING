@@ -1,0 +1,46 @@
+{
+  "params": {
+    "rsiLongMax": 70.0,
+    "rsiShortMin": 30.0,
+    "maxDistEmaH1Atr": 999.0,
+    "adxMin": 28.0,
+    "useBtc1hMom": true
+  },
+  "train": {
+    "total_trades": 267,
+    "win_rate": 42.7,
+    "profit_factor": 1.426,
+    "net_profit_pct": 67.09,
+    "max_drawdown_pct": 12.65,
+    "expectancy_r": 0.2217,
+    "avg_r_win": 1.948,
+    "avg_r_loss": -1.065,
+    "avg_mae_r": 0.838,
+    "avg_mfe_r": 1.383
+  },
+  "wf_12m": {
+    "total_trades": 225,
+    "win_rate": 33.33,
+    "profit_factor": 0.869,
+    "net_profit_pct": -17.65,
+    "max_drawdown_pct": 47.89,
+    "expectancy_r": -0.0731,
+    "avg_r_win": 1.939,
+    "avg_r_loss": -1.079,
+    "avg_mae_r": 0.954,
+    "avg_mfe_r": 1.245
+  },
+  "score": 0.6723000000000002,
+  "blind_vault_6m": {
+    "total_trades": 73,
+    "win_rate": 31.51,
+    "profit_factor": 0.821,
+    "net_profit_pct": -6.82,
+    "max_drawdown_pct": 15.71,
+    "expectancy_r": -0.1376,
+    "avg_r_win": 1.941,
+    "avg_r_loss": -1.094,
+    "avg_mae_r": 0.959,
+    "avg_mfe_r": 1.138
+  }
+}

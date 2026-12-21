@@ -1,0 +1,55 @@
+// =============================================================================
+// BỘ LUẬT LỌC CHƯNG CẤT TỪ HỆ THỐNG ML + LLM SELF-LEARNING (3 NĂM - 20 COIN)
+// Ngày tạo: 2026-12-15 02:30 UTC
+// Dán khối này vào Mục 4 & Mục 6 trong Strategy.txt (Supertrend + BOS Pro [v6])
+// =============================================================================
+
+grpML            = "4B. Bộ lọc Chưng cất ML/LLM (Tự học 3 năm)"
+useWickFilter    = input.bool(true, "Chặn nến rút râu ngược (Fakeout)", group = grpML)
+maxOppWickRatio  = input.float(0.35, "Tỷ lệ râu ngược tối đa", minval = 0.1, maxval = 0.8, step = 0.05, group = grpML)
+minBodyRatio     = input.float(0.40, "Tỷ lệ thân nến tối thiểu", minval = 0.1, maxval = 0.8, step = 0.05, group = grpML)
+useAdxSlope      = input.bool(true, "Yêu cầu ADX đang tăng (Tránh ADX ảo)", group = grpML)
+useBtcSync       = input.bool(true, "Đồng pha xu hướng 1H của BTC", group = grpML)
+
+// Tính hình thái nến xác nhận BOS (0% lookahead)
+barRange     = math.max(high - low, syminfo.mintick)
+bodyRatio    = math.abs(close - open) / barRange
+upperWick    = high - math.max(open, close)
+lowerWick    = math.min(open, close) - low
+longWickOk   = not useWickFilter or ((upperWick / barRange <= maxOppWickRatio) and (bodyRatio >= minBodyRatio))
+shortWickOk  = not useWickFilter or ((lowerWick / barRange <= maxOppWickRatio) and (bodyRatio >= minBodyRatio))
+adxSlopeOk   = not useAdxSlope or (adxVal >= adxVal[3])
+
+// Đồng pha BTC 1H (Non-Repainting)
+[btcHtfC, btcHtfEma] = request.security('BITGET:BTCUSDT.P', htfTf, [close[1], ta.ema(close, htfEmaLen)[1]], gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+btcLongOk    = not useBtcSync or (btcHtfC > btcHtfEma)
+btcShortOk   = not useBtcSync or (btcHtfC < btcHtfEma)
+
+// Ghép vào longSignal / shortSignal tại dòng 291-292 của Strategy.txt:
+// longSignal  := longSignal and longWickOk and adxSlopeOk and btcLongOk
+// shortSignal := shortSignal and shortWickOk and adxSlopeOk and btcShortOk
+
+// --- TÓM TẮT CÁC LUẬT VƯỢT CỔNG WALK-FORWARD (KEEP) ---
+// [KEEP] Đồng pha HTF 1H (EMA200) | WF WR=34.4% | PF=0.948 (+0.021)
+// [KEEP] Chỉ đánh BOS đầu pha (maxBosPerTrend = 1) | WF WR=34.66% | PF=0.955 (+0.028)
+// [KEEP] Đồng pha xu hướng 1H của BTC | WF WR=34.73% | PF=0.957 (+0.030)
+// [COMBO] Tổ hợp 3 luật đạt PF=0.966 (WR=34.93%) trên 12T Walk-Forward và PF=1.016 (WR=36.65%) trên 6T Blind Vault.
+
+// --- TOP 5 ĐẶC TRƯNG SHAP QUAN TRỌNG NHẤT ---
+//  - rsi_14: mean|SHAP|=0.06195 (Tăng giá trị -> Giảm Winrate)
+//  - btc_ret_1h: mean|SHAP|=0.03905 (Tăng giá trị -> Tăng Winrate)
+//  - dist_ema200_h1_atr: mean|SHAP|=0.03849 (Tăng giá trị -> Giảm Winrate)
+//  - adx_14: mean|SHAP|=0.03478 (Tăng giá trị -> Tăng Winrate)
+//  - btc_ret_4h: mean|SHAP|=0.03176 (Tăng giá trị -> Tăng Winrate)
+
+// --- CÂY QUYẾT ĐỊNH CHƯNG CẤT (max_depth=3) ---
+// |--- rsi_14 <= 23.444
+// |   |--- class: 1
+// |--- rsi_14 >  23.444
+// |   |--- btc_ret_1h <= 1.779
+// |   |   |--- adx_14 <= 40.384
+// |   |   |   |--- class: 0
+// |   |   |--- adx_14 >  40.384
+// |   |   |   |--- class: 0
+// |   |--- btc_ret_1h >  1.779
+// |   |   |--- class: 0

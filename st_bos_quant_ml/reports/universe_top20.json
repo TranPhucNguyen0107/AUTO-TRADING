@@ -1,0 +1,162 @@
+[
+  {
+    "symbol": "BTC/USDT:USDT",
+    "base": "BTC",
+    "quoteVolume24h": 2570239505.96605,
+    "last": 45598.9,
+    "group": "Major",
+    "tick_size": 0.1
+  },
+  {
+    "symbol": "ETH/USDT:USDT",
+    "base": "ETH",
+    "quoteVolume24h": 1034195396.7607,
+    "last": 1389.25,
+    "group": "Major",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "SOL/USDT:USDT",
+    "base": "SOL",
+    "quoteVolume24h": 111958935.4357,
+    "last": 55.619,
+    "group": "Major",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "ZEC/USDT:USDT",
+    "base": "ZEC",
+    "quoteVolume24h": 85906687.12182,
+    "last": 631.44,
+    "group": "Other_Alt",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "XRP/USDT:USDT",
+    "base": "XRP",
+    "quoteVolume24h": 60356676.6287,
+    "last": 0.7483,
+    "group": "Major",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "NEAR/USDT:USDT",
+    "base": "NEAR",
+    "quoteVolume24h": 22066532.587,
+    "last": 2.2667,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "DOGE/USDT:USDT",
+    "base": "DOGE",
+    "quoteVolume24h": 14249557.63883,
+    "last": 0.04576,
+    "group": "HighVol_Meme",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "ADA/USDT:USDT",
+    "base": "ADA",
+    "quoteVolume24h": 13221701.3724,
+    "last": 0.1176,
+    "group": "Sideway_Mid",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "PEPE/USDT:USDT",
+    "base": "PEPE",
+    "quoteVolume24h": 12715584.4428355,
+    "last": 3.475e-06,
+    "group": "HighVol_Meme",
+    "tick_size": 1e-10
+  },
+  {
+    "symbol": "TAO/USDT:USDT",
+    "base": "TAO",
+    "quoteVolume24h": 9939532.81611,
+    "last": 142.83,
+    "group": "Other_Alt",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "SUI/USDT:USDT",
+    "base": "SUI",
+    "quoteVolume24h": 9227567.98192,
+    "last": 0.5443,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "LTC/USDT:USDT",
+    "base": "LTC",
+    "quoteVolume24h": 7038113.642,
+    "last": 39.66,
+    "group": "Major",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "WLD/USDT:USDT",
+    "base": "WLD",
+    "quoteVolume24h": 5331901.0548,
+    "last": 0.1925,
+    "group": "Other_Alt",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "ALGO/USDT:USDT",
+    "base": "ALGO",
+    "quoteVolume24h": 4862604.281239,
+    "last": 0.09187,
+    "group": "Sideway_Mid",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "APT/USDT:USDT",
+    "base": "APT",
+    "quoteVolume24h": 4726160.5338841,
+    "last": 0.3171,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "ARB/USDT:USDT",
+    "base": "ARB",
+    "quoteVolume24h": 4345059.7523281,
+    "last": 0.09576,
+    "group": "Layer1_2",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "LINK/USDT:USDT",
+    "base": "LINK",
+    "quoteVolume24h": 4279374.711,
+    "last": 6.869,
+    "group": "Layer1_2",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "UNI/USDT:USDT",
+    "base": "UNI",
+    "quoteVolume24h": 3884302.103,
+    "last": 3.778,
+    "group": "Sideway_Mid",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "BNB/USDT:USDT",
+    "base": "BNB",
+    "quoteVolume24h": 3633440.713,
+    "last": 433.97,
+    "group": "Major",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "AVAX/USDT:USDT",
+    "base": "AVAX",
+    "quoteVolume24h": 3123967.2136,
+    "last": 5.526,
+    "group": "Layer1_2",
+    "tick_size": 0.001
+  }
+]

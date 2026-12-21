@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ST+BOS K6-E5 · Bitget Futures</title>
+  <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    :root {
+      --sidebar-bg: #111315;
+      --sidebar-hover: #1d2024;
+      --sidebar-text: #9ca3af;
+      --sidebar-text-active: #111315;
+      --lime: #c8f169;
+      --lime-dark: #a6d63b;
+      --purple: #b8b5ff;
+      --purple-bg: #ecebff;
+
+      /* Light theme workspace */
+      --bg: #f2f3f5;
+      --card: #ffffff;
+      --card-soft: #f7f8fa;
+      --border: #e5e7eb;
+      --text: #111315;
+      --muted: #6b7280;
+      --btn-dark: #111315;
+      --btn-dark-text: #ffffff;
+
+      --green: #059669;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --blue: #2563eb;
+      --blue-bg: #dbeafe;
+
+      --shadow: 0 2px 10px rgba(17, 19, 21, 0.04);
+      --chart-bg: #ffffff;
+      --chart-grid: #f1f3f5;
+      --chart-text: #374151;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0c0e11;
+      --card: #15181d;
+      --card-soft: #1b1f26;
+      --border: #262b35;
+      --text: #eef1f5;
+      --muted: #8b94a3;
+      --btn-dark: #eef1f5;
+      --btn-dark-text: #111315;
+
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.16);
+      --purple-bg: rgba(184, 181, 255, 0.18);
+
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --chart-bg: #15181d;
+      --chart-grid: #1f242d;
+      --chart-text: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* === SIDEBAR (Template Dark Charcoal) === */
+    .sidebar {
+      width: 224px;
+      min-width: 224px;
+      background: var(--sidebar-bg);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 40;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+    }
+    .brand-icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: rgba(200, 241, 105, 0.14);
+      color: var(--lime);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 14px;
+    }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-sub { font-size: 10.5px; color: var(--sidebar-text); margin-top: 1px; }
+
+    .nav { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--sidebar-text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
+    .nav-item.active { background: #ffffff; color: var(--sidebar-text-active); }
+    .nav-left { display: flex; align-items: center; gap: 9px; }
+    .nav-badge {
+      background: var(--lime);
+      color: #111315;
+      font-size: 11px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 6px;
+    }
+
+    .sidebar-spacer { flex: 1; }
+
+    /* Bottom Lime Status Card */
+    .lime-card {
+      background: var(--lime);
+      color: #111315;
+      border-radius: 18px;
+      padding: 15px 14px;
+    }
+    .lime-card h4 {
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+    .lime-card p {
+      font-size: 11.5px;
+      margin-top: 4px;
+      opacity: 0.85;
+      line-height: 1.38;
+    }
+    .lime-status {
+      margin-top: 10px;
+      background: rgba(17, 19, 21, 0.1);
+      border-radius: 10px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .lime-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #15803d;
+      flex-shrink: 0;
+    }
+    .lime-dot.paused { background: #b45309; }
+    .lime-btn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      border: none;
+      background: #111315;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .lime-btn:hover { opacity: 0.88; }
+
+    /* === MAIN WORKSPACE === */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 18px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 2px 4px;
+    }
+    .header-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .header-title h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; }
+    .header-title .sub { font-size: 12px; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+    .theme-btn, .ghost-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: all 0.15s;
+    }
+    .theme-btn:hover, .ghost-btn:hover { border-color: var(--muted); }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Compact KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1280px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi .k-lbl { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pos { color: var(--green) !important; }
+    .neg { color: var(--red) !important; }
+    .warn { color: var(--amber) !important; }
+
+    /* Toolbar (Template White Rounded Bar) */
+    .toolbar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tb-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select.sym-select {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      outline: none;
+    }
+    .tf-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+    .tf-btn {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tf-btn:hover { background: var(--card-soft); color: var(--text); }
+    .tf-btn.active { background: var(--btn-dark); color: var(--btn-dark-text); }
+
+    .ov-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .ov-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      opacity: 0.52;
+    }
+    .ov-pill.on { opacity: 1; }
+    .ov-purple { background: var(--purple); color: #111315; }
+    .ov-dark { background: #111315; color: #ffffff; }
+    html[data-theme="dark"] .ov-dark.on { background: #e5e7eb; color: #111315; }
+    .ov-lime { background: var(--lime); color: #111315; }
+
+    .meta-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .src-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.25px;
+    }
+    .btn-dark-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--btn-dark);
+      color: var(--btn-dark-text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-dark-pill:hover { opacity: 0.88; }
+
+    /* 2-Column Main Chart Area (Template Style) */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .chart-grid.collapsed { grid-template-columns: 1fr; }
+    .chart-grid.collapsed .inspector-card { display: none; }
+    @media (max-width: 1100px) { .chart-grid { grid-template-columns: 1fr; } }
+
+    .chart-shell {
+      display: flex;
+      padding: 10px;
+      gap: 8px;
+      min-height: 490px;
+    }
+    .tool-rail {
+      width: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .rail-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .rail-btn:hover { background: var(--card-soft); color: var(--text); }
+    .rail-btn.active { background: var(--lime); color: #111315; }
+    .rail-sep { width: 18px; height: 1px; background: var(--border); margin: 2px 0; }
+
+    .chart-canvas-wrap {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--chart-bg);
+      min-height: 468px;
+    }
+    #tvChart { width: 100%; height: 100%; min-height: 468px; }
+    .ohlc-float {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      z-index: 10;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      color: #111315;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-variant-numeric: tabular-nums;
+      backdrop-filter: blur(4px);
+    }
+    html[data-theme="dark"] .ohlc-float {
+      background: rgba(21, 24, 29, 0.86);
+      color: #e5e7eb;
+    }
+
+    /* Right Inspector Card */
+    .inspector-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .insp-head {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .insp-head .t { font-size: 13.5px; font-weight: 800; }
+    .insp-head .d { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .insp-sec-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .diag-list { display: flex; flex-direction: column; gap: 6px; }
+    .diag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+    .diag-row span.lbl { color: var(--muted); }
+    .diag-row b { font-weight: 700; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .chip-ok { background: var(--green-bg); color: var(--green); }
+    .chip-bad { background: var(--red-bg); color: var(--red); }
+    .chip-warn { background: var(--amber-bg); color: var(--amber); }
+    .chip-blue { background: var(--blue-bg); color: var(--blue); }
+    .chip-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
+
+    .pos-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .pos-mini-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pos-mini-box .lbl { font-size: 10.5px; color: var(--muted); }
+    .pos-mini-box .val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+
+    .insp-cta {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+    .insp-cta button { flex: 1; }
+
+    /* Tables */
+    .table-card { overflow: hidden; }
+    .card-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .card-head h2 { font-size: 14px; font-weight: 800; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td {
+      padding: 9px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      background: var(--card-soft);
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: var(--card-soft); }
+    .empty { padding: 26px 14px; text-align: center; color: var(--muted); }
+
+    .btn-sm {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-sm:hover { background: var(--card-soft); }
+    .btn-sm-green { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .btn-sm-amber { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+    .btn-sm-red { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .btn-sm-blue { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+
+    /* Stats View */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(160px, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .split-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    @media (max-width: 1080px) { .split-2 { grid-template-columns: 1fr; } }
+    #eqChartWrap { height: 260px; padding: 10px 14px; }
+    #eqChart { width: 100%; height: 100%; }
+
+    /* Logs */
+    .log-box {
+      font-family: Consolas, "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      padding: 12px 14px;
+      height: 460px;
+      overflow-y: auto;
+      background: #111315;
+      color: #d1d5db;
+      border-radius: 0 0 16px 16px;
+    }
+    .log-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+
+    /* Views */
+    .view { display: none; flex-direction: column; gap: 12px; }
+    .view.active { display: flex; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(17, 19, 21, 0.55);
+      display: none; align-items: center; justify-content: center;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 370px;
+      max-width: 92vw;
+      padding: 18px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
+    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .modal input {
+      width: 100%; padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .toast {
+      position: fixed; right: 20px; bottom: 20px;
+      background: var(--sidebar-bg);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      display: none;
+      z-index: 1000;
+      border: 1px solid #2d323c;
+    }
+    .toast.ok { border-color: var(--lime); }
+    .toast.err { border-color: #ef4444; }
+    .clickable-sym { cursor: pointer; font-weight: 800; color: var(--blue); }
+    .clickable-sym:hover { text-decoration: underline; }
+
+    @media (max-width: 860px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; min-width: 0; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .sidebar-spacer, .lime-card p { display: none; }
+      .nav { flex-direction: row; flex-wrap: wrap; }
+      .lime-card { padding: 8px 12px; display: flex; align-items: center; gap: 10px; }
+      .lime-btn { margin-top: 0; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-title">ST+BOS K6-E5</div>
+        <div class="brand-sub">Bitget Futures Bot</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="chart" onclick="switchView('chart')">
+        <span class="nav-left"><span>▦</span><span>Biểu đồ</span></span>
+        <span id="navOpenBadge" class="nav-badge">0</span>
+      </button>
+      <button class="nav-item" data-view="positions" onclick="switchView('positions')">
+        <span class="nav-left"><span>⇄</span><span>Vị thế & Lịch sử</span></span>
+      </button>
+      <button class="nav-item" data-view="stats" onclick="switchView('stats')">
+        <span class="nav-left"><span>▤</span><span>Thống kê K6-E5</span></span>
+      </button>
+      <button class="nav-item" data-view="logs" onclick="switchView('logs')">
+        <span class="nav-left"><span>▤</span><span>Watchlist & Log</span></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="lime-card">
+      <h4 id="sideModeTitle">BITGET DEMO</h4>
+      <p>Cross Margin · Fixed 1R (0.5%) · Khóa Kép 2H (ST 3.9 + DC 30)</p>
+      <div class="lime-status">
+        <span id="sideDot" class="lime-dot"></span>
+        <span id="sideStatusText">Đang quét M15</span>
+      </div>
+      <div style="margin-top:6px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
+        <span>Nến M15 kế tiếp:</span>
+        <span id="nextScan">--:--</span>
+      </div>
+      <button id="pauseBtn" class="lime-btn" onclick="togglePause()">Tạm dừng vào lệnh</button>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main">
+    <!-- HEADER -->
+    <div class="header-bar">
+      <div class="header-title">
+        <h1 id="pageHeading">BIỂU ĐỒ & GIÁM SÁT</h1>
+        <span class="sub">Đồng bộ trực tiếp Bitget API · Khớp 100% logic vào/đóng lệnh K6-E5</span>
+      </div>
+      <div class="header-actions">
+        <div class="pill-status">
+          <span id="connDot" class="dot-live"></span>
+          <span id="connText">Đã kết nối máy chủ</span>
+        </div>
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">☾ Tối</button>
+      </div>
+    </div>
+
+    <!-- TOP KPI STRIP -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="k-lbl">Equity Futures</div>
+        <div id="kpiEquity" class="k-val">--</div>
+        <div id="kpiFree" class="k-sub">Khả dụng: --</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">PnL Chưa Chốt</div>
+        <div id="kpiPnl" class="k-val">$0.00</div>
+        <div id="kpiPnlPct" class="k-sub">0.00% Equity</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Vị Thế / Rủi Ro Mở</div>
+        <div id="kpiOpenCount" class="k-val">0 lệnh</div>
+        <div id="kpiOpenRisk" class="k-sub">Open Risk: 0.00R</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Ký Quỹ / Đòn Bẩy Thực</div>
+        <div id="kpiMarginPct" class="k-val">0.0%</div>
+        <div id="kpiEffLev" class="k-sub">Notional: $0 · 0.00x</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">Tổng R Đã Đóng</div>
+        <div id="kpiHistR" class="k-val">0.00R</div>
+        <div id="kpiHistCount" class="k-sub">0 lệnh · WR 0.0%</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">PF / Kỳ Vọng</div>
+        <div id="kpiPF" class="k-val">0.00</div>
+        <div id="kpiExp" class="k-sub">Exp: 0.00R · MaxDD: 0.0R</div>
+      </div>
+    </div>
+
+    <!-- ================= VIEW 1: CHART & LIVE MONITOR ================= -->
+    <section id="view-chart" class="view active">
+      <!-- White Rounded Toolbar -->
+      <div class="card toolbar">
+        <div class="toolbar-row">
+          <div class="tb-left">
+            <select id="symSelect" class="sym-select" onchange="onSelectSymbol(this.value)"></select>
+            <div class="tf-group">
+              <button class="tf-btn active" data-tf="15m" onclick="onSelectTf('15m')">15m</button>
+              <button class="tf-btn" data-tf="1h" onclick="onSelectTf('1h')">1h</button>
+              <button class="tf-btn" data-tf="2h" onclick="onSelectTf('2h')">2h</button>
+              <button class="tf-btn" data-tf="4h" onclick="onSelectTf('4h')">4h</button>
+            </div>
+            <div class="ov-group">
+              <button id="ovEma" class="ov-pill ov-purple on" onclick="toggleOverlay('ema')">EMA200</button>
+              <button id="ovSt" class="ov-pill ov-purple on" onclick="toggleOverlay('st')">ST M15</button>
+              <button id="ovBos" class="ov-pill ov-dark on" onclick="toggleOverlay('bos')">BOS / ★XN</button>
+              <button id="ovLevels" class="ov-pill ov-lime on" onclick="toggleOverlay('levels')">Entry / SL / Kép 2H</button>
+            </div>
+          </div>
+          <span id="chartMeta" class="meta-tag">-- nến · -- ms</span>
+        </div>
+        <div class="toolbar-row">
+          <div class="tb-left">
+            <span class="src-badge">LIVE · BITGET FUTURES</span>
+            <button id="toggleInspBtn" class="btn-dark-pill" onclick="toggleInspector()">Ẩn bảng lọc ▸</button>
+          </div>
+          <span id="chartUpdated" style="font-size:11.5px;color:var(--muted);">Đang tải nến Bitget...</span>
+        </div>
+      </div>
+
+      <!-- 2-Column Chart + Inspector -->
+      <div id="chartGrid" class="chart-grid">
+        <div class="card chart-shell">
+          <div class="tool-rail">
+            <button class="rail-btn active" title="Tự động căn chỉnh" onclick="fitChart()">⌖</button>
+            <button class="rail-btn" title="Bật/tắt Volume" onclick="toggleOverlay('vol')">▤</button>
+            <button class="rail-btn" title="Bật/tắt EMA200" onclick="toggleOverlay('ema')">E</button>
+            <button class="rail-btn" title="Bật/tắt Supertrend" onclick="toggleOverlay('st')">S</button>
+            <button class="rail-btn" title="Bật/tắt Entry/SL/Kép 2H" onclick="toggleOverlay('levels')">—</button>
+            <div class="rail-sep"></div>
+            <button class="rail-btn" title="Tải lại dữ liệu Bitget" onclick="loadChart(selectedSymbol, selectedTf, true)">↻</button>
+          </div>
+          <div class="chart-canvas-wrap">
+            <div id="ohlcFloat" class="ohlc-float">Đang đọc dữ liệu OHLC...</div>
+            <div id="tvChart"></div>
+          </div>
+        </div>
+
+        <!-- Right Inspector Card -->
+        <aside class="card inspector-card">
+          <div class="insp-head">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span id="inspSym" class="t">--</span>
+              <span id="inspPosBadge" class="chip chip-muted">Đứng ngoài</span>
+            </div>
+            <div id="inspSub" class="d">Nến M15 vừa đóng: --</div>
+          </div>
+
+          <div>
+            <div class="insp-sec-title">▾ 6 Bộ lọc K6-E5 (M15 đã đóng)</div>
+            <div id="inspDiagList" class="diag-list">
+              <div class="diag-row"><span class="lbl">Đang tải chẩn đoán...</span></div>
+            </div>
+          </div>
+
+          <div id="inspPosSection" style="display:none;">
+            <div class="insp-sec-title">▾ Thông số vị thế đang mở</div>
+            <div id="inspPosGrid" class="pos-mini-grid"></div>
+          </div>
+
+          <div class="insp-cta">
+            <button class="btn-dark-pill" style="padding:10px;" onclick="loadChart(selectedSymbol, selectedTf, true)">↻ Tải lại dữ liệu</button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Compact Open Positions Table below chart -->
+      <div class="card table-card">
+        <div class="card-head">
+          <h2>Vị Thế Đang Mở (Bitget + K6-E5)</h2>
+          <span id="lastUpdated" style="font-size:11.5px;color:var(--muted);">--</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cặp Coin</th>
+                <th>Hướng</th>
+                <th>Khối Lượng / Notional</th>
+                <th>Entry / Mark</th>
+                <th>PnL (USDT / R)</th>
+                <th>SL% / SL Gốc → Hiện Tại</th>
+                <th>Trạng Thái / Peak R / Giữ</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="positionsBodyMini">
+              <tr><td colspan="8" class="empty">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: POSITIONS & HISTORY ================= -->
+    <section id="view-positions" class="view">
+      <div class="card table-card">
+        <div class="card-head">
+          <h2>Toàn Bộ Vị Thế Đang Mở</h2>
+          <button class="ghost-btn" onclick="fetchData(true)">↻ Làm mới</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cặp Coin</th>
+                <th>Hướng</th>
+                <th>Khối Lượng / Notional</th>
+                <th>Entry / Mark</th>
+                <th>PnL (USDT / R)</th>
+                <th>SL% / SL Gốc → Hiện Tại</th>
+                <th>Trạng Thái / Peak R / Giữ</th>
+                <th>Thao Tác</th>
+              </tr>
+            </thead>
+            <tbody id="positionsBodyFull">
+              <tr><td colspan="8" class="empty">Chưa có vị thế mở.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card table-card">
+        <div class="card-head">
+          <h2>Lịch Sử Lệnh Đã Đóng (100 lệnh gần nhất)</h2>
+          <span id="histCountSub" style="font-size:11.5px;color:var(--muted);">0 lệnh</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời Gian Đóng</th>
+                <th>Cặp Coin</th>
+                <th>Hướng</th>
+                <th>Entry → Giá Đóng</th>
+                <th>Kết Quả (R)</th>
+                <th>Lý Do Thoát</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: STATS K6-E5 ================= -->
+    <section id="view-stats" class="view">
+      <!-- Source Switcher & Coin Filter Bar -->
+      <div class="card" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="src8yBtn" class="btn-dark-pill" onclick="setStatsSource('8y')">Backtest 8 Năm (2018–2026)</button>
+          <button id="srcLiveBtn" class="ghost-btn" onclick="setStatsSource('live')">Thực Chiến / Tháng 12</button>
+          <select id="statsCoinFilter" class="sym-select" onchange="setStatsCoin(this.value)" title="Lọc thống kê theo từng coin">
+            <option value="ALL">Tất cả 16 coin (Danh mục)</option>
+          </select>
+          <button id="resetCoinBtn" class="ghost-btn" style="display:none;" onclick="setStatsCoin('ALL')">↺ Toàn danh mục</button>
+        </div>
+        <span id="statsRangeLabel" class="meta-tag">01/01/2018 → 15/12/2026 · 16 coin · Phí 0.12%/vòng</span>
+      </div>
+
+      <!-- Group 1: Core Performance -->
+      <div class="insp-sec-title" style="margin:2px 4px -4px;">1 · Hiệu Suất & Độ Ổn Định</div>
+      <div class="stats-grid">
+        <div class="kpi">
+          <div class="k-lbl">Tổng R / Expectancy</div>
+          <div id="stTotalR" class="k-val">0.00R</div>
+          <div id="stExp" class="k-sub">TB: 0.00R / lệnh</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Profit Factor / Payoff</div>
+          <div id="stPF" class="k-val">0.00</div>
+          <div id="stPayoff" class="k-sub">AvgW 0.00R / AvgL 0.00R</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Winrate (W thật / BE / SL)</div>
+          <div id="stWR" class="k-val">0.0%</div>
+          <div id="stBreak" class="k-sub">0W thật · 0 BE · 0 SL</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Drawdown / Recovery</div>
+          <div id="stMaxDD" class="k-val">0.00R</div>
+          <div id="stRecov" class="k-sub">CurDD 0.00R · Recov 0.00</div>
+        </div>
+      </div>
+
+      <!-- Group 2: Distribution & Direction -->
+      <div class="insp-sec-title" style="margin:2px 4px -4px;">2 · Phân Phối Lệnh & Hiệu Suất Theo Chiều</div>
+      <div class="stats-grid">
+        <div class="kpi">
+          <div class="k-lbl">Chuỗi Thắng / Thua Dài Nhất</div>
+          <div id="stStreaks" class="k-val">0W / 0L</div>
+          <div id="stTradesTotal" class="k-sub">Tổng 0 lệnh</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Lệnh Tốt Nhất / Tệ Nhất</div>
+          <div id="stBestWorst" class="k-val">0.00R / 0.00R</div>
+          <div class="k-sub">Biên độ phân phối R</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Hiệu Suất LONG</div>
+          <div id="stLong" class="k-val">0.00R</div>
+          <div id="stLongSub" class="k-sub">0 lệnh · WR 0.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Hiệu Suất SHORT</div>
+          <div id="stShort" class="k-val">0.00R</div>
+          <div id="stShortSub" class="k-sub">0 lệnh · WR 0.0%</div>
+        </div>
+      </div>
+
+      <!-- Group 3: Equity Curve & Exit Breakdown -->
+      <div class="insp-sec-title" style="margin:2px 4px -4px;">3 · Đường Cong Vốn & Phân Rã Kiểu Thoát</div>
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Đường Cong Vốn Cộng Dồn (Equity Curve · R)</h2>
+            <span id="eqCurveSub" style="font-size:11.5px;color:var(--muted);">Theo tháng</span>
+          </div>
+          <div id="eqChartWrap"><div id="eqChart"></div></div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-head"><h2>Phân Rã Theo Kiểu Thoát</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nhóm Exit</th><th>Số Lệnh</th><th>Tỷ Lệ</th><th>Tổng R</th></tr>
+              </thead>
+              <tbody id="exitBreakBody">
+                <tr><td colspan="4" class="empty">Chưa có dữ liệu.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 4: Time Breakdown (Year / Month / Week) -->
+      <div id="periodSection" class="insp-sec-title" style="margin:2px 4px -4px;">4 · Thống Kê Theo Thời Gian (Năm / Tháng / Tuần)</div>
+      <div class="card table-card">
+        <div class="card-head">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button id="perYearBtn" class="btn-dark-pill" onclick="setPeriodTab('year')">Theo Năm</button>
+            <button id="perMonthBtn" class="ghost-btn" onclick="setPeriodTab('month')">Theo Tháng</button>
+            <button id="perWeekBtn" class="ghost-btn" onclick="setPeriodTab('week')">Theo Tuần</button>
+            <span id="periodCoinBadge" class="chip chip-blue">Toàn danh mục</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <select id="periodYearFilter" class="sym-select" onchange="renderPeriodTable()" style="display:none;">
+              <option value="ALL">Tất cả năm</option>
+            </select>
+            <span id="periodCountBadge" class="meta-tag">0 dòng</span>
+          </div>
+        </div>
+        <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+          <table>
+            <thead style="position:sticky;top:0;z-index:2;">
+              <tr>
+                <th>Chu Kỳ</th>
+                <th>Số Lệnh</th>
+                <th>Winrate</th>
+                <th>SL / BE / Trail</th>
+                <th>Profit Factor</th>
+                <th>Tổng R</th>
+                <th>TB R/Lệnh</th>
+                <th>Cao Nhất</th>
+                <th>Thấp Nhất</th>
+              </tr>
+            </thead>
+            <tbody id="periodTableBody">
+              <tr><td colspan="9" class="empty">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Group 5: Per-coin breakdown -->
+      <div class="insp-sec-title" style="margin:2px 4px -4px;">5 · Hiệu Suất Theo Từng Cặp Coin (Bấm "Năm/Tháng/Tuần" để xem chi tiết từng coin)</div>
+      <div class="card table-card">
+        <div class="card-head"><h2>Xếp Hạng 16 Coin (Sắp xếp theo Tổng R)</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cặp Coin</th>
+                <th>Số Lệnh</th>
+                <th>Winrate</th>
+                <th>Profit Factor</th>
+                <th>Tổng R</th>
+                <th>TB R/Lệnh</th>
+                <th>Cao Nhất</th>
+                <th>Thấp Nhất</th>
+                <th>Chi Tiết</th>
+              </tr>
+            </thead>
+            <tbody id="coinStatsBody">
+              <tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 4: WATCHLIST & LOG ================= -->
+    <section id="view-logs" class="view">
+      <div class="split-2">
+        <div class="card table-card">
+          <div class="card-head"><h2>Watchlist 16 Coin (Bấm Để Mở Chart)</h2></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Cặp Coin</th><th>Giá Đóng M15</th><th>Trạng Thái</th><th>Nến Gần Nhất</th></tr>
+              </thead>
+              <tbody id="watchlistBody">
+                <tr><td colspan="4" class="empty">Đang tải watchlist...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="overflow:hidden;">
+          <div class="card-head">
+            <h2>Nhật Ký Bot (bot.log)</h2>
+            <span style="font-size:11.5px;color:var(--muted);">100 dòng mới nhất</span>
+          </div>
+          <div id="logBox" class="log-box">Đang tải log...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL MOVE SL -->
+  <div id="slModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="slModalTitle">Dời Stop Loss</h3>
+      <p id="slModalDesc">Nhập giá Stop Loss mới.</p>
+      <input id="slInput" type="number" step="any" placeholder="Ví dụ: 95200.5" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="ghost-btn" onclick="closeSlModal()">Hủy</button>
+        <button class="btn-dark-pill" onclick="confirmMoveSl()">Xác nhận dời SL</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let currentState = null;
+    let stats8y = null;
+    let statsSource = "8y";
+    let statsCoinFilter = "ALL";
+    let periodTab = "year";
+    let selectedSymbol = "";
+    let selectedTf = "15m";
+    let modalSymbol = "";
+    let nextScanSec = 0;
+    let lastChartPayload = null;
+    let overlays = { ema: true, st: true, bos: true, levels: true, vol: true };
+
+    let chart = null, candleSeries = null, volSeries = null, emaSeries = null, stBullSeries = null, stBearSeries = null;
+    let priceLines = [];
+    let eqChart = null, eqSeries = null;
+
+    function isDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
+
+    function toggleTheme() {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀ Sáng" : "☾ Tối";
+      applyChartTheme();
+      if (eqChart) applyEqTheme();
+    }
+
+    function applyChartTheme() {
+      if (!chart) return;
+      const dark = isDark();
+      chart.applyOptions({
+        layout: { background: { color: dark ? "#15181d" : "#ffffff" }, textColor: dark ? "#cbd5e1" : "#374151" },
+        grid: { vertLines: { color: dark ? "#1f242d" : "#f1f3f5" }, horzLines: { color: dark ? "#1f242d" : "#f1f3f5" } },
+        rightPriceScale: { borderColor: dark ? "#262b35" : "#e5e7eb" },
+        timeScale: { borderColor: dark ? "#262b35" : "#e5e7eb" },
+      });
+    }
+
+    function applyEqTheme() {
+      if (!eqChart) return;
+      const dark = isDark();
+      eqChart.applyOptions({
+        layout: { background: { color: dark ? "#15181d" : "#ffffff" }, textColor: dark ? "#cbd5e1" : "#374151" },
+        grid: { vertLines: { color: dark ? "#1f242d" : "#f1f3f5" }, horzLines: { color: dark ? "#1f242d" : "#f1f3f5" } },
+      });
+    }
+
+    function showToast(msg, type = "ok") {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.className = "toast " + type;
+      el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { el.style.display = "none"; }, 4200);
+    }
+
+    function fmtNum(v, d = 2) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+      return Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function fmtPx(v) {
+      if (v === null || v === undefined || Number.isNaN(Number(v))) return "--";
+      const n = Number(v);
+      if (n >= 1000) return n.toFixed(2);
+      if (n >= 10) return n.toFixed(3);
+      if (n >= 1) return n.toFixed(4);
+      return n.toFixed(5);
+    }
+    function shortSym(s) { return (s || "").replace(":USDT", ""); }
+    function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function switchView(v) {
+      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+      document.getElementById("view-" + v).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      const titles = {
+        chart: "BIỂU ĐỒ & GIÁM SÁT",
+        positions: "VỊ THẾ & LỊCH SỬ LỆNH",
+        stats: "THỐNG KÊ ĐỊNH LƯỢNG K6-E5",
+        logs: "WATCHLIST & NHẬT KÝ BOT",
+      };
+      document.getElementById("pageHeading").textContent = titles[v] || "ST+BOS K6-E5";
+      if (v === "chart" && chart) setTimeout(() => fitChart(), 60);
+      if (v === "stats") {
+        setStatsSource(statsSource);
+        setTimeout(() => { if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth }); }, 80);
+      }
+    }
+
+    function toggleInspector() {
+      const grid = document.getElementById("chartGrid");
+      const collapsed = grid.classList.toggle("collapsed");
+      document.getElementById("toggleInspBtn").textContent = collapsed ? "Hiện bảng lọc ◂" : "Ẩn bảng lọc ▸";
+      setTimeout(() => {
+        if (chart) chart.applyOptions({ width: document.getElementById("tvChart").clientWidth });
+      }, 60);
+    }
+
+    function initChart() {
+      const container = document.getElementById("tvChart");
+      chart = LightweightCharts.createChart(container, {
+        width: container.clientWidth,
+        height: 468,
+        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+        rightPriceScale: { borderColor: "#e5e7eb" },
+        timeScale: { timeVisible: true, secondsVisible: false, borderColor: "#e5e7eb" },
+        localization: { priceFormatter: p => fmtPx(p) },
+      });
+      candleSeries = chart.addCandlestickSeries({
+        upColor: "#059669", downColor: "#dc2626",
+        borderUpColor: "#059669", borderDownColor: "#dc2626",
+        wickUpColor: "#059669", wickDownColor: "#dc2626",
+      });
+      volSeries = chart.addHistogramSeries({
+        priceFormat: { type: "volume" },
+        priceScaleId: "vol",
+      });
+      chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.78, bottom: 0 } });
+      emaSeries = chart.addLineSeries({ color: "#7c3aed", lineWidth: 2, title: "EMA200", priceLineVisible: false, lastValueVisible: true });
+      stBullSeries = chart.addLineSeries({ color: "#059669", lineWidth: 2, title: "ST↑", priceLineVisible: false, lastValueVisible: false });
+      stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 2, title: "ST↓", priceLineVisible: false, lastValueVisible: false });
+      applyChartTheme();
+
+      chart.subscribeCrosshairMove(param => {
+        if (!param || !param.time || !lastChartPayload) return;
+        const c = param.seriesData.get(candleSeries);
+        if (!c) return;
+        const v = param.seriesData.get(volSeries);
+        const em = param.seriesData.get(emaSeries);
+        const d = new Date(param.time * 1000);
+        const ts = `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;
+        document.getElementById("ohlcFloat").innerHTML =
+          `<b>${ts}</b> · O <b>${fmtPx(c.open)}</b> H <b>${fmtPx(c.high)}</b> L <b>${fmtPx(c.low)}</b> C <b class="${c.close>=c.open?'pos':'neg'}">${fmtPx(c.close)}</b>` +
+          (v ? ` · Vol <b>${fmtNum(v.value, 0)}</b>` : "") +
+          (em ? ` · <span style="color:#7c3aed">EMA ${fmtPx(em.value)}</span>` : "");
+      });
+
+      window.addEventListener("resize", () => {
+        if (chart) chart.applyOptions({ width: container.clientWidth });
+        if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth });
+      });
+    }
+
+    function fitChart() { if (chart) chart.timeScale().fitContent(); }
+
+    function clearPriceLines() {
+      priceLines.forEach(pl => { try { candleSeries.removePriceLine(pl); } catch(e){} });
+      priceLines = [];
+    }
+
+    function toggleOverlay(k) {
+      overlays[k] = !overlays[k];
+      const map = { ema: "ovEma", st: "ovSt", bos: "ovBos", levels: "ovLevels" };
+      if (map[k]) document.getElementById(map[k]).classList.toggle("on", overlays[k]);
+      if (lastChartPayload) applyChartPayload(lastChartPayload, false);
+    }
+
+    function onSelectSymbol(sym) {
+      selectedSymbol = sym;
+      loadChart(sym, selectedTf, false);
+    }
+    function openChartFor(sym) {
+      selectedSymbol = sym;
+      document.getElementById("symSelect").value = sym;
+      switchView("chart");
+      loadChart(sym, selectedTf, false);
+    }
+    function onSelectTf(tf) {
+      selectedTf = tf;
+      document.querySelectorAll(".tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === tf));
+      loadChart(selectedSymbol, tf, false);
+    }
+
+    async function loadChart(sym, tf = "15m", force = false) {
+      if (!sym) return;
+      if (!chart) initChart();
+      document.getElementById("chartUpdated").textContent = `Đang tải ${shortSym(sym)} (${tf})...`;
+      try {
+        const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&force=${force ? 1 : 0}`);
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || "Lỗi tải dữ liệu biểu đồ");
+        lastChartPayload = d;
+        applyChartPayload(d, true);
+        const nowStr = new Date().toLocaleTimeString("vi-VN");
+        document.getElementById("chartMeta").textContent = `${d.meta?.bars || d.candles.length} nến · ${d.tf} · ${d.meta?.latency_ms || 0} ms`;
+        document.getElementById("chartUpdated").textContent = `Cập nhật ${nowStr} · Bitget API`;
+      } catch (e) {
+        document.getElementById("chartUpdated").textContent = `Lỗi: ${e.message}`;
+      }
+    }
+
+    function applyChartPayload(d, refit = false) {
+      if (!chart || !d) return;
+      candleSeries.setData(d.candles || []);
+      volSeries.setData(overlays.vol ? (d.volumes || []) : []);
+      emaSeries.setData(overlays.ema ? (d.ema200 || []) : []);
+      stBullSeries.setData(overlays.st ? (d.st_bull || []) : []);
+      stBearSeries.setData(overlays.st ? (d.st_bear || []) : []);
+      candleSeries.setMarkers(overlays.bos ? (d.markers || []) : []);
+
+      clearPriceLines();
+      const pos = d.position;
+      if (overlays.levels) {
+        if (pos) {
+          if (pos.entry_price) priceLines.push(candleSeries.createPriceLine({ price: pos.entry_price, color: "#2563eb", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "ENTRY" }));
+          if (pos.init_sl) priceLines.push(candleSeries.createPriceLine({ price: pos.init_sl, color: "#dc2626", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL GỐC" }));
+          if (pos.active_sl) priceLines.push(candleSeries.createPriceLine({ price: pos.active_sl, color: "#d97706", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: pos.trail_on ? "KÉP 2H" : "SL HIỆN TẠI" }));
+          if (pos.be_trigger_price && !pos.trail_on) priceLines.push(candleSeries.createPriceLine({ price: pos.be_trigger_price, color: "#059669", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "BE +1.4R" }));
+        }
+        const lv = d.levels || {};
+        if (lv.kep2h_long && pos?.side === "long") priceLines.push(candleSeries.createPriceLine({ price: lv.kep2h_long, color: "#84cc16", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "KÉP 2H L" }));
+        if (lv.kep2h_short && pos?.side === "short") priceLines.push(candleSeries.createPriceLine({ price: lv.kep2h_short, color: "#84cc16", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "KÉP 2H S" }));
+      }
+      if (refit) fitChart();
+
+      // Update right inspector
+      const dg = d.diagnostics || {};
+      document.getElementById("inspSym").textContent = shortSym(d.symbol);
+      document.getElementById("inspSub").textContent = `Nến M15 vừa đóng: ${dg.bar_time_vn || "--"} · Close ${fmtPx(dg.close)}`;
+
+      const badge = document.getElementById("inspPosBadge");
+      if (pos) {
+        badge.className = "chip " + (pos.side === "long" ? "chip-ok" : "chip-bad");
+        badge.textContent = `${pos.side.toUpperCase()} ${pos.current_r != null ? (pos.current_r >= 0 ? "+" : "") + pos.current_r.toFixed(2) + "R" : ""}`;
+      } else {
+        badge.className = "chip chip-muted";
+        badge.textContent = "Đứng ngoài";
+      }
+
+      const htfOk = (dg.ok4_bull || dg.ok4_bear) ? "Thuận 4H" : ((dg.ok1_bull || dg.ok1_bear) ? "E5 (1H sớm)" : "Ngược");
+      const htfCls = (dg.ok4_bull || dg.ok4_bear) ? "ok" : ((dg.ok1_bull || dg.ok1_bear) ? "warn" : "bad");
+      const lastC = (d.candles || []).slice(-1)[0];
+      if (lastC) {
+        document.getElementById("ohlcFloat").innerHTML =
+          `<b>${shortSym(d.symbol)} (${d.tf})</b> · O <b>${fmtPx(lastC.open)}</b> H <b>${fmtPx(lastC.high)}</b> L <b>${fmtPx(lastC.low)}</b> C <b class="${lastC.close>=lastC.open?'pos':'neg'}">${fmtPx(lastC.close)}</b>`;
+      }
+
+      document.getElementById("inspDiagList").innerHTML = `
+        <div class="diag-row"><span class="lbl">HTF 4H / 1H</span><span class="chip chip-${htfCls}">${htfOk}</span></div>
+        <div class="diag-row"><span class="lbl">ST M15 / BOS</span><b class="${dg.st_dir==='BULL'?'pos':'neg'}">${dg.st_dir==='BULL'?'↑ XANH':'↓ ĐỎ'} · ${dg.bos}</b></div>
+        <div class="diag-row"><span class="lbl">Volume (≥1.2x)</span><b class="${dg.vol_ratio>=1.2?'pos':'warn'}">${dg.vol_ratio}x MA20</b></div>
+        <div class="diag-row"><span class="lbl">Thân nến (≥45%)</span><b class="${dg.body_pct>=45?'pos':'warn'}">${dg.body_pct}%</b></div>
+        <div class="diag-row"><span class="lbl">Râu cản (≤35%)</span><b class="${dg.opp_wick_pct<=35?'pos':'neg'}">${dg.opp_wick_pct}%</b></div>
+        <div class="diag-row"><span class="lbl">Nén ATR (≤1.35)</span><b class="${(dg.squeeze??9)<=1.35?'pos':'neg'}">${dg.squeeze ?? '--'}x</b></div>
+        <div class="diag-row"><span class="lbl">RSI(14) · SL dự kiến</span><b>${dg.rsi14 ?? '--'} · ${dg.sl_pct}%</b></div>
+      `;
+
+      const ps = document.getElementById("inspPosSection");
+      if (pos) {
+        ps.style.display = "block";
+        document.getElementById("inspPosGrid").innerHTML = `
+          <div class="pos-mini-box"><div class="lbl">Entry</div><div class="val">${fmtPx(pos.entry_price)}</div></div>
+          <div class="pos-mini-box"><div class="lbl">SL Hiện Tại</div><div class="val warn">${fmtPx(pos.active_sl)}</div></div>
+          <div class="pos-mini-box"><div class="lbl">Mốc BE (+1.4R)</div><div class="val pos">${fmtPx(pos.be_trigger_price)}</div></div>
+          <div class="pos-mini-box"><div class="lbl">Peak R / Giữ</div><div class="val">+${(pos.max_r||0).toFixed(2)}R · ${pos.bars_held||0}n</div></div>
+        `;
+      } else {
+        ps.style.display = "none";
+      }
+    }
+
+    function renderEquityCurve(points) {
+      const container = document.getElementById("eqChart");
+      if (!container) return;
+      if (!eqChart) {
+        eqChart = LightweightCharts.createChart(container, {
+          width: container.clientWidth,
+          height: 235,
+          rightPriceScale: { borderColor: "#e5e7eb" },
+          timeScale: { borderColor: "#e5e7eb", visible: true, timeVisible: false },
+          localization: { priceFormatter: p => `${p.toFixed(1)}R` },
+        });
+        eqSeries = eqChart.addAreaSeries({
+          lineColor: "#059669",
+          topColor: "rgba(5, 150, 105, 0.28)",
+          bottomColor: "rgba(5, 150, 105, 0.02)",
+          lineWidth: 2,
+        });
+        applyEqTheme();
+      }
+      const baseTime = 1700000000;
+      const data = (points || []).map((pt, i) => ({
+        time: pt.time ? Number(pt.time) : (baseTime + i * 86400),
+        value: Number(pt.cum_r || 0),
+      }));
+      eqSeries.setData(data);
+      eqChart.timeScale().fitContent();
+    }
+
+    function getBaseStats() {
+      if (statsSource === "8y" && stats8y) return stats8y;
+      return currentState?.stats || null;
+    }
+
+    function getActiveStats() {
+      const base = getBaseStats();
+      if (!base) return null;
+      if (statsCoinFilter !== "ALL" && base.by_coin_detail && base.by_coin_detail[statsCoinFilter]) {
+        return base.by_coin_detail[statsCoinFilter];
+      }
+      return base;
+    }
+
+    async function ensureStats8y() {
+      if (stats8y) return;
+      try {
+        const r = await fetch("/api/stats_8y");
+        if (r.ok) stats8y = await r.json();
+      } catch (e) {}
+    }
+
+    async function setStatsSource(src) {
+      statsSource = src;
+      document.getElementById("src8yBtn").className = src === "8y" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("srcLiveBtn").className = src === "live" ? "btn-dark-pill" : "ghost-btn";
+      if (src === "8y") await ensureStats8y();
+      const base = getBaseStats();
+      if (statsCoinFilter !== "ALL" && (!base?.by_coin_detail || !base.by_coin_detail[statsCoinFilter])) {
+        statsCoinFilter = "ALL";
+      }
+      renderStatsView();
+    }
+
+    function setStatsCoin(sym, scrollToPeriod = false) {
+      statsCoinFilter = sym || "ALL";
+      renderStatsView();
+      if (scrollToPeriod) {
+        const el = document.getElementById("periodSection");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function setPeriodTab(tab) {
+      periodTab = tab;
+      document.getElementById("perYearBtn").className = tab === "year" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perMonthBtn").className = tab === "month" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perWeekBtn").className = tab === "week" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("periodYearFilter").style.display = tab === "year" ? "none" : "inline-block";
+      renderPeriodTable();
+    }
+
+    function renderPeriodTable() {
+      const st = getActiveStats();
+      const body = document.getElementById("periodTableBody");
+      const badge = document.getElementById("periodCountBadge");
+      const coinBadge = document.getElementById("periodCoinBadge");
+      if (coinBadge) {
+        coinBadge.textContent = statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter);
+        coinBadge.className = statsCoinFilter === "ALL" ? "chip chip-blue" : "chip chip-ok";
+      }
+      if (!st) {
+        body.innerHTML = `<tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>`;
+        badge.textContent = "0 dòng";
+        return;
+      }
+      let rows = periodTab === "year" ? (st.by_year || []) : (periodTab === "month" ? (st.by_month || []) : (st.by_week || []));
+      const yf = document.getElementById("periodYearFilter").value || "ALL";
+      if (periodTab !== "year" && yf !== "ALL") {
+        rows = rows.filter(r => String(r.period).startsWith(yf));
+      }
+      badge.textContent = `${rows.length} dòng`;
+      if (rows.length === 0) {
+        body.innerHTML = `<tr><td colspan="9" class="empty">Không có dữ liệu cho bộ lọc hiện tại.</td></tr>`;
+        return;
+      }
+      body.innerHTML = rows.map(r => `<tr>
+        <td><b>${esc(r.period)}</b></td>
+        <td>${r.n}</td>
+        <td>${Number(r.wr||0).toFixed(1)}%</td>
+        <td><span class="neg">${r.sl||0}</span> / <span class="warn">${r.be||0}</span> / <span class="pos">${r.trail||0}</span></td>
+        <td>${Number(r.pf||0).toFixed(2)}</td>
+        <td class="${r.total_r>=0?'pos':'neg'}"><b>${r.total_r>=0?'+':''}${Number(r.total_r||0).toFixed(2)}R</b></td>
+        <td class="${r.avg_r>=0?'pos':'neg'}">${r.avg_r>=0?'+':''}${Number(r.avg_r||0).toFixed(2)}R</td>
+        <td class="pos">+${Number(r.max_r||0).toFixed(2)}R</td>
+        <td class="neg">${Number(r.min_r||0).toFixed(2)}R</td>
+      </tr>`).join("");
+    }
+
+    function renderStatsView() {
+      const base = getBaseStats();
+      const st = getActiveStats();
+      if (!base || !st) return;
+
+      const coins = base.by_coin || [];
+      const coinSel = document.getElementById("statsCoinFilter");
+      if (coinSel) {
+        coinSel.innerHTML = `<option value="ALL">Tất cả ${coins.length || 16} coin (Danh mục)</option>` +
+          coins.map(c => `<option value="${esc(c.symbol)}" ${c.symbol===statsCoinFilter?'selected':''}>${esc(shortSym(c.symbol))} (${c.total_r>=0?'+':''}${Number(c.total_r).toFixed(1)}R · ${c.n} lệnh)</option>`).join("");
+        coinSel.value = statsCoinFilter;
+      }
+      const resetBtn = document.getElementById("resetCoinBtn");
+      if (resetBtn) resetBtn.style.display = statsCoinFilter === "ALL" ? "none" : "inline-block";
+
+      const scopeTxt = statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter);
+      document.getElementById("statsRangeLabel").textContent = statsSource === "8y"
+        ? `${scopeTxt} · ${base.range || "01/01/2018 → 15/12/2026"}`
+        : `${scopeTxt} · Lịch sử thực chiến / tháng 12`;
+      document.getElementById("eqCurveSub").textContent = statsSource === "8y"
+        ? `Cộng dồn theo tháng (${scopeTxt})`
+        : `Cộng dồn theo lệnh đã đóng (${scopeTxt})`;
+
+      document.getElementById("stTotalR").textContent = `${(st.total_r||0)>=0?'+':''}${fmtNum(st.total_r||0,2)}R`;
+      document.getElementById("stTotalR").className = "k-val " + ((st.total_r||0)>=0?'pos':'neg');
+      document.getElementById("stExp").textContent = `TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R / lệnh`;
+      document.getElementById("stPF").textContent = Number(st.profit_factor||0).toFixed(2);
+      document.getElementById("stPayoff").textContent = `AvgW +${Number(st.avg_win_r||0).toFixed(2)}R / AvgL -${Number(st.avg_loss_r||0).toFixed(2)}R`;
+      document.getElementById("stWR").textContent = `${Number(st.win_rate||0).toFixed(1)}%`;
+      document.getElementById("stBreak").textContent = `${st.true_wins||0}W thật · ${st.be_wins||0} BE · ${st.losses||0} SL`;
+      document.getElementById("stMaxDD").textContent = `${Number(st.max_dd_r||0).toFixed(2)}R`;
+      document.getElementById("stRecov").textContent = `CurDD ${Number(st.cur_dd_r||0).toFixed(2)}R · Recov ${Number(st.recovery_factor||0).toFixed(2)}`;
+      document.getElementById("stStreaks").textContent = `${st.max_win_streak||0}W / ${st.max_loss_streak||0}L`;
+      document.getElementById("stTradesTotal").textContent = `Tổng ${fmtNum(st.total_trades||0,0)} lệnh`;
+      document.getElementById("stBestWorst").textContent = `+${Number(st.best_r||0).toFixed(2)}R / ${Number(st.worst_r||0).toFixed(2)}R`;
+      const lg = st.by_side?.long || {n:0, wr:0, r:0};
+      const sh = st.by_side?.short || {n:0, wr:0, r:0};
+      document.getElementById("stLong").textContent = `${lg.r>=0?'+':''}${fmtNum(lg.r,2)}R`;
+      document.getElementById("stLongSub").textContent = `${fmtNum(lg.n,0)} lệnh · WR ${Number(lg.wr||0).toFixed(1)}%`;
+      document.getElementById("stShort").textContent = `${sh.r>=0?'+':''}${fmtNum(sh.r,2)}R`;
+      document.getElementById("stShortSub").textContent = `${fmtNum(sh.n,0)} lệnh · WR ${Number(sh.wr||0).toFixed(1)}%`;
+
+      const totN = Math.max(1, st.total_trades || 0);
+      const ex = st.by_exit || {sl:{n:0,r:0}, be:{n:0,r:0}, trail:{n:0,r:0}};
+      document.getElementById("exitBreakBody").innerHTML = (st.total_trades||0) > 0 ? `
+        <tr><td><span class="chip chip-bad">SL Gốc</span></td><td>${fmtNum(ex.sl.n,0)}</td><td>${(ex.sl.n/totN*100).toFixed(1)}%</td><td class="neg"><b>${fmtNum(ex.sl.r,2)}R</b></td></tr>
+        <tr><td><span class="chip chip-blue">BE / TD 4h</span></td><td>${fmtNum(ex.be.n,0)}</td><td>${(ex.be.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.be.r,2)}R</b></td></tr>
+        <tr><td><span class="chip chip-ok">Trailing / TP</span></td><td>${fmtNum(ex.trail.n,0)}</td><td>${(ex.trail.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.trail.r,2)}R</b></td></tr>
+      ` : `<tr><td colspan="4" class="empty">Chưa có lệnh nào đóng.</td></tr>`;
+
+      const yfSel = document.getElementById("periodYearFilter");
+      const prevY = yfSel.value || "ALL";
+      const yrs = (st.by_year || []).map(y => String(y.period));
+      yfSel.innerHTML = `<option value="ALL">Tất cả năm</option>` + yrs.map(y => `<option value="${y}" ${y===prevY?'selected':''}>${y}</option>`).join("");
+      renderPeriodTable();
+
+      document.getElementById("coinStatsBody").innerHTML = coins.length === 0
+        ? `<tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>`
+        : coins.map(c => {
+            const active = c.symbol === statsCoinFilter;
+            return `<tr style="${active ? 'background:rgba(5,150,105,0.08);' : ''}">
+              <td><span class="clickable-sym" onclick="openChartFor('${esc(c.symbol)}')">${esc(shortSym(c.symbol))}</span></td>
+              <td>${fmtNum(c.n,0)}</td><td>${Number(c.wr||0).toFixed(1)}%</td><td>${Number(c.pf||0).toFixed(2)}</td>
+              <td class="${c.total_r>=0?'pos':'neg'}"><b>${c.total_r>=0?'+':''}${fmtNum(c.total_r,2)}R</b></td>
+              <td class="${c.avg_r>=0?'pos':'neg'}">${c.avg_r>=0?'+':''}${Number(c.avg_r).toFixed(2)}R</td>
+              <td class="pos">+${Number(c.best_r).toFixed(2)}R</td><td class="neg">${Number(c.worst_r).toFixed(2)}R</td>
+              <td><button class="${active ? 'btn-dark-pill' : 'ghost-btn'}" style="padding:4px 10px;font-size:11.5px;" onclick="setStatsCoin('${esc(c.symbol)}', true)">${active ? 'Đang xem' : 'Năm/Tháng/Tuần'}</button></td>
+            </tr>`;
+          }).join("");
+
+      if (document.getElementById("view-stats").classList.contains("active")) {
+        renderEquityCurve(st.equity_curve || []);
+      }
+    }
+
+    function buildPosRows(positions) {
+      if (!positions || positions.length === 0) {
+        return `<tr><td colspan="8" class="empty">Không có vị thế đang mở.</td></tr>`;
+      }
+      return positions.map(p => {
+        const upnl = Number(p.unrealized_pnl || 0);
+        const rTxt = p.current_r != null ? `${p.current_r >= 0 ? "+" : ""}${p.current_r.toFixed(2)}R` : "--";
+        const cls = upnl >= 0 ? "pos" : "neg";
+        const stBadge = p.trail_on ? `<span class="chip chip-warn">Trailing Kép 2H</span>` : (p.td_triggered ? `<span class="chip chip-blue">TD 4h</span>` : `<span class="chip chip-muted">SL Gốc</span>`);
+        const hrs = ((p.bars_held || 0) * 0.25).toFixed(1);
+        return `<tr>
+          <td><span class="clickable-sym" onclick="openChartFor('${esc(p.symbol)}')">${esc(shortSym(p.symbol))}</span></td>
+          <td><span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}">${p.side==='long'?'▲ LONG':'▼ SHORT'}</span></td>
+          <td><b>${fmtNum(p.contracts, 4)}</b><div style="font-size:11px;color:var(--muted);">≈ $${fmtNum(p.notional, 1)}</div></td>
+          <td>${fmtPx(p.entry_price)}<div style="font-size:11px;color:var(--muted);">Mark: ${fmtPx(p.mark_price)}</div></td>
+          <td class="${cls}"><b>${upnl>=0?'+':''}${fmtNum(upnl, 2)} USDT</b><div style="font-size:11px;">(${rTxt})</div></td>
+          <td><span style="color:var(--muted);">${p.sl_dist_pct!=null?p.sl_dist_pct+'% · ':''}</span>${fmtPx(p.init_sl)} → <b class="warn">${fmtPx(p.active_sl)}</b></td>
+          <td>${stBadge}<div style="font-size:11px;color:var(--muted);margin-top:2px;">Peak +${(p.max_r||0).toFixed(2)}R · ${hrs}h (${p.bars_held||0}n)</div></td>
+          <td><div style="display:flex;gap:5px;">
+            <button class="btn-sm btn-sm-blue" onclick="openChartFor('${esc(p.symbol)}')">Chart</button>
+            <button class="btn-sm btn-sm-green" onclick="moveSlBE('${esc(p.symbol)}')">BE</button>
+            <button class="btn-sm btn-sm-amber" onclick="openSlModal('${esc(p.symbol)}', ${p.active_sl || p.entry_price})">SL</button>
+            <button class="btn-sm btn-sm-red" onclick="closePos('${esc(p.symbol)}')">Đóng</button>
+          </div></td>
+        </tr>`;
+      }).join("");
+    }
+
+    function render(data) {
+      currentState = data;
+      const eq = Number(data.account.equity || 0);
+      const upnl = Number(data.account.unrealized_pnl || 0);
+      const risk1r = Number(data.account.risk_equity || eq) * Number(data.strategy.risk_pct || 0.5) / 100.0;
+      const st = data.stats || {};
+
+      document.getElementById("sideModeTitle").textContent = data.mode_label;
+      document.getElementById("sideDot").className = "lime-dot" + (data.paused ? " paused" : "");
+      document.getElementById("sideStatusText").textContent = data.paused ? "Đã tạm dừng mở lệnh" : "Đang quét K6-E5";
+      document.getElementById("pauseBtn").textContent = data.paused ? "Tiếp tục vào lệnh" : "Tạm dừng vào lệnh";
+      document.getElementById("navOpenBadge").textContent = data.positions.length;
+      document.getElementById("lastUpdated").textContent = "Cập nhật: " + data.updated_at;
+      nextScanSec = Math.max(0, Math.round(data.next_m15_sec || 0));
+
+      // Top KPIs
+      document.getElementById("kpiEquity").textContent = "$" + fmtNum(eq, 2);
+      document.getElementById("kpiFree").textContent = `Khả dụng: $${fmtNum(data.account.free, 2)}`;
+      const pnlEl = document.getElementById("kpiPnl");
+      pnlEl.textContent = (upnl >= 0 ? "+" : "") + "$" + fmtNum(upnl, 2);
+      pnlEl.className = "k-val " + (upnl >= 0 ? "pos" : "neg");
+      document.getElementById("kpiPnlPct").textContent = eq > 0 ? `${(upnl/eq*100).toFixed(2)}% Equity · 1R=$${fmtNum(risk1r,2)}` : "--";
+      document.getElementById("kpiOpenCount").textContent = `${data.positions.length} lệnh`;
+      document.getElementById("kpiOpenRisk").textContent = `Open Risk: ${(st.open_risk_r||0).toFixed(2)}R`;
+      document.getElementById("kpiMarginPct").textContent = `${(st.margin_used_pct||0).toFixed(1)}%`;
+      document.getElementById("kpiEffLev").textContent = `Notional $${fmtNum(st.total_notional||0, 0)} · ${(st.eff_leverage||0).toFixed(2)}x`;
+
+      const hrEl = document.getElementById("kpiHistR");
+      hrEl.textContent = `${(st.total_r||0)>=0?'+':''}${(st.total_r||0).toFixed(2)}R`;
+      hrEl.className = "k-val " + ((st.total_r||0)>=0 ? "pos" : "neg");
+      document.getElementById("kpiHistCount").textContent = `${st.total_trades||0} lệnh · WR ${(st.win_rate||0).toFixed(1)}%`;
+      document.getElementById("kpiPF").textContent = (st.profit_factor||0).toFixed(2);
+      document.getElementById("kpiExp").textContent = `Exp ${(st.expectancy_r||0)>=0?'+':''}${(st.expectancy_r||0).toFixed(2)}R · DD ${(st.max_dd_r||0).toFixed(1)}R`;
+
+      // Symbol dropdown (open positions first)
+      const openMap = new Map(data.positions.map(p => [p.symbol, p]));
+      const ordered = [...data.positions.map(p => p.symbol), ...(data.symbols || []).filter(s => !openMap.has(s))];
+      const sel = document.getElementById("symSelect");
+      if (!selectedSymbol && ordered.length) selectedSymbol = ordered[0];
+      sel.innerHTML = ordered.map(s => {
+        const op = openMap.get(s);
+        const tag = op ? ` (${op.side.toUpperCase()})` : "";
+        return `<option value="${esc(s)}" ${s===selectedSymbol?'selected':''}>${esc(shortSym(s))}${tag}</option>`;
+      }).join("");
+
+      // Positions tables
+      const posHtml = buildPosRows(data.positions);
+      document.getElementById("positionsBodyMini").innerHTML = posHtml;
+      document.getElementById("positionsBodyFull").innerHTML = posHtml;
+
+      // History
+      const hist = [...(data.history || [])].reverse();
+      document.getElementById("histCountSub").textContent = `${hist.length} lệnh`;
+      document.getElementById("historyBody").innerHTML = hist.length === 0
+        ? `<tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>`
+        : hist.map(h => {
+            const rv = Number(h.r_multiple || 0);
+            return `<tr>
+              <td>${esc(h.closed_at)}</td>
+              <td><b>${esc(shortSym(h.symbol))}</b></td>
+              <td><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}">${String(h.side||'').toUpperCase()}</span></td>
+              <td>${fmtPx(h.entry_price)} → ${fmtPx(h.exit_price)}</td>
+              <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b></td>
+              <td>${esc(h.reason)}</td>
+            </tr>`;
+          }).join("");
+
+      // Stats View (renders either 8Y backtest or Live/Preview depending on toggle)
+      renderStatsView();
+
+      // Watchlist
+      document.getElementById("watchlistBody").innerHTML = (data.watchlist || []).map(w => `
+        <tr style="cursor:pointer;" onclick="openChartFor('${esc(w.symbol)}')">
+          <td><span class="clickable-sym">${esc(shortSym(w.symbol))}</span></td>
+          <td>${fmtPx(w.last_close)}</td>
+          <td>${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`}</td>
+          <td style="color:var(--muted);">${esc(w.last_bar_time || '--')}</td>
+        </tr>`).join("");
+
+      // Logs
+      const logBox = document.getElementById("logBox");
+      logBox.innerHTML = (data.logs || []).map(line => {
+        const cls = /ERROR|FAIL|LỖI/.test(line) ? "log-err" : (/WARN|TẠM DỪNG|HỦY/.test(line) ? "log-warn" : "");
+        return `<div class="log-line ${cls}">${esc(line)}</div>`;
+      }).join("");
+      logBox.scrollTop = logBox.scrollHeight;
+
+      if (!lastChartPayload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
+    }
+
+    async function fetchData(manual = false) {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "API error");
+        document.getElementById("connDot").className = "dot-live";
+        document.getElementById("connText").textContent = "Đã kết nối máy chủ";
+        render(data);
+        if (manual) showToast("Đã làm mới dữ liệu Bitget.");
+      } catch (e) {
+        document.getElementById("connDot").className = "dot-warn";
+        document.getElementById("connText").textContent = "Mất kết nối bot";
+        if (manual) showToast("Lỗi: " + e.message, "err");
+      }
+    }
+
+    async function togglePause() {
+      if (!currentState) return;
+      const res = await fetch("/api/toggle_pause", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ paused: !currentState.paused }) });
+      const d = await res.json();
+      if (d.ok) { showToast(d.message); fetchData(false); } else showToast(d.error || "Lỗi", "err");
+    }
+
+    async function moveSlBE(sym) {
+      if (!confirm(`Dời Stop Loss của ${shortSym(sym)} về Hòa Vốn (+0.2R)?`)) return;
+      const res = await fetch("/api/move_sl", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: sym, mode: "be" }) });
+      const d = await res.json();
+      if (d.ok) { showToast(d.message); fetchData(false); loadChart(selectedSymbol, selectedTf, true); } else showToast(d.error || "Lỗi", "err");
+    }
+
+    function openSlModal(sym, curSl) {
+      modalSymbol = sym;
+      document.getElementById("slModalTitle").textContent = `Dời SL — ${shortSym(sym)}`;
+      document.getElementById("slInput").value = curSl || "";
+      document.getElementById("slModal").classList.add("open");
+    }
+    function closeSlModal() { document.getElementById("slModal").classList.remove("open"); }
+    async function confirmMoveSl() {
+      const val = parseFloat(document.getElementById("slInput").value);
+      if (!val || val <= 0) return showToast("Giá SL không hợp lệ", "err");
+      const res = await fetch("/api/move_sl", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: modalSymbol, mode: "custom", sl_price: val }) });
+      const d = await res.json();
+      closeSlModal();
+      if (d.ok) { showToast(d.message); fetchData(false); loadChart(selectedSymbol, selectedTf, true); } else showToast(d.error || "Lỗi", "err");
+    }
+
+    async function closePos(sym) {
+      if (!confirm(`ĐÓNG MARKET ngay vị thế ${shortSym(sym)}?`)) return;
+      const res = await fetch("/api/close_position", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: sym }) });
+      const d = await res.json();
+      if (d.ok) { showToast(d.message); fetchData(false); } else showToast(d.error || "Lỗi", "err");
+    }
+
+    setInterval(() => {
+      if (nextScanSec > 0) nextScanSec--;
+      document.getElementById("nextScan").textContent = `${String(Math.floor(nextScanSec/60)).padStart(2,'0')}:${String(nextScanSec%60).padStart(2,'0')}`;
+    }, 1000);
+
+    fetchData(false);
+    setInterval(() => fetchData(false), 5000);
+    setInterval(() => { if (selectedSymbol && document.getElementById("view-chart").classList.contains("active")) loadChart(selectedSymbol, selectedTf, false); }, 30000);
+  </script>
+</body>
+</html>

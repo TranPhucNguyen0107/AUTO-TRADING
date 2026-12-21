@@ -1,0 +1,984 @@
+"""
+Local Web Dashboard Server cho Bot K6-E5 Bitget Futures Demo/Live.
+Chạy song song trên luồng nền (ThreadingHTTPServer) — không cần cài thêm thư viện ngoài.
+Mặc định chạy trên cổng 8765 (localhost).
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import threading
+import time
+from datetime import datetime, timedelta, timezone
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, Callable
+from urllib.parse import parse_qs, urlparse
+
+import ccxt
+import numpy as np
+import pandas as pd
+
+from config import BotRuntimeConfig, StrategyConfig
+from strategy_k6e5 import (
+    compute_htf_trail_context,
+    pine_atr,
+    pine_bos_series,
+    pine_ema,
+    pine_rsi,
+    pine_sma,
+    pine_supertrend,
+)
+
+
+class DashboardContext:
+    def __init__(
+        self,
+        ex: ccxt.bitget,
+        cfg: StrategyConfig,
+        runtime: BotRuntimeConfig,
+        state: dict[str, Any],
+        valid_symbols: list[str],
+        lock: threading.RLock,
+        logger: logging.Logger,
+        save_state_fn: Callable[[str, dict[str, Any]], None],
+        cancel_sl_fn: Callable[[ccxt.bitget, str, logging.Logger], None],
+        place_sl_fn: Callable[[ccxt.bitget, str, str, float, float, logging.Logger], Any],
+        next_m15_fn: Callable[[int], float],
+    ) -> None:
+        self.ex = ex
+        self.cfg = cfg
+        self.runtime = runtime
+        self.state = state
+        self.valid_symbols = valid_symbols
+        self.lock = lock
+        self.logger = logger
+        self.save_state_fn = save_state_fn
+        self.cancel_sl_fn = cancel_sl_fn
+        self.place_sl_fn = place_sl_fn
+        self.next_m15_fn = next_m15_fn
+        self._cache_ts = 0.0
+        self._cache_account: dict[str, Any] = {"equity": 0.0, "free": 0.0, "used": 0.0}
+        self._cache_live_pos: dict[str, dict[str, Any]] = {}
+        self._chart_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+
+
+def _read_tail_logs(log_file: str, max_lines: int = 80) -> list[str]:
+    if not os.path.exists(log_file):
+        return []
+    try:
+        with open(log_file, "r", encoding="utf-8", errors="replace") as f:
+            lines = f.read().splitlines()
+        return lines[-max_lines:]
+    except Exception:
+        return []
+
+
+def _refresh_exchange_snapshot(ctx: DashboardContext, force: bool = False) -> None:
+    now = time.time()
+    if not force and (now - ctx._cache_ts) < 3.0:
+        return
+    if ctx.runtime.dry_run:
+        ctx._cache_account = {
+            "equity": ctx.runtime.virtual_equity_usdt,
+            "free": ctx.runtime.virtual_equity_usdt,
+            "used": 0.0,
+        }
+        ctx._cache_live_pos = {}
+        ctx._cache_ts = now
+        return
+
+    with ctx.lock:
+        try:
+            bal = ctx.ex.fetch_balance({"type": "swap"})
+            usdt = bal.get("USDT", {}) or {}
+            total = float(usdt.get("total") or bal.get("total", {}).get("USDT") or 0.0)
+            free = float(usdt.get("free") or bal.get("free", {}).get("USDT") or 0.0)
+            used = float(usdt.get("used") or bal.get("used", {}).get("USDT") or 0.0)
+            ctx._cache_account = {"equity": total, "free": free, "used": used}
+        except Exception as exc:
+            ctx.logger.warning(f"[UI] Không đọc được số dư Bitget: {exc}")
+
+        live_map: dict[str, dict[str, Any]] = {}
+        try:
+            positions = ctx.ex.fetch_positions(ctx.valid_symbols)
+            for p in positions:
+                contracts = float(p.get("contracts") or 0.0)
+                if contracts > 0:
+                    sym = str(p.get("symbol", ""))
+                    mark_px = float(p.get("markPrice") or p.get("entryPrice") or 0.0)
+                    entry_px = float(p.get("entryPrice") or 0.0)
+                    notional = float(p.get("notional") or (contracts * mark_px))
+                    live_map[sym] = {
+                        "symbol": sym,
+                        "side": str(p.get("side", "")).lower(),
+                        "contracts": contracts,
+                        "entry_price": entry_px,
+                        "mark_price": mark_px,
+                        "notional": abs(notional),
+                        "unrealized_pnl": float(p.get("unrealizedPnl") or 0.0),
+                    }
+        except Exception as exc:
+            ctx.logger.warning(f"[UI] Không đọc được danh sách vị thế Bitget: {exc}")
+
+        ctx._cache_live_pos = live_map
+        ctx._cache_ts = now
+
+
+def _parse_closed_dt(raw: Any) -> datetime | None:
+    s = str(raw or "").strip()
+    if not s:
+        return None
+    for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(s[:len(fmt.replace("%Y", "YYYY").replace("%m", "MM").replace("%d", "DD").replace("%H", "HH").replace("%M", "MM").replace("%S", "SS"))], fmt)
+        except Exception:
+            continue
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).replace(tzinfo=None)
+    except Exception:
+        return None
+
+
+def _build_period_rows(buckets: dict[str, list[float]]) -> list[dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    for period, vals in sorted(buckets.items(), key=lambda kv: kv[0], reverse=True):
+        n = len(vals)
+        if n == 0:
+            continue
+        wins = [v for v in vals if v > 0]
+        losses = [v for v in vals if v <= 0]
+        trail = sum(1 for v in vals if v >= 0.5)
+        be = sum(1 for v in vals if 0 < v < 0.5)
+        sl = len(losses)
+        gp = sum(wins)
+        gl = abs(sum(losses))
+        pf = (gp / gl) if gl > 0 else (99.9 if gp > 0 else 0.0)
+        tot = sum(vals)
+        rows.append({
+            "period": period,
+            "n": n,
+            "wr": round(len(wins) / n * 100.0, 1),
+            "sl": sl,
+            "be": be,
+            "trail": trail,
+            "pf": round(pf, 2),
+            "total_r": round(tot, 2),
+            "avg_r": round(tot / n, 2),
+            "max_r": round(max(vals), 2),
+            "min_r": round(min(vals), 2),
+        })
+    return rows
+
+
+def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
+    r_vals: list[float] = []
+    wins: list[float] = []
+    losses: list[float] = []
+    true_wins = 0
+    be_wins = 0
+    sl_count = 0
+    max_ws = 0
+    max_ls = 0
+    cur_ws = 0
+    cur_ls = 0
+    cum_r = 0.0
+    peak_r = 0.0
+    max_dd_r = 0.0
+    equity_curve: list[dict[str, Any]] = [{"idx": 0, "label": "Start", "r": 0.0, "cum_r": 0.0}]
+
+    by_side: dict[str, dict[str, Any]] = {
+        "long": {"n": 0, "w": 0, "r": 0.0},
+        "short": {"n": 0, "w": 0, "r": 0.0},
+    }
+    by_exit: dict[str, dict[str, Any]] = {
+        "sl": {"n": 0, "r": 0.0},
+        "be": {"n": 0, "r": 0.0},
+        "trail": {"n": 0, "r": 0.0},
+    }
+    yr_buckets: dict[str, list[float]] = {}
+    mo_buckets: dict[str, list[float]] = {}
+    wk_buckets: dict[str, list[float]] = {}
+
+    for i, h in enumerate(trades, start=1):
+        rv = float(h.get("r_multiple") or 0.0)
+        r_vals.append(rv)
+        cum_r += rv
+        if cum_r > peak_r:
+            peak_r = cum_r
+        dd = peak_r - cum_r
+        if dd > max_dd_r:
+            max_dd_r = dd
+
+        if rv > 0:
+            wins.append(rv)
+            cur_ws += 1
+            cur_ls = 0
+            max_ws = max(max_ws, cur_ws)
+            if rv >= 0.5:
+                true_wins += 1
+                by_exit["trail"]["n"] += 1
+                by_exit["trail"]["r"] += rv
+            else:
+                be_wins += 1
+                by_exit["be"]["n"] += 1
+                by_exit["be"]["r"] += rv
+        else:
+            losses.append(rv)
+            sl_count += 1
+            cur_ls += 1
+            cur_ws = 0
+            max_ls = max(max_ls, cur_ls)
+            by_exit["sl"]["n"] += 1
+            by_exit["sl"]["r"] += rv
+
+        sd = str(h.get("side") or "").lower()
+        if sd in by_side:
+            by_side[sd]["n"] += 1
+            if rv > 0:
+                by_side[sd]["w"] += 1
+            by_side[sd]["r"] += rv
+
+        dt = _parse_closed_dt(h.get("closed_at"))
+        if dt is not None:
+            yr_buckets.setdefault(f"{dt.year:04d}", []).append(rv)
+            mo_buckets.setdefault(f"{dt.year:04d}-{dt.month:02d}", []).append(rv)
+            iso_y, iso_w, _ = dt.isocalendar()
+            wk_buckets.setdefault(f"{iso_y:04d}-W{iso_w:02d}", []).append(rv)
+
+        sym = str(h.get("symbol") or "UNKNOWN")
+        equity_curve.append({
+            "idx": i,
+            "label": f"{sym.split('/')[0]} ({str(h.get('closed_at', ''))[-5:]})",
+            "r": round(rv, 2),
+            "cum_r": round(cum_r, 2),
+        })
+
+    n = len(r_vals)
+    gp = sum(wins)
+    gl = abs(sum(losses))
+    pf = (gp / gl) if gl > 0 else (99.9 if gp > 0 else 0.0)
+    avg_win = (gp / len(wins)) if wins else 0.0
+    avg_loss = (gl / len(losses)) if losses else 0.0
+    payoff = (avg_win / avg_loss) if avg_loss > 0 else 0.0
+    cur_dd_r = max(0.0, peak_r - cum_r)
+    recov = (cum_r / max_dd_r) if max_dd_r > 0 else 0.0
+
+    return {
+        "total_trades": n,
+        "wins": len(wins),
+        "losses": sl_count,
+        "true_wins": true_wins,
+        "be_wins": be_wins,
+        "win_rate": round(len(wins) / n * 100.0, 1) if n else 0.0,
+        "true_win_rate": round(true_wins / n * 100.0, 1) if n else 0.0,
+        "be_rate": round(be_wins / n * 100.0, 1) if n else 0.0,
+        "sl_rate": round(sl_count / n * 100.0, 1) if n else 0.0,
+        "total_r": round(cum_r, 2),
+        "expectancy_r": round(cum_r / n, 2) if n else 0.0,
+        "profit_factor": round(pf, 2),
+        "payoff_ratio": round(payoff, 2),
+        "avg_win_r": round(avg_win, 2),
+        "avg_loss_r": round(avg_loss, 2),
+        "best_r": round(max(r_vals), 2) if r_vals else 0.0,
+        "worst_r": round(min(r_vals), 2) if r_vals else 0.0,
+        "max_dd_r": round(max_dd_r, 2),
+        "cur_dd_r": round(cur_dd_r, 2),
+        "recovery_factor": round(recov, 2),
+        "max_win_streak": max_ws,
+        "max_loss_streak": max_ls,
+        "by_side": {
+            "long": {
+                "n": by_side["long"]["n"],
+                "wr": round(by_side["long"]["w"] / by_side["long"]["n"] * 100.0, 1) if by_side["long"]["n"] else 0.0,
+                "r": round(by_side["long"]["r"], 2),
+            },
+            "short": {
+                "n": by_side["short"]["n"],
+                "wr": round(by_side["short"]["w"] / by_side["short"]["n"] * 100.0, 1) if by_side["short"]["n"] else 0.0,
+                "r": round(by_side["short"]["r"], 2),
+            },
+        },
+        "by_exit": {
+            "sl": {"n": by_exit["sl"]["n"], "r": round(by_exit["sl"]["r"], 2)},
+            "be": {"n": by_exit["be"]["n"], "r": round(by_exit["be"]["r"], 2)},
+            "trail": {"n": by_exit["trail"]["n"], "r": round(by_exit["trail"]["r"], 2)},
+        },
+        "by_year": _build_period_rows(yr_buckets),
+        "by_month": _build_period_rows(mo_buckets),
+        "by_week": _build_period_rows(wk_buckets),
+        "equity_curve": equity_curve,
+    }
+
+
+def _compute_stats_payload(
+    history: list[dict[str, Any]],
+    merged_positions: list[dict[str, Any]],
+    account: dict[str, Any],
+) -> dict[str, Any]:
+    eq = float(account.get("equity") or 0.0)
+    used = float(account.get("used") or 0.0)
+    total_notional = sum(float(p.get("notional") or 0.0) for p in merged_positions)
+    margin_used_pct = (used / eq * 100.0) if eq > 0 else 0.0
+    eff_leverage = (total_notional / eq) if eq > 0 else 0.0
+
+    # Open risk (sum of max downside to active SL in R; capped at 0 if SL is already in profit)
+    total_open_risk_r = 0.0
+    for p in merged_positions:
+        ep = float(p.get("entry_price") or 0.0)
+        asl = p.get("active_sl")
+        isl = p.get("init_sl")
+        side = str(p.get("side") or "").lower()
+        if ep > 0 and isl is not None and asl is not None:
+            init_dist = abs(ep - float(isl))
+            if init_dist > 0:
+                if side == "long":
+                    rem_loss = max(0.0, ep - float(asl))
+                else:
+                    rem_loss = max(0.0, float(asl) - ep)
+                total_open_risk_r += rem_loss / init_dist
+        else:
+            total_open_risk_r += 1.0
+
+    agg = _aggregate_history_stats(history)
+
+    by_coin_trades: dict[str, list[dict[str, Any]]] = {}
+    for h in history:
+        sym = str(h.get("symbol") or "UNKNOWN")
+        by_coin_trades.setdefault(sym, []).append(h)
+
+    coin_rows: list[dict[str, Any]] = []
+    by_coin_detail: dict[str, dict[str, Any]] = {}
+    for sym, sym_trades in by_coin_trades.items():
+        st_c = _aggregate_history_stats(sym_trades)
+        by_coin_detail[sym] = st_c
+        coin_rows.append({
+            "symbol": sym,
+            "n": st_c["total_trades"],
+            "wr": st_c["win_rate"],
+            "pf": st_c["profit_factor"],
+            "total_r": st_c["total_r"],
+            "avg_r": st_c["expectancy_r"],
+            "best_r": st_c["best_r"],
+            "worst_r": st_c["worst_r"],
+        })
+    coin_rows.sort(key=lambda x: x["total_r"], reverse=True)
+
+    return {
+        "open_risk_r": round(total_open_risk_r, 2),
+        "total_notional": round(total_notional, 2),
+        "margin_used_pct": round(margin_used_pct, 1),
+        "eff_leverage": round(eff_leverage, 2),
+        **agg,
+        "by_coin": coin_rows,
+        "by_coin_detail": by_coin_detail,
+    }
+
+
+def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
+    _refresh_exchange_snapshot(ctx, force=False)
+
+    with ctx.lock:
+        bot_positions = dict(ctx.state.get("positions", {}))
+        watchlist_map = dict(ctx.state.get("watchlist", {}))
+        live_history = list(ctx.state.get("history", []))
+        paused = bool(ctx.state.get("paused", False))
+
+    # Gộp tạm dữ liệu mô phỏng tháng này (nếu có file preview_month_history.json) chỉ để hiển thị,
+    # tuyệt đối không ghi đè vào bot_state.json. Xóa file này để quay lại 100% lịch sử thật.
+    preview_history: list[dict[str, Any]] = []
+    preview_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview_month_history.json")
+    if os.path.exists(preview_path):
+        try:
+            with open(preview_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+            if isinstance(loaded, list):
+                preview_history = loaded
+        except Exception as exc:
+            ctx.logger.warning(f"[UI] Không đọc được preview_month_history.json: {exc}")
+    history = preview_history + live_history
+
+    merged_positions: list[dict[str, Any]] = []
+    seen_syms: set[str] = set()
+    total_upnl = 0.0
+
+    all_syms = list(ctx._cache_live_pos.keys()) + [
+        s for s in bot_positions.keys() if s not in ctx._cache_live_pos
+    ]
+    for sym in all_syms:
+        if sym in seen_syms:
+            continue
+        seen_syms.add(sym)
+        lp = ctx._cache_live_pos.get(sym)
+        bp = bot_positions.get(sym)
+
+        if not ctx.runtime.dry_run and lp is None:
+            continue
+
+        side = (lp["side"] if lp else bp["side"]).lower()
+        entry_px = float(lp["entry_price"] if lp and lp["entry_price"] > 0 else (bp["entry_price"] if bp else 0.0))
+        mark_px = float(lp["mark_price"] if lp else watchlist_map.get(sym, {}).get("last_close", entry_px))
+        contracts = float(lp["contracts"] if lp else (bp["qty"] if bp else 0.0))
+        notional = float(lp["notional"] if lp else contracts * mark_px)
+        upnl = float(lp["unrealized_pnl"] if lp else 0.0)
+        total_upnl += upnl
+
+        risk_unit = float(bp.get("risk_unit", 0.0)) if bp else 0.0
+        current_r = None
+        if risk_unit > 0 and entry_px > 0 and mark_px > 0:
+            current_r = ((mark_px - entry_px) / risk_unit) if side == "long" else ((entry_px - mark_px) / risk_unit)
+
+        init_sl = float(bp["init_sl"]) if bp else None
+        sl_dist_pct = (abs(entry_px - init_sl) / entry_px * 100.0) if (entry_px > 0 and init_sl is not None) else None
+
+        merged_positions.append({
+            "symbol": sym,
+            "side": side,
+            "contracts": contracts,
+            "notional": notional,
+            "entry_price": entry_px,
+            "mark_price": mark_px,
+            "unrealized_pnl": upnl,
+            "current_r": current_r,
+            "init_sl": init_sl,
+            "active_sl": float(bp["active_sl"]) if bp else None,
+            "sl_dist_pct": round(sl_dist_pct, 2) if sl_dist_pct is not None else None,
+            "trail_on": bool(bp.get("trail_on", False)) if bp else False,
+            "td_triggered": bool(bp.get("td_triggered", False)) if bp else False,
+            "max_r": float(bp.get("max_r", 0.0)) if bp else 0.0,
+            "bars_held": int(bp.get("bars_held", 0)) if bp else 0,
+            "managed_by_bot": bp is not None,
+        })
+
+    watchlist_rows: list[dict[str, Any]] = []
+    open_by_sym = {p["symbol"]: p for p in merged_positions}
+    for sym in ctx.valid_symbols:
+        w = watchlist_map.get(sym, {})
+        op = open_by_sym.get(sym)
+        watchlist_rows.append({
+            "symbol": sym,
+            "last_close": w.get("last_close"),
+            "last_bar_time": w.get("last_bar_time"),
+            "in_position": op is not None,
+            "pos_side": op["side"] if op else "",
+        })
+
+    eq = float(ctx._cache_account.get("equity", 0.0))
+    risk_eq = ctx.runtime.virtual_equity_usdt if ctx.runtime.virtual_equity_usdt > 0 else eq
+
+    account_payload = {
+        "equity": eq,
+        "free": float(ctx._cache_account.get("free", 0.0)),
+        "used": float(ctx._cache_account.get("used", 0.0)),
+        "unrealized_pnl": total_upnl,
+        "risk_equity": risk_eq,
+    }
+    stats_payload = _compute_stats_payload(history, merged_positions, account_payload)
+
+    mode_label = (
+        "DRY-RUN" if ctx.runtime.dry_run
+        else ("BITGET DEMO" if ctx.runtime.demo_mode else "BITGET LIVE")
+    )
+
+    return {
+        "mode_label": mode_label,
+        "demo_mode": ctx.runtime.demo_mode,
+        "dry_run": ctx.runtime.dry_run,
+        "paused": paused,
+        "symbols": ctx.valid_symbols,
+        "next_m15_sec": ctx.next_m15_fn(ctx.runtime.bar_close_delay_sec),
+        "updated_at": datetime.now().strftime("%H:%M:%S"),
+        "strategy": {
+            "risk_pct": ctx.cfg.risk_pct,
+            "max_leverage": ctx.cfg.max_leverage,
+            "profit_floor_rr": ctx.cfg.profit_floor_rr,
+            "be_trigger_rr": ctx.cfg.be_trigger_rr,
+            "use_time_decay": ctx.cfg.use_time_decay_be,
+            "td_bars": ctx.cfg.td_bars,
+            "max_sl_long_pct": ctx.cfg.max_sl_long_pct,
+            "max_sl_short_pct": ctx.cfg.max_sl_short_pct,
+            "max_sl_e5_pct": ctx.cfg.max_sl_counter_4h_pct,
+            "trail_st_factor": ctx.cfg.trail_st_factor,
+            "donchian_len": ctx.cfg.donchian_len,
+        },
+        "account": account_payload,
+        "stats": stats_payload,
+        "positions": merged_positions,
+        "watchlist": watchlist_rows,
+        "history": history[-100:],
+        "logs": _read_tail_logs(ctx.runtime.log_file, 100),
+    }
+
+
+def _fetch_ohlcv_df(ex: ccxt.bitget, symbol: str, timeframe: str, limit: int, include_open: bool = False) -> pd.DataFrame:
+    raw = ex.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
+    if not raw:
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+    df = pd.DataFrame(raw, columns=["timestamp", "open", "high", "low", "close", "volume"])
+    df = df.drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+    if not include_open and len(df) > 1:
+        tf_ms = int(ex.parse_timeframe(timeframe) * 1000)
+        now_ms = int(time.time() * 1000)
+        if int(df.iloc[-1]["timestamp"]) + tf_ms > now_ms:
+            df = df.iloc[:-1].reset_index(drop=True)
+    return df
+
+
+def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", force: bool = False) -> dict[str, Any]:
+    tf = tf if tf in ("15m", "1h", "2h", "4h") else "15m"
+    cache_key = f"{symbol}|{tf}"
+    now = time.time()
+    cached = ctx._chart_cache.get(cache_key)
+    if not force and cached and (now - cached[0]) < 12.0:
+        return cached[1]
+
+    t0 = time.time()
+    cfg = ctx.cfg
+    with ctx.lock:
+        df_15m_all = _fetch_ohlcv_df(ctx.ex, symbol, "15m", limit=320, include_open=True)
+        df_1h = _fetch_ohlcv_df(ctx.ex, symbol, "1h", limit=240, include_open=(tf == "1h"))
+        df_4h = _fetch_ohlcv_df(ctx.ex, symbol, "4h", limit=240, include_open=(tf == "4h"))
+        df_2h = _fetch_ohlcv_df(ctx.ex, symbol, "2h", limit=220, include_open=(tf == "2h"))
+        bp = dict(ctx.state.get("positions", {}).get(symbol, {})) or None
+        lp = dict(ctx._cache_live_pos.get(symbol, {})) or None
+
+    if len(df_15m_all) < 50:
+        raise ValueError(f"Không đủ dữ liệu nến M15 cho {symbol}")
+
+    tf_ms = 15 * 60 * 1000
+    now_ms = int(time.time() * 1000)
+    has_forming = int(df_15m_all.iloc[-1]["timestamp"]) + tf_ms > now_ms
+    closed_idx = len(df_15m_all) - 2 if (has_forming and len(df_15m_all) >= 2) else len(df_15m_all) - 1
+
+    ts_arr = df_15m_all["timestamp"].to_numpy(dtype=np.int64)
+    op = df_15m_all["open"].to_numpy(dtype=np.float64)
+    hi = df_15m_all["high"].to_numpy(dtype=np.float64)
+    lo = df_15m_all["low"].to_numpy(dtype=np.float64)
+    cl = df_15m_all["close"].to_numpy(dtype=np.float64)
+    vol = df_15m_all["volume"].to_numpy(dtype=np.float64)
+
+    st_val, st_dir, atr_core = pine_supertrend(hi, lo, cl, cfg.st_factor, cfg.st_atr_len)
+    atr14 = pine_atr(hi, lo, cl, 14)
+    atr50 = pine_atr(hi, lo, cl, 50)
+    ema200 = pine_ema(cl, cfg.ema200_m15_len)
+    vol_ma = pine_sma(vol, cfg.vol_ma_len)
+    rsi14 = pine_rsi(cl, cfg.rsi_len)
+    bull_bos, bear_bos, last_sh, last_sl = pine_bos_series(hi, lo, cl, cfg.swing_len, cfg.use_body_break)
+
+    # HTF 4H & 1H EMA200 (closed)
+    cl_4h = df_4h["close"].to_numpy(dtype=np.float64) if len(df_4h) else np.array([])
+    ema_4h = pine_ema(cl_4h, cfg.htf_ema_len) if len(cl_4h) >= cfg.htf_ema_len else np.array([np.nan])
+    cl_1h = df_1h["close"].to_numpy(dtype=np.float64) if len(df_1h) else np.array([])
+    ema_1h = pine_ema(cl_1h, cfg.htf_ema_len) if len(cl_1h) >= cfg.htf_ema_len else np.array([np.nan])
+
+    h4_close = float(cl_4h[-1]) if len(cl_4h) else None
+    h4_ema = float(ema_4h[-1]) if len(ema_4h) and not np.isnan(ema_4h[-1]) else None
+    h1_close = float(cl_1h[-1]) if len(cl_1h) else None
+    h1_ema = float(ema_1h[-1]) if len(ema_1h) and not np.isnan(ema_1h[-1]) else None
+
+    ok4_bull = bool(h4_close is not None and h4_ema is not None and h4_close > h4_ema)
+    ok4_bear = bool(h4_close is not None and h4_ema is not None and h4_close < h4_ema)
+    ok1_bull = bool(h1_close is not None and h1_ema is not None and h1_close > h1_ema)
+    ok1_bear = bool(h1_close is not None and h1_ema is not None and h1_close < h1_ema)
+
+    # HTF 2H Khóa Kép
+    kep_long = None
+    kep_short = None
+    if len(df_2h) >= max(cfg.donchian_len, cfg.trail_st_atr_len) + 5:
+        tc = compute_htf_trail_context(df_2h, cfg)
+        st_l = (tc.st_val - tc.st_atr * cfg.trail_buf_atr) if (tc.st_dir < 0 and not np.isnan(tc.st_val)) else None
+        st_s = (tc.st_val + tc.st_atr * cfg.trail_buf_atr) if (tc.st_dir > 0 and not np.isnan(tc.st_val)) else None
+        dc_l = tc.dc_lo if (cfg.use_donchian_dual and not np.isnan(tc.dc_lo)) else None
+        dc_s = tc.dc_hi if (cfg.use_donchian_dual and not np.isnan(tc.dc_hi)) else None
+        cand_l = [v for v in (st_l, dc_l) if v is not None]
+        cand_s = [v for v in (st_s, dc_s) if v is not None]
+        kep_long = max(cand_l) if cand_l else None
+        kep_short = min(cand_s) if cand_s else None
+
+    # Shift timestamps by +7h so Lightweight Charts displays Vietnam time directly
+    tz_shift = 7 * 3600
+    start_i = max(0, len(cl) - 180)
+    candles = []
+    volumes = []
+    ema_pts = []
+    st_bull_pts = []
+    st_bear_pts = []
+    markers = []
+
+    for i in range(start_i, len(cl)):
+        t = int(ts_arr[i] // 1000) + tz_shift
+        candles.append({
+            "time": t,
+            "open": float(op[i]),
+            "high": float(hi[i]),
+            "low": float(lo[i]),
+            "close": float(cl[i]),
+        })
+        is_up = cl[i] >= op[i]
+        volumes.append({
+            "time": t,
+            "value": float(vol[i]),
+            "color": "rgba(0, 200, 150, 0.35)" if is_up else "rgba(255, 77, 106, 0.35)",
+        })
+        if not np.isnan(ema200[i]):
+            ema_pts.append({"time": t, "value": float(ema200[i])})
+        if not np.isnan(st_val[i]):
+            if st_dir[i] < 0:
+                st_bull_pts.append({"time": t, "value": float(st_val[i])})
+                st_bear_pts.append({"time": t})
+            else:
+                st_bear_pts.append({"time": t, "value": float(st_val[i])})
+                st_bull_pts.append({"time": t})
+
+        # Mark BOS & K6-E5 confirmed bars (only closed bars)
+        if i <= closed_idx and (bull_bos[i] or bear_bos[i]):
+            rng = max(hi[i] - lo[i], 1e-12)
+            vr = (vol[i] / vol_ma[i]) if (not np.isnan(vol_ma[i]) and vol_ma[i] > 0) else 1.0
+            br = abs(cl[i] - op[i]) / rng
+            sqz = (atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0) else 9.9
+            ow = ((hi[i] - cl[i]) / rng) if bull_bos[i] else ((cl[i] - lo[i]) / rng)
+            rsi_v = float(rsi14[i]) if not np.isnan(rsi14[i]) else 50.0
+            if bull_bos[i] and st_dir[i] < 0:
+                passed = (cl[i] > ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v <= cfg.rsi_long_max)
+                markers.append({
+                    "time": t,
+                    "position": "belowBar",
+                    "color": "#00c896" if passed else "#38bdf8",
+                    "shape": "arrowUp",
+                    "text": "★ XN LONG" if passed else "BOS↑",
+                })
+            elif bear_bos[i] and st_dir[i] > 0:
+                passed = (cl[i] < ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v >= cfg.rsi_short_min)
+                markers.append({
+                    "time": t,
+                    "position": "aboveBar",
+                    "color": "#ff4d6a" if passed else "#f5b731",
+                    "shape": "arrowDown",
+                    "text": "★ XN SHORT" if passed else "BOS↓",
+                })
+
+    # Diagnostics on latest CLOSED M15 candle
+    ci = closed_idx
+    c_rng = max(hi[ci] - lo[ci], 1e-12)
+    c_vr = (vol[ci] / vol_ma[ci]) if (not np.isnan(vol_ma[ci]) and vol_ma[ci] > 0) else 0.0
+    c_br = abs(cl[ci] - op[ci]) / c_rng
+    c_is_bull = bool(st_dir[ci] < 0)
+    c_ow = ((hi[ci] - cl[ci]) / c_rng) if c_is_bull else ((cl[ci] - lo[ci]) / c_rng)
+    c_sqz = (atr14[ci] / atr50[ci]) if (not np.isnan(atr50[ci]) and atr50[ci] > 0) else None
+    c_rsi = float(rsi14[ci]) if not np.isnan(rsi14[ci]) else None
+    c_sl_est = float(st_val[ci] - atr_core[ci] * cfg.sl_buffer_atr) if c_is_bull else float(st_val[ci] + atr_core[ci] * cfg.sl_buffer_atr)
+    c_sl_pct = abs(cl[ci] - c_sl_est) / cl[ci] * 100.0 if cl[ci] > 0 else 0.0
+    c_dt_vn = datetime.fromtimestamp(int(ts_arr[ci] // 1000), tz=timezone(timedelta(hours=7))).strftime("%d/%m %H:%M")
+
+    pos_info = None
+    if bp is not None or lp is not None:
+        side = (lp["side"] if lp else bp["side"]).lower()
+        ep = float(lp["entry_price"] if (lp and lp.get("entry_price", 0) > 0) else (bp["entry_price"] if bp else 0.0))
+        mark_px = float(lp["mark_price"] if lp else cl[-1])
+        ru = float(bp.get("risk_unit", 0.0)) if bp else 0.0
+        be_trig_px = ((ep + ru * cfg.be_trigger_rr) if side == "long" else (ep - ru * cfg.be_trigger_rr)) if ru > 0 else None
+        cur_r = (((mark_px - ep) / ru) if side == "long" else ((ep - mark_px) / ru)) if ru > 0 else None
+        pos_info = {
+            "side": side,
+            "entry_price": ep,
+            "mark_price": mark_px,
+            "init_sl": float(bp["init_sl"]) if bp else None,
+            "active_sl": float(bp["active_sl"]) if bp else None,
+            "be_trigger_price": be_trig_px,
+            "current_r": cur_r,
+            "max_r": float(bp.get("max_r", 0.0)) if bp else 0.0,
+            "trail_on": bool(bp.get("trail_on", False)) if bp else False,
+            "td_triggered": bool(bp.get("td_triggered", False)) if bp else False,
+            "bars_held": int(bp.get("bars_held", 0)) if bp else 0,
+        }
+
+    # If viewing HTF chart (1h / 2h / 4h), build candle series from that TF while keeping M15 diagnostics above
+    disp_df = df_15m_all if tf == "15m" else (df_1h if tf == "1h" else (df_2h if tf == "2h" else df_4h))
+    if tf != "15m" and len(disp_df) >= 30:
+        d_ts = disp_df["timestamp"].to_numpy(dtype=np.int64)
+        d_op = disp_df["open"].to_numpy(dtype=np.float64)
+        d_hi = disp_df["high"].to_numpy(dtype=np.float64)
+        d_lo = disp_df["low"].to_numpy(dtype=np.float64)
+        d_cl = disp_df["close"].to_numpy(dtype=np.float64)
+        d_vol = disp_df["volume"].to_numpy(dtype=np.float64)
+        d_sv, d_sd, _ = pine_supertrend(
+            d_hi, d_lo, d_cl,
+            cfg.trail_st_factor if tf == "2h" else cfg.st_factor,
+            cfg.trail_st_atr_len if tf == "2h" else cfg.st_atr_len,
+        )
+        d_ema = pine_ema(d_cl, cfg.htf_ema_len) if len(d_cl) >= cfg.htf_ema_len else np.full(len(d_cl), np.nan)
+        candles = []
+        volumes = []
+        ema_pts = []
+        st_bull_pts = []
+        st_bear_pts = []
+        markers = []
+        d_start = max(0, len(d_cl) - 180)
+        for j in range(d_start, len(d_cl)):
+            tj = int(d_ts[j] // 1000) + tz_shift
+            candles.append({"time": tj, "open": float(d_op[j]), "high": float(d_hi[j]), "low": float(d_lo[j]), "close": float(d_cl[j])})
+            up = d_cl[j] >= d_op[j]
+            volumes.append({"time": tj, "value": float(d_vol[j]), "color": "rgba(16, 185, 129, 0.35)" if up else "rgba(239, 68, 68, 0.35)"})
+            if not np.isnan(d_ema[j]):
+                ema_pts.append({"time": tj, "value": float(d_ema[j])})
+            if not np.isnan(d_sv[j]):
+                if d_sd[j] < 0:
+                    st_bull_pts.append({"time": tj, "value": float(d_sv[j])})
+                    st_bear_pts.append({"time": tj})
+                else:
+                    st_bear_pts.append({"time": tj, "value": float(d_sv[j])})
+                    st_bull_pts.append({"time": tj})
+
+    latency_ms = int((time.time() - t0) * 1000)
+
+    payload = {
+        "symbol": symbol,
+        "tf": tf,
+        "meta": {
+            "bars": len(candles),
+            "latency_ms": latency_ms,
+            "source": "LIVE · BITGET FUTURES",
+        },
+        "candles": candles,
+        "volumes": volumes,
+        "ema200": ema_pts,
+        "st_bull": st_bull_pts,
+        "st_bear": st_bear_pts,
+        "markers": markers,
+        "levels": {
+            "last_sh": None if np.isnan(last_sh[ci]) else float(last_sh[ci]),
+            "last_sl": None if np.isnan(last_sl[ci]) else float(last_sl[ci]),
+            "ema200_4h": h4_ema,
+            "ema200_1h": h1_ema,
+            "kep2h_long": kep_long,
+            "kep2h_short": kep_short,
+        },
+        "position": pos_info,
+        "diagnostics": {
+            "bar_time_vn": c_dt_vn,
+            "close": float(cl[ci]),
+            "st_dir": "BULL" if c_is_bull else "BEAR",
+            "ema200_m15": None if np.isnan(ema200[ci]) else float(ema200[ci]),
+            "ok4_bull": ok4_bull,
+            "ok4_bear": ok4_bear,
+            "ok1_bull": ok1_bull,
+            "ok1_bear": ok1_bear,
+            "vol_ratio": round(float(c_vr), 2),
+            "body_pct": round(float(c_br * 100.0), 1),
+            "opp_wick_pct": round(float(c_ow * 100.0), 1),
+            "squeeze": None if c_sqz is None else round(float(c_sqz), 2),
+            "rsi14": None if c_rsi is None else round(float(c_rsi), 1),
+            "sl_pct": round(float(c_sl_pct), 2),
+            "bos": "BULL" if bull_bos[ci] else ("BEAR" if bear_bos[ci] else "NONE"),
+        },
+    }
+    ctx._chart_cache[cache_key] = (now, payload)
+    return payload
+
+
+def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+    html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, format: str, *args: Any) -> None:
+            return
+
+        def _send_json(self, code: int, payload: dict[str, Any]) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def _read_json(self) -> dict[str, Any]:
+            length = int(self.headers.get("Content-Length", "0") or 0)
+            if length <= 0:
+                return {}
+            body = self.rfile.read(length)
+            return json.loads(body.decode("utf-8"))
+
+        def do_GET(self) -> None:
+            if self.path in ("/", "/index.html"):
+                try:
+                    with open(html_path, "rb") as f:
+                        data = f.read()
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(data)))
+                    self.end_headers()
+                    self.wfile.write(data)
+                except Exception as exc:
+                    self._send_json(500, {"error": f"Không đọc được dashboard.html: {exc}"})
+                return
+
+            parsed = urlparse(self.path)
+            if parsed.path == "/api/status":
+                try:
+                    payload = _build_status_payload(ctx)
+                    self._send_json(200, payload)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/chart":
+                qs = parse_qs(parsed.query)
+                sym = (qs.get("symbol", [""])[0] or "").strip()
+                tf = (qs.get("tf", ["15m"])[0] or "15m").strip()
+                force = (qs.get("force", ["0"])[0] == "1")
+                if not sym:
+                    sym = ctx.valid_symbols[0] if ctx.valid_symbols else "BTC/USDT:USDT"
+                try:
+                    payload = _build_chart_payload(ctx, sym, tf=tf, force=force)
+                    self._send_json(200, payload)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/stats_8y":
+                p8y = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview_8y_stats.json")
+                if not os.path.exists(p8y):
+                    self._send_json(404, {"error": "Chưa có file preview_8y_stats.json"})
+                    return
+                try:
+                    with open(p8y, "r", encoding="utf-8") as f:
+                        data = json.load(f)
+                    self._send_json(200, data)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            self._send_json(404, {"error": "Not found"})
+
+        def do_POST(self) -> None:
+            try:
+                body = self._read_json()
+            except Exception:
+                self._send_json(400, {"error": "JSON không hợp lệ"})
+                return
+
+            if self.path == "/api/toggle_pause":
+                paused = bool(body.get("paused", False))
+                with ctx.lock:
+                    ctx.state["paused"] = paused
+                    ctx.save_state_fn(ctx.runtime.state_file, ctx.state)
+                msg = (
+                    "Đã TẠM DỪNG mở lệnh mới (vẫn giữ Trailing SL cho lệnh đang mở)."
+                    if paused
+                    else "Đã TIẾP TỤC quét và tự động vào lệnh K6-E5."
+                )
+                ctx.logger.info(f"[UI] {msg}")
+                self._send_json(200, {"ok": True, "paused": paused, "message": msg})
+                return
+
+            if self.path == "/api/close_position":
+                sym = str(body.get("symbol", "")).strip()
+                if not sym:
+                    self._send_json(400, {"error": "Thiếu symbol"})
+                    return
+                with ctx.lock:
+                    bp = ctx.state.get("positions", {}).get(sym)
+                    exit_px = 0.0
+                    side = bp["side"] if bp else ""
+                    if not ctx.runtime.dry_run:
+                        positions = ctx.ex.fetch_positions([sym])
+                        lp = next((p for p in positions if float(p.get("contracts") or 0.0) > 0), None)
+                        if lp is None:
+                            ctx.state.get("positions", {}).pop(sym, None)
+                            ctx.save_state_fn(ctx.runtime.state_file, ctx.state)
+                            self._send_json(200, {"ok": True, "message": f"Vị thế {sym} đã đóng trước đó."})
+                            return
+                        side = str(lp.get("side", "")).lower()
+                        qty = float(lp["contracts"])
+                        close_side = "sell" if side == "long" else "buy"
+                        order = ctx.ex.create_order(
+                            symbol=sym,
+                            type="market",
+                            side=close_side,
+                            amount=qty,
+                            params={"reduceOnly": True},
+                        )
+                        exit_px = float(order.get("average") or order.get("price") or lp.get("markPrice") or 0.0)
+                        ctx.cancel_sl_fn(ctx.ex, sym, ctx.logger)
+                    else:
+                        exit_px = float(ctx.state.get("watchlist", {}).get(sym, {}).get("last_close") or (bp["entry_price"] if bp else 0.0))
+
+                    if bp is not None:
+                        ru = float(bp.get("risk_unit") or 0.0)
+                        ep = float(bp.get("entry_price") or 0.0)
+                        r_mult = ((exit_px - ep) / ru) if (ru > 0 and side == "long") else (((ep - exit_px) / ru) if ru > 0 else 0.0)
+                        ctx.state.setdefault("history", []).append({
+                            "symbol": sym,
+                            "side": side,
+                            "entry_price": ep,
+                            "exit_price": exit_px,
+                            "r_multiple": round(r_mult, 2),
+                            "reason": "Đóng thủ công từ UI",
+                            "closed_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                        })
+                        ctx.state.get("positions", {}).pop(sym, None)
+                    ctx.save_state_fn(ctx.runtime.state_file, ctx.state)
+                _refresh_exchange_snapshot(ctx, force=True)
+                msg = f"Đã đóng Market {side.upper()} {sym} @ {exit_px:.6g}"
+                ctx.logger.info(f"[UI] {msg}")
+                self._send_json(200, {"ok": True, "message": msg})
+                return
+
+            if self.path == "/api/move_sl":
+                sym = str(body.get("symbol", "")).strip()
+                mode = str(body.get("mode", "")).strip()
+                sl_price = body.get("sl_price")
+                if not sym:
+                    self._send_json(400, {"error": "Thiếu symbol"})
+                    return
+                with ctx.lock:
+                    bp = ctx.state.get("positions", {}).get(sym)
+                    lp = None
+                    if not ctx.runtime.dry_run:
+                        positions = ctx.ex.fetch_positions([sym])
+                        lp = next((p for p in positions if float(p.get("contracts") or 0.0) > 0), None)
+                        if lp is None:
+                            self._send_json(400, {"error": f"Không tìm thấy vị thế đang mở cho {sym}"})
+                            return
+
+                    side = (lp["side"] if lp else bp["side"]).lower()
+                    qty = float(lp["contracts"] if lp else bp["qty"])
+
+                    if mode == "be":
+                        if bp is None:
+                            self._send_json(400, {"error": "Lệnh mở thủ công không có thông số 1R để khóa BE tự động"})
+                            return
+                        ep = float(bp["entry_price"])
+                        ru = float(bp["risk_unit"])
+                        floor_rr = ctx.cfg.profit_floor_rr
+                        new_sl = (ep + ru * floor_rr) if side == "long" else (ep - ru * floor_rr)
+                    else:
+                        new_sl = float(sl_price)
+
+                    sl_rounded = float(ctx.ex.price_to_precision(sym, new_sl))
+                    sl_oid = "DRY_RUN_SL"
+                    if not ctx.runtime.dry_run:
+                        ctx.cancel_sl_fn(ctx.ex, sym, ctx.logger)
+                        sl_oid = ctx.place_sl_fn(ctx.ex, sym, side, qty, sl_rounded, ctx.logger)
+                        if not sl_oid:
+                            self._send_json(500, {"error": "Không đặt được lệnh SL Trigger mới trên Bitget (xem log)."})
+                            return
+
+                    if bp is not None:
+                        bp["active_sl"] = sl_rounded
+                        bp["sl_order_id"] = sl_oid
+                        if mode == "be":
+                            bp["trail_on"] = True
+                    ctx.save_state_fn(ctx.runtime.state_file, ctx.state)
+                _refresh_exchange_snapshot(ctx, force=True)
+                msg = f"Đã dời SL {sym} -> {sl_rounded:.6g}"
+                ctx.logger.info(f"[UI] {msg}")
+                self._send_json(200, {"ok": True, "message": msg})
+                return
+
+            self._send_json(404, {"error": "Not found"})
+
+    server = ThreadingHTTPServer((host, port), Handler)
+    th = threading.Thread(target=server.serve_forever, daemon=True)
+    th.start()
+    return server

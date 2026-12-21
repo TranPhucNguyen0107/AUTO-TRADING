@@ -1,0 +1,105 @@
+{
+  "fee_model": "Bitget Futures: Limit/TP Maker 0.02% (0 slip), Market/SL Taker 0.05% + 2 bps",
+  "best_timeframe": "1H_HTF4H",
+  "best_tf_min": 60,
+  "best_htf_min": 240,
+  "best_label": "1H (HTF 4H)",
+  "comparison": [
+    {
+      "id": "15m_HTF1H",
+      "label": "15m (HTF 1H)",
+      "tf_min": 15,
+      "htf_min": 60,
+      "limit_retest": {
+        "total_trades": 5758,
+        "win_rate": 34.89,
+        "profit_factor": 0.998,
+        "total_r": -11.35,
+        "net_profit_pct": -9.65,
+        "max_drawdown_pct": 87.13,
+        "expectancy_r": -0.002
+      },
+      "market_bos": {
+        "total_trades": 3827,
+        "win_rate": 35.48,
+        "profit_factor": 0.984,
+        "total_r": -36.85,
+        "net_profit_pct": -44.07,
+        "max_drawdown_pct": 102.5,
+        "expectancy_r": -0.0096
+      }
+    },
+    {
+      "id": "30m_HTF4H",
+      "label": "30m (HTF 4H)",
+      "tf_min": 30,
+      "htf_min": 240,
+      "limit_retest": {
+        "total_trades": 2933,
+        "win_rate": 35.9,
+        "profit_factor": 1.065,
+        "total_r": 128.94,
+        "net_profit_pct": 129.67,
+        "max_drawdown_pct": 44.47,
+        "expectancy_r": 0.044
+      },
+      "market_bos": {
+        "total_trades": 2010,
+        "win_rate": 33.33,
+        "profit_factor": 0.927,
+        "total_r": -103.47,
+        "net_profit_pct": -102.03,
+        "max_drawdown_pct": 121.21,
+        "expectancy_r": -0.0515
+      }
+    },
+    {
+      "id": "1H_HTF4H",
+      "label": "1H (HTF 4H)",
+      "tf_min": 60,
+      "htf_min": 240,
+      "limit_retest": {
+        "total_trades": 1518,
+        "win_rate": 35.57,
+        "profit_factor": 1.071,
+        "total_r": 68.59,
+        "net_profit_pct": 71.05,
+        "max_drawdown_pct": 62.34,
+        "expectancy_r": 0.0452
+      },
+      "market_bos": {
+        "total_trades": 1017,
+        "win_rate": 35.0,
+        "profit_factor": 1.025,
+        "total_r": 16.36,
+        "net_profit_pct": 17.33,
+        "max_drawdown_pct": 70.01,
+        "expectancy_r": 0.0161
+      }
+    },
+    {
+      "id": "1H_HTF1D",
+      "label": "1H (HTF 1D)",
+      "tf_min": 60,
+      "htf_min": 1440,
+      "limit_retest": {
+        "total_trades": 1307,
+        "win_rate": 34.43,
+        "profit_factor": 1.015,
+        "total_r": 13.3,
+        "net_profit_pct": 13.18,
+        "max_drawdown_pct": 65.76,
+        "expectancy_r": 0.0102
+      },
+      "market_bos": {
+        "total_trades": 899,
+        "win_rate": 33.7,
+        "profit_factor": 0.97,
+        "total_r": -21.17,
+        "net_profit_pct": -18.73,
+        "max_drawdown_pct": 58.02,
+        "expectancy_r": -0.0235
+      }
+    }
+  ]
+}

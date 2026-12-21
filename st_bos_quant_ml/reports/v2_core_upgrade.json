@@ -1,0 +1,1284 @@
+{
+  "best_tf": {
+    "label": "1H (HTF 4H)",
+    "tf_min": 60,
+    "htf_min": 240,
+    "adx_study": [
+      {
+        "adxMode": "off",
+        "train_val": {
+          "total_trades": 1227,
+          "win_rate": 32.6,
+          "profit_factor": 0.939,
+          "total_r": -54.55,
+          "net_profit_pct": -50.38,
+          "max_drawdown_pct": 109.13,
+          "expectancy_r": -0.0445
+        },
+        "blind_6m": {
+          "total_trades": 245,
+          "win_rate": 35.1,
+          "profit_factor": 1.051,
+          "total_r": 6.56,
+          "net_profit_pct": 8.09,
+          "max_drawdown_pct": 50.77,
+          "expectancy_r": 0.0268
+        },
+        "full_3y": {
+          "total_trades": 1472,
+          "win_rate": 33.02,
+          "profit_factor": 0.957,
+          "total_r": -47.99,
+          "net_profit_pct": -42.29,
+          "max_drawdown_pct": 109.13,
+          "expectancy_r": -0.0326
+        }
+      },
+      {
+        "adxMode": "max28",
+        "train_val": {
+          "total_trades": 1102,
+          "win_rate": 31.58,
+          "profit_factor": 0.896,
+          "total_r": -82.97,
+          "net_profit_pct": -78.22,
+          "max_drawdown_pct": 124.28,
+          "expectancy_r": -0.0753
+        },
+        "blind_6m": {
+          "total_trades": 221,
+          "win_rate": 35.75,
+          "profit_factor": 1.086,
+          "total_r": 10.12,
+          "net_profit_pct": 11.97,
+          "max_drawdown_pct": 42.42,
+          "expectancy_r": 0.0458
+        },
+        "full_3y": {
+          "total_trades": 1323,
+          "win_rate": 32.28,
+          "profit_factor": 0.926,
+          "total_r": -72.85,
+          "net_profit_pct": -66.25,
+          "max_drawdown_pct": 124.28,
+          "expectancy_r": -0.0551
+        }
+      },
+      {
+        "adxMode": "rising",
+        "train_val": {
+          "total_trades": 662,
+          "win_rate": 32.93,
+          "profit_factor": 0.955,
+          "total_r": -23.48,
+          "net_profit_pct": -20.04,
+          "max_drawdown_pct": 79.92,
+          "expectancy_r": -0.0355
+        },
+        "blind_6m": {
+          "total_trades": 133,
+          "win_rate": 36.84,
+          "profit_factor": 1.125,
+          "total_r": 10.39,
+          "net_profit_pct": 10.69,
+          "max_drawdown_pct": 37.42,
+          "expectancy_r": 0.0782
+        },
+        "full_3y": {
+          "total_trades": 795,
+          "win_rate": 33.58,
+          "profit_factor": 0.983,
+          "total_r": -13.08,
+          "net_profit_pct": -9.35,
+          "max_drawdown_pct": 79.92,
+          "expectancy_r": -0.0165
+        }
+      }
+    ],
+    "geom_study": [
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 662,
+          "win_rate": 32.93,
+          "profit_factor": 0.955,
+          "total_r": -23.48,
+          "net_profit_pct": -20.04,
+          "max_drawdown_pct": 79.92,
+          "expectancy_r": -0.0355
+        },
+        "blind_6m": {
+          "total_trades": 133,
+          "win_rate": 36.84,
+          "profit_factor": 1.125,
+          "total_r": 10.39,
+          "net_profit_pct": 10.69,
+          "max_drawdown_pct": 37.42,
+          "expectancy_r": 0.0782
+        },
+        "full_3y": {
+          "total_trades": 795,
+          "win_rate": 33.58,
+          "profit_factor": 0.983,
+          "total_r": -13.08,
+          "net_profit_pct": -9.35,
+          "max_drawdown_pct": 79.92,
+          "expectancy_r": -0.0165
+        }
+      },
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 932,
+          "win_rate": 33.15,
+          "profit_factor": 0.956,
+          "total_r": -26.29,
+          "net_profit_pct": -27.46,
+          "max_drawdown_pct": 85.18,
+          "expectancy_r": -0.0282
+        },
+        "blind_6m": {
+          "total_trades": 196,
+          "win_rate": 35.71,
+          "profit_factor": 1.061,
+          "total_r": 8.7,
+          "net_profit_pct": 7.88,
+          "max_drawdown_pct": 50.27,
+          "expectancy_r": 0.0444
+        },
+        "full_3y": {
+          "total_trades": 1128,
+          "win_rate": 33.6,
+          "profit_factor": 0.974,
+          "total_r": -17.58,
+          "net_profit_pct": -19.57,
+          "max_drawdown_pct": 85.18,
+          "expectancy_r": -0.0156
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 594,
+          "win_rate": 35.02,
+          "profit_factor": 1.057,
+          "total_r": 16.79,
+          "net_profit_pct": 22.5,
+          "max_drawdown_pct": 45.7,
+          "expectancy_r": 0.0283
+        },
+        "blind_6m": {
+          "total_trades": 121,
+          "win_rate": 37.19,
+          "profit_factor": 1.136,
+          "total_r": 10.88,
+          "net_profit_pct": 10.76,
+          "max_drawdown_pct": 37.74,
+          "expectancy_r": 0.0899
+        },
+        "full_3y": {
+          "total_trades": 715,
+          "win_rate": 35.38,
+          "profit_factor": 1.071,
+          "total_r": 27.66,
+          "net_profit_pct": 33.26,
+          "max_drawdown_pct": 45.7,
+          "expectancy_r": 0.0387
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 845,
+          "win_rate": 35.15,
+          "profit_factor": 1.055,
+          "total_r": 27.55,
+          "net_profit_pct": 30.64,
+          "max_drawdown_pct": 42.77,
+          "expectancy_r": 0.0326
+        },
+        "blind_6m": {
+          "total_trades": 175,
+          "win_rate": 34.29,
+          "profit_factor": 1.0,
+          "total_r": 0.4,
+          "net_profit_pct": 0.02,
+          "max_drawdown_pct": 54.17,
+          "expectancy_r": 0.0023
+        },
+        "full_3y": {
+          "total_trades": 1020,
+          "win_rate": 35.0,
+          "profit_factor": 1.045,
+          "total_r": 27.94,
+          "net_profit_pct": 30.66,
+          "max_drawdown_pct": 42.77,
+          "expectancy_r": 0.0274
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 473,
+          "win_rate": 34.46,
+          "profit_factor": 1.023,
+          "total_r": 5.49,
+          "net_profit_pct": 7.31,
+          "max_drawdown_pct": 35.27,
+          "expectancy_r": 0.0116
+        },
+        "blind_6m": {
+          "total_trades": 91,
+          "win_rate": 40.66,
+          "profit_factor": 1.339,
+          "total_r": 17.87,
+          "net_profit_pct": 18.96,
+          "max_drawdown_pct": 24.77,
+          "expectancy_r": 0.1963
+        },
+        "full_3y": {
+          "total_trades": 564,
+          "win_rate": 35.46,
+          "profit_factor": 1.071,
+          "total_r": 23.35,
+          "net_profit_pct": 26.27,
+          "max_drawdown_pct": 35.27,
+          "expectancy_r": 0.0414
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 677,
+          "win_rate": 34.42,
+          "profit_factor": 1.018,
+          "total_r": 7.2,
+          "net_profit_pct": 8.26,
+          "max_drawdown_pct": 41.5,
+          "expectancy_r": 0.0106
+        },
+        "blind_6m": {
+          "total_trades": 133,
+          "win_rate": 37.59,
+          "profit_factor": 1.176,
+          "total_r": 13.78,
+          "net_profit_pct": 15.2,
+          "max_drawdown_pct": 33.14,
+          "expectancy_r": 0.1036
+        },
+        "full_3y": {
+          "total_trades": 810,
+          "win_rate": 34.94,
+          "profit_factor": 1.044,
+          "total_r": 20.98,
+          "net_profit_pct": 23.46,
+          "max_drawdown_pct": 41.5,
+          "expectancy_r": 0.0259
+        }
+      }
+    ],
+    "exit_study": [
+      {
+        "exitMode": "fixed_2.0",
+        "train_val": {
+          "total_trades": 594,
+          "win_rate": 35.02,
+          "profit_factor": 1.057,
+          "total_r": 16.79,
+          "net_profit_pct": 22.5,
+          "max_drawdown_pct": 45.7,
+          "expectancy_r": 0.0283
+        },
+        "blind_6m": {
+          "total_trades": 121,
+          "win_rate": 37.19,
+          "profit_factor": 1.136,
+          "total_r": 10.88,
+          "net_profit_pct": 10.76,
+          "max_drawdown_pct": 37.74,
+          "expectancy_r": 0.0899
+        },
+        "full_3y": {
+          "total_trades": 715,
+          "win_rate": 35.38,
+          "profit_factor": 1.071,
+          "total_r": 27.66,
+          "net_profit_pct": 33.26,
+          "max_drawdown_pct": 45.7,
+          "expectancy_r": 0.0387
+        }
+      },
+      {
+        "exitMode": "fixed_2.5",
+        "train_val": {
+          "total_trades": 583,
+          "win_rate": 28.82,
+          "profit_factor": 0.988,
+          "total_r": -8.53,
+          "net_profit_pct": -5.03,
+          "max_drawdown_pct": 55.91,
+          "expectancy_r": -0.0146
+        },
+        "blind_6m": {
+          "total_trades": 114,
+          "win_rate": 29.82,
+          "profit_factor": 1.043,
+          "total_r": 1.87,
+          "net_profit_pct": 3.49,
+          "max_drawdown_pct": 37.42,
+          "expectancy_r": 0.0164
+        },
+        "full_3y": {
+          "total_trades": 697,
+          "win_rate": 28.98,
+          "profit_factor": 0.997,
+          "total_r": -6.66,
+          "net_profit_pct": -1.54,
+          "max_drawdown_pct": 55.91,
+          "expectancy_r": -0.0096
+        }
+      },
+      {
+        "exitMode": "partial_tp",
+        "train_val": {
+          "total_trades": 606,
+          "win_rate": 42.24,
+          "profit_factor": 1.092,
+          "total_r": 31.7,
+          "net_profit_pct": 33.0,
+          "max_drawdown_pct": 41.88,
+          "expectancy_r": 0.0523
+        },
+        "blind_6m": {
+          "total_trades": 120,
+          "win_rate": 43.33,
+          "profit_factor": 1.026,
+          "total_r": 2.3,
+          "net_profit_pct": 1.83,
+          "max_drawdown_pct": 36.49,
+          "expectancy_r": 0.0192
+        },
+        "full_3y": {
+          "total_trades": 726,
+          "win_rate": 42.42,
+          "profit_factor": 1.081,
+          "total_r": 34.0,
+          "net_profit_pct": 34.83,
+          "max_drawdown_pct": 41.88,
+          "expectancy_r": 0.0468
+        }
+      }
+    ],
+    "best_params": {
+      "entryMode": "Pullback Retest",
+      "useHtfFilter": true,
+      "useBtcHtfFilter": true,
+      "useRsiCap": true,
+      "rsiLongMax": 68.0,
+      "rsiShortMin": 32.0,
+      "useOppWickFilter": true,
+      "maxOppWickRatio": 0.45,
+      "useSlCap": true,
+      "minSlAtr": 0.4,
+      "maxSlAtr": 3.5,
+      "tf_min": 60,
+      "htf_min": 240,
+      "label": "1H (HTF 4H)",
+      "adxMode": "rising",
+      "slBufferAtr": 0.25,
+      "maxBosPerTrend": 1,
+      "exitMode": "partial_tp"
+    },
+    "best_eval": {
+      "exitMode": "partial_tp",
+      "train_val": {
+        "total_trades": 606,
+        "win_rate": 42.24,
+        "profit_factor": 1.092,
+        "total_r": 31.7,
+        "net_profit_pct": 33.0,
+        "max_drawdown_pct": 41.88,
+        "expectancy_r": 0.0523
+      },
+      "blind_6m": {
+        "total_trades": 120,
+        "win_rate": 43.33,
+        "profit_factor": 1.026,
+        "total_r": 2.3,
+        "net_profit_pct": 1.83,
+        "max_drawdown_pct": 36.49,
+        "expectancy_r": 0.0192
+      },
+      "full_3y": {
+        "total_trades": 726,
+        "win_rate": 42.42,
+        "profit_factor": 1.081,
+        "total_r": 34.0,
+        "net_profit_pct": 34.83,
+        "max_drawdown_pct": 41.88,
+        "expectancy_r": 0.0468
+      }
+    }
+  },
+  "m30_ref": {
+    "label": "30m (HTF 4H)",
+    "tf_min": 30,
+    "htf_min": 240,
+    "adx_study": [
+      {
+        "adxMode": "off",
+        "train_val": {
+          "total_trades": 2606,
+          "win_rate": 35.03,
+          "profit_factor": 1.029,
+          "total_r": 45.99,
+          "net_profit_pct": 50.7,
+          "max_drawdown_pct": 96.6,
+          "expectancy_r": 0.0176
+        },
+        "blind_6m": {
+          "total_trades": 562,
+          "win_rate": 39.5,
+          "profit_factor": 1.234,
+          "total_r": 82.35,
+          "net_profit_pct": 85.02,
+          "max_drawdown_pct": 58.91,
+          "expectancy_r": 0.1465
+        },
+        "full_3y": {
+          "total_trades": 3168,
+          "win_rate": 35.83,
+          "profit_factor": 1.065,
+          "total_r": 128.33,
+          "net_profit_pct": 135.72,
+          "max_drawdown_pct": 96.6,
+          "expectancy_r": 0.0405
+        }
+      },
+      {
+        "adxMode": "max28",
+        "train_val": {
+          "total_trades": 2327,
+          "win_rate": 35.58,
+          "profit_factor": 1.051,
+          "total_r": 78.29,
+          "net_profit_pct": 79.23,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.0336
+        },
+        "blind_6m": {
+          "total_trades": 512,
+          "win_rate": 40.43,
+          "profit_factor": 1.278,
+          "total_r": 89.17,
+          "net_profit_pct": 92.62,
+          "max_drawdown_pct": 54.56,
+          "expectancy_r": 0.1742
+        },
+        "full_3y": {
+          "total_trades": 2839,
+          "win_rate": 36.46,
+          "profit_factor": 1.091,
+          "total_r": 167.46,
+          "net_profit_pct": 171.85,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.059
+        }
+      },
+      {
+        "adxMode": "rising",
+        "train_val": {
+          "total_trades": 1424,
+          "win_rate": 35.39,
+          "profit_factor": 1.043,
+          "total_r": 40.19,
+          "net_profit_pct": 40.99,
+          "max_drawdown_pct": 82.46,
+          "expectancy_r": 0.0282
+        },
+        "blind_6m": {
+          "total_trades": 298,
+          "win_rate": 40.6,
+          "profit_factor": 1.26,
+          "total_r": 52.89,
+          "net_profit_pct": 50.26,
+          "max_drawdown_pct": 35.82,
+          "expectancy_r": 0.1775
+        },
+        "full_3y": {
+          "total_trades": 1722,
+          "win_rate": 36.3,
+          "profit_factor": 1.08,
+          "total_r": 93.08,
+          "net_profit_pct": 91.25,
+          "max_drawdown_pct": 82.46,
+          "expectancy_r": 0.0541
+        }
+      }
+    ],
+    "geom_study": [
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 2327,
+          "win_rate": 35.58,
+          "profit_factor": 1.051,
+          "total_r": 78.29,
+          "net_profit_pct": 79.23,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.0336
+        },
+        "blind_6m": {
+          "total_trades": 512,
+          "win_rate": 40.43,
+          "profit_factor": 1.278,
+          "total_r": 89.17,
+          "net_profit_pct": 92.62,
+          "max_drawdown_pct": 54.56,
+          "expectancy_r": 0.1742
+        },
+        "full_3y": {
+          "total_trades": 2839,
+          "win_rate": 36.46,
+          "profit_factor": 1.091,
+          "total_r": 167.46,
+          "net_profit_pct": 171.85,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.059
+        }
+      },
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 2810,
+          "win_rate": 35.12,
+          "profit_factor": 1.025,
+          "total_r": 54.55,
+          "net_profit_pct": 47.6,
+          "max_drawdown_pct": 107.81,
+          "expectancy_r": 0.0194
+        },
+        "blind_6m": {
+          "total_trades": 611,
+          "win_rate": 39.77,
+          "profit_factor": 1.263,
+          "total_r": 94.44,
+          "net_profit_pct": 103.37,
+          "max_drawdown_pct": 58.38,
+          "expectancy_r": 0.1546
+        },
+        "full_3y": {
+          "total_trades": 3421,
+          "win_rate": 35.95,
+          "profit_factor": 1.067,
+          "total_r": 148.99,
+          "net_profit_pct": 150.98,
+          "max_drawdown_pct": 107.81,
+          "expectancy_r": 0.0436
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 2113,
+          "win_rate": 35.26,
+          "profit_factor": 1.037,
+          "total_r": 53.22,
+          "net_profit_pct": 52.51,
+          "max_drawdown_pct": 81.71,
+          "expectancy_r": 0.0252
+        },
+        "blind_6m": {
+          "total_trades": 457,
+          "win_rate": 40.7,
+          "profit_factor": 1.296,
+          "total_r": 84.02,
+          "net_profit_pct": 86.21,
+          "max_drawdown_pct": 51.01,
+          "expectancy_r": 0.1839
+        },
+        "full_3y": {
+          "total_trades": 2570,
+          "win_rate": 36.23,
+          "profit_factor": 1.082,
+          "total_r": 137.25,
+          "net_profit_pct": 138.71,
+          "max_drawdown_pct": 81.71,
+          "expectancy_r": 0.0534
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 2583,
+          "win_rate": 34.8,
+          "profit_factor": 1.016,
+          "total_r": 28.96,
+          "net_profit_pct": 26.84,
+          "max_drawdown_pct": 120.06,
+          "expectancy_r": 0.0112
+        },
+        "blind_6m": {
+          "total_trades": 553,
+          "win_rate": 39.6,
+          "profit_factor": 1.254,
+          "total_r": 83.41,
+          "net_profit_pct": 89.08,
+          "max_drawdown_pct": 56.94,
+          "expectancy_r": 0.1508
+        },
+        "full_3y": {
+          "total_trades": 3136,
+          "win_rate": 35.65,
+          "profit_factor": 1.056,
+          "total_r": 112.37,
+          "net_profit_pct": 115.92,
+          "max_drawdown_pct": 120.06,
+          "expectancy_r": 0.0358
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 1701,
+          "win_rate": 35.04,
+          "profit_factor": 1.028,
+          "total_r": 33.15,
+          "net_profit_pct": 32.19,
+          "max_drawdown_pct": 73.22,
+          "expectancy_r": 0.0195
+        },
+        "blind_6m": {
+          "total_trades": 363,
+          "win_rate": 41.32,
+          "profit_factor": 1.305,
+          "total_r": 74.1,
+          "net_profit_pct": 69.94,
+          "max_drawdown_pct": 46.46,
+          "expectancy_r": 0.2041
+        },
+        "full_3y": {
+          "total_trades": 2064,
+          "win_rate": 36.14,
+          "profit_factor": 1.075,
+          "total_r": 107.25,
+          "net_profit_pct": 102.13,
+          "max_drawdown_pct": 73.22,
+          "expectancy_r": 0.052
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 2130,
+          "win_rate": 34.98,
+          "profit_factor": 1.023,
+          "total_r": 36.73,
+          "net_profit_pct": 32.39,
+          "max_drawdown_pct": 96.32,
+          "expectancy_r": 0.0172
+        },
+        "blind_6m": {
+          "total_trades": 451,
+          "win_rate": 40.58,
+          "profit_factor": 1.297,
+          "total_r": 82.01,
+          "net_profit_pct": 84.34,
+          "max_drawdown_pct": 53.3,
+          "expectancy_r": 0.1819
+        },
+        "full_3y": {
+          "total_trades": 2581,
+          "win_rate": 35.96,
+          "profit_factor": 1.069,
+          "total_r": 118.74,
+          "net_profit_pct": 116.73,
+          "max_drawdown_pct": 96.32,
+          "expectancy_r": 0.046
+        }
+      }
+    ],
+    "exit_study": [
+      {
+        "exitMode": "fixed_2.0",
+        "train_val": {
+          "total_trades": 2327,
+          "win_rate": 35.58,
+          "profit_factor": 1.051,
+          "total_r": 78.29,
+          "net_profit_pct": 79.23,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.0336
+        },
+        "blind_6m": {
+          "total_trades": 512,
+          "win_rate": 40.43,
+          "profit_factor": 1.278,
+          "total_r": 89.17,
+          "net_profit_pct": 92.62,
+          "max_drawdown_pct": 54.56,
+          "expectancy_r": 0.1742
+        },
+        "full_3y": {
+          "total_trades": 2839,
+          "win_rate": 36.46,
+          "profit_factor": 1.091,
+          "total_r": 167.46,
+          "net_profit_pct": 171.85,
+          "max_drawdown_pct": 69.49,
+          "expectancy_r": 0.059
+        }
+      },
+      {
+        "exitMode": "fixed_2.5",
+        "train_val": {
+          "total_trades": 2243,
+          "win_rate": 30.85,
+          "profit_factor": 1.061,
+          "total_r": 100.46,
+          "net_profit_pct": 99.2,
+          "max_drawdown_pct": 60.35,
+          "expectancy_r": 0.0448
+        },
+        "blind_6m": {
+          "total_trades": 493,
+          "win_rate": 35.9,
+          "profit_factor": 1.327,
+          "total_r": 106.75,
+          "net_profit_pct": 114.38,
+          "max_drawdown_pct": 56.06,
+          "expectancy_r": 0.2165
+        },
+        "full_3y": {
+          "total_trades": 2736,
+          "win_rate": 31.76,
+          "profit_factor": 1.108,
+          "total_r": 207.22,
+          "net_profit_pct": 213.57,
+          "max_drawdown_pct": 60.35,
+          "expectancy_r": 0.0757
+        }
+      },
+      {
+        "exitMode": "partial_tp",
+        "train_val": {
+          "total_trades": 2396,
+          "win_rate": 41.82,
+          "profit_factor": 1.063,
+          "total_r": 88.3,
+          "net_profit_pct": 91.78,
+          "max_drawdown_pct": 49.86,
+          "expectancy_r": 0.0369
+        },
+        "blind_6m": {
+          "total_trades": 520,
+          "win_rate": 46.73,
+          "profit_factor": 1.289,
+          "total_r": 87.99,
+          "net_profit_pct": 88.16,
+          "max_drawdown_pct": 42.78,
+          "expectancy_r": 0.1692
+        },
+        "full_3y": {
+          "total_trades": 2916,
+          "win_rate": 42.7,
+          "profit_factor": 1.102,
+          "total_r": 176.29,
+          "net_profit_pct": 179.94,
+          "max_drawdown_pct": 49.86,
+          "expectancy_r": 0.0605
+        }
+      }
+    ],
+    "best_params": {
+      "entryMode": "Pullback Retest",
+      "useHtfFilter": true,
+      "useBtcHtfFilter": true,
+      "useRsiCap": true,
+      "rsiLongMax": 68.0,
+      "rsiShortMin": 32.0,
+      "useOppWickFilter": true,
+      "maxOppWickRatio": 0.45,
+      "useSlCap": true,
+      "minSlAtr": 0.4,
+      "maxSlAtr": 3.5,
+      "tf_min": 30,
+      "htf_min": 240,
+      "label": "30m (HTF 4H)",
+      "adxMode": "max28",
+      "slBufferAtr": 0.1,
+      "maxBosPerTrend": 1,
+      "exitMode": "partial_tp"
+    },
+    "best_eval": {
+      "exitMode": "partial_tp",
+      "train_val": {
+        "total_trades": 2396,
+        "win_rate": 41.82,
+        "profit_factor": 1.063,
+        "total_r": 88.3,
+        "net_profit_pct": 91.78,
+        "max_drawdown_pct": 49.86,
+        "expectancy_r": 0.0369
+      },
+      "blind_6m": {
+        "total_trades": 520,
+        "win_rate": 46.73,
+        "profit_factor": 1.289,
+        "total_r": 87.99,
+        "net_profit_pct": 88.16,
+        "max_drawdown_pct": 42.78,
+        "expectancy_r": 0.1692
+      },
+      "full_3y": {
+        "total_trades": 2916,
+        "win_rate": 42.7,
+        "profit_factor": 1.102,
+        "total_r": 176.29,
+        "net_profit_pct": 179.94,
+        "max_drawdown_pct": 49.86,
+        "expectancy_r": 0.0605
+      }
+    }
+  },
+  "m15_ref": {
+    "label": "15m (HTF 1H)",
+    "tf_min": 15,
+    "htf_min": 60,
+    "adx_study": [
+      {
+        "adxMode": "off",
+        "train_val": {
+          "total_trades": 5647,
+          "win_rate": 35.26,
+          "profit_factor": 1.014,
+          "total_r": 43.98,
+          "net_profit_pct": 53.36,
+          "max_drawdown_pct": 130.14,
+          "expectancy_r": 0.0078
+        },
+        "blind_6m": {
+          "total_trades": 1124,
+          "win_rate": 34.52,
+          "profit_factor": 0.938,
+          "total_r": -31.33,
+          "net_profit_pct": -49.02,
+          "max_drawdown_pct": 134.7,
+          "expectancy_r": -0.0279
+        },
+        "full_3y": {
+          "total_trades": 6771,
+          "win_rate": 35.14,
+          "profit_factor": 1.001,
+          "total_r": 12.66,
+          "net_profit_pct": 4.33,
+          "max_drawdown_pct": 130.14,
+          "expectancy_r": 0.0019
+        }
+      },
+      {
+        "adxMode": "max28",
+        "train_val": {
+          "total_trades": 5223,
+          "win_rate": 34.92,
+          "profit_factor": 0.998,
+          "total_r": -15.59,
+          "net_profit_pct": -6.72,
+          "max_drawdown_pct": 177.63,
+          "expectancy_r": -0.003
+        },
+        "blind_6m": {
+          "total_trades": 1029,
+          "win_rate": 34.89,
+          "profit_factor": 0.951,
+          "total_r": -17.97,
+          "net_profit_pct": -34.25,
+          "max_drawdown_pct": 123.57,
+          "expectancy_r": -0.0175
+        },
+        "full_3y": {
+          "total_trades": 6252,
+          "win_rate": 34.92,
+          "profit_factor": 0.99,
+          "total_r": -33.56,
+          "net_profit_pct": -40.97,
+          "max_drawdown_pct": 177.63,
+          "expectancy_r": -0.0054
+        }
+      },
+      {
+        "adxMode": "rising",
+        "train_val": {
+          "total_trades": 3221,
+          "win_rate": 36.29,
+          "profit_factor": 1.056,
+          "total_r": 119.68,
+          "net_profit_pct": 122.38,
+          "max_drawdown_pct": 94.0,
+          "expectancy_r": 0.0372
+        },
+        "blind_6m": {
+          "total_trades": 604,
+          "win_rate": 35.76,
+          "profit_factor": 1.007,
+          "total_r": 6.11,
+          "net_profit_pct": 3.03,
+          "max_drawdown_pct": 50.08,
+          "expectancy_r": 0.0101
+        },
+        "full_3y": {
+          "total_trades": 3825,
+          "win_rate": 36.21,
+          "profit_factor": 1.048,
+          "total_r": 125.79,
+          "net_profit_pct": 125.41,
+          "max_drawdown_pct": 94.0,
+          "expectancy_r": 0.0329
+        }
+      }
+    ],
+    "geom_study": [
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 3221,
+          "win_rate": 36.29,
+          "profit_factor": 1.056,
+          "total_r": 119.68,
+          "net_profit_pct": 122.38,
+          "max_drawdown_pct": 94.0,
+          "expectancy_r": 0.0372
+        },
+        "blind_6m": {
+          "total_trades": 604,
+          "win_rate": 35.76,
+          "profit_factor": 1.007,
+          "total_r": 6.11,
+          "net_profit_pct": 3.03,
+          "max_drawdown_pct": 50.08,
+          "expectancy_r": 0.0101
+        },
+        "full_3y": {
+          "total_trades": 3825,
+          "win_rate": 36.21,
+          "profit_factor": 1.048,
+          "total_r": 125.79,
+          "net_profit_pct": 125.41,
+          "max_drawdown_pct": 94.0,
+          "expectancy_r": 0.0329
+        }
+      },
+      {
+        "slBufferAtr": 0.1,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 4656,
+          "win_rate": 35.67,
+          "profit_factor": 1.027,
+          "total_r": 87.46,
+          "net_profit_pct": 82.74,
+          "max_drawdown_pct": 123.47,
+          "expectancy_r": 0.0188
+        },
+        "blind_6m": {
+          "total_trades": 905,
+          "win_rate": 36.91,
+          "profit_factor": 1.058,
+          "total_r": 41.18,
+          "net_profit_pct": 36.66,
+          "max_drawdown_pct": 54.53,
+          "expectancy_r": 0.0455
+        },
+        "full_3y": {
+          "total_trades": 5561,
+          "win_rate": 35.87,
+          "profit_factor": 1.032,
+          "total_r": 128.64,
+          "net_profit_pct": 119.4,
+          "max_drawdown_pct": 123.47,
+          "expectancy_r": 0.0231
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 2894,
+          "win_rate": 36.07,
+          "profit_factor": 1.048,
+          "total_r": 91.8,
+          "net_profit_pct": 93.83,
+          "max_drawdown_pct": 89.94,
+          "expectancy_r": 0.0317
+        },
+        "blind_6m": {
+          "total_trades": 544,
+          "win_rate": 35.11,
+          "profit_factor": 0.984,
+          "total_r": -4.17,
+          "net_profit_pct": -6.3,
+          "max_drawdown_pct": 53.17,
+          "expectancy_r": -0.0077
+        },
+        "full_3y": {
+          "total_trades": 3438,
+          "win_rate": 35.92,
+          "profit_factor": 1.038,
+          "total_r": 87.63,
+          "net_profit_pct": 87.53,
+          "max_drawdown_pct": 89.94,
+          "expectancy_r": 0.0255
+        }
+      },
+      {
+        "slBufferAtr": 0.25,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 4198,
+          "win_rate": 35.3,
+          "profit_factor": 1.013,
+          "total_r": 37.21,
+          "net_profit_pct": 35.26,
+          "max_drawdown_pct": 153.26,
+          "expectancy_r": 0.0089
+        },
+        "blind_6m": {
+          "total_trades": 819,
+          "win_rate": 35.53,
+          "profit_factor": 1.003,
+          "total_r": 4.95,
+          "net_profit_pct": 1.83,
+          "max_drawdown_pct": 78.2,
+          "expectancy_r": 0.006
+        },
+        "full_3y": {
+          "total_trades": 5017,
+          "win_rate": 35.34,
+          "profit_factor": 1.011,
+          "total_r": 42.17,
+          "net_profit_pct": 37.08,
+          "max_drawdown_pct": 153.26,
+          "expectancy_r": 0.0084
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 1,
+        "train_val": {
+          "total_trades": 2334,
+          "win_rate": 36.55,
+          "profit_factor": 1.075,
+          "total_r": 111.65,
+          "net_profit_pct": 116.37,
+          "max_drawdown_pct": 81.67,
+          "expectancy_r": 0.0478
+        },
+        "blind_6m": {
+          "total_trades": 437,
+          "win_rate": 35.47,
+          "profit_factor": 1.001,
+          "total_r": 1.93,
+          "net_profit_pct": 0.47,
+          "max_drawdown_pct": 48.76,
+          "expectancy_r": 0.0044
+        },
+        "full_3y": {
+          "total_trades": 2771,
+          "win_rate": 36.38,
+          "profit_factor": 1.062,
+          "total_r": 113.58,
+          "net_profit_pct": 116.84,
+          "max_drawdown_pct": 81.67,
+          "expectancy_r": 0.041
+        }
+      },
+      {
+        "slBufferAtr": 0.4,
+        "maxBosPerTrend": 2,
+        "train_val": {
+          "total_trades": 3392,
+          "win_rate": 35.61,
+          "profit_factor": 1.033,
+          "total_r": 67.94,
+          "net_profit_pct": 73.5,
+          "max_drawdown_pct": 111.76,
+          "expectancy_r": 0.02
+        },
+        "blind_6m": {
+          "total_trades": 656,
+          "win_rate": 35.98,
+          "profit_factor": 1.024,
+          "total_r": 14.12,
+          "net_profit_pct": 11.04,
+          "max_drawdown_pct": 67.31,
+          "expectancy_r": 0.0215
+        },
+        "full_3y": {
+          "total_trades": 4048,
+          "win_rate": 35.67,
+          "profit_factor": 1.031,
+          "total_r": 82.06,
+          "net_profit_pct": 84.53,
+          "max_drawdown_pct": 111.76,
+          "expectancy_r": 0.0203
+        }
+      }
+    ],
+    "exit_study": [
+      {
+        "exitMode": "fixed_2.0",
+        "train_val": {
+          "total_trades": 2334,
+          "win_rate": 36.55,
+          "profit_factor": 1.075,
+          "total_r": 111.65,
+          "net_profit_pct": 116.37,
+          "max_drawdown_pct": 81.67,
+          "expectancy_r": 0.0478
+        },
+        "blind_6m": {
+          "total_trades": 437,
+          "win_rate": 35.47,
+          "profit_factor": 1.001,
+          "total_r": 1.93,
+          "net_profit_pct": 0.47,
+          "max_drawdown_pct": 48.76,
+          "expectancy_r": 0.0044
+        },
+        "full_3y": {
+          "total_trades": 2771,
+          "win_rate": 36.38,
+          "profit_factor": 1.062,
+          "total_r": 113.58,
+          "net_profit_pct": 116.84,
+          "max_drawdown_pct": 81.67,
+          "expectancy_r": 0.041
+        }
+      },
+      {
+        "exitMode": "fixed_2.5",
+        "train_val": {
+          "total_trades": 2298,
+          "win_rate": 31.64,
+          "profit_factor": 1.082,
+          "total_r": 131.83,
+          "net_profit_pct": 134.5,
+          "max_drawdown_pct": 78.65,
+          "expectancy_r": 0.0574
+        },
+        "blind_6m": {
+          "total_trades": 430,
+          "win_rate": 30.0,
+          "profit_factor": 0.967,
+          "total_r": -5.37,
+          "net_profit_pct": -11.28,
+          "max_drawdown_pct": 64.14,
+          "expectancy_r": -0.0125
+        },
+        "full_3y": {
+          "total_trades": 2728,
+          "win_rate": 31.38,
+          "profit_factor": 1.062,
+          "total_r": 126.47,
+          "net_profit_pct": 123.22,
+          "max_drawdown_pct": 78.65,
+          "expectancy_r": 0.0464
+        }
+      },
+      {
+        "exitMode": "partial_tp",
+        "train_val": {
+          "total_trades": 2360,
+          "win_rate": 42.92,
+          "profit_factor": 1.049,
+          "total_r": 70.86,
+          "net_profit_pct": 68.54,
+          "max_drawdown_pct": 82.25,
+          "expectancy_r": 0.03
+        },
+        "blind_6m": {
+          "total_trades": 437,
+          "win_rate": 42.33,
+          "profit_factor": 1.039,
+          "total_r": 13.52,
+          "net_profit_pct": 10.99,
+          "max_drawdown_pct": 33.05,
+          "expectancy_r": 0.0309
+        },
+        "full_3y": {
+          "total_trades": 2797,
+          "win_rate": 42.83,
+          "profit_factor": 1.047,
+          "total_r": 84.39,
+          "net_profit_pct": 79.53,
+          "max_drawdown_pct": 82.25,
+          "expectancy_r": 0.0302
+        }
+      }
+    ],
+    "best_params": {
+      "entryMode": "Pullback Retest",
+      "useHtfFilter": true,
+      "useBtcHtfFilter": true,
+      "useRsiCap": true,
+      "rsiLongMax": 68.0,
+      "rsiShortMin": 32.0,
+      "useOppWickFilter": true,
+      "maxOppWickRatio": 0.45,
+      "useSlCap": true,
+      "minSlAtr": 0.4,
+      "maxSlAtr": 3.5,
+      "tf_min": 15,
+      "htf_min": 60,
+      "label": "15m (HTF 1H)",
+      "adxMode": "rising",
+      "slBufferAtr": 0.4,
+      "maxBosPerTrend": 1,
+      "exitMode": "fixed_2.5"
+    },
+    "best_eval": {
+      "exitMode": "fixed_2.5",
+      "train_val": {
+        "total_trades": 2298,
+        "win_rate": 31.64,
+        "profit_factor": 1.082,
+        "total_r": 131.83,
+        "net_profit_pct": 134.5,
+        "max_drawdown_pct": 78.65,
+        "expectancy_r": 0.0574
+      },
+      "blind_6m": {
+        "total_trades": 430,
+        "win_rate": 30.0,
+        "profit_factor": 0.967,
+        "total_r": -5.37,
+        "net_profit_pct": -11.28,
+        "max_drawdown_pct": 64.14,
+        "expectancy_r": -0.0125
+      },
+      "full_3y": {
+        "total_trades": 2728,
+        "win_rate": 31.38,
+        "profit_factor": 1.062,
+        "total_r": 126.47,
+        "net_profit_pct": 123.22,
+        "max_drawdown_pct": 78.65,
+        "expectancy_r": 0.0464
+      }
+    }
+  },
+  "selected_for_v2": "m15_ref"
+}

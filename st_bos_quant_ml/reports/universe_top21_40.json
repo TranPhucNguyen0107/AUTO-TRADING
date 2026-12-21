@@ -1,0 +1,162 @@
+[
+  {
+    "symbol": "AAVE/USDT:USDT",
+    "base": "AAVE",
+    "quoteVolume24h": 3184223.768,
+    "last": 84.96,
+    "group": "Sideway_Mid",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "INJ/USDT:USDT",
+    "base": "INJ",
+    "quoteVolume24h": 2968681.1052,
+    "last": 4.756,
+    "group": "Layer1_2",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "FIL/USDT:USDT",
+    "base": "FIL",
+    "quoteVolume24h": 2531215.10774,
+    "last": 0.369,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "XLM/USDT:USDT",
+    "base": "XLM",
+    "quoteVolume24h": 2390350.98681,
+    "last": 0.1175,
+    "group": "Sideway_Mid",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "DOT/USDT:USDT",
+    "base": "DOT",
+    "quoteVolume24h": 2103045.899,
+    "last": 0.542,
+    "group": "Sideway_Mid",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "BCH/USDT:USDT",
+    "base": "BCH",
+    "quoteVolume24h": 2019836.4439,
+    "last": 177.94,
+    "group": "Major",
+    "tick_size": 0.01
+  },
+  {
+    "symbol": "FET/USDT:USDT",
+    "base": "FET",
+    "quoteVolume24h": 1814185.7463,
+    "last": 0.0821,
+    "group": "Other_Alt",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "TIA/USDT:USDT",
+    "base": "TIA",
+    "quoteVolume24h": 1798547.14814,
+    "last": 0.2213,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "WIF/USDT:USDT",
+    "base": "WIF",
+    "quoteVolume24h": 1616842.76593,
+    "last": 0.1027,
+    "group": "HighVol_Meme",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "HBAR/USDT:USDT",
+    "base": "HBAR",
+    "quoteVolume24h": 1592468.73952,
+    "last": 0.04546,
+    "group": "Layer1_2",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "ETC/USDT:USDT",
+    "base": "ETC",
+    "quoteVolume24h": 1231503.981,
+    "last": 4.524,
+    "group": "Sideway_Mid",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "TRX/USDT:USDT",
+    "base": "TRX",
+    "quoteVolume24h": 1180896.81062,
+    "last": 0.27654,
+    "group": "Sideway_Mid",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "OP/USDT:USDT",
+    "base": "OP",
+    "quoteVolume24h": 1029644.85616,
+    "last": 0.0588,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "RENDER/USDT:USDT",
+    "base": "RENDER",
+    "quoteVolume24h": 1021978.84288,
+    "last": 0.9634,
+    "group": "Layer1_2",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "ICP/USDT:USDT",
+    "base": "ICP",
+    "quoteVolume24h": 1001296.47465,
+    "last": 1.369,
+    "group": "Layer1_2",
+    "tick_size": 0.001
+  },
+  {
+    "symbol": "ATOM/USDT:USDT",
+    "base": "ATOM",
+    "quoteVolume24h": 927364.3743,
+    "last": 0.9289,
+    "group": "Sideway_Mid",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "PENDLE/USDT:USDT",
+    "base": "PENDLE",
+    "quoteVolume24h": 924569.4776,
+    "last": 0.8714,
+    "group": "Other_Alt",
+    "tick_size": 0.0001
+  },
+  {
+    "symbol": "KAS/USDT:USDT",
+    "base": "KAS",
+    "quoteVolume24h": 916592.72467,
+    "last": 0.02164,
+    "group": "Other_Alt",
+    "tick_size": 1e-05
+  },
+  {
+    "symbol": "SHIB/USDT:USDT",
+    "base": "SHIB",
+    "quoteVolume24h": 896238.47576,
+    "last": 3.083e-06,
+    "group": "HighVol_Meme",
+    "tick_size": 1e-09
+  },
+  {
+    "symbol": "CRV/USDT:USDT",
+    "base": "CRV",
+    "quoteVolume24h": 777830.6998,
+    "last": 0.1151,
+    "group": "Other_Alt",
+    "tick_size": 0.0001
+  }
+]

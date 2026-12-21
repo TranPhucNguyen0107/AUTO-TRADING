@@ -1,0 +1,122 @@
+[
+  {
+    "symbol": "ARB/USDT:USDT",
+    "bars": 130796,
+    "start": "2023-03-23",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ATOM/USDT:USDT",
+    "bars": 267539,
+    "start": "2019-04-29",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "BCH/USDT:USDT",
+    "bars": 247089,
+    "start": "2019-11-28",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "CRV/USDT:USDT",
+    "bars": 222128,
+    "start": "2020-08-15",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ETC/USDT:USDT",
+    "bars": 298147,
+    "start": "2018-06-12",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "FET/USDT:USDT",
+    "bars": 271486,
+    "start": "2019-02-28",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ICP/USDT:USDT",
+    "bars": 196219,
+    "start": "2021-05-11",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "INJ/USDT:USDT",
+    "bars": 215536,
+    "start": "2020-10-21",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "MANA/USDT:USDT",
+    "bars": 222933,
+    "start": "2020-08-06",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "OP/USDT:USDT",
+    "bars": 159161,
+    "start": "2022-06-01",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "PEPE/USDT:USDT",
+    "bars": 126656,
+    "start": "2023-05-05",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "RENDER/USDT:USDT",
+    "bars": 83697,
+    "start": "2024-07-26",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "SAND/USDT:USDT",
+    "bars": 222164,
+    "start": "2020-08-14",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "SUI/USDT:USDT",
+    "bars": 126856,
+    "start": "2023-05-03",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "TAO/USDT:USDT",
+    "bars": 93838,
+    "start": "2024-04-11",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "TIA/USDT:USDT",
+    "bars": 109489,
+    "start": "2023-10-31",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "TRX/USDT:USDT",
+    "bars": 298207,
+    "start": "2018-06-11",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "VET/USDT:USDT",
+    "bars": 294157,
+    "start": "2018-07-25",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "WIF/USDT:USDT",
+    "bars": 101920,
+    "start": "2024-01-18",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "WLD/USDT:USDT",
+    "bars": 119000,
+    "start": "2023-07-24",
+    "end": "2026-12-15"
+  }
+]

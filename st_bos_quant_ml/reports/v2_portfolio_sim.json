@@ -1,0 +1,428 @@
+{
+  "wallet_rules": {
+    "initial_capital": 10000.0,
+    "base_risk_pct": 1.0,
+    "chop_risk_pct": 0.5,
+    "max_open_total": 3,
+    "max_open_same_dir": 2,
+    "cooldown_bars_after_sl": 6
+  },
+  "oos_coin_ranking_pre_vault": [
+    {
+      "symbol": "TAO/USDT:USDT",
+      "pre_vault_trades": 104,
+      "pre_vault_wr": 50.0,
+      "pre_vault_pf": 1.443,
+      "pre_vault_r": 26.43
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "pre_vault_trades": 136,
+      "pre_vault_wr": 47.79,
+      "pre_vault_pf": 1.387,
+      "pre_vault_r": 31.53
+    },
+    {
+      "symbol": "WLD/USDT:USDT",
+      "pre_vault_trades": 95,
+      "pre_vault_wr": 47.37,
+      "pre_vault_pf": 1.363,
+      "pre_vault_r": 20.1
+    },
+    {
+      "symbol": "ADA/USDT:USDT",
+      "pre_vault_trades": 107,
+      "pre_vault_wr": 42.06,
+      "pre_vault_pf": 1.323,
+      "pre_vault_r": 21.57
+    },
+    {
+      "symbol": "SUI/USDT:USDT",
+      "pre_vault_trades": 124,
+      "pre_vault_wr": 43.55,
+      "pre_vault_pf": 1.254,
+      "pre_vault_r": 19.45
+    },
+    {
+      "symbol": "LINK/USDT:USDT",
+      "pre_vault_trades": 119,
+      "pre_vault_wr": 47.06,
+      "pre_vault_pf": 1.213,
+      "pre_vault_r": 15.24
+    },
+    {
+      "symbol": "DOGE/USDT:USDT",
+      "pre_vault_trades": 116,
+      "pre_vault_wr": 46.55,
+      "pre_vault_pf": 1.209,
+      "pre_vault_r": 14.35
+    },
+    {
+      "symbol": "XRP/USDT:USDT",
+      "pre_vault_trades": 112,
+      "pre_vault_wr": 41.96,
+      "pre_vault_pf": 1.126,
+      "pre_vault_r": 9.28
+    },
+    {
+      "symbol": "AVAX/USDT:USDT",
+      "pre_vault_trades": 119,
+      "pre_vault_wr": 43.7,
+      "pre_vault_pf": 1.086,
+      "pre_vault_r": 6.69
+    },
+    {
+      "symbol": "NEAR/USDT:USDT",
+      "pre_vault_trades": 121,
+      "pre_vault_wr": 42.98,
+      "pre_vault_pf": 1.06,
+      "pre_vault_r": 5.4
+    },
+    {
+      "symbol": "UNI/USDT:USDT",
+      "pre_vault_trades": 125,
+      "pre_vault_wr": 43.2,
+      "pre_vault_pf": 1.055,
+      "pre_vault_r": 5.07
+    },
+    {
+      "symbol": "ARB/USDT:USDT",
+      "pre_vault_trades": 121,
+      "pre_vault_wr": 42.15,
+      "pre_vault_pf": 1.034,
+      "pre_vault_r": 3.44
+    },
+    {
+      "symbol": "PEPE/USDT:USDT",
+      "pre_vault_trades": 121,
+      "pre_vault_wr": 42.15,
+      "pre_vault_pf": 0.996,
+      "pre_vault_r": 0.69
+    },
+    {
+      "symbol": "ALGO/USDT:USDT",
+      "pre_vault_trades": 136,
+      "pre_vault_wr": 36.76,
+      "pre_vault_pf": 0.938,
+      "pre_vault_r": -4.37
+    },
+    {
+      "symbol": "ETH/USDT:USDT",
+      "pre_vault_trades": 99,
+      "pre_vault_wr": 40.4,
+      "pre_vault_pf": 0.925,
+      "pre_vault_r": -3.43
+    },
+    {
+      "symbol": "BNB/USDT:USDT",
+      "pre_vault_trades": 139,
+      "pre_vault_wr": 38.13,
+      "pre_vault_pf": 0.903,
+      "pre_vault_r": -7.21
+    },
+    {
+      "symbol": "SOL/USDT:USDT",
+      "pre_vault_trades": 131,
+      "pre_vault_wr": 38.17,
+      "pre_vault_pf": 0.892,
+      "pre_vault_r": -8.44
+    },
+    {
+      "symbol": "ZEC/USDT:USDT",
+      "pre_vault_trades": 90,
+      "pre_vault_wr": 37.78,
+      "pre_vault_pf": 0.797,
+      "pre_vault_r": -11.12
+    },
+    {
+      "symbol": "APT/USDT:USDT",
+      "pre_vault_trades": 149,
+      "pre_vault_wr": 36.24,
+      "pre_vault_pf": 0.74,
+      "pre_vault_r": -23.84
+    },
+    {
+      "symbol": "LTC/USDT:USDT",
+      "pre_vault_trades": 132,
+      "pre_vault_wr": 32.58,
+      "pre_vault_pf": 0.639,
+      "pre_vault_r": -32.51
+    }
+  ],
+  "top10_oos_coins": [
+    "TAO/USDT:USDT",
+    "BTC/USDT:USDT",
+    "WLD/USDT:USDT",
+    "ADA/USDT:USDT",
+    "SUI/USDT:USDT",
+    "LINK/USDT:USDT",
+    "DOGE/USDT:USDT",
+    "XRP/USDT:USDT",
+    "AVAX/USDT:USDT",
+    "NEAR/USDT:USDT"
+  ],
+  "ml_v2_20coins": {
+    "summary": {
+      "initial_capital": 10000.0,
+      "final_equity": 13536.08,
+      "net_profit_pct": 35.36,
+      "cagr_pct": 22.65,
+      "max_drawdown_pct": 16.81,
+      "total_trades": 292,
+      "win_rate": 44.86,
+      "profit_factor": 1.184,
+      "wf_positive_quarters": 3,
+      "skipped": {
+        "max_total": 32,
+        "max_dir": 178,
+        "same_coin_open": 0,
+        "cooldown": 2
+      }
+    },
+    "quarterly": [
+      {
+        "period": "WF_Q1",
+        "trades": 61,
+        "win_rate": 52.46,
+        "pf": 1.404,
+        "pnl_usd": 1363.77,
+        "return_pct": 13.64,
+        "end_equity": 11363.77
+      },
+      {
+        "period": "WF_Q2",
+        "trades": 54,
+        "win_rate": 35.19,
+        "pf": 0.828,
+        "pnl_usd": -718.79,
+        "return_pct": -6.33,
+        "end_equity": 10644.99
+      },
+      {
+        "period": "WF_Q3",
+        "trades": 53,
+        "win_rate": 45.28,
+        "pf": 1.434,
+        "pnl_usd": 1457.18,
+        "return_pct": 13.69,
+        "end_equity": 12102.16
+      },
+      {
+        "period": "WF_Q4",
+        "trades": 45,
+        "win_rate": 44.44,
+        "pf": 1.009,
+        "pnl_usd": 27.66,
+        "return_pct": 0.23,
+        "end_equity": 12129.82
+      },
+      {
+        "period": "Blind_Vault_6M",
+        "trades": 79,
+        "win_rate": 45.57,
+        "pf": 1.266,
+        "pnl_usd": 1406.25,
+        "return_pct": 11.59,
+        "end_equity": 13536.08
+      }
+    ]
+  },
+  "ml_v2_top10": {
+    "summary": {
+      "initial_capital": 10000.0,
+      "final_equity": 13033.64,
+      "net_profit_pct": 30.34,
+      "cagr_pct": 19.61,
+      "max_drawdown_pct": 12.79,
+      "total_trades": 197,
+      "win_rate": 47.72,
+      "profit_factor": 1.255,
+      "wf_positive_quarters": 3,
+      "skipped": {
+        "max_total": 2,
+        "max_dir": 54,
+        "same_coin_open": 0,
+        "cooldown": 2
+      }
+    },
+    "quarterly": [
+      {
+        "period": "WF_Q1",
+        "trades": 43,
+        "win_rate": 58.14,
+        "pf": 1.763,
+        "pnl_usd": 1497.18,
+        "return_pct": 14.97,
+        "end_equity": 11497.18
+      },
+      {
+        "period": "WF_Q2",
+        "trades": 37,
+        "win_rate": 40.54,
+        "pf": 0.862,
+        "pnl_usd": -365.42,
+        "return_pct": -3.18,
+        "end_equity": 11131.77
+      },
+      {
+        "period": "WF_Q3",
+        "trades": 41,
+        "win_rate": 41.46,
+        "pf": 1.027,
+        "pnl_usd": 69.92,
+        "return_pct": 0.63,
+        "end_equity": 11201.69
+      },
+      {
+        "period": "WF_Q4",
+        "trades": 27,
+        "win_rate": 44.44,
+        "pf": 1.095,
+        "pnl_usd": 162.56,
+        "return_pct": 1.45,
+        "end_equity": 11364.25
+      },
+      {
+        "period": "Blind_Vault_6M",
+        "trades": 49,
+        "win_rate": 51.02,
+        "pf": 1.561,
+        "pnl_usd": 1669.4,
+        "return_pct": 14.69,
+        "end_equity": 13033.64
+      }
+    ]
+  },
+  "core_v2_20coins": {
+    "summary": {
+      "initial_capital": 10000.0,
+      "final_equity": 8445.09,
+      "net_profit_pct": -15.55,
+      "cagr_pct": -10.69,
+      "max_drawdown_pct": 39.15,
+      "total_trades": 575,
+      "win_rate": 41.04,
+      "profit_factor": 0.942,
+      "wf_positive_quarters": 1,
+      "skipped": {
+        "max_total": 6,
+        "max_dir": 957,
+        "same_coin_open": 0,
+        "cooldown": 0
+      }
+    },
+    "quarterly": [
+      {
+        "period": "WF_Q1",
+        "trades": 84,
+        "win_rate": 39.29,
+        "pf": 0.797,
+        "pnl_usd": -914.02,
+        "return_pct": -9.14,
+        "end_equity": 9085.98
+      },
+      {
+        "period": "WF_Q2",
+        "trades": 94,
+        "win_rate": 37.23,
+        "pf": 0.813,
+        "pnl_usd": -920.68,
+        "return_pct": -10.13,
+        "end_equity": 8165.29
+      },
+      {
+        "period": "WF_Q3",
+        "trades": 103,
+        "win_rate": 35.92,
+        "pf": 0.778,
+        "pnl_usd": -993.75,
+        "return_pct": -12.17,
+        "end_equity": 7171.54
+      },
+      {
+        "period": "WF_Q4",
+        "trades": 99,
+        "win_rate": 50.51,
+        "pf": 1.296,
+        "pnl_usd": 1094.72,
+        "return_pct": 15.26,
+        "end_equity": 8266.27
+      },
+      {
+        "period": "Blind_Vault_6M",
+        "trades": 195,
+        "win_rate": 41.54,
+        "pf": 1.019,
+        "pnl_usd": 178.82,
+        "return_pct": 2.16,
+        "end_equity": 8445.09
+      }
+    ]
+  },
+  "core_v2_top10": {
+    "summary": {
+      "initial_capital": 10000.0,
+      "final_equity": 13192.2,
+      "net_profit_pct": 31.92,
+      "cagr_pct": 20.44,
+      "max_drawdown_pct": 27.9,
+      "total_trades": 409,
+      "win_rate": 44.74,
+      "profit_factor": 1.136,
+      "wf_positive_quarters": 2,
+      "skipped": {
+        "max_total": 0,
+        "max_dir": 326,
+        "same_coin_open": 0,
+        "cooldown": 0
+      }
+    },
+    "quarterly": [
+      {
+        "period": "WF_Q1",
+        "trades": 65,
+        "win_rate": 38.46,
+        "pf": 0.986,
+        "pnl_usd": -52.74,
+        "return_pct": -0.53,
+        "end_equity": 9947.26
+      },
+      {
+        "period": "WF_Q2",
+        "trades": 75,
+        "win_rate": 41.33,
+        "pf": 0.986,
+        "pnl_usd": -56.38,
+        "return_pct": -0.57,
+        "end_equity": 9890.88
+      },
+      {
+        "period": "WF_Q3",
+        "trades": 78,
+        "win_rate": 39.74,
+        "pf": 1.034,
+        "pnl_usd": 140.33,
+        "return_pct": 1.42,
+        "end_equity": 10031.2
+      },
+      {
+        "period": "WF_Q4",
+        "trades": 58,
+        "win_rate": 56.9,
+        "pf": 1.593,
+        "pnl_usd": 1677.5,
+        "return_pct": 16.72,
+        "end_equity": 11708.7
+      },
+      {
+        "period": "Blind_Vault_6M",
+        "trades": 133,
+        "win_rate": 47.37,
+        "pf": 1.172,
+        "pnl_usd": 1483.5,
+        "return_pct": 12.67,
+        "end_equity": 13192.2
+      }
+    ]
+  }
+}

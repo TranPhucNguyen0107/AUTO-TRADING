@@ -1,0 +1,25 @@
+{
+  "btc_baseline": {
+    "total_trades": 283,
+    "win_rate": 34.98,
+    "profit_factor": 0.849,
+    "net_profit_pct": -26.48,
+    "max_drawdown_pct": 30.81,
+    "expectancy_r": -0.0983,
+    "avg_r_win": 1.859,
+    "avg_r_loss": -1.152,
+    "avg_mae_r": 0.978,
+    "avg_mfe_r": 1.265,
+    "symbol": "BTC/USDT:USDT",
+    "coin_group": "Major",
+    "cancel_stats": {
+      "Limit_Expired": 87,
+      "Limit_ST_Flip": 0,
+      "Limit_Missed_TP": 34
+    }
+  },
+  "parity": {
+    "status": "SKIPPED_NO_TV_CSV",
+    "note": "Chua co data/tv_trades.csv; se tu dong so khop khi ban xuat CSV tu TradingView."
+  }
+}

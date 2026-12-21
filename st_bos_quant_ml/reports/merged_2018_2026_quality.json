@@ -1,0 +1,247 @@
+[
+  {
+    "file": "AAVE_USDT_15m.parquet",
+    "bars": 216205,
+    "start": "2020-10-15",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "ADA_USDT_15m.parquet",
+    "bars": 303500,
+    "start": "2018-04-17",
+    "end": "2026-12-15",
+    "miss_pct": 0.0777
+  },
+  {
+    "file": "ALGO_USDT_15m.parquet",
+    "bars": 262282,
+    "start": "2019-06-22",
+    "end": "2026-12-15",
+    "miss_pct": 0.0358
+  },
+  {
+    "file": "APT_USDT_15m.parquet",
+    "bars": 145732,
+    "start": "2022-10-19",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "ARB_USDT_15m.parquet",
+    "bars": 130796,
+    "start": "2023-03-23",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "AVAX_USDT_15m.parquet",
+    "bars": 218382,
+    "start": "2020-09-22",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "BCH_USDT_15m.parquet",
+    "bars": 138120,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.3815
+  },
+  {
+    "file": "BNB_USDT_15m.parquet",
+    "bars": 305586,
+    "start": "2018-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 2.6573
+  },
+  {
+    "file": "BTC_USDT_15m.parquet",
+    "bars": 304086,
+    "start": "2018-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 3.1351
+  },
+  {
+    "file": "DOGE_USDT_15m.parquet",
+    "bars": 251460,
+    "start": "2019-07-05",
+    "end": "2026-12-15",
+    "miss_pct": 3.6847
+  },
+  {
+    "file": "DOT_USDT_15m.parquet",
+    "bars": 212164,
+    "start": "2020-08-18",
+    "end": "2026-12-15",
+    "miss_pct": 4.2983
+  },
+  {
+    "file": "ETC_USDT_15m.parquet",
+    "bars": 129120,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 6.8728
+  },
+  {
+    "file": "ETH_USDT_15m.parquet",
+    "bars": 313598,
+    "start": "2018-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.1051
+  },
+  {
+    "file": "FET_USDT_15m.parquet",
+    "bars": 137103,
+    "start": "2023-01-17",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "FIL_USDT_15m.parquet",
+    "bars": 216149,
+    "start": "2020-10-15",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "HBAR_USDT_15m.parquet",
+    "bars": 252762,
+    "start": "2019-09-29",
+    "end": "2026-12-15",
+    "miss_pct": 0.0439
+  },
+  {
+    "file": "ICP_USDT_15m.parquet",
+    "bars": 138649,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "INJ_USDT_15m.parquet",
+    "bars": 138649,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "LINK_USDT_15m.parquet",
+    "bars": 277291,
+    "start": "2019-01-16",
+    "end": "2026-12-15",
+    "miss_pct": 0.0422
+  },
+  {
+    "file": "LTC_USDT_15m.parquet",
+    "bars": 313598,
+    "start": "2018-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.1051
+  },
+  {
+    "file": "NEAR_USDT_15m.parquet",
+    "bars": 216276,
+    "start": "2020-10-14",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "OP_USDT_15m.parquet",
+    "bars": 138649,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "PEPE_USDT_15m.parquet",
+    "bars": 126656,
+    "start": "2023-05-05",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "RENDER_USDT_15m.parquet",
+    "bars": 83697,
+    "start": "2024-07-26",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "SOL_USDT_15m.parquet",
+    "bars": 222416,
+    "start": "2020-08-11",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "SUI_USDT_15m.parquet",
+    "bars": 126856,
+    "start": "2023-05-03",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "TAO_USDT_15m.parquet",
+    "bars": 93838,
+    "start": "2024-04-11",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "TIA_USDT_15m.parquet",
+    "bars": 109489,
+    "start": "2023-10-31",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "TRX_USDT_15m.parquet",
+    "bars": 138649,
+    "start": "2023-01-01",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "UNI_USDT_15m.parquet",
+    "bars": 218876,
+    "start": "2020-09-17",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "WIF_USDT_15m.parquet",
+    "bars": 101920,
+    "start": "2024-01-18",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "WLD_USDT_15m.parquet",
+    "bars": 119000,
+    "start": "2023-07-24",
+    "end": "2026-12-15",
+    "miss_pct": 0.0
+  },
+  {
+    "file": "XLM_USDT_15m.parquet",
+    "bars": 299271,
+    "start": "2018-05-31",
+    "end": "2026-12-15",
+    "miss_pct": 0.0788
+  },
+  {
+    "file": "XRP_USDT_15m.parquet",
+    "bars": 301869,
+    "start": "2018-05-04",
+    "end": "2026-12-15",
+    "miss_pct": 0.0725
+  },
+  {
+    "file": "ZEC_USDT_15m.parquet",
+    "bars": 271195,
+    "start": "2019-03-21",
+    "end": "2026-12-15",
+    "miss_pct": 0.0343
+  }
+]

@@ -1,0 +1,27 @@
+# Copy nội dung file này sang file mới tên là ".env" đặt cùng thư mục với bot_bitget_demo.py
+
+# === 1. BITGET DEMO API (Tạo trong mục Futures -> Demo Trading trên Bitget) ===
+BITGET_API_KEY=dien_demo_api_key_cua_ban
+BITGET_API_SECRET=dien_demo_secret_key_cua_ban
+BITGET_API_PASSPHRASE=dien_demo_passphrase_cua_ban
+
+# === 2. CHẾ ĐỘ CHẠY ===
+# DEMO_MODE=true  -> Kết nối Bitget Futures Demo (gửi header PAPTRADING=1)
+# DEMO_MODE=false -> Kết nối Bitget Futures TIỀN THẬT (cẩn thận!)
+DEMO_MODE=true
+
+# DRY_RUN=true  -> Chỉ chạy giả lập và in log, KHÔNG gửi lệnh lên sàn
+# DRY_RUN=false -> Gửi lệnh vào tài khoản Bitget Demo (hoặc Live nếu DEMO_MODE=false)
+DRY_RUN=false
+
+# Vốn dùng để tính 0.5% Fixed 1R (đặt 10000 để khớp TradingView, hoặc đặt 0 để đọc trực tiếp số dư Demo)
+VIRTUAL_EQUITY_USDT=10000
+
+# === 3. DANH SÁCH COIN THEO DÕI (Full 16/40 mã backtest có mặt trên Bitget Demo) ===
+# Gồm 10 mã Top 20 (BTC, ETH, SOL, BNB, XRP, ADA, DOGE, LINK, DOT, UNI)
+# + 6 mã còn lại trong Top 40 có trên Demo (AVAX, BCH, LTC, NEAR, PEPE, TRX)
+SYMBOLS=BTC/USDT:USDT,ETH/USDT:USDT,SOL/USDT:USDT,BNB/USDT:USDT,XRP/USDT:USDT,ADA/USDT:USDT,DOGE/USDT:USDT,LINK/USDT:USDT,DOT/USDT:USDT,UNI/USDT:USDT,AVAX/USDT:USDT,BCH/USDT:USDT,LTC/USDT:USDT,NEAR/USDT:USDT,PEPE/USDT:USDT,TRX/USDT:USDT
+
+# === 4. THÔNG BÁO TELEGRAM (Tùy chọn - bỏ trống nếu không dùng) ===
+TELEGRAM_BOT_TOKEN=
+TELEGRAM_CHAT_ID=

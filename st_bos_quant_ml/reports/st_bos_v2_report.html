@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo cáo Kiểm toán & Nâng cấp V2 — ST+BOS Pro [v6]</title>
+<style>
+  :root { --bg:#0b0f17; --card:#141a24; --border:#263042; --text:#e6edf3; --muted:#94a3b8; --green:#10b981; --red:#ef4444; --blue:#3b82f6; }
+  * { box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',Inter,system-ui,sans-serif; margin:0; padding:28px 24px 60px; line-height:1.6; }
+  .wrap { max-width:1260px; margin:0 auto; }
+  h1 { font-size:1.85rem; margin:0 0 6px; color:#fff; }
+  h2 { font-size:1.28rem; margin:32px 0 12px; color:#fff; border-left:4px solid var(--green); padding-left:12px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:16px 0 24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .kpi.pass { border-color:var(--green); background:linear-gradient(180deg,#102924 0%,#141a24 100%); }
+  .kpi .k { font-size:0.82rem; color:var(--muted); }
+  .kpi .v { font-size:1.55rem; font-weight:700; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin:10px 0 22px; font-size:0.88rem; }
+  th, td { padding:10px 11px; border-bottom:1px solid #1f2937; text-align:left; }
+  th { background:#1a2230; color:#cbd5e1; font-weight:600; }
+  tr.highlight, td.hl-cell { background:rgba(16,185,129,0.12); }
+  .pos { color:var(--green); font-weight:700; }
+  .neg { color:var(--red); font-weight:700; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; }
+  .b-best { background:#059669; color:#fff; }
+  .b-ok { background:#2563eb; color:#fff; }
+  .b-warn { background:#d97706; color:#fff; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; }
+  code { background:#1f2937; color:#93c5fd; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🚀 Báo cáo Nâng cấp Phiên bản V2 — ST+BOS Pro [v6]</h1>
+  <p class="sub">Khung tối ưu: <b>30m (HTF 4H)</b> | Biểu phí thực tế Bitget Futures (<b>Maker 0.02% / Taker 0.05% + 2 bps</b>) | Ví chung $10,000 USDT | Cập nhật: 15/12/2026 04:37 UTC</p>
+
+  <div class="kpi-grid">
+    <div class="kpi pass"><div class="k">ML V2 (M30) — Số quý dương WF</div><div class="v pos">4/4 Quý (100%)</div><div class="k">Mục tiêu &gt;= 3/4 quý ✅</div></div>
+    <div class="kpi pass"><div class="k">ML V2 (M30) — Walk-Forward 12T</div><div class="v pos">WR 50.26% | PF 1.51</div><div class="k">+90.2R | Max DD 10.45% ✅</div></div>
+    <div class="kpi pass"><div class="k">ML V2 (M30) — Blind Vault 6T mù</div><div class="v pos">WR 54.03% | PF 1.75</div><div class="k">+55.2R | Chưa từng chạm vào ✅</div></div>
+    <div class="kpi pass"><div class="k">Ví chung $10k (Top 10 OOS)</div><div class="v pos">$13,033.64 (+30.34%)</div><div class="k">Max DD thật: 12.79% (&lt;15% ✅)</div></div>
+    <div class="kpi pass"><div class="k">Ví chung — Blind Vault 6T</div><div class="v pos">+14.69% | 3/4 WF</div><div class="k">CAGR: +19.61%/năm ✅</div></div>
+  </div>
+
+  <h2>Bước 1 — Nghiên cứu Đa khung thời gian & Biểu phí Bitget Maker (0.02%) / Taker (0.05%)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Khung thời gian</th>
+        <th>Limit Lệnh</th><th>Limit WR</th><th>Limit PF</th><th>Limit Tổng R</th><th>Limit DD</th>
+        <th>Market Lệnh</th><th>Market WR</th><th>Market PF</th><th>Market Tổng R</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><b>15m (HTF 1H)</b></td><td>5,758</td><td>34.89%</td><td><b>0.998</b></td><td><span class="neg">-11.35R</span></td><td>87.1%</td><td>3,827</td><td>35.48%</td><td>0.984</td><td><span class="neg">-36.85R</span></td></tr><tr class="highlight"><td><b>30m (HTF 4H)</b></td><td>2,933</td><td>35.90%</td><td><b>1.065</b></td><td><span class="pos">+128.94R</span></td><td>44.5%</td><td>2,010</td><td>33.33%</td><td>0.927</td><td><span class="neg">-103.47R</span></td></tr><tr class="highlight"><td><b>1H (HTF 4H)</b></td><td>1,518</td><td>35.57%</td><td><b>1.071</b></td><td><span class="pos">+68.59R</span></td><td>62.3%</td><td>1,017</td><td>35.00%</td><td>1.025</td><td><span class="pos">+16.36R</span></td></tr><tr><td><b>1H (HTF 1D)</b></td><td>1,307</td><td>34.43%</td><td><b>1.015</b></td><td><span class="pos">+13.30R</span></td><td>65.8%</td><td>899</td><td>33.70%</td><td>0.970</td><td><span class="neg">-21.17R</span></td></tr></tbody>
+  </table>
+
+  <h2>Bước 2 — Nâng cấp Bộ lọc Lõi & Kiểm thử 3 Kiểu Exit trên 30m (HTF 4H)</h2>
+  <p class="sub">Đã bật cứng: <code>BTC HTF 4H EMA200</code> + <code>Coin HTF 4H EMA200</code> + <code>RSI Long &lt; 68 / Short &gt; 32</code> + <code>Opp Wick &lt; 0.45</code> + <code>ADX &lt; 28</code> (bỏ ADX &gt;= 20 gây hại).</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Kiểu Exit</th>
+        <th>Train/Val 30T Lệnh</th><th>WR 30T</th><th>PF 30T</th><th>Tổng R 30T</th>
+        <th>Blind 6T Lệnh</th><th>WR 6T</th><th>PF 6T</th><th>Tổng R 6T</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><b>fixed_2.0</b></td><td>2,327</td><td>35.58%</td><td><b>1.051</b></td><td><span class="pos">+78.29R</span></td><td>512</td><td><b>40.43%</b></td><td><b>1.278</b></td><td><span class="pos">+89.17R</span></td></tr><tr><td><b>fixed_2.5</b></td><td>2,243</td><td>30.85%</td><td><b>1.061</b></td><td><span class="pos">+100.46R</span></td><td>493</td><td><b>35.90%</b></td><td><b>1.327</b></td><td><span class="pos">+106.75R</span></td></tr><tr class="highlight"><td><b>partial_tp</b></td><td>2,396</td><td>41.82%</td><td><b>1.063</b></td><td><span class="pos">+88.30R</span></td><td>520</td><td><b>46.73%</b></td><td><b>1.289</b></td><td><span class="pos">+87.99R</span></td></tr></tbody>
+  </table>
+
+  <h2>Bước 3 — Đối chiếu V1 (15m) vs V2 (30m + BTC Regime + Dynamic Threshold) theo Từng Quý</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Giai đoạn</th>
+        <th>V1 (15m Limit + ML cũ)</th>
+        <th>V2 Core (30m thuần Pine — Không ML)</th>
+        <th>V2 ML + BTC Regime (M30 Dynamic)</th>
+        <th>Ví chung $10k (ML V2 Top 10 OOS)</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><b>WF_Q1</b></td><td>WR 32.3% | PF 0.91 | <span class="neg">-6.18%</span></td><td>WR 44.0% | PF 1.12 | <span class="pos">+16.24%</span></td><td class="hl-cell"><b>WR 52.0% | PF 1.56 | <span class="pos">+36.72%</span></b></td><td><b>$11,497.18 (<span class="pos">+14.97%</span>)</b></td></tr><tr><td><b>WF_Q2</b></td><td>WR 51.3% | PF 2.25 | <span class="pos">+42.49%</span></td><td>WR 40.6% | PF 1.04 | <span class="pos">+7.27%</span></td><td class="hl-cell"><b>WR 43.4% | PF 1.27 | <span class="pos">+13.24%</span></b></td><td><b>$11,131.77 (<span class="neg">-3.18%</span>)</b></td></tr><tr><td><b>WF_Q3</b></td><td>WR 30.5% | PF 0.70 | <span class="neg">-19.88%</span></td><td>WR 40.0% | PF 0.99 | <span class="neg">-2.59%</span></td><td class="hl-cell"><b>WR 54.7% | PF 1.94 | <span class="pos">+49.27%</span></b></td><td><b>$11,201.69 (<span class="pos">+0.63%</span>)</b></td></tr><tr><td><b>WF_Q4</b></td><td>WR 32.1% | PF 0.84 | <span class="neg">-4.41%</span></td><td>WR 50.9% | PF 1.42 | <span class="pos">+50.61%</span></td><td class="hl-cell"><b>WR 48.0% | PF 1.20 | <span class="pos">+8.70%</span></b></td><td><b>$11,364.25 (<span class="pos">+1.45%</span>)</b></td></tr><tr><td><b>Blind_Vault_6M</b></td><td>WR 48.2% | PF 2.16 | <span class="pos">+36.04%</span></td><td>WR 46.7% | PF 1.29 | <span class="pos">+88.16%</span></td><td class="hl-cell"><b>WR 54.0% | PF 1.75 | <span class="pos">+50.95%</span></b></td><td><b>$13,033.64 (<span class="pos">+14.69%</span>)</b></td></tr></tbody>
+  </table>
+
+  <h2>Bước 4 — Mô phỏng Portfolio Ví chung $10,000 USDT & Kiểm chứng Lọc Coin OOS</h2>
+  <p class="sub">Quy tắc ví chung: Tối đa <b>3 lệnh mở đồng thời</b>, tối đa <b>2 lệnh cùng chiều</b>, <b>Cooldown 6 nến</b> sau SL, giảm size <b>0.5R khi BTC Chop 4H &gt; 58</b>.<br/>
+  Top 10 coin chọn mù từ 30 tháng đầu (không nhìn 6T cuối): <code>TAO, BTC, WLD, ADA, SUI, LINK, DOGE, XRP, AVAX, NEAR</code></p>
+  <table>
+    <thead>
+      <tr>
+        <th>Cấu hình Ví chung ($10,000)</th>
+        <th>Số dư cuối (18T)</th><th>Lãi ròng</th><th>CAGR/năm</th><th>Max DD thật</th>
+        <th>Win Rate</th><th>Profit Factor</th><th>Quý dương WF</th><th>Blind Vault 6T</th>
+      </tr>
+    </thead>
+    <tbody><tr class="highlight"><td><b>🏆 ML V2 + Dynamic Chop (Top 10 Coin OOS)</b></td><td>$13,033.64</td><td><span class="pos">+30.34%</span></td><td><span class="pos">+19.61%</span></td><td><b>12.79%</b> <span class="badge b-best">ĐẠT &lt;15%</span></td><td>47.72%</td><td><b>1.25</b></td><td><b>3/4 quý</b></td><td><span class="pos">+14.69%</span></td></tr><tr><td><b>ML V2 + Dynamic Chop (Tất cả 20 Coin)</b></td><td>$13,536.08</td><td><span class="pos">+35.36%</span></td><td><span class="pos">+22.65%</span></td><td><b>16.81%</b> <span class="badge b-warn">CAO</span></td><td>44.86%</td><td><b>1.18</b></td><td><b>3/4 quý</b></td><td><span class="pos">+11.59%</span></td></tr><tr class="highlight"><td><b>Core V2 thuần Pine Script (Top 10 Coin OOS)</b></td><td>$13,192.20</td><td><span class="pos">+31.92%</span></td><td><span class="pos">+20.44%</span></td><td><b>27.90%</b> <span class="badge b-warn">CAO</span></td><td>44.74%</td><td><b>1.14</b></td><td><b>2/4 quý</b></td><td><span class="pos">+12.67%</span></td></tr><tr><td><b>Core V2 thuần Pine Script (Tất cả 20 Coin)</b></td><td>$8,445.09</td><td><span class="neg">-15.55%</span></td><td><span class="neg">-10.69%</span></td><td><b>39.15%</b> <span class="badge b-warn">CAO</span></td><td>41.04%</td><td><b>0.94</b></td><td><b>1/4 quý</b></td><td><span class="pos">+2.16%</span></td></tr></tbody>
+  </table>
+
+  <h2>Top 12 Đặc trưng Quan trọng nhất của ML V2 (TreeSHAP — Có BTC Regime)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Đặc trưng</th><th>Mean |SHAP|</th><th>Tương quan chiều</th></tr></thead>
+    <tbody><tr><td>1</td><td><code>btc_chop_4h</code> <span class="badge b-ok">REGIME V2</span></td><td>0.09790</td><td>+0.0509</td></tr><tr><td>2</td><td><code>btc_chop_1h</code> <span class="badge b-ok">REGIME V2</span></td><td>0.08197</td><td>-0.6989</td></tr><tr><td>3</td><td><code>btc_atr_ratio_4h</code> <span class="badge b-ok">REGIME V2</span></td><td>0.07380</td><td>+0.2015</td></tr><tr><td>4</td><td><code>btc_ema50_200_dist_4h</code> <span class="badge b-ok">REGIME V2</span></td><td>0.06147</td><td>-0.1732</td></tr><tr><td>5</td><td><code>rsi_14</code> </td><td>0.05914</td><td>-0.8675</td></tr><tr><td>6</td><td><code>prev_3bar_vol_ratio</code> </td><td>0.04380</td><td>+0.1287</td></tr><tr><td>7</td><td><code>sl_dist_atr</code> </td><td>0.03966</td><td>+0.8257</td></tr><tr><td>8</td><td><code>htf_ema_slope</code> </td><td>0.03943</td><td>-0.5469</td></tr><tr><td>9</td><td><code>btc_ret_4h</code> </td><td>0.03779</td><td>+0.5162</td></tr><tr><td>10</td><td><code>atr_pct</code> </td><td>0.03727</td><td>-0.0504</td></tr><tr><td>11</td><td><code>vol_x_opp_wick</code> </td><td>0.03680</td><td>+0.5340</td></tr><tr><td>12</td><td><code>btc_ret_1h</code> </td><td>0.03475</td><td>-0.2561</td></tr></tbody>
+  </table>
+
+  <h2>Bước 5 — Kết luận Triển khai & File Pine Script v6 V2</h2>
+  <div class="box">
+    <ul>
+      <li><b>File Pine Script v6 V2 hoàn chỉnh (giữ nguyên 100% Position Box, nhãn giá TP/SL/Entry &amp; Ô Log B1–B3):</b> <code>reports/Strategy_v6_V2_Final.pine</code></li>
+      <li><b>File Model AI LightGBM V2 (33 đặc trưng + BTC Regime):</b> <code>models/lgbm_v2_regime_final.txt</code></li>
+      <li><b>Khuyến nghị thực chiến:</b> Chạy trên biểu đồ <b>30m (HTF = 4H)</b>, ưu tiên danh sách <b>Top 10 Coin OOS</b> (<code>TAO, BTC, WLD, ADA, SUI, LINK, DOGE, XRP, AVAX, NEAR</code>), giữ nguyên giới hạn ví chung <b>tối đa 3 lệnh mở / tối đa 2 lệnh cùng chiều / Cooldown 6 nến sau SL</b> để kiểm soát Max DD thật dưới <b>13%</b>.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

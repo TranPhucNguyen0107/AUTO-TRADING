@@ -1,0 +1,184 @@
+{
+  "positions": {
+    "ADA/USDT:USDT": {
+      "side": "short",
+      "entry_price": 0.1303,
+      "init_sl": 0.1324,
+      "active_sl": 0.12988123887860303,
+      "risk_unit": 0.002093805606984883,
+      "qty": 23879.0,
+      "trail_on": true,
+      "td_triggered": false,
+      "max_r": 1.5760775446351274,
+      "bars_held": 13,
+      "entry_order_id": "1518816555272962049",
+      "sl_order_id": "1518863853214515200",
+      "opened_at_utc": "2026-12-21T08:00:08.180590+00:00"
+    },
+    "BNB/USDT:USDT": {
+      "side": "short",
+      "entry_price": 443.44,
+      "init_sl": 448.75,
+      "active_sl": 448.75,
+      "risk_unit": 5.310079871441815,
+      "qty": 9.41,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.6459413197241944,
+      "bars_held": 11,
+      "entry_order_id": "1518824099047473153",
+      "sl_order_id": "1518824100423286784",
+      "opened_at_utc": "2026-12-21T08:30:06.615132+00:00"
+    },
+    "DOGE/USDT:USDT": {
+      "side": "short",
+      "entry_price": 0.04805,
+      "init_sl": 0.04872,
+      "active_sl": 0.04872,
+      "risk_unit": 0.0006654938548630515,
+      "qty": 75132.0,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.48084591264310317,
+      "bars_held": 11,
+      "entry_order_id": "1518824110313373697",
+      "sl_order_id": "1518824111416557568",
+      "opened_at_utc": "2026-12-21T08:30:09.238238+00:00"
+    },
+    "BTC/USDT:USDT": {
+      "side": "short",
+      "entry_price": 45265.1,
+      "init_sl": 46066.2,
+      "active_sl": 46066.2,
+      "risk_unit": 801.1261844729088,
+      "qty": 0.0624,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.40255830635742473,
+      "bars_held": 9,
+      "entry_order_id": "1518831640997462017",
+      "sl_order_id": "1518831642922729472",
+      "opened_at_utc": "2026-12-21T09:00:04.970224+00:00"
+    },
+    "ETH/USDT:USDT": {
+      "side": "short",
+      "entry_price": 1490.15,
+      "init_sl": 1521.53,
+      "active_sl": 1521.53,
+      "risk_unit": 31.379835984091415,
+      "qty": 1.59,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.11376732503669047,
+      "bars_held": 9,
+      "entry_order_id": "1518831648383631362",
+      "sl_order_id": "1518831649604255744",
+      "opened_at_utc": "2026-12-21T09:00:06.486695+00:00"
+    }
+  },
+  "last_bar_ts": {
+    "BTC/USDT:USDT": 1797853500000,
+    "ETH/USDT:USDT": 1797853500000,
+    "SOL/USDT:USDT": 1797853500000,
+    "BNB/USDT:USDT": 1797853500000,
+    "XRP/USDT:USDT": 1797853500000,
+    "ADA/USDT:USDT": 1797853500000,
+    "DOGE/USDT:USDT": 1797853500000,
+    "LINK/USDT:USDT": 1797853500000,
+    "DOT/USDT:USDT": 1797853500000,
+    "UNI/USDT:USDT": 1797853500000,
+    "AVAX/USDT:USDT": 1797853500000,
+    "BCH/USDT:USDT": 1797853500000,
+    "LTC/USDT:USDT": 1797853500000,
+    "NEAR/USDT:USDT": 1797853500000,
+    "PEPE/USDT:USDT": 1797853500000,
+    "TRX/USDT:USDT": 1797853500000
+  },
+  "watchlist": {
+    "BTC/USDT:USDT": {
+      "last_close": 45131.8,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "ETH/USDT:USDT": {
+      "last_close": 1498.27,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "SOL/USDT:USDT": {
+      "last_close": 57.689,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "BNB/USDT:USDT": {
+      "last_close": 442.17,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "XRP/USDT:USDT": {
+      "last_close": 0.7595,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "ADA/USDT:USDT": {
+      "last_close": 0.1276,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "DOGE/USDT:USDT": {
+      "last_close": 0.04795,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "LINK/USDT:USDT": {
+      "last_close": 7.75,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "DOT/USDT:USDT": {
+      "last_close": 0.557,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "UNI/USDT:USDT": {
+      "last_close": 4.438,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "AVAX/USDT:USDT": {
+      "last_close": 5.832,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "BCH/USDT:USDT": {
+      "last_close": 177.18,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "LTC/USDT:USDT": {
+      "last_close": 42.7,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "NEAR/USDT:USDT": {
+      "last_close": 2.276,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "PEPE/USDT:USDT": {
+      "last_close": 3.9181e-06,
+      "last_bar_time": "2026-12-21 19:00"
+    },
+    "TRX/USDT:USDT": {
+      "last_close": 0.27909,
+      "last_bar_time": "2026-12-21 19:00"
+    }
+  },
+  "history": [
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "long",
+      "entry_price": 47225.3,
+      "exit_price": 46609.5,
+      "r_multiple": -1.0,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-20 11:19"
+    },
+    {
+      "symbol": "TRX/USDT:USDT",
+      "side": "long",
+      "entry_price": 0.28372,
+      "exit_price": 0.28239,
+      "r_multiple": -1.0,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-21 11:58"
+    }
+  ],
+  "paused": false
+}

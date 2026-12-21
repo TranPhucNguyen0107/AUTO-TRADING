@@ -1,0 +1,68 @@
+[
+  {
+    "category": "1. Fakeout / Quét thanh khoản",
+    "description": "Nến phá BOS có râu ngược chiều dài (opp_wick_ratio > 0.35)",
+    "trades": 1721,
+    "share_pct": 21.82,
+    "win_rate": 37.01,
+    "wr_vs_avg": 3.19,
+    "profit_factor": 1.089,
+    "expectancy_r": 0.0248,
+    "recommended_fix": "Chặn nến BOS có opp_wick_ratio > 0.35 hoặc yêu cầu body_ratio >= 0.45."
+  },
+  {
+    "category": "2. FOMO cuối sóng (BOS trễ)",
+    "description": "Phá BOS lần thứ 2-3 trong cùng pha Supertrend (bos_count_in_trend >= 2)",
+    "trades": 2592,
+    "share_pct": 32.87,
+    "win_rate": 32.1,
+    "wr_vs_avg": -1.72,
+    "profit_factor": 0.871,
+    "expectancy_r": -0.1181,
+    "recommended_fix": "Giữ maxBosPerTrend = 1 hoặc giới hạn bars_since_st_flip."
+  },
+  {
+    "category": "3. Sideway / ADX yếu hoặc tắt dần",
+    "description": "ADX < 20 hoặc ADX đang cắm xuống (adx_slope_3 < 0)",
+    "trades": 4886,
+    "share_pct": 61.96,
+    "win_rate": 33.75,
+    "wr_vs_avg": -0.07,
+    "profit_factor": 0.922,
+    "expectancy_r": -0.0703,
+    "recommended_fix": "Yêu cầu ADX >= 20 kết hợp adx_slope_3 >= 0 (xu hướng đang mạnh lên)."
+  },
+  {
+    "category": "4. Hình học SL bất hợp lý",
+    "description": "Khoảng cách SL quá sát (< 0.6 ATR) hoặc quá xa (> 3.0 ATR)",
+    "trades": 4137,
+    "share_pct": 52.46,
+    "win_rate": 33.72,
+    "wr_vs_avg": -0.1,
+    "profit_factor": 0.92,
+    "expectancy_r": -0.0607,
+    "recommended_fix": "Siết SL Cap trong vùng tối ưu [0.6 .. 3.0] x ATR và kiểm tra slBufferAtr."
+  },
+  {
+    "category": "5. Ngược pha HTF 1H hoặc BTC",
+    "description": "Đánh ngược EMA200 1H của chính coin hoặc ngược xu hướng 1H của BTC",
+    "trades": 4487,
+    "share_pct": 56.9,
+    "win_rate": 33.18,
+    "wr_vs_avg": -0.64,
+    "profit_factor": 0.91,
+    "expectancy_r": -0.0845,
+    "recommended_fix": "Bắt buộc đồng pha HTF 1H (và thêm lọc đồng pha BTC 1H khi đánh Altcoin)."
+  },
+  {
+    "category": "6. Lãi rồi quay đầu SL (MFE >= 1.2R) & Lỡ kèo Limit",
+    "description": "Có 940 lệnh từng lãi >= 1.2R rồi quay đầu dính SL; Baseline hủy 479 lệnh do chạy thẳng tới TP.",
+    "trades": 940,
+    "share_pct": 18.01,
+    "win_rate": 0.0,
+    "wr_vs_avg": -33.82,
+    "profit_factor": 0.0,
+    "expectancy_r": -1.0,
+    "recommended_fix": "Kiểm tra Breakeven tại 1.2R-1.5R hoặc điều chỉnh retestRatio (0.2) để giảm lỡ kèo."
+  }
+]

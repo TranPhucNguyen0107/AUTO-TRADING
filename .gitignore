@@ -1,0 +1,21 @@
+# Market data (large binary parquet files — re-downloadable via src/01*_download*.py)
+*.parquet
+*.zip
+*.rar
+*.7z
+
+# Secrets & environment variables
+.env
+**/.env
+*.pem
+*.key
+
+# Python & IDE caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.vscode/
+**/.vscode/
+
+# Runtime logs
+*.log

@@ -1,0 +1,253 @@
+{
+  "best_params": {
+    "entryMode": "Pullback Retest",
+    "useHtfFilter": true,
+    "useBtcHtfFilter": true,
+    "useRsiCap": true,
+    "rsiLongMax": 68.0,
+    "rsiShortMin": 32.0,
+    "useOppWickFilter": true,
+    "maxOppWickRatio": 0.45,
+    "useSlCap": true,
+    "minSlAtr": 0.4,
+    "maxSlAtr": 3.5,
+    "tf_min": 30,
+    "htf_min": 240,
+    "label": "30m (HTF 4H)",
+    "adxMode": "max28",
+    "slBufferAtr": 0.1,
+    "maxBosPerTrend": 1,
+    "exitMode": "partial_tp"
+  },
+  "best_base_threshold": 0.52,
+  "chop_threshold_boost": 0.06,
+  "splits": {
+    "wf_start_ms": 1749969000000,
+    "vault_start_ms": 1781505000000,
+    "train_start": "2023-12-16",
+    "wf_start": "2025-06-15",
+    "vault_start": "2026-06-15",
+    "end": "2026-12-14"
+  },
+  "wf_12m": {
+    "core_v2": {
+      "total_trades": 1018,
+      "win_rate": 43.52,
+      "profit_factor": 1.117,
+      "total_r": 70.87,
+      "net_profit_pct": 71.53,
+      "max_drawdown_pct": 52.89,
+      "expectancy_r": 0.0696
+    },
+    "ml_v2_dynamic": {
+      "total_trades": 380,
+      "win_rate": 50.26,
+      "profit_factor": 1.514,
+      "total_r": 90.22,
+      "net_profit_pct": 107.93,
+      "max_drawdown_pct": 10.45,
+      "expectancy_r": 0.2374
+    }
+  },
+  "blind_vault_6m": {
+    "core_v2": {
+      "total_trades": 520,
+      "win_rate": 46.73,
+      "profit_factor": 1.289,
+      "total_r": 87.99,
+      "net_profit_pct": 88.16,
+      "max_drawdown_pct": 42.78,
+      "expectancy_r": 0.1692
+    },
+    "ml_v2_dynamic": {
+      "total_trades": 124,
+      "win_rate": 54.03,
+      "profit_factor": 1.75,
+      "total_r": 55.22,
+      "net_profit_pct": 50.95,
+      "max_drawdown_pct": 17.96,
+      "expectancy_r": 0.4454
+    }
+  },
+  "quarterly": [
+    {
+      "period": "WF_Q1",
+      "core_v2": {
+        "total_trades": 218,
+        "win_rate": 44.04,
+        "profit_factor": 1.124,
+        "total_r": 16.75,
+        "net_profit_pct": 16.24,
+        "max_drawdown_pct": 20.02,
+        "expectancy_r": 0.0768
+      },
+      "ml_v2": {
+        "total_trades": 123,
+        "win_rate": 52.03,
+        "profit_factor": 1.563,
+        "total_r": 32.02,
+        "net_profit_pct": 36.72,
+        "max_drawdown_pct": 10.44,
+        "expectancy_r": 0.2603
+      }
+    },
+    {
+      "period": "WF_Q2",
+      "core_v2": {
+        "total_trades": 266,
+        "win_rate": 40.6,
+        "profit_factor": 1.043,
+        "total_r": 7.38,
+        "net_profit_pct": 7.27,
+        "max_drawdown_pct": 51.42,
+        "expectancy_r": 0.0277
+      },
+      "ml_v2": {
+        "total_trades": 76,
+        "win_rate": 43.42,
+        "profit_factor": 1.275,
+        "total_r": 6.93,
+        "net_profit_pct": 13.24,
+        "max_drawdown_pct": 10.07,
+        "expectancy_r": 0.0912
+      }
+    },
+    {
+      "period": "WF_Q3",
+      "core_v2": {
+        "total_trades": 300,
+        "win_rate": 40.0,
+        "profit_factor": 0.986,
+        "total_r": -0.91,
+        "net_profit_pct": -2.59,
+        "max_drawdown_pct": 58.51,
+        "expectancy_r": -0.003
+      },
+      "ml_v2": {
+        "total_trades": 106,
+        "win_rate": 54.72,
+        "profit_factor": 1.935,
+        "total_r": 42.74,
+        "net_profit_pct": 49.27,
+        "max_drawdown_pct": 7.17,
+        "expectancy_r": 0.4032
+      }
+    },
+    {
+      "period": "WF_Q4",
+      "core_v2": {
+        "total_trades": 234,
+        "win_rate": 50.85,
+        "profit_factor": 1.421,
+        "total_r": 47.65,
+        "net_profit_pct": 50.61,
+        "max_drawdown_pct": 11.81,
+        "expectancy_r": 0.2036
+      },
+      "ml_v2": {
+        "total_trades": 75,
+        "win_rate": 48.0,
+        "profit_factor": 1.199,
+        "total_r": 8.53,
+        "net_profit_pct": 8.7,
+        "max_drawdown_pct": 11.76,
+        "expectancy_r": 0.1138
+      }
+    },
+    {
+      "period": "Blind_Vault_6M",
+      "core_v2": {
+        "total_trades": 520,
+        "win_rate": 46.73,
+        "profit_factor": 1.289,
+        "total_r": 87.99,
+        "net_profit_pct": 88.16,
+        "max_drawdown_pct": 42.78,
+        "expectancy_r": 0.1692
+      },
+      "ml_v2": {
+        "total_trades": 124,
+        "win_rate": 54.03,
+        "profit_factor": 1.75,
+        "total_r": 55.22,
+        "net_profit_pct": 50.95,
+        "max_drawdown_pct": 17.96,
+        "expectancy_r": 0.4454
+      }
+    }
+  ],
+  "shap_top12": [
+    {
+      "feature": "btc_chop_4h",
+      "mean_abs_shap": 0.0979,
+      "direction_corr": 0.0509,
+      "is_regime_v2": true
+    },
+    {
+      "feature": "btc_chop_1h",
+      "mean_abs_shap": 0.08197,
+      "direction_corr": -0.6989,
+      "is_regime_v2": true
+    },
+    {
+      "feature": "btc_atr_ratio_4h",
+      "mean_abs_shap": 0.0738,
+      "direction_corr": 0.2015,
+      "is_regime_v2": true
+    },
+    {
+      "feature": "btc_ema50_200_dist_4h",
+      "mean_abs_shap": 0.06147,
+      "direction_corr": -0.1732,
+      "is_regime_v2": true
+    },
+    {
+      "feature": "rsi_14",
+      "mean_abs_shap": 0.05914,
+      "direction_corr": -0.8675,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "prev_3bar_vol_ratio",
+      "mean_abs_shap": 0.0438,
+      "direction_corr": 0.1287,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "sl_dist_atr",
+      "mean_abs_shap": 0.03966,
+      "direction_corr": 0.8257,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "htf_ema_slope",
+      "mean_abs_shap": 0.03943,
+      "direction_corr": -0.5469,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "btc_ret_4h",
+      "mean_abs_shap": 0.03779,
+      "direction_corr": 0.5162,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "atr_pct",
+      "mean_abs_shap": 0.03727,
+      "direction_corr": -0.0504,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "vol_x_opp_wick",
+      "mean_abs_shap": 0.0368,
+      "direction_corr": 0.534,
+      "is_regime_v2": false
+    },
+    {
+      "feature": "btc_ret_1h",
+      "mean_abs_shap": 0.03475,
+      "direction_corr": -0.2561,
+      "is_regime_v2": false
+    }
+  ]
+}
