@@ -1,0 +1,402 @@
+[
+  {
+    "symbol": "EGLD/USDT:USDT",
+    "spot_symbol": "EGLD/USDT",
+    "base": "EGLD",
+    "quoteVolume24h": 1726323.3727,
+    "earliest_utc": "2020-09-03",
+    "bars": 220220,
+    "start": "2020-09-03",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "PHA/USDT:USDT",
+    "spot_symbol": "PHA/USDT",
+    "base": "PHA",
+    "quoteVolume24h": 1480769.26207,
+    "earliest_utc": "2021-06-25",
+    "bars": 191841,
+    "start": "2021-06-25",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "CKB/USDT:USDT",
+    "spot_symbol": "CKB/USDT",
+    "base": "CKB",
+    "quoteVolume24h": 1145118.753806,
+    "earliest_utc": "2021-01-26",
+    "bars": 206199,
+    "start": "2021-01-26",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "XMR/USDT:USDT",
+    "spot_symbol": "XMR/USDT",
+    "base": "XMR",
+    "quoteVolume24h": 838274.2384,
+    "earliest_utc": "2019-03-15",
+    "bars": 271771,
+    "start": "2019-03-15",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "STX/USDT:USDT",
+    "spot_symbol": "STX/USDT",
+    "base": "STX",
+    "quoteVolume24h": 800443.23211,
+    "earliest_utc": "2019-10-25",
+    "bars": 250195,
+    "start": "2019-10-25",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "QNT/USDT:USDT",
+    "spot_symbol": "QNT/USDT",
+    "base": "QNT",
+    "quoteVolume24h": 710689.6959,
+    "earliest_utc": "2021-07-29",
+    "bars": 188598,
+    "start": "2021-07-29",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "CFX/USDT:USDT",
+    "spot_symbol": "CFX/USDT",
+    "base": "CFX",
+    "quoteVolume24h": 708747.64557,
+    "earliest_utc": "2021-03-29",
+    "bars": 200262,
+    "start": "2021-03-29",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ZIL/USDT:USDT",
+    "spot_symbol": "ZIL/USDT",
+    "base": "ZIL",
+    "quoteVolume24h": 697029.663831,
+    "earliest_utc": "2019-02-19",
+    "bars": 273978,
+    "start": "2019-02-19",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "LDO/USDT:USDT",
+    "spot_symbol": "LDO/USDT",
+    "base": "LDO",
+    "quoteVolume24h": 682812.80301,
+    "earliest_utc": "2022-05-09",
+    "bars": 161340,
+    "start": "2022-05-09",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "DASH/USDT:USDT",
+    "spot_symbol": "DASH/USDT",
+    "base": "DASH",
+    "quoteVolume24h": 571683.3256,
+    "earliest_utc": "2019-03-28",
+    "bars": 270523,
+    "start": "2019-03-28",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "GALA/USDT:USDT",
+    "spot_symbol": "GALA/USDT",
+    "base": "GALA",
+    "quoteVolume24h": 534011.517594,
+    "earliest_utc": "2021-09-13",
+    "bars": 184208,
+    "start": "2021-09-13",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "COMP/USDT:USDT",
+    "spot_symbol": "COMP/USDT",
+    "base": "COMP",
+    "quoteVolume24h": 530231.5175,
+    "earliest_utc": "2020-06-25",
+    "bars": 226914,
+    "start": "2020-06-25",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "LSK/USDT:USDT",
+    "spot_symbol": "LSK/USDT",
+    "base": "LSK",
+    "quoteVolume24h": 498506.2301,
+    "earliest_utc": "2020-02-06",
+    "bars": 240199,
+    "start": "2020-02-06",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "RUNE/USDT:USDT",
+    "spot_symbol": "RUNE/USDT",
+    "base": "RUNE",
+    "quoteVolume24h": 453147.05595,
+    "earliest_utc": "2020-09-04",
+    "bars": 220109,
+    "start": "2020-09-04",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "XTZ/USDT:USDT",
+    "spot_symbol": "XTZ/USDT",
+    "base": "XTZ",
+    "quoteVolume24h": 441151.6692,
+    "earliest_utc": "2019-09-24",
+    "bars": 253291,
+    "start": "2019-09-24",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "KAVA/USDT:USDT",
+    "spot_symbol": "KAVA/USDT",
+    "base": "KAVA",
+    "quoteVolume24h": 398597.035277,
+    "earliest_utc": "2019-10-25",
+    "bars": 250292,
+    "start": "2019-10-25",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "AR/USDT:USDT",
+    "spot_symbol": "AR/USDT",
+    "base": "AR",
+    "quoteVolume24h": 393741.3364,
+    "earliest_utc": "2021-05-14",
+    "bars": 195878,
+    "start": "2021-05-14",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "TRB/USDT:USDT",
+    "spot_symbol": "TRB/USDT",
+    "base": "TRB",
+    "quoteVolume24h": 314545.9449,
+    "earliest_utc": "2020-08-29",
+    "bars": 220684,
+    "start": "2020-08-29",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "IOTX/USDT:USDT",
+    "spot_symbol": "IOTX/USDT",
+    "base": "IOTX",
+    "quoteVolume24h": 306608.203243,
+    "earliest_utc": "2019-11-14",
+    "bars": 248314,
+    "start": "2019-11-14",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ENS/USDT:USDT",
+    "spot_symbol": "ENS/USDT",
+    "base": "ENS",
+    "quoteVolume24h": 297261.2324,
+    "earliest_utc": "2021-11-10",
+    "bars": 178636,
+    "start": "2021-11-10",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "JASMY/USDT:USDT",
+    "spot_symbol": "JASMY/USDT",
+    "base": "JASMY",
+    "quoteVolume24h": 270391.837266,
+    "earliest_utc": "2021-11-22",
+    "bars": 177464,
+    "start": "2021-11-22",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "AUCTION/USDT:USDT",
+    "spot_symbol": "AUCTION/USDT",
+    "base": "AUCTION",
+    "quoteVolume24h": 258516.36432,
+    "earliest_utc": "2021-10-29",
+    "bars": 179771,
+    "start": "2021-10-29",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "LIT/USDT:USDT",
+    "spot_symbol": "LIT/USDT",
+    "base": "LIT",
+    "quoteVolume24h": 258454.402,
+    "earliest_utc": "2021-02-04",
+    "bars": 174960,
+    "start": "2021-02-04",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "RARE/USDT:USDT",
+    "spot_symbol": "RARE/USDT",
+    "base": "RARE",
+    "quoteVolume24h": 251177.82597,
+    "earliest_utc": "2021-10-11",
+    "bars": 181515,
+    "start": "2021-10-11",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "IMX/USDT:USDT",
+    "spot_symbol": "IMX/USDT",
+    "base": "IMX",
+    "quoteVolume24h": 233059.8077,
+    "earliest_utc": "2022-01-10",
+    "bars": 172768,
+    "start": "2022-01-10",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "XVG/USDT:USDT",
+    "spot_symbol": "XVG/USDT",
+    "base": "XVG",
+    "quoteVolume24h": 219505.579492,
+    "earliest_utc": "2021-06-06",
+    "bars": 193665,
+    "start": "2021-06-06",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "OG/USDT:USDT",
+    "spot_symbol": "OG/USDT",
+    "base": "OG",
+    "quoteVolume24h": 208476.85504,
+    "earliest_utc": "2020-12-30",
+    "bars": 208810,
+    "start": "2020-12-30",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "ZEN/USDT:USDT",
+    "spot_symbol": "ZEN/USDT",
+    "base": "ZEN",
+    "quoteVolume24h": 207463.9712,
+    "earliest_utc": "2020-07-06",
+    "bars": 225876,
+    "start": "2020-07-06",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "JST/USDT:USDT",
+    "spot_symbol": "JST/USDT",
+    "base": "JST",
+    "quoteVolume24h": 205847.4055,
+    "earliest_utc": "2020-08-11",
+    "bars": 222322,
+    "start": "2020-08-11",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "VTHO/USDT:USDT",
+    "spot_symbol": "VTHO/USDT",
+    "base": "VTHO",
+    "quoteVolume24h": 198724.25884,
+    "earliest_utc": "2020-07-17",
+    "bars": 224710,
+    "start": "2020-07-17",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "PEOPLE/USDT:USDT",
+    "spot_symbol": "PEOPLE/USDT",
+    "base": "PEOPLE",
+    "quoteVolume24h": 173792.878687,
+    "earliest_utc": "2021-12-23",
+    "bars": 174512,
+    "start": "2021-12-23",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "SNX/USDT:USDT",
+    "spot_symbol": "SNX/USDT",
+    "base": "SNX",
+    "quoteVolume24h": 173018.56495,
+    "earliest_utc": "2020-07-09",
+    "bars": 225560,
+    "start": "2020-07-09",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "WOO/USDT:USDT",
+    "spot_symbol": "WOO/USDT",
+    "base": "WOO",
+    "quoteVolume24h": 168445.302781,
+    "earliest_utc": "2022-02-08",
+    "bars": 169998,
+    "start": "2022-02-08",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "FLUX/USDT:USDT",
+    "spot_symbol": "FLUX/USDT",
+    "base": "FLUX",
+    "quoteVolume24h": 162396.58967,
+    "earliest_utc": "2021-12-10",
+    "bars": 175755,
+    "start": "2021-12-10",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "AXS/USDT:USDT",
+    "spot_symbol": "AXS/USDT",
+    "base": "AXS",
+    "quoteVolume24h": 161081.8319,
+    "earliest_utc": "2020-11-04",
+    "bars": 214228,
+    "start": "2020-11-04",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "BSV/USDT:USDT",
+    "spot_symbol": "BSV/USDT",
+    "base": "BSV",
+    "quoteVolume24h": 161044.531,
+    "earliest_utc": "2018-11-16",
+    "bars": 125606,
+    "start": "2018-11-16",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "MAGIC/USDT:USDT",
+    "spot_symbol": "MAGIC/USDT",
+    "base": "MAGIC",
+    "quoteVolume24h": 159695.49064,
+    "earliest_utc": "2022-12-12",
+    "bars": 140520,
+    "start": "2022-12-12",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "SUSHI/USDT:USDT",
+    "spot_symbol": "SUSHI/USDT",
+    "base": "SUSHI",
+    "quoteVolume24h": 145137.2253,
+    "earliest_utc": "2020-09-01",
+    "bars": 220380,
+    "start": "2020-09-01",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "CHZ/USDT:USDT",
+    "spot_symbol": "CHZ/USDT",
+    "base": "CHZ",
+    "quoteVolume24h": 145107.07035,
+    "earliest_utc": "2019-09-06",
+    "bars": 254964,
+    "start": "2019-09-06",
+    "end": "2026-12-15"
+  },
+  {
+    "symbol": "RVN/USDT:USDT",
+    "spot_symbol": "RVN/USDT",
+    "base": "RVN",
+    "quoteVolume24h": 144910.692686,
+    "earliest_utc": "2019-09-25",
+    "bars": 253103,
+    "start": "2019-09-25",
+    "end": "2026-12-15"
+  }
+]

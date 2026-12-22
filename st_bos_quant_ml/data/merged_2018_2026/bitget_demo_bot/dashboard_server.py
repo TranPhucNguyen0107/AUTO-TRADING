@@ -200,8 +200,18 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
     mo_buckets: dict[str, list[float]] = {}
     wk_buckets: dict[str, list[float]] = {}
 
+    total_gross_r = 0.0
+    total_fee_r = 0.0
+    total_fee_usdt = 0.0
+    total_net_pnl_usdt = 0.0
     for i, h in enumerate(trades, start=1):
         rv = float(h.get("r_multiple") or 0.0)
+        fv = float(h.get("fee_r") or 0.0)
+        gv = float(h.get("gross_r") if h.get("gross_r") is not None else (rv + fv))
+        total_gross_r += gv
+        total_fee_r += fv
+        total_fee_usdt += float(h.get("fee_usdt") or 0.0)
+        total_net_pnl_usdt += float(h.get("net_pnl_usdt") or 0.0)
         r_vals.append(rv)
         cum_r += rv
         if cum_r > peak_r:
@@ -275,6 +285,10 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
         "be_rate": round(be_wins / n * 100.0, 1) if n else 0.0,
         "sl_rate": round(sl_count / n * 100.0, 1) if n else 0.0,
         "total_r": round(cum_r, 2),
+        "total_gross_r": round(total_gross_r, 2),
+        "total_fee_r": round(total_fee_r, 2),
+        "total_fee_usdt": round(total_fee_usdt, 2),
+        "total_net_pnl_usdt": round(total_net_pnl_usdt, 2),
         "expectancy_r": round(cum_r / n, 2) if n else 0.0,
         "profit_factor": round(pf, 2),
         "payoff_ratio": round(payoff, 2),
@@ -309,6 +323,47 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
         "by_week": _build_period_rows(wk_buckets),
         "equity_curve": equity_curve,
     }
+
+
+def _enrich_history_with_fee(
+    history: list[dict[str, Any]],
+    fee_rate: float = 0.0006,
+    risk_1r_usdt: float = 50.0,
+) -> list[dict[str, Any]]:
+    enriched: list[dict[str, Any]] = []
+    for raw in history:
+        h = dict(raw)
+        if h.get("fee_included"):
+            enriched.append(h)
+            continue
+        ep = float(h.get("entry_price") or 0.0)
+        ex_px = float(h.get("exit_price") or 0.0)
+        gross_r = float(h.get("r_multiple") or 0.0)
+        fee_r = 0.0
+        if ep > 0 and ex_px > 0 and abs(gross_r) > 1e-6:
+            ru = abs(ex_px - ep) / abs(gross_r)
+            if ru > 0:
+                fee_r = ((ep + ex_px) * fee_rate) / ru
+        elif ep > 0 and ex_px > 0:
+            fee_r = 0.08  # fallback ước tính 0.12% / ~1.5% SL
+        net_r = gross_r - fee_r
+        qty_pos = float(h.get("qty") or 0.0)
+        if qty_pos > 0 and ep > 0 and ex_px > 0:
+            fee_usdt = (ep + ex_px) * qty_pos * fee_rate
+            side = str(h.get("side") or "").lower()
+            gross_pnl = ((ex_px - ep) * qty_pos) if side == "long" else ((ep - ex_px) * qty_pos)
+            net_pnl = gross_pnl - fee_usdt
+        else:
+            fee_usdt = fee_r * risk_1r_usdt
+            net_pnl = net_r * risk_1r_usdt
+        h["gross_r"] = round(gross_r, 2)
+        h["fee_r"] = round(fee_r, 2)
+        h["r_multiple"] = round(net_r, 2)
+        h["fee_usdt"] = round(fee_usdt, 2)
+        h["net_pnl_usdt"] = round(net_pnl, 2)
+        h["fee_included"] = True
+        enriched.append(h)
+    return enriched
 
 
 def _compute_stats_payload(
@@ -364,11 +419,13 @@ def _compute_stats_payload(
         })
     coin_rows.sort(key=lambda x: x["total_r"], reverse=True)
 
+    total_open_fee_usdt = sum(float(p.get("est_fee_usdt") or 0.0) for p in merged_positions)
     return {
         "open_risk_r": round(total_open_risk_r, 2),
         "total_notional": round(total_notional, 2),
         "margin_used_pct": round(margin_used_pct, 1),
         "eff_leverage": round(eff_leverage, 2),
+        "total_open_fee_usdt": round(total_open_fee_usdt, 2),
         **agg,
         "by_coin": coin_rows,
         "by_coin_detail": by_coin_detail,
@@ -411,8 +468,9 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         seen_syms.add(sym)
         lp = ctx._cache_live_pos.get(sym)
         bp = bot_positions.get(sym)
+        is_virtual = bool(bp.get("virtual", False)) if bp else False
 
-        if not ctx.runtime.dry_run and lp is None:
+        if not ctx.runtime.dry_run and not is_virtual and lp is None:
             continue
 
         side = (lp["side"] if lp else bp["side"]).lower()
@@ -420,8 +478,13 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         mark_px = float(lp["mark_price"] if lp else watchlist_map.get(sym, {}).get("last_close", entry_px))
         contracts = float(lp["contracts"] if lp else (bp["qty"] if bp else 0.0))
         notional = float(lp["notional"] if lp else contracts * mark_px)
-        upnl = float(lp["unrealized_pnl"] if lp else 0.0)
-        total_upnl += upnl
+        if lp is not None:
+            upnl = float(lp["unrealized_pnl"])
+            total_upnl += upnl
+        elif is_virtual and contracts > 0 and entry_px > 0 and mark_px > 0:
+            upnl = ((mark_px - entry_px) * contracts) if side == "long" else ((entry_px - mark_px) * contracts)
+        else:
+            upnl = 0.0
 
         risk_unit = float(bp.get("risk_unit", 0.0)) if bp else 0.0
         current_r = None
@@ -438,8 +501,8 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
             "notional": notional,
             "entry_price": entry_px,
             "mark_price": mark_px,
-            "unrealized_pnl": upnl,
-            "current_r": current_r,
+            "unrealized_pnl": round(upnl, 4),
+            "current_r": round(current_r, 3) if current_r is not None else None,
             "init_sl": init_sl,
             "active_sl": float(bp["active_sl"]) if bp else None,
             "sl_dist_pct": round(sl_dist_pct, 2) if sl_dist_pct is not None else None,
@@ -448,6 +511,7 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
             "max_r": float(bp.get("max_r", 0.0)) if bp else 0.0,
             "bars_held": int(bp.get("bars_held", 0)) if bp else 0,
             "managed_by_bot": bp is not None,
+            "virtual": is_virtual,
         })
 
     watchlist_rows: list[dict[str, Any]] = []
@@ -465,15 +529,20 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
 
     eq = float(ctx._cache_account.get("equity", 0.0))
     risk_eq = ctx.runtime.virtual_equity_usdt if ctx.runtime.virtual_equity_usdt > 0 else eq
+    risk_1r_usdt = risk_eq * float(ctx.cfg.risk_pct) / 100.0
+    fee_rate = float(getattr(ctx.cfg, "taker_fee_rate", 0.0006))
+    enriched_history = _enrich_history_with_fee(history, fee_rate, risk_1r_usdt)
+    total_open_fee_usdt = sum(float(p.get("est_fee_usdt") or 0.0) for p in merged_positions if not p.get("virtual"))
 
     account_payload = {
         "equity": eq,
         "free": float(ctx._cache_account.get("free", 0.0)),
         "used": float(ctx._cache_account.get("used", 0.0)),
-        "unrealized_pnl": total_upnl,
+        "unrealized_pnl": round(total_upnl, 4),
+        "est_open_fee_usdt": round(total_open_fee_usdt, 2),
         "risk_equity": risk_eq,
     }
-    stats_payload = _compute_stats_payload(history, merged_positions, account_payload)
+    stats_payload = _compute_stats_payload(enriched_history, merged_positions, account_payload)
 
     mode_label = (
         "DRY-RUN" if ctx.runtime.dry_run
@@ -500,12 +569,13 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
             "max_sl_e5_pct": ctx.cfg.max_sl_counter_4h_pct,
             "trail_st_factor": ctx.cfg.trail_st_factor,
             "donchian_len": ctx.cfg.donchian_len,
+            "fee_rt_pct": round(fee_rate * 200.0, 2),
         },
         "account": account_payload,
         "stats": stats_payload,
         "positions": merged_positions,
         "watchlist": watchlist_rows,
-        "history": history[-100:],
+        "history": enriched_history[-100:],
         "logs": _read_tail_logs(ctx.runtime.log_file, 100),
     }
 
@@ -878,9 +948,10 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                     return
                 with ctx.lock:
                     bp = ctx.state.get("positions", {}).get(sym)
+                    is_virtual = bool(bp.get("virtual", False)) if bp else False
                     exit_px = 0.0
                     side = bp["side"] if bp else ""
-                    if not ctx.runtime.dry_run:
+                    if not ctx.runtime.dry_run and not is_virtual:
                         positions = ctx.ex.fetch_positions([sym])
                         lp = next((p for p in positions if float(p.get("contracts") or 0.0) > 0), None)
                         if lp is None:
@@ -906,14 +977,27 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                     if bp is not None:
                         ru = float(bp.get("risk_unit") or 0.0)
                         ep = float(bp.get("entry_price") or 0.0)
-                        r_mult = ((exit_px - ep) / ru) if (ru > 0 and side == "long") else (((ep - exit_px) / ru) if ru > 0 else 0.0)
+                        qty_pos = float(bp.get("qty") or (qty if not ctx.runtime.dry_run and not is_virtual else 0.0))
+                        fee_rate = float(getattr(ctx.cfg, "taker_fee_rate", 0.0006))
+                        gross_r = ((exit_px - ep) / ru) if (ru > 0 and side == "long") else (((ep - exit_px) / ru) if ru > 0 else 0.0)
+                        fee_r = ((ep + exit_px) * fee_rate / ru) if (ru > 0 and ep > 0 and exit_px > 0) else 0.0
+                        net_r = gross_r - fee_r
+                        gross_pnl = ((exit_px - ep) * qty_pos) if side == "long" else ((ep - exit_px) * qty_pos)
+                        fee_usdt = (ep + exit_px) * qty_pos * fee_rate
+                        net_pnl = gross_pnl - fee_usdt
                         ctx.state.setdefault("history", []).append({
                             "symbol": sym,
                             "side": side,
+                            "qty": qty_pos,
                             "entry_price": ep,
                             "exit_price": exit_px,
-                            "r_multiple": round(r_mult, 2),
-                            "reason": "Đóng thủ công từ UI",
+                            "gross_r": round(gross_r, 2),
+                            "fee_r": round(fee_r, 2),
+                            "r_multiple": round(net_r, 2),
+                            "fee_usdt": round(fee_usdt, 2),
+                            "net_pnl_usdt": round(net_pnl, 2),
+                            "fee_included": True,
+                            "reason": "Đóng thủ công từ UI (Ảo)" if is_virtual else "Đóng thủ công từ UI",
                             "closed_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
                         })
                         ctx.state.get("positions", {}).pop(sym, None)
@@ -933,8 +1017,9 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                     return
                 with ctx.lock:
                     bp = ctx.state.get("positions", {}).get(sym)
+                    is_virtual = bool(bp.get("virtual", False)) if bp else False
                     lp = None
-                    if not ctx.runtime.dry_run:
+                    if not ctx.runtime.dry_run and not is_virtual:
                         positions = ctx.ex.fetch_positions([sym])
                         lp = next((p for p in positions if float(p.get("contracts") or 0.0) > 0), None)
                         if lp is None:
@@ -956,8 +1041,8 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                         new_sl = float(sl_price)
 
                     sl_rounded = float(ctx.ex.price_to_precision(sym, new_sl))
-                    sl_oid = "DRY_RUN_SL"
-                    if not ctx.runtime.dry_run:
+                    sl_oid = "VIRTUAL_SL" if is_virtual else "DRY_RUN_SL"
+                    if not ctx.runtime.dry_run and not is_virtual:
                         ctx.cancel_sl_fn(ctx.ex, sym, ctx.logger)
                         sl_oid = ctx.place_sl_fn(ctx.ex, sym, side, qty, sl_rounded, ctx.logger)
                         if not sl_oid:

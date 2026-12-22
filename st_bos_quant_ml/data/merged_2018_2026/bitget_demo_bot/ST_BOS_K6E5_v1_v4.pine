@@ -1,0 +1,871 @@
+//@version=6
+strategy(
+  title                   = "ST+BOS M15 Pro [v6 — K6-E5 | v1_CORR + v4_BVC]",
+  shorttitle              = "ST+BOS K6-E5 v1+v4",
+  overlay                 = true,
+  initial_capital         = 10000,
+  default_qty_type        = strategy.fixed,
+  default_qty_value       = 1,
+  commission_type         = strategy.commission.percent,
+  commission_value        = 0.04,
+  slippage                = 2,
+  pyramiding              = 0,
+  calc_on_every_tick      = false,
+  process_orders_on_close = false,
+  max_boxes_count         = 500,
+  max_lines_count         = 500,
+  max_labels_count        = 500
+)
+
+// =============================================================================
+// 1. CẤU HÌNH INPUTS — K6-E5 (ATR 21 + NÉN 1.35) + KHÓA KÉP 2H + TIME-DECAY 4H
+//    Nâng cấp trực tiếp từ bản gốc: thêm v4_BVC (Bulk Volume Classification)
+//    và v1_CORR (Baltas & Kosowski 1H 7-day Correlation Scaling).
+// =============================================================================
+grpTrend     = "1. Xu hướng Lõi (M15 + 4H HOẶC 1H — Bắt sóng sớm K6)"
+useEma200M15 = input.bool(true, "Bật lọc EMA 200 ngay trên khung M15", group = grpTrend)
+ema200M15Len = input.int(200, "EMA M15 Length", minval = 20, group = grpTrend)
+useHtf4h     = input.bool(true, "Bật lọc EMA 200 khung 4H", group = grpTrend)
+htf4hTf      = input.timeframe("240", "Khung lớn 4H (HTF 4H)", group = grpTrend)
+useHtf1hOr   = input.bool(true, "K6: Cho phép đồng pha EMA 200 khung 1H khi 4H chưa kịp đảo", group = grpTrend)
+htf1hTf      = input.timeframe("60", "Khung trung gian 1H (HTF 1H)", group = grpTrend)
+htfEmaLen    = input.int(200, "HTF EMA Length", minval = 20, group = grpTrend)
+
+grpCore        = "2. Lõi Supertrend + BOS (ATR 21 · Mở khóa BOS tiếp diễn)"
+stAtrLen       = input.int(21, "Supertrend ATR Length", minval = 1, group = grpCore)
+stFactor       = input.float(3.0, "Supertrend Multiplier", minval = 0.5, step = 0.1, group = grpCore)
+swingLen       = input.int(5, "Pivot Swing Length (Left/Right)", minval = 2, maxval = 20, group = grpCore)
+useBodyBreak   = input.bool(true, "Yêu cầu phá BOS bằng giá đóng cửa (Chống quét râu)", group = grpCore)
+maxTradesTrend = input.int(0, "Giới hạn lệnh mỗi pha ST (0 = Mở khóa BOS #2+)", minval = 0, maxval = 20, group = grpCore)
+
+grpFlt          = "3. Bộ lọc Chất lượng K6-E5 + v4_BVC (BVC/Vol + Thân + Râu + Nén + RSI + R3)"
+useVolConfirm   = input.bool(true, "Xác nhận dòng tiền phá BOS (v4_BVC hoặc Volume >= ngưỡng)", group = grpFlt)
+useBvc          = input.bool(true, "v4_BVC: Lọc lực mua/bán ròng thuận chiều (thay tổng Vol >= 1.2x)", group = grpFlt)
+bvcMin          = input.float(0.50, "v4_BVC: Ngưỡng BVC thuận chiều tối thiểu", minval = 0.05, maxval = 3.00, step = 0.05, group = grpFlt)
+volMaLen        = input.int(20, "Volume MA / BVC Std Length", minval = 5, group = grpFlt)
+minVolRatio     = input.float(1.20, "Ngưỡng Volume tối thiểu (chỉ dùng khi tắt v4_BVC)", minval = 0.50, maxval = 5.00, step = 0.10, group = grpFlt)
+useBodyFilter   = input.bool(true, "Yêu cầu thân nến phá BOS đặc (Thân >= % biên độ)", group = grpFlt)
+minBodyRatio    = input.float(0.45, "Tỷ lệ thân nến tối thiểu (0.45 = 45%)", minval = 0.10, maxval = 0.90, step = 0.05, group = grpFlt)
+useOppWickFlt   = input.bool(true, "K6: Lọc râu cản ngược chiều (Tránh nến bị xả/hấp thụ)", group = grpFlt)
+maxOppWickRatio = input.float(0.35, "Râu cản ngược chiều tối đa (0.35 = 35%)", minval = 0.05, maxval = 1.00, step = 0.05, group = grpFlt)
+useSqueezeCap   = input.bool(true, "Chặn đuổi sóng đã nở quá to (M15 ATR14/ATR50 <= ngưỡng)", group = grpFlt)
+maxM15VolRatio  = input.float(1.35, "Trần M15 ATR(14)/ATR(50) tối đa", minval = 0.70, maxval = 2.50, step = 0.05, group = grpFlt)
+useRsiFilter    = input.bool(true, "R8: Chặn đu RSI cực đoan (Long <= 78 / Short >= 22)", group = grpFlt)
+rsiLen          = input.int(14, "RSI Length", minval = 2, group = grpFlt)
+rsiLongMax      = input.float(78.0, "RSI tối đa khi Long", minval = 50.0, maxval = 95.0, step = 1.0, group = grpFlt)
+rsiShortMin     = input.float(22.0, "RSI tối thiểu khi Short", minval = 5.0, maxval = 50.0, step = 1.0, group = grpFlt)
+useR3Wknd       = input.bool(true, "R3: Bỏ tối cuối tuần thanh khoản mỏng (T7–CN >= 18:00 UTC)", group = grpFlt)
+
+grpRisk           = "4. Quản trị vốn (Fixed 1R + v1_CORR), Khóa Kép 2H & Time-Decay 4h"
+riskPct           = input.float(0.5, "Rủi ro mỗi lệnh (% Equity)", minval = 0.1, maxval = 10.0, step = 0.05, group = grpRisk, tooltip = "Đi vốn Fixed 1R theo % Equity (0.5% chuẩn; 0.85% khi chạy danh mục 16 coin có v1_CORR để giữ rủi ro TB ~0.5%/lệnh).")
+maxLeverage       = input.float(10.0, "Trần đòn bẩy tối đa (x)", minval = 1.0, maxval = 50.0, step = 1.0, group = grpRisk)
+useCorrScale      = input.bool(true, "v1_CORR: Co khối lượng theo tương quan 1H (Baltas-Kosowski)", group = grpRisk)
+corrRefSym        = input.symbol("BITGET:BTCUSDT.P", "v1_CORR: Coin tham chiếu tương quan 1H", group = grpRisk)
+corrLen1h         = input.int(168, "v1_CORR: Cửa sổ tương quan 1H (168 = 7 ngày)", minval = 24, maxval = 500, group = grpRisk)
+simNSameSide      = input.int(1, "v1_CORR: Giả lập số lệnh cùng chiều đang mở (N)", minval = 1, maxval = 10, group = grpRisk, tooltip = "TradingView chỉ chạy 1 coin/chart. Để N=1 khi backtest 1 coin; nâng N=2..4 để xem hệ số co size theo v1_CORR.")
+slBufferAtr       = input.float(0.25, "Đệm SL gốc ngoài Supertrend M15 (x ATR)", minval = 0.0, maxval = 1.0, step = 0.05, group = grpRisk)
+useMaxSlPct       = input.bool(true, "R4 + E5: Chặn SL quá rộng theo hướng & khung 4H", group = grpRisk)
+maxSlLongPct      = input.float(1.80, "R4: SL tối đa Long khi thuận 4H (%)", minval = 0.50, maxval = 10.00, step = 0.10, group = grpRisk)
+maxSlShortPct     = input.float(2.20, "SL tối đa Short khi thuận 4H (%)", minval = 0.50, maxval = 10.00, step = 0.10, group = grpRisk)
+useE5Counter4hSl  = input.bool(true, "E5: Siết trần SL khi vào sớm ngược 4H EMA200", group = grpRisk)
+maxSlCounter4hPct = input.float(1.50, "E5: SL tối đa khi ngược 4H EMA200 (%)", minval = 0.50, maxval = 5.00, step = 0.10, group = grpRisk)
+useMinSlPct       = input.bool(false, "Chặn SL quá hẹp (SL >= %)", group = grpRisk)
+minSlPct          = input.float(0.30, "Khoảng cách SL tối thiểu (% giá coin)", minval = 0.05, maxval = 3.00, step = 0.05, group = grpRisk)
+
+useTrailingST     = input.bool(true, "Bật Trailing sau khi đạt mức R bên dưới (Ăn trọn sóng)", group = grpRisk)
+beTriggerRR       = input.float(1.4, "Mức R kích hoạt khóa sàn & bật Trailing ST", minval = 0.5, maxval = 5.0, step = 0.1, group = grpRisk)
+profitFloorRR     = input.float(0.2, "Khóa sàn lãi tối thiểu khi bật Trailing (+R)", minval = 0.0, maxval = 2.0, step = 0.1, group = grpRisk)
+trailTf           = input.timeframe("120", "Khung Supertrend dùng để Trailing (120 = 2H)", group = grpRisk)
+trailStAtrLen     = input.int(10, "Trailing Supertrend ATR Length", minval = 1, group = grpRisk)
+trailStFactor     = input.float(3.9, "Trailing Supertrend Multiplier", minval = 0.5, maxval = 6.0, step = 0.1, group = grpRisk)
+trailBufAtr       = input.float(0.10, "Đệm Trailing ST 2H (x ATR10 2H)", minval = 0.0, maxval = 1.0, step = 0.05, group = grpRisk)
+fixedRR           = input.float(2.0, "TP cố định R:R (chỉ dùng khi tắt Trailing ST)", minval = 0.5, step = 0.1, group = grpRisk)
+
+useDonchianDual   = input.bool(true, "Khóa Kép 2H: Kết hợp thêm Donchian 2H (lấy đường chặt hơn)", group = grpRisk)
+donchianLen       = input.int(30, "Donchian 2H Length (30 nến 2H = 60 giờ)", minval = 5, maxval = 100, group = grpRisk)
+useTimeDecayBe    = input.bool(true, "Time-Decay 4h: Khóa sàn dương nếu sóng ì quá thời gian", group = grpRisk)
+tdBars            = input.int(16, "Time-Decay: Số nến M15 nắm giữ tối thiểu (16 = 4h)", minval = 4, maxval = 100, group = grpRisk)
+tdPeakRR          = input.float(1.0, "Time-Decay: Đã từng chạm tối thiểu (+R)", minval = 0.3, maxval = 3.0, step = 0.1, group = grpRisk)
+tdMinCloseRR      = input.float(0.2, "Time-Decay: Giá đóng cửa hiện tại tối thiểu (+R)", minval = 0.0, maxval = 2.0, step = 0.1, group = grpRisk)
+tdFloorRR         = input.float(0.1, "Time-Decay: Mức khóa sàn lãi (+R)", minval = 0.0, maxval = 1.0, step = 0.1, group = grpRisk)
+
+grpVis          = "5. Hiển thị trực quan & Bảng Thống Kê"
+showEmaLines    = input.bool(true, "Vẽ EMA 200 (M15 — Vàng) & EMA 200 (4H — Tím)", group = grpVis)
+showPosBoxes    = input.bool(true, "Vẽ hộp SL Gốc (Đỏ), Đường Entry & Đường BE/Trail (Vàng)", group = grpVis)
+showPriceTags   = input.bool(true, "Hiện thẻ giá SL gốc, BE/Trail & Kết quả đóng lệnh", group = grpVis)
+showEntryLog    = input.bool(true, "Hiện ô Log lý do vào lệnh ngay tại điểm Entry", group = grpVis)
+showConfirmMark = input.bool(true, "Tô màu nến xác nhận BOS & gắn thẻ '★ XN'", group = grpVis)
+showOnlyUsedBos = input.bool(true, "Chỉ vẽ đường BOS kích hoạt lệnh (Sạch chart)", group = grpVis)
+showDashboard   = input.bool(true, "Hiện Bảng Thống Kê chi tiết góc trên bên phải", group = grpVis)
+dashPosOpt      = input.string("Góc trên phải", "Vị trí bảng thống kê", options = ["Góc trên phải", "Góc dưới phải", "Góc trên trái", "Góc dưới trái"], group = grpVis)
+dashSizeOpt     = input.string("Nhỏ (Tiny)", "Cỡ chữ bảng thống kê", options = ["Nhỏ (Tiny)", "Vừa (Small)"], group = grpVis)
+
+// =============================================================================
+// 2. BẢNG MÀU & HÀM TIỆN ÍCH
+// =============================================================================
+color COL_BULL       = #00C896
+color COL_BULL_DARK  = #0A382E
+color COL_BEAR       = #FF4D6A
+color COL_BEAR_DARK  = #44131D
+color COL_ACCENT     = #38BDF8
+color COL_GOLD       = #F5B731
+color COL_PURPLE     = #A855F7
+color COL_BG_PANEL   = color.new(#0F141E, 6)
+color COL_BG_HDR     = #182234
+color COL_BG_SUBHDR  = #141C2B
+color COL_BG_ZEBRA   = color.new(#161F30, 35)
+color COL_BORDER     = #2A364B
+color COL_TXT_MAIN   = #E6EDF7
+color COL_TXT_MUTED  = #8B9BB4
+
+color COL_BOX_TP_BG  = color.new(COL_BULL, 84)
+color COL_BOX_TP_BD  = color.new(COL_BULL, 25)
+color COL_BOX_SL_BG  = color.new(COL_BEAR, 84)
+color COL_BOX_SL_BD  = color.new(COL_BEAR, 20)
+color COL_ENTRY_LN   = color.new(#CBD5E1, 15)
+
+dashPos  = dashPosOpt == "Góc dưới phải" ? position.bottom_right : dashPosOpt == "Góc trên trái" ? position.top_left : dashPosOpt == "Góc dưới trái" ? position.bottom_left : position.top_right
+dashSize = dashSizeOpt == "Vừa (Small)" ? size.small : size.tiny
+
+f_fmtPrice(float _p) =>
+    na(_p) ? "—" : str.tostring(_p, format.mintick)
+
+f_fmtPct(float _entry, float _target, bool _isLong) =>
+    if na(_entry) or na(_target) or _entry == 0.0
+        ""
+    else
+        float _pct = (_isLong ? (_target - _entry) : (_entry - _target)) / _entry * 100.0
+        (_pct >= 0 ? "+" : "") + str.tostring(_pct, "0.00") + "%"
+
+f_fmtMoney(float _v) =>
+    na(_v) ? "—" : (_v >= 0 ? "+$" : "-$") + str.tostring(math.abs(_v), "#,##0.00")
+
+f_fmtSignedR(float _r) =>
+    na(_r) ? "—" : (_r >= 0 ? "+" : "") + str.tostring(_r, "0.00") + "R"
+
+f_fmtTime(int _t) =>
+    na(_t) ? "—" : str.format_time(_t, "dd/MM HH:mm", syminfo.timezone)
+
+f_fmtTf(string _tf) =>
+    _tf == "240" ? "4H" : _tf == "120" ? "2H" : _tf == "60" ? "1H" : _tf == "D" ? "1D" : _tf == "15" ? "15m" : _tf == "30" ? "30m" : _tf
+
+// Hàm phân phối chuẩn tích lũy Φ(x) (Abramowitz & Stegun) cho v4_BVC
+f_normCdf(float _x) =>
+    float _ax = math.abs(_x)
+    float _t  = 1.0 / (1.0 + 0.2316419 * _ax)
+    float _d  = 0.3989422804014327 * math.exp(-0.5 * _ax * _ax)
+    float _p  = _d * _t * (0.319381530 + _t * (-0.356563782 + _t * (1.781477937 + _t * (-1.821255978 + _t * 1.330274429))))
+    _x >= 0.0 ? (1.0 - _p) : _p
+
+// (Tương quan 1H v1_CORR dùng tổng trượt O(1) — không dùng vòng lặp for trên từng nến M15)
+
+// Hệ số co khối lượng Baltas & Kosowski: w = 1 / sqrt(N * (1 + (N - 1) * max(0, rho)))
+f_corrWeight(int _nSame, float _rho) =>
+    if _nSame <= 1
+        1.0
+    else
+        float _rhoPos = math.max(0.0, na(_rho) ? 0.0 : _rho)
+        float _denom  = math.sqrt(float(_nSame) * (1.0 + float(_nSame - 1) * _rhoPos))
+        _denom > 0.0 ? math.min(1.0, 1.0 / _denom) : 1.0
+
+f_calcQty(float _entry, float _sl, float _effRiskPct) =>
+    float _slDist = math.abs(_entry - _sl)
+    float _qty    = 0.0
+    if _slDist >= syminfo.mintick * 2 and _entry > 0.0 and strategy.equity > 0.0
+        float _riskMoney = strategy.equity * (_effRiskPct / 100.0)
+        float _rawQty    = _riskMoney / _slDist
+        float _maxQty    = (strategy.equity * maxLeverage) / _entry
+        _qty := math.min(_rawQty, _maxQty)
+    _qty
+
+f_buildLog(bool _isLong, int _t, float _ep, float _sl, float _tp, string _b1, string _b2, string _b3) =>
+    string _hdr   = (_isLong ? "▲ LONG [K6-E5]" : "▼ SHORT [K6-E5]") + " · XN: " + f_fmtTime(_t)
+    string _trLbl = useDonchianDual ? ("Kép " + f_fmtTf(trailTf) + "(ST" + str.tostring(trailStFactor, "0.0") + "+DC" + str.tostring(donchianLen) + ")") : ("ST " + f_fmtTf(trailTf) + "(" + str.tostring(trailStFactor, "0.0") + ")")
+    string _tdLbl = useTimeDecayBe ? (" | TD " + str.tostring(tdBars) + "n") : ""
+    string _exT   = useTrailingST ? (_trLbl + " @" + str.tostring(beTriggerRR, "0.0") + "R (+" + str.tostring(profitFloorRR, "0.0") + "R)" + _tdLbl) : ("TP " + f_fmtPrice(_tp))
+    string _b4    = "B4. Entry " + f_fmtPrice(_ep) + " | SL " + f_fmtPrice(_sl) + " | " + _exT
+    _hdr + "\n" + _b1 + "\n" + _b2 + "\n" + _b3 + "\n" + _b4
+
+// =============================================================================
+// 3. CHỈ BÁO CỐT LÕI, v4_BVC, v1_CORR & ĐA KHUNG (100% KHÔNG REPAINT)
+// =============================================================================
+[stVal, stDir] = ta.supertrend(stFactor, stAtrLen)
+atrCore        = ta.atr(stAtrLen)
+atr14          = ta.atr(14)
+atr50          = ta.atr(50)
+ema200M15      = ta.ema(close, ema200M15Len)
+volMa          = ta.sma(volume, volMaLen)
+rsi14          = ta.rsi(close, rsiLen)
+
+float volRatio      = (not na(volMa) and volMa > 0.0) ? (volume / volMa) : 1.0
+float m15VolRatio   = (not na(atr50) and atr50 > 0.0) ? (atr14 / atr50) : na
+float barRange      = math.max(high - low, syminfo.mintick)
+float bodyRatio     = math.abs(close - open) / barRange
+float oppWickLong   = (high - close) / barRange
+float oppWickShort  = (close - low) / barRange
+
+// v4_BVC: Lực mua/bán ròng chuẩn hóa theo SMA(Volume, 20)
+float bvcDp         = close - open
+float bvcStd        = ta.stdev(bvcDp, volMaLen)
+float bvcZ          = (not na(bvcStd) and bvcStd > 0.0) ? (bvcDp / bvcStd) : (bvcDp > 0.0 ? 3.0 : bvcDp < 0.0 ? -3.0 : 0.0)
+float bvcBuyProb    = f_normCdf(bvcZ)
+float bvcSigned     = (not na(volMa) and volMa > 0.0) ? ((volume * (2.0 * bvcBuyProb - 1.0)) / volMa) : 0.0
+
+bool stBull     = stDir < 0
+bool stBear     = stDir > 0
+bool stFlipBull = not na(stDir[1]) and stBull and stDir[1] > 0
+bool stFlipBear = not na(stDir[1]) and stBear and stDir[1] < 0
+
+int  utcDow     = dayofweek(time, "UTC")
+int  utcHour    = hour(time, "UTC")
+bool isWkndEve  = (utcDow == dayofweek.saturday or utcDow == dayofweek.sunday) and utcHour >= 18
+bool r3TimeOk   = not useR3Wknd or not isWkndEve
+
+f_htfEmaClosed(int _len) =>
+    [close[1], ta.ema(close, _len)[1]]
+
+f_htfEmaRetClosed(int _len) =>
+    float _ret = close[2] > 0.0 ? math.log(close[1] / close[2]) : na
+    [close[1], ta.ema(close, _len)[1], _ret]
+
+f_htfTrailClosed(float _fac, int _len, int _dcLen) =>
+    [_st, _dir] = ta.supertrend(_fac, _len)
+    _atr  = ta.atr(_len)
+    _dcLo = ta.lowest(low, _dcLen)
+    _dcHi = ta.highest(high, _dcLen)
+    [_st[1], _dir[1], _atr[1], _dcLo[1], _dcHi[1]]
+
+[htf4hClose, htf4hEma200] = request.security(
+  syminfo.tickerid,
+  htf4hTf,
+  f_htfEmaClosed(htfEmaLen),
+  gaps      = barmerge.gaps_off,
+  lookahead = barmerge.lookahead_on
+)
+
+[htf1hClose, htf1hEma200, symRet1h] = request.security(
+  syminfo.tickerid,
+  htf1hTf,
+  f_htfEmaRetClosed(htfEmaLen),
+  gaps      = barmerge.gaps_off,
+  lookahead = barmerge.lookahead_on
+)
+
+[htfTrailStVal, htfTrailStDir, htfTrailAtr, htfTrailDcLo, htfTrailDcHi] = request.security(
+  syminfo.tickerid,
+  trailTf,
+  f_htfTrailClosed(trailStFactor, trailStAtrLen, donchianLen),
+  gaps      = barmerge.gaps_off,
+  lookahead = barmerge.lookahead_on
+)
+
+// v1_CORR: Tổng trượt O(1) mỗi khi đóng nến 1H (không lặp for -> không bao giờ timeout)
+float refRet1h = request.security(corrRefSym, "60", close[2] > 0.0 ? math.log(close[1] / close[2]) : na, gaps = barmerge.gaps_off, lookahead = barmerge.lookahead_on)
+
+var array<float> arrSymRet1h = array.new_float()
+var array<float> arrRefRet1h = array.new_float()
+var float cSumA  = 0.0
+var float cSumB  = 0.0
+var float cSumA2 = 0.0
+var float cSumB2 = 0.0
+var float cSumAB = 0.0
+var float rho1h  = 0.0
+
+bool isNew1h = ta.change(time("60")) != 0
+if isNew1h and not na(symRet1h) and not na(refRet1h)
+    array.push(arrSymRet1h, symRet1h)
+    array.push(arrRefRet1h, refRet1h)
+    cSumA  += symRet1h
+    cSumB  += refRet1h
+    cSumA2 += symRet1h * symRet1h
+    cSumB2 += refRet1h * refRet1h
+    cSumAB += symRet1h * refRet1h
+    if array.size(arrSymRet1h) > corrLen1h
+        float _oa = array.shift(arrSymRet1h)
+        float _ob = array.shift(arrRefRet1h)
+        cSumA  -= _oa
+        cSumB  -= _ob
+        cSumA2 -= _oa * _oa
+        cSumB2 -= _ob * _ob
+        cSumAB -= _oa * _ob
+    int _n = array.size(arrSymRet1h)
+    if _n >= 20
+        float _nf  = float(_n)
+        float _cov = cSumAB - (cSumA * cSumB) / _nf
+        float _va  = math.max(0.0, cSumA2 - (cSumA * cSumA) / _nf)
+        float _vb  = math.max(0.0, cSumB2 - (cSumB * cSumB) / _nf)
+        rho1h := (_va > 0.0 and _vb > 0.0) ? math.max(-1.0, math.min(1.0, _cov / math.sqrt(_va * _vb))) : 0.0
+
+float corrWeight = useCorrScale ? f_corrWeight(simNSameSide, rho1h) : 1.0
+float effRiskPct = riskPct * corrWeight
+
+[ltfTrailStVal, ltfTrailStDir] = ta.supertrend(trailStFactor, trailStAtrLen)
+ltfTrailAtr                    = ta.atr(trailStAtrLen)
+ltfTrailDcLo                   = ta.lowest(low, donchianLen)
+ltfTrailDcHi                   = ta.highest(high, donchianLen)
+
+bool  useSameTfTrail = trailTf == timeframe.period
+float trailStVal     = useSameTfTrail ? ltfTrailStVal : htfTrailStVal
+float trailStDir     = useSameTfTrail ? ltfTrailStDir : htfTrailStDir
+float trailAtr       = useSameTfTrail ? ltfTrailAtr   : htfTrailAtr
+float trailDcLo      = useSameTfTrail ? ltfTrailDcLo  : htfTrailDcLo
+float trailDcHi      = useSameTfTrail ? ltfTrailDcHi  : htfTrailDcHi
+bool  trailStBull    = not na(trailStDir) and trailStDir < 0
+bool  trailStBear    = not na(trailStDir) and trailStDir > 0
+
+bool emaM15BullOk = not useEma200M15 or (not na(ema200M15) and close > ema200M15)
+bool emaM15BearOk = not useEma200M15 or (not na(ema200M15) and close < ema200M15)
+
+bool ok4hBull     = not na(htf4hClose) and not na(htf4hEma200) and htf4hClose > htf4hEma200
+bool ok4hBear     = not na(htf4hClose) and not na(htf4hEma200) and htf4hClose < htf4hEma200
+bool ok1hBull     = not na(htf1hClose) and not na(htf1hEma200) and htf1hClose > htf1hEma200
+bool ok1hBear     = not na(htf1hClose) and not na(htf1hEma200) and htf1hClose < htf1hEma200
+
+bool htfBullOk    = not useHtf4h or (useHtf1hOr ? (ok4hBull or ok1hBull) : ok4hBull)
+bool htfBearOk    = not useHtf4h or (useHtf1hOr ? (ok4hBear or ok1hBear) : ok4hBear)
+
+bool volOkL       = not useVolConfirm or (useBvc ? (bvcSigned >= bvcMin)  : (volRatio >= minVolRatio))
+bool volOkS       = not useVolConfirm or (useBvc ? (-bvcSigned >= bvcMin) : (volRatio >= minVolRatio))
+bool bodyOk       = not useBodyFilter or (bodyRatio >= minBodyRatio)
+bool squeezeOk    = not useSqueezeCap or (not na(m15VolRatio) and m15VolRatio <= maxM15VolRatio)
+bool oppWickOkL   = not useOppWickFlt or (oppWickLong <= maxOppWickRatio)
+bool oppWickOkS   = not useOppWickFlt or (oppWickShort <= maxOppWickRatio)
+bool rsiOkL       = not useRsiFilter or (na(rsi14) or rsi14 <= rsiLongMax)
+bool rsiOkS       = not useRsiFilter or (na(rsi14) or rsi14 >= rsiShortMin)
+
+bool inNoTradeZone = useHtf4h and useEma200M15 and not na(ema200M15) and ((close > ema200M15 and not htfBullOk) or (close < ema200M15 and not htfBearOk))
+
+// =============================================================================
+// 4. MARKET STRUCTURE BOS (NON-REPAINTING PIVOT 5-5)
+// =============================================================================
+float ph = ta.pivothigh(high, swingLen, swingLen)
+float pl = ta.pivotlow(low, swingLen, swingLen)
+
+var float lastSwingHigh    = na
+var int   lastSwingHighBar = na
+var bool  swingHighBroken  = true
+
+var float lastSwingLow     = na
+var int   lastSwingLowBar  = na
+var bool  swingLowBroken   = true
+
+if not na(ph)
+    lastSwingHigh    := ph
+    lastSwingHighBar := bar_index - swingLen
+    swingHighBroken  := false
+
+if not na(pl)
+    lastSwingLow     := pl
+    lastSwingLowBar  := bar_index - swingLen
+    swingLowBroken   := false
+
+bool bullBreak = useBodyBreak ? (close > lastSwingHigh) : (high > lastSwingHigh)
+bool bearBreak = useBodyBreak ? (close < lastSwingLow)  : (low < lastSwingLow)
+
+bool bullBos = not na(lastSwingHigh) and not swingHighBroken and bullBreak
+bool bearBos = not na(lastSwingLow)  and not swingLowBroken  and bearBreak
+
+if bullBos
+    swingHighBroken := true
+    if not showOnlyUsedBos and not na(lastSwingHighBar)
+        int _midX = int(math.round(math.avg(lastSwingHighBar, bar_index)))
+        line.new(lastSwingHighBar, lastSwingHigh, bar_index, lastSwingHigh, color = color.new(COL_BULL, 55), style = line.style_dashed, width = 1)
+        label.new(_midX, lastSwingHigh, "BOS", style = label.style_none, textcolor = color.new(COL_BULL, 35), size = size.tiny)
+
+if bearBos
+    swingLowBroken := true
+    if not showOnlyUsedBos and not na(lastSwingLowBar)
+        int _midX = int(math.round(math.avg(lastSwingLowBar, bar_index)))
+        line.new(lastSwingLowBar, lastSwingLow, bar_index, lastSwingLow, color = color.new(COL_BEAR, 55), style = line.style_dashed, width = 1)
+        label.new(_midX, lastSwingLow, "BOS", style = label.style_none, textcolor = color.new(COL_BEAR, 35), size = size.tiny)
+
+var int tradesTakenInTrend = 0
+if stFlipBull or stFlipBear
+    tradesTakenInTrend := 0
+
+// =============================================================================
+// 5. TRẠNG THÁI LỆNH, THỐNG KÊ (THẮNG / BE / SL) & TÍN HIỆU VÀO LỆNH K6-E5
+// =============================================================================
+var float activeInitSL      = na
+var float activeSL          = na
+var float activeTP          = na
+var float activeRiskUnit    = na
+var float activeRiskUsd     = na
+var bool  activeTrailOn     = false
+var bool  activeTdTriggered = false
+var float activeMaxR        = 0.0
+var int   activeBarsHeld    = 0
+var int   activeEntryBar    = na
+
+var int   pendingMktDir    = 0
+var int   pendingMktBar    = na
+var int   closedTradesSnap = 0
+
+var int    sigTime         = na
+var string sigB1           = ""
+var string sigB2           = ""
+var string sigB3           = ""
+
+var int   lastStatsClosed = 0
+var int   winCount        = 0
+var int   beCount         = 0
+var int   slCount         = 0
+var int   longCount       = 0
+var int   longWin         = 0
+var float longPnl         = 0.0
+var int   shortCount      = 0
+var int   shortWin        = 0
+var float shortPnl        = 0.0
+var int   curWinStreak    = 0
+var int   curLossStreak   = 0
+var int   maxWinStreak    = 0
+var int   maxLossStreak   = 0
+var float totalR          = 0.0
+
+float _beClassifyCap = math.max(profitFloorRR, tdFloorRR) + 0.05
+
+if strategy.closedtrades > lastStatsClosed
+    for _i = lastStatsClosed to strategy.closedtrades - 1
+        float  _p    = strategy.closedtrades.profit(_i)
+        float  _sz   = strategy.closedtrades.size(_i)
+        bool   _isL  = _sz > 0
+        float  _rVal = (not na(activeRiskUsd) and activeRiskUsd > 0.0) ? (_p / activeRiskUsd) : na
+        bool   _isW  = _p > 0.0
+        bool   _isSL = _p < 0.0
+        bool   _isBE = (not _isSL) and (not na(_rVal) and _rVal <= _beClassifyCap)
+
+        if _isW
+            winCount      += 1
+            curWinStreak  += 1
+            curLossStreak := 0
+            maxWinStreak  := math.max(maxWinStreak, curWinStreak)
+        else
+            slCount       += 1
+            curLossStreak += 1
+            curWinStreak  := 0
+            maxLossStreak := math.max(maxLossStreak, curLossStreak)
+
+        if _isBE
+            beCount += 1
+
+        if _isL
+            longCount += 1
+            longPnl   += _p
+            if _isW
+                longWin += 1
+        else
+            shortCount += 1
+            shortPnl   += _p
+            if _isW
+                shortWin += 1
+
+        if not na(_rVal)
+            totalR += _rVal
+    lastStatsClosed := strategy.closedtrades
+
+int sameBarClosedDir = 0
+if pendingMktDir != 0
+    if strategy.position_size != 0
+        tradesTakenInTrend += 1
+        pendingMktDir      := 0
+    else if strategy.closedtrades > closedTradesSnap
+        sameBarClosedDir   := pendingMktDir
+        tradesTakenInTrend += 1
+        pendingMktDir      := 0
+    else if not na(pendingMktBar) and bar_index > pendingMktBar + 1
+        pendingMktDir := 0
+
+bool trendQuota  = (maxTradesTrend == 0) or (tradesTakenInTrend < maxTradesTrend)
+bool canEnter    = strategy.position_size == 0 and pendingMktDir == 0 and barstate.isconfirmed
+bool longSignal  = canEnter and trendQuota and emaM15BullOk and htfBullOk and volOkL and bodyOk and oppWickOkL and squeezeOk and rsiOkL and r3TimeOk and stBull and bullBos
+bool shortSignal = canEnter and trendQuota and emaM15BearOk and htfBearOk and volOkS and bodyOk and oppWickOkS and squeezeOk and rsiOkS and r3TimeOk and stBear and bearBos
+
+bool confirmLongBar  = false
+bool confirmShortBar = false
+
+if longSignal
+    float _sl      = stVal - atrCore * slBufferAtr
+    float _slDist  = close - _sl
+    float _slPct   = close > 0.0 ? (_slDist / close * 100.0) : 0.0
+    float _slCapL  = (useE5Counter4hSl and not ok4hBull) ? math.min(maxSlLongPct, maxSlCounter4hPct) : maxSlLongPct
+    bool  _slValid = not na(_sl) and not na(atrCore) and _slDist >= syminfo.mintick * 2 and (not useMaxSlPct or _slPct <= _slCapL) and (not useMinSlPct or _slPct >= minSlPct)
+
+    if _slValid
+        float _tp  = close + _slDist * (useTrailingST ? beTriggerRR : fixedRR)
+        float _qty = f_calcQty(close, _sl, effRiskPct)
+        if _qty > 0.0
+            confirmLongBar    := true
+            activeInitSL      := _sl
+            activeSL          := _sl
+            activeTP          := _tp
+            activeRiskUnit    := _slDist
+            activeRiskUsd     := _qty * _slDist
+            activeTrailOn     := false
+            activeTdTriggered := false
+            activeMaxR        := 0.0
+            activeBarsHeld    := 0
+            pendingMktDir     := 1
+            pendingMktBar     := bar_index
+            closedTradesSnap  := strategy.closedtrades
+            sigTime           := time
+
+            string _htfTag  = ok4hBull ? "4H & M15 > EMA200" : "1H SỚM (E5 SL<=1.5%)"
+            string _flowTag = useBvc ? ("BVC +" + str.tostring(bvcSigned, "0.00") + " (Vol " + str.tostring(volRatio, "0.00") + "x)") : ("Vol " + str.tostring(volRatio, "0.00") + "x")
+            string _corrTag = (useCorrScale and simNSameSide > 1) ? (" | W " + str.tostring(corrWeight, "0.00") + "x") : ""
+            sigB1 := "B1. " + _htfTag + " | ST XANH"
+            sigB2 := "B2. BOS ↑ " + f_fmtPrice(lastSwingHigh) + " | " + _flowTag + " | Thân " + str.tostring(bodyRatio * 100.0, "0") + "% | Râu " + str.tostring(oppWickLong * 100.0, "0") + "%"
+            sigB3 := "B3. Nén " + str.tostring(m15VolRatio, "0.00") + "x | RSI " + str.tostring(rsi14, "0") + " | SL " + str.tostring(_slPct, "0.00") + "%" + _corrTag
+
+            if not na(lastSwingHighBar)
+                int _midX = int(math.round(math.avg(lastSwingHighBar, bar_index)))
+                line.new(lastSwingHighBar, lastSwingHigh, bar_index, lastSwingHigh, color = COL_ACCENT, style = line.style_dashed, width = 2)
+                label.new(_midX, lastSwingHigh, "BOS ↑ " + f_fmtPrice(lastSwingHigh), style = label.style_none, textcolor = COL_ACCENT, size = size.tiny)
+
+            if showConfirmMark
+                string _tip = f_buildLog(true, time, close, _sl, _tp, sigB1, sigB2, sigB3)
+                label.new(bar_index, high, "★ XN", yloc = yloc.abovebar, style = label.style_label_down, color = color.new(COL_ACCENT, 12), textcolor = #0B1120, size = size.tiny, tooltip = _tip)
+
+            strategy.entry("Long", strategy.long, qty = _qty, comment = "LONG")
+            if useTrailingST
+                strategy.exit("Long Exit", from_entry = "Long", stop = activeSL, comment_loss = "SL")
+            else
+                strategy.exit("Long Exit", from_entry = "Long", stop = activeSL, limit = activeTP, comment_profit = "TP", comment_loss = "SL")
+
+if shortSignal
+    float _sl      = stVal + atrCore * slBufferAtr
+    float _slDist  = _sl - close
+    float _slPct   = close > 0.0 ? (_slDist / close * 100.0) : 0.0
+    float _slCapS  = (useE5Counter4hSl and not ok4hBear) ? math.min(maxSlShortPct, maxSlCounter4hPct) : maxSlShortPct
+    bool  _slValid = not na(_sl) and not na(atrCore) and _slDist >= syminfo.mintick * 2 and (not useMaxSlPct or _slPct <= _slCapS) and (not useMinSlPct or _slPct >= minSlPct)
+
+    if _slValid
+        float _tp  = close - _slDist * (useTrailingST ? beTriggerRR : fixedRR)
+        float _qty = f_calcQty(close, _sl, effRiskPct)
+        if _qty > 0.0
+            confirmShortBar   := true
+            activeInitSL      := _sl
+            activeSL          := _sl
+            activeTP          := _tp
+            activeRiskUnit    := _slDist
+            activeRiskUsd     := _qty * _slDist
+            activeTrailOn     := false
+            activeTdTriggered := false
+            activeMaxR        := 0.0
+            activeBarsHeld    := 0
+            pendingMktDir     := -1
+            pendingMktBar     := bar_index
+            closedTradesSnap  := strategy.closedtrades
+            sigTime           := time
+
+            string _htfTag  = ok4hBear ? "4H & M15 < EMA200" : "1H SỚM (E5 SL<=1.5%)"
+            string _flowTag = useBvc ? ("BVC -" + str.tostring(-bvcSigned, "0.00") + " (Vol " + str.tostring(volRatio, "0.00") + "x)") : ("Vol " + str.tostring(volRatio, "0.00") + "x")
+            string _corrTag = (useCorrScale and simNSameSide > 1) ? (" | W " + str.tostring(corrWeight, "0.00") + "x") : ""
+            sigB1 := "B1. " + _htfTag + " | ST ĐỎ"
+            sigB2 := "B2. BOS ↓ " + f_fmtPrice(lastSwingLow) + " | " + _flowTag + " | Thân " + str.tostring(bodyRatio * 100.0, "0") + "% | Râu " + str.tostring(oppWickShort * 100.0, "0") + "%"
+            sigB3 := "B3. Nén " + str.tostring(m15VolRatio, "0.00") + "x | RSI " + str.tostring(rsi14, "0") + " | SL " + str.tostring(_slPct, "0.00") + "%" + _corrTag
+
+            if not na(lastSwingLowBar)
+                int _midX = int(math.round(math.avg(lastSwingLowBar, bar_index)))
+                line.new(lastSwingLowBar, lastSwingLow, bar_index, lastSwingLow, color = COL_GOLD, style = line.style_dashed, width = 2)
+                label.new(_midX, lastSwingLow, "BOS ↓ " + f_fmtPrice(lastSwingLow), style = label.style_none, textcolor = COL_GOLD, size = size.tiny)
+
+            if showConfirmMark
+                string _tip = f_buildLog(false, time, close, _sl, _tp, sigB1, sigB2, sigB3)
+                label.new(bar_index, low, "★ XN", yloc = yloc.belowbar, style = label.style_label_up, color = color.new(COL_GOLD, 12), textcolor = #0B1120, size = size.tiny, tooltip = _tip)
+
+            strategy.entry("Short", strategy.short, qty = _qty, comment = "SHORT")
+            if useTrailingST
+                strategy.exit("Short Exit", from_entry = "Short", stop = activeSL, comment_loss = "SL")
+            else
+                strategy.exit("Short Exit", from_entry = "Short", stop = activeSL, limit = activeTP, comment_profit = "TP", comment_loss = "SL")
+
+barcolor(showConfirmMark and confirmLongBar ? COL_ACCENT : showConfirmMark and confirmShortBar ? COL_GOLD : na, title = "Màu nến xác nhận BOS")
+
+// =============================================================================
+// 6. QUẢN LÝ LỆNH — BE 1.4R (+0.2R) + TIME-DECAY 4H + TRAILING KHÓA KÉP 2H
+// =============================================================================
+if barstate.isconfirmed and strategy.position_size > 0 and not na(activeRiskUnit) and activeRiskUnit > 0.0
+    float _ep        = strategy.position_avg_price
+    activeBarsHeld  += 1
+    float _curBestR  = (high - _ep) / activeRiskUnit
+    float _curCloseR = (close - _ep) / activeRiskUnit
+    activeMaxR      := math.max(activeMaxR, _curBestR)
+
+    if useTrailingST
+        if not activeTrailOn and _curBestR >= beTriggerRR
+            float _lockPx = _ep + activeRiskUnit * profitFloorRR
+            activeSL      := math.max(activeSL, math.min(_lockPx, close))
+            activeTrailOn := true
+        else if not activeTrailOn and useTimeDecayBe and activeBarsHeld >= tdBars and activeMaxR >= tdPeakRR and _curCloseR >= tdMinCloseRR
+            float _lockPx     = _ep + activeRiskUnit * tdFloorRR
+            activeSL          := math.max(activeSL, math.min(_lockPx, close))
+            activeTrailOn     := true
+            activeTdTriggered := true
+
+        if activeTrailOn
+            float _stCand = (trailStBull and not na(trailStVal) and not na(trailAtr)) ? (trailStVal - trailAtr * trailBufAtr) : na
+            float _dcCand = (useDonchianDual and not na(trailDcLo)) ? trailDcLo : na
+            float _candSL = not na(_stCand) and not na(_dcCand) ? math.max(_stCand, _dcCand) : not na(_stCand) ? _stCand : _dcCand
+            if not na(_candSL)
+                activeSL := math.max(activeSL, math.min(_candSL, close - syminfo.mintick))
+
+        strategy.exit("Long Exit", from_entry = "Long", stop = activeSL, comment_loss = activeTrailOn ? (activeTdTriggered ? "TD" : "TRAIL") : "SL")
+
+if barstate.isconfirmed and strategy.position_size < 0 and not na(activeRiskUnit) and activeRiskUnit > 0.0
+    float _ep        = strategy.position_avg_price
+    activeBarsHeld  += 1
+    float _curBestR  = (_ep - low) / activeRiskUnit
+    float _curCloseR = (_ep - close) / activeRiskUnit
+    activeMaxR      := math.max(activeMaxR, _curBestR)
+
+    if useTrailingST
+        if not activeTrailOn and _curBestR >= beTriggerRR
+            float _lockPx = _ep - activeRiskUnit * profitFloorRR
+            activeSL      := math.min(activeSL, math.max(_lockPx, close))
+            activeTrailOn := true
+        else if not activeTrailOn and useTimeDecayBe and activeBarsHeld >= tdBars and activeMaxR >= tdPeakRR and _curCloseR >= tdMinCloseRR
+            float _lockPx     = _ep - activeRiskUnit * tdFloorRR
+            activeSL          := math.min(activeSL, math.max(_lockPx, close))
+            activeTrailOn     := true
+            activeTdTriggered := true
+
+        if activeTrailOn
+            float _stCand = (trailStBear and not na(trailStVal) and not na(trailAtr)) ? (trailStVal + trailAtr * trailBufAtr) : na
+            float _dcCand = (useDonchianDual and not na(trailDcHi)) ? trailDcHi : na
+            float _candSL = not na(_stCand) and not na(_dcCand) ? math.min(_stCand, _dcCand) : not na(_stCand) ? _stCand : _dcCand
+            if not na(_candSL)
+                activeSL := math.min(activeSL, math.max(_candSL, close + syminfo.mintick))
+
+        strategy.exit("Short Exit", from_entry = "Short", stop = activeSL, comment_loss = activeTrailOn ? (activeTdTriggered ? "TD" : "TRAIL") : "SL")
+
+// =============================================================================
+// 7. VẼ TRỰC QUAN: EMA, SUPERTREND, HỘP LỆNH, LOG ENTRY & THẺ KẾT QUẢ
+// =============================================================================
+plot(showEmaLines and useEma200M15 ? ema200M15 : na, "EMA 200 M15", color = color.new(COL_GOLD, 10), linewidth = 2)
+plot(showEmaLines and useHtf4h ? htf4hEma200 : na, "EMA 200 4H", color = color.new(COL_PURPLE, 15), linewidth = 2)
+plot(stBull ? stVal : na, "Supertrend M15 Bull", color = COL_BULL, style = plot.style_linebr, linewidth = 2)
+plot(stBear ? stVal : na, "Supertrend M15 Bear", color = COL_BEAR, style = plot.style_linebr, linewidth = 2)
+
+bgcolor(inNoTradeZone ? color.new(#475569, 92) : na, title = "Vùng nhiễu lệch pha HTF")
+
+var box   curTpBox     = na
+var box   curSlOrigBox = na
+var line  curEntryLine = na
+var line  curTrailLine = na
+var label curTpLbl     = na
+var label curEntryLbl  = na
+var label curSlOrigLbl = na
+var label curTrailLbl  = na
+var label curLogLbl    = na
+
+bool justEnteredLong  = strategy.position_size > 0 and strategy.position_size[1] <= 0
+bool justEnteredShort = strategy.position_size < 0 and strategy.position_size[1] >= 0
+bool justClosed       = (strategy.position_size == 0 and strategy.position_size[1] != 0) or sameBarClosedDir != 0
+
+if justEnteredLong or justEnteredShort
+    bool  _isL   = justEnteredLong
+    float _ep    = strategy.position_avg_price
+    float _sl0   = activeInitSL
+    float _tp0   = activeTP
+    activeEntryBar := bar_index
+
+    if showPosBoxes
+        float _tpTop = _isL ? _tp0 : _ep
+        float _tpBot = _isL ? _ep  : _tp0
+        float _slTop = _isL ? _ep  : _sl0
+        float _slBot = _isL ? _sl0 : _ep
+        curTpBox     := box.new(bar_index, _tpTop, bar_index + 1, _tpBot, bgcolor = COL_BOX_TP_BG, border_color = COL_BOX_TP_BD, border_width = 1)
+        curSlOrigBox := box.new(bar_index, _slTop, bar_index + 1, _slBot, bgcolor = COL_BOX_SL_BG, border_color = COL_BOX_SL_BD, border_width = 1)
+        curEntryLine := line.new(bar_index, _ep, bar_index + 1, _ep, color = COL_ENTRY_LN, style = line.style_solid, width = 1)
+        curTrailLine := line.new(bar_index, _sl0, bar_index + 1, _sl0, color = COL_GOLD, style = line.style_dashed, width = 2)
+
+    if showPriceTags
+        string _tpTag = (useTrailingST ? "BE/TRAIL " : "TP ") + f_fmtPrice(_tp0) + " (" + f_fmtPct(_ep, _tp0, _isL) + ")"
+        string _enTag = "ENTRY  " + f_fmtPrice(_ep)
+        string _slTag = "SL GỐC (-1.00R)  " + f_fmtPrice(_sl0) + " (" + f_fmtPct(_ep, _sl0, _isL) + ")"
+        curTpLbl     := label.new(bar_index + 1, _tp0, _tpTag, style = label.style_label_left, color = color.new(COL_BULL, 10), textcolor = #0B1120, size = size.tiny)
+        curEntryLbl  := label.new(bar_index, _ep, _enTag, style = label.style_label_right, color = color.new(COL_ACCENT, 12), textcolor = #0B1120, size = size.tiny)
+        curSlOrigLbl := label.new(bar_index + 1, _sl0, _slTag, style = label.style_label_left, color = color.new(COL_BEAR, 10), textcolor = color.white, size = size.tiny)
+        curTrailLbl  := na
+
+    if showEntryLog
+        string _logTxt = f_buildLog(_isL, sigTime, _ep, _sl0, _tp0, sigB1, sigB2, sigB3)
+        float  _logY   = _isL ? (_ep - activeRiskUnit * 0.30) : (_ep + activeRiskUnit * 0.30)
+        curLogLbl := label.new(
+          bar_index - 3,
+          _logY,
+          _logTxt,
+          style     = label.style_label_right,
+          color     = _isL ? color.new(COL_BULL_DARK, 8) : color.new(COL_BEAR_DARK, 8),
+          textcolor = COL_TXT_MAIN,
+          textalign = text.align_left,
+          size      = size.tiny
+        )
+
+if strategy.position_size != 0
+    int _rX = bar_index + 1
+    if showPosBoxes
+        if not na(curTpBox)
+            box.set_right(curTpBox, _rX)
+        if not na(curSlOrigBox)
+            box.set_right(curSlOrigBox, _rX)
+        if not na(curEntryLine)
+            line.set_x2(curEntryLine, _rX)
+        if not na(curTrailLine) and not na(activeSL)
+            line.set_xy1(curTrailLine, activeEntryBar, activeSL)
+            line.set_xy2(curTrailLine, _rX, activeSL)
+
+    if showPriceTags and activeTrailOn and not na(activeSL)
+        string _trTxt = (activeTdTriggered ? "TD LOCK " : "TRAIL ") + f_fmtPrice(activeSL)
+        if na(curTrailLbl)
+            curTrailLbl := label.new(_rX, activeSL, _trTxt, style = label.style_label_left, color = color.new(COL_GOLD, 10), textcolor = #0B1120, size = size.tiny)
+        else
+            label.set_xy(curTrailLbl, _rX, activeSL)
+            label.set_text(curTrailLbl, _trTxt)
+    if showPriceTags
+        if not na(curTpLbl)
+            label.set_x(curTpLbl, _rX)
+        if not na(curSlOrigLbl)
+            label.set_x(curSlOrigLbl, _rX)
+
+if justClosed and strategy.closedtrades > 0
+    if showPosBoxes
+        if not na(curTpBox)
+            box.set_right(curTpBox, bar_index)
+        if not na(curSlOrigBox)
+            box.set_right(curSlOrigBox, bar_index)
+        if not na(curEntryLine)
+            line.set_x2(curEntryLine, bar_index)
+        if not na(curTrailLine)
+            line.set_x2(curTrailLine, bar_index)
+
+    if showPriceTags
+        int    _lastIdx = strategy.closedtrades - 1
+        float  _pnl     = strategy.closedtrades.profit(_lastIdx)
+        float  _exitPx  = strategy.closedtrades.exit_price(_lastIdx)
+        float  _rRes    = (not na(activeRiskUsd) and activeRiskUsd > 0.0) ? (_pnl / activeRiskUsd) : na
+        bool   _winRes  = _pnl > 0.0
+        bool   _beRes   = (not (_pnl < 0.0)) and (not na(_rRes) and _rRes <= _beClassifyCap)
+        string _resIcon = _winRes ? (_beRes ? "◆ BE " : "✓ WIN ") : "✕ SL "
+        string _resTxt  = _resIcon + f_fmtMoney(_pnl) + (not na(_rRes) ? (" (" + f_fmtSignedR(_rRes) + ")") : "")
+        color  _resCol  = _winRes ? (_beRes ? color.new(COL_GOLD, 10) : color.new(COL_BULL, 10)) : color.new(COL_BEAR, 10)
+        color  _resTxtC = (_winRes and _beRes) ? #0B1120 : color.white
+        label.new(bar_index, _exitPx, _resTxt, style = label.style_label_left, color = _resCol, textcolor = _resTxtC, size = size.tiny)
+
+    curTpBox     := na
+    curSlOrigBox := na
+    curEntryLine := na
+    curTrailLine := na
+    curTpLbl     := na
+    curEntryLbl  := na
+    curSlOrigLbl := na
+    curTrailLbl  := na
+    curLogLbl    := na
+
+// =============================================================================
+// 8. BẢNG THỐNG KÊ CHI TIẾT GÓC TRÊN PHẢI (21 HÀNG — GIỮ NGUYÊN BẢN GỐC + v1/v4)
+// =============================================================================
+var table dash = table.new(dashPos, 3, 21, bgcolor = COL_BG_PANEL, border_color = COL_BORDER, border_width = 1, frame_color = COL_BORDER, frame_width = 1)
+
+f_dashRow(table _tbl, int _row, string _k, string _v1, string _v2, color _c1, color _c2, bool _zebra) =>
+    color _bg = _zebra ? COL_BG_ZEBRA : COL_BG_PANEL
+    table.cell(_tbl, 0, _row, _k,  text_color = COL_TXT_MUTED, text_halign = text.align_left,  text_size = dashSize, bgcolor = _bg)
+    table.cell(_tbl, 1, _row, _v1, text_color = _c1,           text_halign = text.align_right, text_size = dashSize, bgcolor = _bg)
+    table.cell(_tbl, 2, _row, _v2, text_color = _c2,           text_halign = text.align_right, text_size = dashSize, bgcolor = _bg)
+
+if showDashboard and barstate.islast
+    // Header
+    table.cell(dash, 0, 0, "K6-E5 · v1_CORR + v4_BVC", text_color = COL_TXT_MAIN, text_halign = text.align_left, text_size = dashSize, bgcolor = COL_BG_HDR)
+    table.cell(dash, 1, 0, syminfo.ticker + " · " + f_fmtTf(timeframe.period) + " · 9/9Y", text_color = COL_ACCENT, text_halign = text.align_right, text_size = dashSize, bgcolor = COL_BG_HDR)
+    table.merge_cells(dash, 1, 0, 2, 0)
+
+    // Row 1: Trạng thái vị thế
+    string _posTxt = strategy.position_size > 0 ? "▲ ĐANG LONG" : strategy.position_size < 0 ? "▼ ĐANG SHORT" : "ĐỨNG NGOÀI"
+    color  _posCol = strategy.position_size > 0 ? COL_BULL : strategy.position_size < 0 ? COL_BEAR : COL_TXT_MUTED
+    string _bosTag = maxTradesTrend == 0 ? "BOS #2+ MỞ" : ("Tối đa " + str.tostring(maxTradesTrend))
+    f_dashRow(dash, 1, "Trạng thái", _bosTag, _posTxt, COL_ACCENT, _posCol, false)
+
+    // Row 2: HTF 4H / 1H EMA200
+    string _htfDir = (ok4hBull ? "4H↑" : "4H↓") + " · " + (ok1hBull ? "1H↑" : "1H↓")
+    string _htfSt  = (ok4hBull and stBull) or (ok4hBear and stBear) ? "✓ THUẬN 4H" : (htfBullOk and stBull) or (htfBearOk and stBear) ? "⚡ SỚM 1H" : "✕ NGƯỢC"
+    color  _htfCol = (ok4hBull and stBull) or (ok4hBear and stBear) ? COL_BULL : (htfBullOk and stBull) or (htfBearOk and stBear) ? COL_GOLD : COL_BEAR
+    f_dashRow(dash, 2, "HTF 4H / 1H EMA200", _htfDir, _htfSt, COL_TXT_MAIN, _htfCol, true)
+
+    // Row 3: M15 EMA200 / ST21
+    string _stTxt = stBull ? "↑ XANH" : "↓ ĐỎ"
+    color  _stCol = stBull ? COL_BULL : COL_BEAR
+    f_dashRow(dash, 3, "M15 EMA200 / ST21", f_fmtPrice(ema200M15), _stTxt, COL_TXT_MAIN, _stCol, false)
+
+    // Row 4: v4_BVC hoặc Volume
+    bool   _flowOk  = stBull ? volOkL : volOkS
+    string _flowLbl = useBvc ? ("v4_BVC (>=" + str.tostring(bvcMin, "0.00") + ")") : ("Volume (>=" + str.tostring(minVolRatio, "0.0") + "x)")
+    string _flowVal = useBvc ? ((bvcSigned >= 0 ? "+" : "") + str.tostring(bvcSigned, "0.00")) : (str.tostring(volRatio, "0.00") + "x")
+    f_dashRow(dash, 4, _flowLbl, _flowVal, _flowOk ? "✓ ĐẠT" : "✕ YẾU", COL_TXT_MAIN, _flowOk ? COL_BULL : COL_BEAR, true)
+
+    // Row 5: Thân / Râu cản
+    float  _curWick = stBull ? oppWickLong : oppWickShort
+    bool   _cndOk   = bodyOk and (stBull ? oppWickOkL : oppWickOkS)
+    string _cndVal  = str.tostring(bodyRatio * 100.0, "0") + "% / " + str.tostring(_curWick * 100.0, "0") + "%"
+    f_dashRow(dash, 5, "Thân / Râu cản", _cndVal, _cndOk ? "✓ ĐẠT" : "✕ LỖI NẾN", COL_TXT_MAIN, _cndOk ? COL_BULL : COL_BEAR, false)
+
+    // Row 6: Nén / RSI / R3
+    bool   _flt3Ok = squeezeOk and (stBull ? rsiOkL : rsiOkS) and r3TimeOk
+    string _flt3V  = (na(m15VolRatio) ? "—" : str.tostring(m15VolRatio, "0.00") + "x") + " · " + (na(rsi14) ? "—" : str.tostring(rsi14, "0"))
+    f_dashRow(dash, 6, "Nén / RSI / R3", _flt3V, _flt3Ok ? "✓ ĐẠT" : "✕ LỌC", COL_TXT_MAIN, _flt3Ok ? COL_BULL : COL_BEAR, true)
+
+    // Row 7: v1_CORR (1H 7d)
+    string _corrV1 = "ρ=" + str.tostring(rho1h, "0.00") + " · N=" + str.tostring(simNSameSide)
+    string _corrV2 = useCorrScale ? (str.tostring(effRiskPct, "0.00") + "% (" + str.tostring(corrWeight, "0.00") + "x)") : "TẮT (1.00x)"
+    color  _corrC2 = useCorrScale ? (corrWeight < 0.99 ? COL_GOLD : COL_BULL) : COL_TXT_MUTED
+    f_dashRow(dash, 7, "v1_CORR (1H 7d)", _corrV1, _corrV2, COL_ACCENT, _corrC2, false)
+
+    // Row 8: Subheader Backtest
+    table.cell(dash, 0, 8, "▸ BẢNG THỐNG KÊ BACKTEST (K6-E5 · v1+v4)", text_color = COL_GOLD, text_halign = text.align_left, text_size = dashSize, bgcolor = COL_BG_SUBHDR)
+    table.merge_cells(dash, 0, 8, 2, 8)
+
+    // Stats calculations
+    int   _tot    = strategy.closedtrades
+    float _wr     = _tot > 0 ? (float(winCount) / float(_tot) * 100.0) : 0.0
+    float _bePct  = _tot > 0 ? (float(beCount)  / float(_tot) * 100.0) : 0.0
+    float _slPctS = _tot > 0 ? (float(slCount)  / float(_tot) * 100.0) : 0.0
+    float _lWr    = longCount > 0 ? (float(longWin) / float(longCount) * 100.0) : 0.0
+    float _sWr    = shortCount > 0 ? (float(shortWin) / float(shortCount) * 100.0) : 0.0
+    float _netP   = strategy.netprofit
+    float _netPct = strategy.initial_capital > 0 ? (_netP / strategy.initial_capital * 100.0) : 0.0
+    float _gp     = strategy.grossprofit
+    float _gl     = math.abs(strategy.grossloss)
+    float _pf     = _gl > 0.0 ? (_gp / _gl) : (_gp > 0.0 ? 99.99 : 0.0)
+    float _avgW   = winCount > 0 ? (_gp / float(winCount)) : 0.0
+    float _avgL   = slCount > 0 ? (_gl / float(slCount)) : 0.0
+    float _payoff = _avgL > 0.0 ? (_avgW / _avgL) : 0.0
+    float _expR   = _tot > 0 ? (totalR / float(_tot)) : 0.0
+    float _mdd    = strategy.max_drawdown
+    float _mddPct = strategy.max_drawdown_percent
+
+    // Row 9: Tổng lệnh / Thắng
+    f_dashRow(dash, 9,  "Tổng lệnh / Thắng", str.tostring(_tot) + " (" + str.tostring(winCount) + " W)", str.tostring(_wr, "0.00") + "% WR", COL_TXT_MAIN, _wr >= 45.0 ? COL_BULL : COL_GOLD, false)
+    // Row 10: Khóa BE / SL thật
+    f_dashRow(dash, 10, "Khóa BE / SL thật", str.tostring(beCount) + " BE (" + str.tostring(_bePct, "0.0") + "%)", str.tostring(slCount) + " SL (" + str.tostring(_slPctS, "0.0") + "%)", COL_GOLD, COL_BEAR, true)
+    // Row 11: LONG
+    f_dashRow(dash, 11, "LONG (" + str.tostring(longCount) + ")", str.tostring(_lWr, "0.0") + "% WR", f_fmtMoney(longPnl), COL_TXT_MAIN, longPnl >= 0 ? COL_BULL : COL_BEAR, false)
+    // Row 12: SHORT
+    f_dashRow(dash, 12, "SHORT (" + str.tostring(shortCount) + ")", str.tostring(_sWr, "0.0") + "% WR", f_fmtMoney(shortPnl), COL_TXT_MAIN, shortPnl >= 0 ? COL_BULL : COL_BEAR, true)
+    // Row 13: Lãi ròng (Net)
+    f_dashRow(dash, 13, "Lãi ròng (Net)", f_fmtMoney(_netP), (_netPct >= 0 ? "+" : "") + str.tostring(_netPct, "0.00") + "%", _netP >= 0 ? COL_BULL : COL_BEAR, _netP >= 0 ? COL_BULL : COL_BEAR, false)
+    // Row 14: Vốn (Equity)
+    f_dashRow(dash, 14, "Vốn (Equity)", "$" + str.tostring(strategy.equity, "#,##0.00"), "Gốc $" + str.tostring(strategy.initial_capital, "#,##0"), COL_ACCENT, COL_TXT_MUTED, true)
+    // Row 15: Profit Factor
+    f_dashRow(dash, 15, "Profit Factor", str.tostring(_pf, "0.00"), "Payoff " + str.tostring(_payoff, "0.00") + "x", _pf >= 1.3 ? COL_BULL : COL_GOLD, COL_TXT_MAIN, false)
+    // Row 16: Tổng R / Kỳ vọng
+    f_dashRow(dash, 16, "Tổng R / Kỳ vọng", f_fmtSignedR(totalR), f_fmtSignedR(_expR) + "/lệnh", totalR >= 0 ? COL_BULL : COL_BEAR, _expR >= 0 ? COL_BULL : COL_BEAR, true)
+    // Row 17: TB Thắng / Thua
+    f_dashRow(dash, 17, "TB Thắng / Thua", "+$" + str.tostring(_avgW, "#,##0.0"), "-$" + str.tostring(_avgL, "#,##0.0"), COL_BULL, COL_BEAR, false)
+    // Row 18: Chuỗi Thắng / SL
+    f_dashRow(dash, 18, "Chuỗi Thắng / SL", str.tostring(maxWinStreak) + " W liên tiếp", str.tostring(maxLossStreak) + " SL liên tiếp", COL_BULL, COL_BEAR, true)
+    // Row 19: Max Drawdown
+    f_dashRow(dash, 19, "Max Drawdown", "-$" + str.tostring(math.abs(_mdd), "#,##0.00"), str.tostring(_mddPct, "0.00") + "%", COL_BEAR, COL_BEAR, false)
+
+    // Row 20: Footer
+    string _ftr = "Risk " + str.tostring(effRiskPct, "0.00") + "% · Kép " + f_fmtTf(trailTf) + "(ST" + str.tostring(trailStFactor, "0.0") + "+DC" + str.tostring(donchianLen) + ") @" + str.tostring(beTriggerRR, "0.0") + "R +" + str.tostring(profitFloorRR, "0.0") + "R · TD " + str.tostring(tdBars) + "n"
+    table.cell(dash, 0, 20, _ftr, text_color = COL_TXT_MUTED, text_halign = text.align_center, text_size = dashSize, bgcolor = COL_BG_SUBHDR)
+    table.merge_cells(dash, 0, 20, 2, 20)

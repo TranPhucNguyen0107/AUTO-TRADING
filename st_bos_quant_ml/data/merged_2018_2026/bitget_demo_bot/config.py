@@ -79,6 +79,7 @@ class StrategyConfig:
     td_peak_rr: float = 1.0          # Đã từng chạm >= +1.0R
     td_min_close_rr: float = 0.2     # Giá đóng cửa hiện tại >= +0.2R
     td_floor_rr: float = 0.1         # Khóa sàn +0.1R
+    taker_fee_rate: float = 0.0006   # Phí Taker Bitget Futures mỗi chiều (0.06% -> 0.12% khứ hồi)
 
 
 @dataclass

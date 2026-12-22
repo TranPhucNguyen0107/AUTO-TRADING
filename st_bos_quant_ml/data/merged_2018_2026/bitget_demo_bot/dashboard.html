@@ -228,28 +228,36 @@
       font-size: 12px; font-weight: 600;
       box-shadow: var(--shadow);
     }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-    .dot-warn { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    .dot-live {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+    }
+    .dot-warn {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.22);
+    }
 
     .theme-btn, .ghost-btn {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow);
       transition: all 0.15s;
     }
-    .theme-btn:hover, .ghost-btn:hover { border-color: var(--muted); }
+    .theme-btn:hover, .ghost-btn:hover { border-color: var(--text); }
 
     /* Cards */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       box-shadow: var(--shadow);
     }
 
@@ -264,12 +272,14 @@
     .kpi {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 14px;
+      border-radius: 18px;
+      padding: 12px 15px;
       box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
     }
-    .kpi .k-lbl { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .kpi .k-val { font-size: 18px; font-weight: 800; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kpi:hover { border-color: var(--muted); }
+    .kpi .k-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
+    .kpi .k-val { font-size: 18px; font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
     .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
     .pos { color: var(--green) !important; }
     .neg { color: var(--red) !important; }
@@ -470,8 +480,8 @@
     .insp-sec-title {
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--muted);
+      letter-spacing: 0.45px;
+      color: var(--text);
       text-transform: uppercase;
       margin-bottom: 6px;
     }
@@ -481,8 +491,8 @@
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      padding: 7px 11px;
+      border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
@@ -492,30 +502,36 @@
     .chip {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: 0.15px;
     }
+    .chip-lime { background: var(--lime); color: #111315; }
+    .chip-purple { background: var(--purple-bg); color: #4338ca; border: 1px solid var(--purple); }
+    html[data-theme="dark"] .chip-purple { color: var(--purple); }
+    .chip-dark { background: var(--btn-dark); color: var(--btn-dark-text); }
     .chip-ok { background: var(--green-bg); color: var(--green); }
     .chip-bad { background: var(--red-bg); color: var(--red); }
     .chip-warn { background: var(--amber-bg); color: var(--amber); }
-    .chip-blue { background: var(--blue-bg); color: var(--blue); }
+    .chip-blue { background: var(--purple-bg); color: #4338ca; }
+    html[data-theme="dark"] .chip-blue { color: var(--purple); }
     .chip-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
 
     .pos-mini-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 7px;
     }
     .pos-mini-box {
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 9px;
+      border-radius: 12px;
+      padding: 8px 10px;
       font-variant-numeric: tabular-nums;
     }
-    .pos-mini-box .lbl { font-size: 10.5px; color: var(--muted); }
+    .pos-mini-box .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.25px; }
     .pos-mini-box .val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
 
     .insp-cta {
@@ -528,7 +544,7 @@
     /* Tables */
     .table-card { overflow: hidden; }
     .card-head {
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -536,22 +552,27 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .card-head h2 { font-size: 14px; font-weight: 800; }
+    .card-head h2 {
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+    }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td {
-      padding: 9px 13px;
+      padding: 10px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
       font-size: 12.5px;
     }
     th {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.4px;
       background: var(--card-soft);
     }
     tr:last-child td { border-bottom: none; }
@@ -559,20 +580,41 @@
     .empty { padding: 26px 14px; text-align: center; color: var(--muted); }
 
     .btn-sm {
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
+      transition: all 0.14s ease;
     }
-    .btn-sm:hover { background: var(--card-soft); }
-    .btn-sm-green { background: var(--green-bg); color: var(--green); border-color: transparent; }
-    .btn-sm-amber { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
-    .btn-sm-red { background: var(--red-bg); color: var(--red); border-color: transparent; }
-    .btn-sm-blue { background: var(--blue-bg); color: var(--blue); border-color: transparent; }
+    .btn-sm:active { transform: scale(0.97); }
+    .btn-sm-chart, .btn-sm-blue {
+      background: var(--card-soft); color: var(--text); border-color: var(--border);
+    }
+    .btn-sm-chart:hover, .btn-sm-blue:hover {
+      background: var(--btn-dark); color: var(--btn-dark-text); border-color: var(--btn-dark);
+    }
+    .btn-sm-lime, .btn-sm-green {
+      background: var(--lime); color: #111315; border-color: transparent;
+    }
+    .btn-sm-lime:hover, .btn-sm-green:hover {
+      background: var(--lime-dark);
+    }
+    .btn-sm-purple, .btn-sm-amber {
+      background: var(--purple); color: #111315; border-color: transparent;
+    }
+    .btn-sm-purple:hover, .btn-sm-amber:hover {
+      opacity: 0.86;
+    }
+    .btn-sm-red {
+      background: var(--red-bg); color: var(--red); border-color: transparent;
+    }
+    .btn-sm-red:hover {
+      background: var(--red); color: #ffffff;
+    }
 
     /* Stats View */
     .stats-grid {
@@ -596,7 +638,7 @@
       overflow-y: auto;
       background: #111315;
       color: #d1d5db;
-      border-radius: 0 0 16px 16px;
+      border-radius: 0 0 20px 20px;
     }
     .log-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
     .log-warn { color: #fbbf24; }
@@ -606,50 +648,330 @@
     .view { display: none; flex-direction: column; gap: 12px; }
     .view.active { display: flex; }
 
-    /* Modal & Toast */
+    /* Modal & Toast (ND Trade Theme: Charcoal #111315 · Lime #c8f169 · Lavender #b8b5ff) */
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes modalCardIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(17, 19, 21, 0.55);
+      background: rgba(17, 19, 21, 0.56);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center;
+      padding: 16px;
       z-index: 999;
     }
-    .modal-backdrop.open { display: flex; }
+    .modal-backdrop.open {
+      display: flex;
+      animation: modalBackdropIn 0.16s ease-out;
+    }
     .modal {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 370px;
-      max-width: 92vw;
-      padding: 18px 20px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      border-radius: 22px;
+      width: 448px;
+      max-width: 94vw;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(17, 19, 21, 0.28);
+      animation: modalCardIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal h3 { font-size: 15px; font-weight: 800; margin-bottom: 6px; }
-    .modal p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
-    .modal input {
-      width: 100%; padding: 9px 12px;
-      border-radius: 10px;
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-head-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .modal-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+    }
+    .modal-icon.lime { background: var(--lime); color: #111315; }
+    .modal-icon.purple { background: var(--purple); color: #111315; }
+    .modal-icon.danger { background: #111315; color: #f87171; }
+    .modal-title-wrap { min-width: 0; }
+    .modal-title-wrap h3 {
+      font-size: 14.5px; font-weight: 900; line-height: 1.25;
+      letter-spacing: 0.3px; text-transform: uppercase;
+      color: var(--text); margin: 0;
+    }
+    .modal-sym-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-top: 5px; font-size: 12px; color: var(--muted);
+    }
+    .modal-sym-name { font-weight: 800; color: var(--text); }
+    .modal-pill-dark {
+      background: var(--btn-dark); color: var(--btn-dark-text);
+      font-size: 10px; font-weight: 800; letter-spacing: 0.3px;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .modal-pill-purple {
+      background: var(--purple); color: #111315;
+      font-size: 10px; font-weight: 800; letter-spacing: 0.3px;
+      padding: 2px 7px; border-radius: 999px;
+    }
+    .modal-close-x {
+      width: 30px; height: 30px; border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card-soft);
+      color: var(--muted);
+      font-size: 14px; line-height: 1;
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+      transition: all 0.14s;
+    }
+    .modal-close-x:hover { color: var(--text); border-color: var(--text); }
+    .modal-body {
+      padding: 16px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-sec-lbl {
+      font-size: 10.5px; font-weight: 800; color: var(--text);
+      letter-spacing: 0.45px; text-transform: uppercase;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-stat {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .modal-stat .ms-lbl {
+      font-size: 10.5px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.3px;
+    }
+    .modal-stat .ms-val {
+      font-size: 14px; font-weight: 800; color: var(--text);
+      margin-top: 3px;
+    }
+    .modal-stat .ms-sub {
+      font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 600;
+    }
+    .modal-stat.highlight-lime {
+      background: var(--lime);
+      border-color: transparent;
+      color: #111315;
+    }
+    .modal-stat.highlight-lime .ms-lbl { color: rgba(17, 19, 21, 0.72); }
+    .modal-stat.highlight-lime .ms-val { color: #111315; }
+    .modal-stat.highlight-lime .ms-sub { color: rgba(17, 19, 21, 0.8); }
+    .modal-stat.highlight-purple {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+    .modal-stat.highlight-danger {
+      background: var(--red-bg);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+    .modal-stat.highlight-danger .ms-val,
+    .modal-stat.highlight-danger .ms-sub { color: var(--red); }
+    .modal-notice {
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.48;
+      display: flex; align-items: flex-start; gap: 9px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 14px;
-      margin-bottom: 14px;
+    }
+    .modal-notice.purple {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+    .modal-notice.danger {
+      background: var(--red-bg);
+      border-color: rgba(220, 38, 38, 0.3);
+      color: var(--red);
+    }
+    .mn-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex-shrink: 0; margin-top: 5px;
+    }
+    .mn-dot.lime { background: #84cc16; box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.45); }
+    .mn-dot.purple { background: #6366f1; box-shadow: 0 0 0 3px rgba(184, 181, 255, 0.45); }
+    .mn-dot.warn { background: var(--amber); }
+    .mn-dot.danger { background: var(--red); }
+    .modal-input-wrap { position: relative; }
+    .modal-input-wrap input {
+      width: 100%; padding: 11px 60px 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 15px; font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .modal-input-wrap input:focus {
+      border-color: var(--text);
+      background: var(--card);
+    }
+    .modal-input-unit {
+      position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+      font-size: 11px; font-weight: 800; color: var(--muted);
+      pointer-events: none;
+    }
+    .modal-presets {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    }
+    .preset-chip {
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 11.5px; font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .preset-chip:hover {
+      background: var(--purple-bg);
+      border-color: var(--purple);
+    }
+    .preset-chip.active {
+      background: var(--btn-dark);
+      border-color: var(--btn-dark);
+      color: var(--btn-dark-text);
+    }
+    .sl-preview-bar {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .modal-foot {
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+      padding: 13px 20px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--card-soft);
+    }
+    .modal-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 12.5px; font-weight: 700;
+      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px;
+      transition: opacity 0.14s, transform 0.1s, border-color 0.14s;
+    }
+    .modal-btn:active { transform: scale(0.98); }
+    .modal-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .modal-btn-ghost {
+      background: var(--card); color: var(--text); border-color: var(--border);
+    }
+    .modal-btn-ghost:hover { border-color: var(--text); }
+    .modal-btn-dark {
+      background: var(--btn-dark); color: var(--btn-dark-text);
+    }
+    .modal-btn-dark:hover { opacity: 0.88; }
+    .modal-btn-danger {
+      background: var(--red); color: #ffffff;
+    }
+    .modal-btn-danger:hover { opacity: 0.9; }
+    .btn-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .btn-dot.lime { background: var(--lime); }
+    .btn-dot.purple { background: var(--purple); }
+    .bulk-list {
+      display: flex; flex-direction: column; gap: 6px;
+      max-height: 210px; overflow-y: auto;
+      padding-right: 2px;
+    }
+    .bulk-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.14s, background 0.14s;
+      font-variant-numeric: tabular-nums;
+    }
+    .bulk-item:hover { border-color: var(--muted); }
+    .bulk-item.checked { border-color: var(--text); background: var(--card); }
+    .bulk-chk {
+      width: 18px; height: 18px; border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 900;
+      flex-shrink: 0;
+      color: var(--btn-dark-text);
+      transition: all 0.14s;
+    }
+    .bulk-item.checked .bulk-chk {
+      background: var(--btn-dark);
+      border-color: var(--btn-dark);
+    }
+    .bulk-sym {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      flex: 1; min-width: 0; font-size: 12.5px;
+    }
+    .bulk-pnl {
+      display: flex; flex-direction: column; align-items: flex-end;
+      font-size: 12px; line-height: 1.25;
+    }
+    .bulk-pnl span { font-size: 10.5px; opacity: 0.85; }
+    .bulk-prog-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; color: var(--muted); margin-bottom: 5px;
+    }
+    .bulk-prog-track {
+      height: 6px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .bulk-prog-bar {
+      height: 100%; width: 0%;
+      background: var(--red);
+      border-radius: 999px;
+      transition: width 0.2s ease;
     }
     .toast {
       position: fixed; right: 20px; bottom: 20px;
       background: var(--sidebar-bg);
       color: #fff;
-      padding: 10px 15px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 12.5px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.32);
       display: none;
+      align-items: center; gap: 9px;
       z-index: 1000;
       border: 1px solid #2d323c;
+      max-width: min(440px, 90vw);
     }
+    .toast.show { display: inline-flex; animation: modalCardIn 0.18s ease-out; }
+    .toast-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--lime); }
     .toast.ok { border-color: var(--lime); }
+    .toast.ok .toast-dot { background: var(--lime); }
     .toast.err { border-color: #ef4444; }
-    .clickable-sym { cursor: pointer; font-weight: 800; color: var(--blue); }
-    .clickable-sym:hover { text-decoration: underline; }
+    .toast.err .toast-dot { background: #ef4444; }
+    .clickable-sym {
+      cursor: pointer; font-weight: 800; color: var(--text);
+      transition: color 0.14s;
+    }
+    .clickable-sym:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .row-active-lime td { background: rgba(200, 241, 105, 0.22) !important; }
+    html[data-theme="dark"] .row-active-lime td { background: rgba(200, 241, 105, 0.11) !important; }
 
     @media (max-width: 860px) {
       body { flex-direction: column; }
@@ -665,7 +987,9 @@
   <!-- LEFT SIDEBAR -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-icon">⚡</div>
+      <div class="brand-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
+      </div>
       <div>
         <div class="brand-title">ST+BOS K6-E5</div>
         <div class="brand-sub">Bitget Futures Bot</div>
@@ -674,17 +998,17 @@
 
     <nav class="nav">
       <button class="nav-item active" data-view="chart" onclick="switchView('chart')">
-        <span class="nav-left"><span>▦</span><span>Biểu đồ</span></span>
+        <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Biểu đồ</span></span>
         <span id="navOpenBadge" class="nav-badge">0</span>
       </button>
       <button class="nav-item" data-view="positions" onclick="switchView('positions')">
-        <span class="nav-left"><span>⇄</span><span>Vị thế & Lịch sử</span></span>
+        <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Vị thế & Lịch sử</span></span>
       </button>
       <button class="nav-item" data-view="stats" onclick="switchView('stats')">
-        <span class="nav-left"><span>▤</span><span>Thống kê K6-E5</span></span>
+        <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Thống kê K6-E5</span></span>
       </button>
       <button class="nav-item" data-view="logs" onclick="switchView('logs')">
-        <span class="nav-left"><span>▤</span><span>Watchlist & Log</span></span>
+        <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Watchlist & Log</span></span>
       </button>
     </nav>
 
@@ -837,7 +1161,10 @@
       <div class="card table-card">
         <div class="card-head">
           <h2>Vị Thế Đang Mở (Bitget + K6-E5)</h2>
-          <span id="lastUpdated" style="font-size:11.5px;color:var(--muted);">--</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="lastUpdated" style="font-size:11.5px;color:var(--muted);">--</span>
+            <button id="bulkCloseBtnMini" class="btn-sm btn-sm-red" style="display:none;padding:5px 12px;font-size:11.5px;" onclick="openBulkCloseModal()">Đóng hàng loạt</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -866,7 +1193,10 @@
       <div class="card table-card">
         <div class="card-head">
           <h2>Toàn Bộ Vị Thế Đang Mở</h2>
-          <button class="ghost-btn" onclick="fetchData(true)">↻ Làm mới</button>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="bulkCloseBtnFull" class="btn-sm btn-sm-red" style="display:none;padding:6px 13px;font-size:12px;" onclick="openBulkCloseModal()">Đóng hàng loạt</button>
+            <button class="ghost-btn" onclick="fetchData(true)">↻ Làm mới</button>
+          </div>
         </div>
         <div class="table-wrap">
           <table>
@@ -902,12 +1232,14 @@
                 <th>Cặp Coin</th>
                 <th>Hướng</th>
                 <th>Entry → Giá Đóng</th>
-                <th>Kết Quả (R)</th>
+                <th>Trước Phí</th>
+                <th>Phí Sàn (0.12%)</th>
+                <th>Sau Phí (Ròng)</th>
                 <th>Lý Do Thoát</th>
               </tr>
             </thead>
             <tbody id="historyBody">
-              <tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>
+              <tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1013,7 +1345,7 @@
             <button id="perYearBtn" class="btn-dark-pill" onclick="setPeriodTab('year')">Theo Năm</button>
             <button id="perMonthBtn" class="ghost-btn" onclick="setPeriodTab('month')">Theo Tháng</button>
             <button id="perWeekBtn" class="ghost-btn" onclick="setPeriodTab('week')">Theo Tuần</button>
-            <span id="periodCoinBadge" class="chip chip-blue">Toàn danh mục</span>
+            <span id="periodCoinBadge" class="chip chip-purple">Toàn danh mục</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <select id="periodYearFilter" class="sym-select" onchange="renderPeriodTable()" style="display:none;">
@@ -1098,19 +1430,27 @@
     </section>
   </main>
 
-  <!-- MODAL MOVE SL -->
-  <div id="slModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 id="slModalTitle">Dời Stop Loss</h3>
-      <p id="slModalDesc">Nhập giá Stop Loss mới.</p>
-      <input id="slInput" type="number" step="any" placeholder="Ví dụ: 95200.5" />
-      <div style="display:flex;justify-content:flex-end;gap:8px;">
-        <button class="ghost-btn" onclick="closeSlModal()">Hủy</button>
-        <button class="btn-dark-pill" onclick="confirmMoveSl()">Xác nhận dời SL</button>
+  <!-- THEMED ACTION POPUP MODAL (BE / SL / CLOSE) -->
+  <div id="actionModal" class="modal-backdrop" onclick="if(event.target===this) closeActionModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="actModalTitle">
+      <div class="modal-head">
+        <div class="modal-head-left">
+          <div id="actModalIcon" class="modal-icon green">✓</div>
+          <div class="modal-title-wrap">
+            <h3 id="actModalTitle">Thao tác vị thế</h3>
+            <div id="actModalSymRow" class="modal-sym-row"></div>
+          </div>
+        </div>
+        <button class="modal-close-x" type="button" onclick="closeActionModal()" title="Đóng (Esc)">✕</button>
+      </div>
+      <div id="actModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button id="actCancelBtn" class="modal-btn modal-btn-ghost" type="button" onclick="closeActionModal()">Hủy</button>
+        <button id="actConfirmBtn" class="modal-btn modal-btn-green" type="button" onclick="submitActionModal()">Xác nhận</button>
       </div>
     </div>
   </div>
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast"><span class="toast-dot"></span><span id="toastText"></span></div>
 
   <script>
     let currentState = null;
@@ -1161,11 +1501,11 @@
 
     function showToast(msg, type = "ok") {
       const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.className = "toast " + type;
-      el.style.display = "block";
+      const txt = document.getElementById("toastText");
+      if (txt) txt.textContent = msg; else el.textContent = msg;
+      el.className = "toast show " + type;
       clearTimeout(window._tt);
-      window._tt = setTimeout(() => { el.style.display = "none"; }, 4200);
+      window._tt = setTimeout(() => { el.className = "toast " + type; }, 4200);
     }
 
     function fmtNum(v, d = 2) {
@@ -1515,7 +1855,12 @@
 
       document.getElementById("stTotalR").textContent = `${(st.total_r||0)>=0?'+':''}${fmtNum(st.total_r||0,2)}R`;
       document.getElementById("stTotalR").className = "k-val " + ((st.total_r||0)>=0?'pos':'neg');
-      document.getElementById("stExp").textContent = `TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R / lệnh`;
+      const stFeeR = Number(st.total_fee_r || 0);
+      const stFeeUsd = Number(st.total_fee_usdt || 0);
+      const stGrossR = Number(st.total_gross_r != null ? st.total_gross_r : ((st.total_r || 0) + stFeeR));
+      document.getElementById("stExp").textContent = stFeeR > 0
+        ? `Trước phí: ${stGrossR>=0?'+':''}${fmtNum(stGrossR, 2)}R · Phí: -${stFeeR.toFixed(2)}R (-$${fmtNum(stFeeUsd, 2)}) · TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R/lệnh`
+        : `TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R / lệnh · Đã trừ phí 0.12%/vòng`;
       document.getElementById("stPF").textContent = Number(st.profit_factor||0).toFixed(2);
       document.getElementById("stPayoff").textContent = `AvgW +${Number(st.avg_win_r||0).toFixed(2)}R / AvgL -${Number(st.avg_loss_r||0).toFixed(2)}R`;
       document.getElementById("stWR").textContent = `${Number(st.win_rate||0).toFixed(1)}%`;
@@ -1536,8 +1881,8 @@
       const ex = st.by_exit || {sl:{n:0,r:0}, be:{n:0,r:0}, trail:{n:0,r:0}};
       document.getElementById("exitBreakBody").innerHTML = (st.total_trades||0) > 0 ? `
         <tr><td><span class="chip chip-bad">SL Gốc</span></td><td>${fmtNum(ex.sl.n,0)}</td><td>${(ex.sl.n/totN*100).toFixed(1)}%</td><td class="neg"><b>${fmtNum(ex.sl.r,2)}R</b></td></tr>
-        <tr><td><span class="chip chip-blue">BE / TD 4h</span></td><td>${fmtNum(ex.be.n,0)}</td><td>${(ex.be.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.be.r,2)}R</b></td></tr>
-        <tr><td><span class="chip chip-ok">Trailing / TP</span></td><td>${fmtNum(ex.trail.n,0)}</td><td>${(ex.trail.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.trail.r,2)}R</b></td></tr>
+        <tr><td><span class="chip chip-purple">BE / TD 4h</span></td><td>${fmtNum(ex.be.n,0)}</td><td>${(ex.be.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.be.r,2)}R</b></td></tr>
+        <tr><td><span class="chip chip-lime">Trailing / TP</span></td><td>${fmtNum(ex.trail.n,0)}</td><td>${(ex.trail.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.trail.r,2)}R</b></td></tr>
       ` : `<tr><td colspan="4" class="empty">Chưa có lệnh nào đóng.</td></tr>`;
 
       const yfSel = document.getElementById("periodYearFilter");
@@ -1550,7 +1895,7 @@
         ? `<tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>`
         : coins.map(c => {
             const active = c.symbol === statsCoinFilter;
-            return `<tr style="${active ? 'background:rgba(5,150,105,0.08);' : ''}">
+            return `<tr class="${active ? 'row-active-lime' : ''}">
               <td><span class="clickable-sym" onclick="openChartFor('${esc(c.symbol)}')">${esc(shortSym(c.symbol))}</span></td>
               <td>${fmtNum(c.n,0)}</td><td>${Number(c.wr||0).toFixed(1)}%</td><td>${Number(c.pf||0).toFixed(2)}</td>
               <td class="${c.total_r>=0?'pos':'neg'}"><b>${c.total_r>=0?'+':''}${fmtNum(c.total_r,2)}R</b></td>
@@ -1573,20 +1918,33 @@
         const upnl = Number(p.unrealized_pnl || 0);
         const rTxt = p.current_r != null ? `${p.current_r >= 0 ? "+" : ""}${p.current_r.toFixed(2)}R` : "--";
         const cls = upnl >= 0 ? "pos" : "neg";
-        const stBadge = p.trail_on ? `<span class="chip chip-warn">Trailing Kép 2H</span>` : (p.td_triggered ? `<span class="chip chip-blue">TD 4h</span>` : `<span class="chip chip-muted">SL Gốc</span>`);
+        const stBadge = p.trail_on ? `<span class="chip chip-lime">Trailing Kép 2H</span>` : (p.td_triggered ? `<span class="chip chip-purple">TD 4h</span>` : `<span class="chip chip-muted">SL Gốc</span>`);
         const hrs = ((p.bars_held || 0) * 0.25).toFixed(1);
+        const ep = Number(p.entry_price || 0);
+        const initSl = Number(p.init_sl || 0);
+        const actSl = Number(p.active_sl || 0);
+        const riskU = Number(p.risk_unit || 0) || Math.abs(ep - initSl);
+        let slRTxt = "";
+        let slRCls = "";
+        if (riskU > 0 && actSl > 0 && ep > 0) {
+          const slR = p.side === "long" ? ((actSl - ep) / riskU) : ((ep - actSl) / riskU);
+          const slRSign = slR >= 0 ? "+" : "";
+          slRTxt = slR >= 0 ? `BE hiện tại: ${slRSign}${slR.toFixed(2)}R` : `SL hiện tại: ${slR.toFixed(2)}R`;
+          slRCls = slR >= 0 ? "pos" : "muted";
+        }
+        const vBadge = p.virtual ? `<span class="modal-pill-purple" style="margin-left:6px;">ẢO</span>` : "";
         return `<tr>
-          <td><span class="clickable-sym" onclick="openChartFor('${esc(p.symbol)}')">${esc(shortSym(p.symbol))}</span></td>
+          <td><span class="clickable-sym" onclick="openChartFor('${esc(p.symbol)}')">${esc(shortSym(p.symbol))}</span>${vBadge}</td>
           <td><span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}">${p.side==='long'?'▲ LONG':'▼ SHORT'}</span></td>
           <td><b>${fmtNum(p.contracts, 4)}</b><div style="font-size:11px;color:var(--muted);">≈ $${fmtNum(p.notional, 1)}</div></td>
           <td>${fmtPx(p.entry_price)}<div style="font-size:11px;color:var(--muted);">Mark: ${fmtPx(p.mark_price)}</div></td>
           <td class="${cls}"><b>${upnl>=0?'+':''}${fmtNum(upnl, 2)} USDT</b><div style="font-size:11px;">(${rTxt})</div></td>
-          <td><span style="color:var(--muted);">${p.sl_dist_pct!=null?p.sl_dist_pct+'% · ':''}</span>${fmtPx(p.init_sl)} → <b class="warn">${fmtPx(p.active_sl)}</b></td>
+          <td><span style="color:var(--muted);">${p.sl_dist_pct!=null?p.sl_dist_pct+'% · ':''}</span>${fmtPx(p.init_sl)} → <b class="${slRCls==='pos'?'pos':''}">${fmtPx(p.active_sl)}</b>${slRTxt ? `<div style="font-size:11px;margin-top:2px;${slRCls==='muted'?'color:var(--muted);':''}" class="${slRCls==='pos'?'pos':''}">${slRTxt}</div>` : ""}</td>
           <td>${stBadge}<div style="font-size:11px;color:var(--muted);margin-top:2px;">Peak +${(p.max_r||0).toFixed(2)}R · ${hrs}h (${p.bars_held||0}n)</div></td>
           <td><div style="display:flex;gap:5px;">
-            <button class="btn-sm btn-sm-blue" onclick="openChartFor('${esc(p.symbol)}')">Chart</button>
-            <button class="btn-sm btn-sm-green" onclick="moveSlBE('${esc(p.symbol)}')">BE</button>
-            <button class="btn-sm btn-sm-amber" onclick="openSlModal('${esc(p.symbol)}', ${p.active_sl || p.entry_price})">SL</button>
+            <button class="btn-sm btn-sm-chart" onclick="openChartFor('${esc(p.symbol)}')">Chart</button>
+            <button class="btn-sm btn-sm-lime" onclick="moveSlBE('${esc(p.symbol)}')">BE</button>
+            <button class="btn-sm btn-sm-purple" onclick="openSlModal('${esc(p.symbol)}', ${p.active_sl || p.entry_price})">SL</button>
             <button class="btn-sm btn-sm-red" onclick="closePos('${esc(p.symbol)}')">Đóng</button>
           </div></td>
         </tr>`;
@@ -1606,6 +1964,13 @@
       document.getElementById("pauseBtn").textContent = data.paused ? "Tiếp tục vào lệnh" : "Tạm dừng vào lệnh";
       document.getElementById("navOpenBadge").textContent = data.positions.length;
       document.getElementById("lastUpdated").textContent = "Cập nhật: " + data.updated_at;
+      const posCnt = data.positions.length;
+      ["bulkCloseBtnMini", "bulkCloseBtnFull"].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.style.display = posCnt > 0 ? "inline-flex" : "none";
+        b.textContent = `Đóng hàng loạt (${posCnt})`;
+      });
       nextScanSec = Math.max(0, Math.round(data.next_m15_sec || 0));
 
       // Top KPIs
@@ -1614,7 +1979,9 @@
       const pnlEl = document.getElementById("kpiPnl");
       pnlEl.textContent = (upnl >= 0 ? "+" : "") + "$" + fmtNum(upnl, 2);
       pnlEl.className = "k-val " + (upnl >= 0 ? "pos" : "neg");
-      document.getElementById("kpiPnlPct").textContent = eq > 0 ? `${(upnl/eq*100).toFixed(2)}% Equity · 1R=$${fmtNum(risk1r,2)}` : "--";
+      document.getElementById("kpiPnlPct").textContent = eq > 0
+        ? `${(upnl/eq*100).toFixed(2)}% · 1R=$${fmtNum(risk1r,2)}`
+        : "--";
       document.getElementById("kpiOpenCount").textContent = `${data.positions.length} lệnh`;
       document.getElementById("kpiOpenRisk").textContent = `Open Risk: ${(st.open_risk_r||0).toFixed(2)}R`;
       document.getElementById("kpiMarginPct").textContent = `${(st.margin_used_pct||0).toFixed(1)}%`;
@@ -1623,7 +1990,10 @@
       const hrEl = document.getElementById("kpiHistR");
       hrEl.textContent = `${(st.total_r||0)>=0?'+':''}${(st.total_r||0).toFixed(2)}R`;
       hrEl.className = "k-val " + ((st.total_r||0)>=0 ? "pos" : "neg");
-      document.getElementById("kpiHistCount").textContent = `${st.total_trades||0} lệnh · WR ${(st.win_rate||0).toFixed(1)}%`;
+      const feeRTot = Number(st.total_fee_r || 0);
+      const grossRTot = Number(st.total_gross_r != null ? st.total_gross_r : ((st.total_r || 0) + feeRTot));
+      document.getElementById("kpiHistCount").textContent = `${st.total_trades||0} lệnh · WR ${(st.win_rate||0).toFixed(1)}%` +
+        (feeRTot > 0 ? ` · Trước phí ${grossRTot>=0?'+':''}${grossRTot.toFixed(2)}R · Phí -${feeRTot.toFixed(2)}R` : "");
       document.getElementById("kpiPF").textContent = (st.profit_factor||0).toFixed(2);
       document.getElementById("kpiExp").textContent = `Exp ${(st.expectancy_r||0)>=0?'+':''}${(st.expectancy_r||0).toFixed(2)}R · DD ${(st.max_dd_r||0).toFixed(1)}R`;
 
@@ -1645,17 +2015,30 @@
 
       // History
       const hist = [...(data.history || [])].reverse();
-      document.getElementById("histCountSub").textContent = `${hist.length} lệnh`;
+      const histFeeUsd = hist.reduce((a, h) => a + Number(h.fee_usdt || 0), 0);
+      const histFeeR = hist.reduce((a, h) => a + Number(h.fee_r || 0), 0);
+      const histNetR = hist.reduce((a, h) => a + Number(h.r_multiple || 0), 0);
+      const histGrossR = hist.reduce((a, h) => a + Number(h.gross_r != null ? h.gross_r : (Number(h.r_multiple || 0) + Number(h.fee_r || 0))), 0);
+      document.getElementById("histCountSub").textContent = hist.length > 0
+        ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
+        : "0 lệnh";
       document.getElementById("historyBody").innerHTML = hist.length === 0
-        ? `<tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>`
+        ? `<tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>`
         : hist.map(h => {
             const rv = Number(h.r_multiple || 0);
+            const feeR = Number(h.fee_r || 0);
+            const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
+            const feeUsd = Number(h.fee_usdt || 0);
+            const netUsd = h.net_pnl_usdt != null ? Number(h.net_pnl_usdt) : null;
+            const grossUsd = netUsd != null ? (netUsd + feeUsd) : null;
             return `<tr>
               <td>${esc(h.closed_at)}</td>
               <td><b>${esc(shortSym(h.symbol))}</b></td>
               <td><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}">${String(h.side||'').toUpperCase()}</span></td>
               <td>${fmtPx(h.entry_price)} → ${fmtPx(h.exit_price)}</td>
-              <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b></td>
+              <td class="${gv>=0?'pos':'neg'}"><b>${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? `<div style="font-size:10.5px;">${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)}</div>` : ""}</td>
+              <td style="color:var(--muted);">-$${fmtNum(feeUsd, 2)}<div style="font-size:10.5px;">(-${feeR.toFixed(2)}R)</div></td>
+              <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div style="font-size:10.5px;">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
               <td>${esc(h.reason)}</td>
             </tr>`;
           }).join("");
@@ -1706,35 +2089,483 @@
       if (d.ok) { showToast(d.message); fetchData(false); } else showToast(d.error || "Lỗi", "err");
     }
 
-    async function moveSlBE(sym) {
-      if (!confirm(`Dời Stop Loss của ${shortSym(sym)} về Hòa Vốn (+0.2R)?`)) return;
-      const res = await fetch("/api/move_sl", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: sym, mode: "be" }) });
-      const d = await res.json();
-      if (d.ok) { showToast(d.message); fetchData(false); loadChart(selectedSymbol, selectedTf, true); } else showToast(d.error || "Lỗi", "err");
+    let modalMode = ""; // "be" | "sl" | "close"
+    let modalBusy = false;
+
+    function getPosBySym(sym) {
+      return (currentState && Array.isArray(currentState.positions))
+        ? currentState.positions.find(p => p.symbol === sym) || null
+        : null;
     }
 
-    function openSlModal(sym, curSl) {
+    function calcSlR(p, slPrice) {
+      const ep = Number(p?.entry_price || 0);
+      const initSl = Number(p?.init_sl || 0);
+      const riskU = Number(p?.risk_unit || 0) || Math.abs(ep - initSl);
+      if (!riskU || !ep || !slPrice) return null;
+      return p.side === "long" ? ((slPrice - ep) / riskU) : ((ep - slPrice) / riskU);
+    }
+
+    function calcPriceForR(p, targetR) {
+      const ep = Number(p?.entry_price || 0);
+      const initSl = Number(p?.init_sl || 0);
+      const riskU = Number(p?.risk_unit || 0) || Math.abs(ep - initSl);
+      if (!riskU || !ep) return null;
+      const raw = p.side === "long" ? (ep + targetR * riskU) : (ep - targetR * riskU);
+      const dec = ep >= 1000 ? 1 : (ep >= 10 ? 3 : (ep >= 1 ? 4 : (ep >= 0.05 ? 5 : 6)));
+      return Number(raw.toFixed(dec));
+    }
+
+    const MODAL_SVG = {
+      be: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>`,
+      sl: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="currentColor"/><circle cx="15" cy="17" r="2.5" fill="currentColor"/></svg>`,
+      close: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`
+    };
+
+    function renderModalSymHeader(sym, p) {
+      const sideChip = p
+        ? `<span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}">${p.side==='long'?'▲ LONG':'▼ SHORT'}</span>`
+        : "";
+      const vChip = p?.virtual
+        ? `<span class="modal-pill-purple">LỆNH ẢO</span>`
+        : `<span class="modal-pill-dark">BITGET</span>`;
+      return `<span class="modal-sym-name">${esc(shortSym(sym))}</span>${sideChip}${vChip}`;
+    }
+
+    function closeActionModal() {
+      if (modalBusy) return;
+      document.getElementById("actionModal").classList.remove("open");
+      modalMode = "";
+    }
+
+    function openActionModal(mode, sym, curSlOverride = null) {
+      modalMode = mode;
       modalSymbol = sym;
-      document.getElementById("slModalTitle").textContent = `Dời SL — ${shortSym(sym)}`;
-      document.getElementById("slInput").value = curSl || "";
-      document.getElementById("slModal").classList.add("open");
-    }
-    function closeSlModal() { document.getElementById("slModal").classList.remove("open"); }
-    async function confirmMoveSl() {
-      const val = parseFloat(document.getElementById("slInput").value);
-      if (!val || val <= 0) return showToast("Giá SL không hợp lệ", "err");
-      const res = await fetch("/api/move_sl", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: modalSymbol, mode: "custom", sl_price: val }) });
-      const d = await res.json();
-      closeSlModal();
-      if (d.ok) { showToast(d.message); fetchData(false); loadChart(selectedSymbol, selectedTf, true); } else showToast(d.error || "Lỗi", "err");
+      modalBusy = false;
+      const p = getPosBySym(sym);
+      const iconEl = document.getElementById("actModalIcon");
+      const titleEl = document.getElementById("actModalTitle");
+      const symRowEl = document.getElementById("actModalSymRow");
+      const bodyEl = document.getElementById("actModalBody");
+      const cancelBtn = document.getElementById("actCancelBtn");
+      const confirmBtn = document.getElementById("actConfirmBtn");
+
+      symRowEl.innerHTML = renderModalSymHeader(sym, p);
+      cancelBtn.disabled = false;
+      confirmBtn.disabled = false;
+
+      const ep = Number(p?.entry_price || 0);
+      const mp = Number(p?.mark_price || ep);
+      const actSl = Number(curSlOverride || p?.active_sl || ep);
+      const upnl = Number(p?.unrealized_pnl || 0);
+      const curR = p?.current_r != null ? Number(p.current_r) : null;
+      const curSlR = p ? calcSlR(p, actSl) : null;
+      const upnlCls = upnl >= 0 ? "pos" : "neg";
+
+      if (mode === "be") {
+        iconEl.className = "modal-icon lime";
+        iconEl.innerHTML = MODAL_SVG.be;
+        titleEl.textContent = "DỜI HÒA VỐN · BE";
+        cancelBtn.textContent = "Hủy";
+        confirmBtn.className = "modal-btn modal-btn-dark";
+        confirmBtn.innerHTML = `<span class="btn-dot lime"></span>Xác nhận dời BE (+0.20R)`;
+
+        const targetBe = p ? calcPriceForR(p, 0.2) : null;
+        const alreadyBetter = curSlR != null && curSlR >= 0.2;
+        const noticeHtml = alreadyBetter
+          ? `<div class="modal-notice"><span class="mn-dot warn"></span><span>SL hiện tại (<b>${fmtPx(actSl)}</b>, <b>${curSlR >= 0 ? '+' : ''}${curSlR.toFixed(2)}R</b>) đã chặt hơn mức BE +0.20R.</span></div>`
+          : (p?.virtual
+              ? `<div class="modal-notice purple"><span class="mn-dot purple"></span><span><b>Lệnh ảo:</b> chỉ cập nhật mức SL trong bot và thống kê, không gửi lệnh lên sàn Bitget.</span></div>`
+              : `<div class="modal-notice"><span class="mn-dot lime"></span><span>Hệ thống sẽ dời lệnh Stop Loss trên Bitget về vùng khóa lãi <b>+0.20R</b> để bảo toàn vốn và bù phí.</span></div>`);
+
+        bodyEl.innerHTML = `
+          <div class="modal-sec-lbl">▾ THÔNG SỐ VỊ THẾ</div>
+          <div class="modal-grid">
+            <div class="modal-stat">
+              <div class="ms-lbl">Giá Entry / Mark</div>
+              <div class="ms-val">${fmtPx(ep)}</div>
+              <div class="ms-sub">Mark: ${fmtPx(mp)}</div>
+            </div>
+            <div class="modal-stat">
+              <div class="ms-lbl">PnL hiện tại</div>
+              <div class="ms-val ${upnlCls}">${upnl>=0?'+':''}${fmtNum(upnl, 2)} USDT</div>
+              <div class="ms-sub">${curR!=null ? (curR>=0?'+':'') + curR.toFixed(2) + 'R' : '--'}</div>
+            </div>
+            <div class="modal-stat">
+              <div class="ms-lbl">SL hiện tại</div>
+              <div class="ms-val">${fmtPx(actSl)}</div>
+              <div class="ms-sub">${curSlR!=null ? (curSlR>=0?'+':'') + curSlR.toFixed(2) + 'R' : '--'}</div>
+            </div>
+            <div class="modal-stat highlight-lime">
+              <div class="ms-lbl">SL mục tiêu (BE)</div>
+              <div class="ms-val">${targetBe ? fmtPx(targetBe) : '+0.20R'}</div>
+              <div class="ms-sub">Khóa +0.20R</div>
+            </div>
+          </div>
+          ${noticeHtml}
+        `;
+      } else if (mode === "sl") {
+        iconEl.className = "modal-icon purple";
+        iconEl.innerHTML = MODAL_SVG.sl;
+        titleEl.textContent = "ĐIỀU CHỈNH STOP LOSS";
+        cancelBtn.textContent = "Hủy";
+        confirmBtn.className = "modal-btn modal-btn-dark";
+        confirmBtn.innerHTML = `<span class="btn-dot purple"></span>Cập nhật Stop Loss`;
+
+        const presets = [0, 0.2, 0.5, 1.0, -1.0];
+        const presetBtns = p ? presets.map(r => {
+          const px = calcPriceForR(p, r);
+          if (!px || px <= 0) return "";
+          const lbl = r === 0 ? "0R · Entry" : (r === -1 ? "-1R · Gốc" : `+${r.toFixed(1)}R`);
+          return `<button type="button" class="preset-chip" data-px="${px}" onclick="applySlPreset(${px}, this)">${lbl}</button>`;
+        }).join("") : "";
+
+        bodyEl.innerHTML = `
+          <div class="modal-sec-lbl">▾ HIỆN TRẠNG LỆNH</div>
+          <div class="modal-grid">
+            <div class="modal-stat">
+              <div class="ms-lbl">Entry / Mark</div>
+              <div class="ms-val">${fmtPx(ep)}</div>
+              <div class="ms-sub">Mark: ${fmtPx(mp)}</div>
+            </div>
+            <div class="modal-stat highlight-purple">
+              <div class="ms-lbl">SL hiện tại</div>
+              <div class="ms-val">${fmtPx(actSl)}</div>
+              <div class="ms-sub">${curSlR!=null ? (curSlR>=0?'+':'') + curSlR.toFixed(2) + 'R' : '--'}</div>
+            </div>
+          </div>
+          <div>
+            <div class="modal-sec-lbl" style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+              <span>▾ MỨC STOP LOSS MỚI</span>
+              <span style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--muted);">${p?.side==='long' ? 'Thấp hơn Mark' : (p?.side==='short' ? 'Cao hơn Mark' : '')}</span>
+            </div>
+            <div class="modal-input-wrap">
+              <input id="slInput" type="number" step="any" value="${actSl || ''}" placeholder="Nhập giá SL mới..." oninput="updateSlPreview()" />
+              <span class="modal-input-unit">USDT</span>
+            </div>
+            ${presetBtns ? `<div class="modal-presets">${presetBtns}</div>` : ""}
+            <div id="slPreviewBar" class="sl-preview-bar"></div>
+          </div>
+          ${p?.virtual ? `<div class="modal-notice purple"><span class="mn-dot purple"></span><span><b>Lệnh ảo:</b> cập nhật SL nội bộ trong bot, không gửi lệnh lên Bitget.</span></div>` : ""}
+        `;
+        updateSlPreview();
+        setTimeout(() => { const inp = document.getElementById("slInput"); if (inp) { inp.focus(); inp.select(); } }, 40);
+      } else if (mode === "close") {
+        iconEl.className = "modal-icon danger";
+        iconEl.innerHTML = MODAL_SVG.close;
+        titleEl.textContent = "ĐÓNG VỊ THẾ MARKET";
+        cancelBtn.textContent = "Giữ lệnh";
+        confirmBtn.className = "modal-btn modal-btn-danger";
+        confirmBtn.innerHTML = `Đóng Market ngay`;
+
+        const stText = p?.trail_on ? "Trailing Kép 2H" : (p?.td_triggered ? "TD 4h" : "SL Gốc");
+        const hrs = ((p?.bars_held || 0) * 0.25).toFixed(1);
+        const warnHtml = p?.virtual
+          ? `<div class="modal-notice purple"><span class="mn-dot purple"></span><span><b>Lệnh ảo:</b> chốt sổ vị thế theo giá Mark hiện tại vào lịch sử thống kê (không tác động tới Bitget).</span></div>`
+          : `<div class="modal-notice danger"><span class="mn-dot danger"></span><span>Thao tác này sẽ gửi lệnh <b>Market</b> đóng toàn bộ vị thế ngay lập tức trên Bitget và hủy SL đang treo. Không thể hoàn tác.</span></div>`;
+
+        bodyEl.innerHTML = `
+          <div class="modal-sec-lbl">▾ TÓM TẮT CHỐT LỆNH</div>
+          <div class="modal-grid">
+            <div class="modal-stat">
+              <div class="ms-lbl">Khối lượng / Notional</div>
+              <div class="ms-val">${fmtNum(p?.contracts, 4)}</div>
+              <div class="ms-sub">≈ $${fmtNum(p?.notional, 1)}</div>
+            </div>
+            <div class="modal-stat ${upnl >= 0 ? 'highlight-lime' : 'highlight-danger'}">
+              <div class="ms-lbl">PnL ước tính</div>
+              <div class="ms-val">${upnl>=0?'+':''}${fmtNum(upnl, 2)} USDT</div>
+              <div class="ms-sub">${curR!=null ? (curR>=0?'+':'') + curR.toFixed(2) + 'R' : '--'}</div>
+            </div>
+            <div class="modal-stat">
+              <div class="ms-lbl">Entry → Mark</div>
+              <div class="ms-val">${fmtPx(ep)} → ${fmtPx(mp)}</div>
+              <div class="ms-sub">SL: ${fmtPx(actSl)}</div>
+            </div>
+            <div class="modal-stat">
+              <div class="ms-lbl">Trạng thái</div>
+              <div class="ms-val">${stText}</div>
+              <div class="ms-sub">Peak +${(p?.max_r||0).toFixed(2)}R · ${hrs}h</div>
+            </div>
+          </div>
+          ${warnHtml}
+        `;
+      }
+
+      document.getElementById("actionModal").classList.add("open");
     }
 
-    async function closePos(sym) {
-      if (!confirm(`ĐÓNG MARKET ngay vị thế ${shortSym(sym)}?`)) return;
-      const res = await fetch("/api/close_position", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ symbol: sym }) });
-      const d = await res.json();
-      if (d.ok) { showToast(d.message); fetchData(false); } else showToast(d.error || "Lỗi", "err");
+    function applySlPreset(px, btnEl) {
+      const inp = document.getElementById("slInput");
+      if (!inp) return;
+      inp.value = px;
+      document.querySelectorAll(".preset-chip").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      updateSlPreview();
     }
+
+    function updateSlPreview() {
+      const bar = document.getElementById("slPreviewBar");
+      const inp = document.getElementById("slInput");
+      if (!bar || !inp) return;
+      const p = getPosBySym(modalSymbol);
+      const val = parseFloat(inp.value);
+      if (!val || val <= 0) {
+        bar.innerHTML = `<span style="color:var(--muted);">Nhập mức giá hợp lệ để xem ước tính R</span>`;
+        return;
+      }
+      const mp = Number(p?.mark_price || 0);
+      const ep = Number(p?.entry_price || 0);
+      const qty = Number(p?.contracts || 0);
+      const slR = p ? calcSlR(p, val) : null;
+      const estUsd = (p && ep > 0 && qty > 0) ? (p.side === "long" ? (val - ep) * qty : (ep - val) * qty) : null;
+      const invalidSide = p && mp > 0 && ((p.side === "long" && val >= mp) || (p.side === "short" && val <= mp));
+      if (invalidSide) {
+        bar.innerHTML = `<span class="neg"><b>⚠ Cảnh báo:</b> Giá SL đang vượt qua giá Mark (${fmtPx(mp)}), lệnh có thể khớp ngay!</span>`;
+        return;
+      }
+      const cls = slR != null ? (slR >= 0 ? "pos" : "neg") : "";
+      const rStr = slR != null ? `${slR >= 0 ? '+' : ''}${slR.toFixed(2)}R` : "--";
+      const uStr = estUsd != null ? `(${estUsd >= 0 ? '+' : ''}${fmtNum(estUsd, 2)} USDT)` : "";
+      bar.innerHTML = `<span style="color:var(--muted);">Mức khóa dự kiến</span><b class="${cls}">${rStr} ${uStr}</b>`;
+    }
+
+    let bulkSelected = new Set();
+    let bulkFilter = "all";
+
+    function openBulkCloseModal() {
+      const positions = (currentState && Array.isArray(currentState.positions)) ? currentState.positions : [];
+      if (positions.length === 0) return showToast("Không có vị thế nào đang mở.", "err");
+      modalMode = "close_bulk";
+      modalSymbol = "__BULK__";
+      modalBusy = false;
+      bulkFilter = "all";
+      bulkSelected = new Set(positions.map(p => p.symbol));
+
+      const iconEl = document.getElementById("actModalIcon");
+      const titleEl = document.getElementById("actModalTitle");
+      const symRowEl = document.getElementById("actModalSymRow");
+      const cancelBtn = document.getElementById("actCancelBtn");
+      const confirmBtn = document.getElementById("actConfirmBtn");
+
+      iconEl.className = "modal-icon danger";
+      iconEl.innerHTML = MODAL_SVG.close;
+      titleEl.textContent = "ĐÓNG HÀNG LOẠT · MARKET";
+      const realCnt = positions.filter(p => !p.virtual).length;
+      const virtCnt = positions.length - realCnt;
+      symRowEl.innerHTML = `<span class="modal-pill-dark">${positions.length} VỊ THẾ ĐANG MỞ</span>` +
+        (virtCnt > 0 ? `<span class="modal-pill-purple">${virtCnt} LỆNH ẢO</span>` : "");
+      cancelBtn.textContent = "Giữ lệnh";
+      cancelBtn.disabled = false;
+      confirmBtn.className = "modal-btn modal-btn-danger";
+
+      renderBulkCloseBody();
+      document.getElementById("actionModal").classList.add("open");
+    }
+
+    function applyBulkFilter(mode) {
+      if (modalBusy) return;
+      const positions = (currentState && Array.isArray(currentState.positions)) ? currentState.positions : [];
+      bulkFilter = mode;
+      bulkSelected.clear();
+      positions.forEach(p => {
+        const upnl = Number(p.unrealized_pnl || 0);
+        if (mode === "all") bulkSelected.add(p.symbol);
+        else if (mode === "win" && upnl > 0) bulkSelected.add(p.symbol);
+        else if (mode === "loss" && upnl < 0) bulkSelected.add(p.symbol);
+        else if (mode === "real" && !p.virtual) bulkSelected.add(p.symbol);
+        else if (mode === "virtual" && p.virtual) bulkSelected.add(p.symbol);
+      });
+      renderBulkCloseBody();
+    }
+
+    function toggleBulkSym(sym) {
+      if (modalBusy) return;
+      if (bulkSelected.has(sym)) bulkSelected.delete(sym);
+      else bulkSelected.add(sym);
+      bulkFilter = "custom";
+      renderBulkCloseBody();
+    }
+
+    function renderBulkCloseBody() {
+      const positions = (currentState && Array.isArray(currentState.positions)) ? currentState.positions : [];
+      const bodyEl = document.getElementById("actModalBody");
+      const confirmBtn = document.getElementById("actConfirmBtn");
+
+      const winCnt = positions.filter(p => Number(p.unrealized_pnl || 0) > 0).length;
+      const lossCnt = positions.filter(p => Number(p.unrealized_pnl || 0) < 0).length;
+      const virtCnt = positions.filter(p => p.virtual).length;
+      const realCnt = positions.length - virtCnt;
+
+      const selList = positions.filter(p => bulkSelected.has(p.symbol));
+      const selReal = selList.filter(p => !p.virtual).length;
+      const selVirt = selList.length - selReal;
+      const sumUsd = selList.reduce((a, p) => a + Number(p.unrealized_pnl || 0), 0);
+      const sumR = selList.reduce((a, p) => a + Number(p.current_r || 0), 0);
+
+      const filterBtns = [
+        { k: "all", lbl: `Tất cả (${positions.length})` },
+        ...(winCnt > 0 ? [{ k: "win", lbl: `Đang lãi (${winCnt})` }] : []),
+        ...(lossCnt > 0 ? [{ k: "loss", lbl: `Đang lỗ (${lossCnt})` }] : []),
+        ...(virtCnt > 0 ? [{ k: "real", lbl: `Chỉ Bitget (${realCnt})` }, { k: "virtual", lbl: `Chỉ Ảo (${virtCnt})` }] : [])
+      ].map(f => `<button type="button" class="preset-chip ${bulkFilter===f.k?'active':''}" onclick="applyBulkFilter('${f.k}')">${f.lbl}</button>`).join("");
+
+      const rowsHtml = positions.map(p => {
+        const checked = bulkSelected.has(p.symbol);
+        const upnl = Number(p.unrealized_pnl || 0);
+        const rTxt = p.current_r != null ? `${p.current_r>=0?'+':''}${Number(p.current_r).toFixed(2)}R` : "--";
+        return `
+          <label class="bulk-item ${checked ? 'checked' : ''}" onclick="event.preventDefault(); toggleBulkSym('${esc(p.symbol)}');">
+            <span class="bulk-chk">${checked ? '✓' : ''}</span>
+            <span class="bulk-sym">
+              <b>${esc(shortSym(p.symbol))}</b>
+              <span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}" style="font-size:10px;padding:1px 6px;">${p.side==='long'?'LONG':'SHORT'}</span>
+              ${p.virtual ? `<span class="modal-pill-purple">ẢO</span>` : ''}
+            </span>
+            <span class="bulk-pnl ${upnl>=0?'pos':'neg'}">
+              <b>${upnl>=0?'+':''}${fmtNum(upnl, 2)}</b>
+              <span>${rTxt}</span>
+            </span>
+          </label>
+        `;
+      }).join("");
+
+      bodyEl.innerHTML = `
+        <div class="modal-grid">
+          <div class="modal-stat">
+            <div class="ms-lbl">Vị thế đã chọn</div>
+            <div class="ms-val">${selList.length} / ${positions.length} lệnh</div>
+            <div class="ms-sub">${selReal} Bitget${selVirt > 0 ? ` · ${selVirt} Ảo` : ''}</div>
+          </div>
+          <div class="modal-stat ${sumUsd >= 0 ? 'highlight-lime' : 'highlight-danger'}">
+            <div class="ms-lbl">Tổng PnL ước tính</div>
+            <div class="ms-val">${sumUsd>=0?'+':''}${fmtNum(sumUsd, 2)} USDT</div>
+            <div class="ms-sub">${sumR>=0?'+':''}${sumR.toFixed(2)}R</div>
+          </div>
+        </div>
+        <div>
+          <div class="modal-sec-lbl" style="margin-bottom:6px;">▾ CHỌN NHANH & DANH SÁCH LỆNH</div>
+          <div class="modal-presets" style="margin-top:0;margin-bottom:8px;">${filterBtns}</div>
+          <div class="bulk-list">${rowsHtml}</div>
+        </div>
+        <div id="bulkProgressWrap" style="display:none;">
+          <div class="bulk-prog-head"><span id="bulkProgTxt">Đang xử lý...</span><b id="bulkProgPct">0%</b></div>
+          <div class="bulk-prog-track"><div id="bulkProgBar" class="bulk-prog-bar"></div></div>
+        </div>
+        <div class="modal-notice danger">
+          <span class="mn-dot danger"></span>
+          <span>Hệ thống sẽ gửi lệnh <b>Market</b> đóng lần lượt từng vị thế đã chọn và hủy toàn bộ SL đang treo. Không thể hoàn tác.</span>
+        </div>
+      `;
+
+      confirmBtn.disabled = selList.length === 0;
+      confirmBtn.innerHTML = selList.length > 0 ? `Đóng Market (${selList.length} lệnh)` : `Chọn ít nhất 1 lệnh`;
+    }
+
+    async function submitActionModal() {
+      if (modalBusy || !modalMode || !modalSymbol) return;
+      const cancelBtn = document.getElementById("actCancelBtn");
+      const confirmBtn = document.getElementById("actConfirmBtn");
+      const origHtml = confirmBtn.innerHTML;
+
+      if (modalMode === "close_bulk") {
+        const targets = Array.from(bulkSelected);
+        if (targets.length === 0) return showToast("Chưa chọn vị thế nào để đóng.", "err");
+        modalBusy = true;
+        cancelBtn.disabled = true;
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = `Đang đóng 0/${targets.length}...`;
+        const progWrap = document.getElementById("bulkProgressWrap");
+        const progTxt = document.getElementById("bulkProgTxt");
+        const progPct = document.getElementById("bulkProgPct");
+        const progBar = document.getElementById("bulkProgBar");
+        if (progWrap) progWrap.style.display = "block";
+
+        let okCount = 0;
+        const failed = [];
+        for (let i = 0; i < targets.length; i++) {
+          const sym = targets[i];
+          const pct = Math.round(((i) / targets.length) * 100);
+          confirmBtn.textContent = `Đang đóng ${i + 1}/${targets.length}...`;
+          if (progTxt) progTxt.textContent = `Đang đóng ${shortSym(sym)} (${i + 1}/${targets.length})...`;
+          if (progPct) progPct.textContent = `${pct}%`;
+          if (progBar) progBar.style.width = `${pct}%`;
+          try {
+            const res = await fetch("/api/close_position", {
+              method: "POST",
+              headers: {"Content-Type":"application/json"},
+              body: JSON.stringify({ symbol: sym })
+            });
+            const d = await res.json();
+            if (d.ok) okCount++;
+            else failed.push(`${shortSym(sym)} (${d.error || "Lỗi"})`);
+          } catch (e) {
+            failed.push(`${shortSym(sym)} (${e.message})`);
+          }
+        }
+        if (progBar) progBar.style.width = "100%";
+        if (progPct) progPct.textContent = "100%";
+        modalBusy = false;
+        closeActionModal();
+        fetchData(false);
+        if (failed.length === 0) {
+          showToast(`Đã đóng hàng loạt ${okCount}/${targets.length} vị thế thành công.`);
+        } else {
+          showToast(`Đã đóng ${okCount}/${targets.length} vị thế · Lỗi: ${failed.slice(0, 3).join(", ")}`, "err");
+        }
+        return;
+      }
+
+      let url = "";
+      let payload = {};
+      if (modalMode === "be") {
+        url = "/api/move_sl";
+        payload = { symbol: modalSymbol, mode: "be" };
+      } else if (modalMode === "sl") {
+        const val = parseFloat(document.getElementById("slInput")?.value);
+        if (!val || val <= 0) return showToast("Giá Stop Loss không hợp lệ", "err");
+        url = "/api/move_sl";
+        payload = { symbol: modalSymbol, mode: "custom", sl_price: val };
+      } else if (modalMode === "close") {
+        url = "/api/close_position";
+        payload = { symbol: modalSymbol };
+      }
+
+      modalBusy = true;
+      cancelBtn.disabled = true;
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "Đang xử lý...";
+      try {
+        const res = await fetch(url, { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify(payload) });
+        const d = await res.json();
+        modalBusy = false;
+        closeActionModal();
+        if (d.ok) {
+          showToast(d.message);
+          fetchData(false);
+          if (modalMode !== "close" && selectedSymbol) loadChart(selectedSymbol, selectedTf, true);
+        } else {
+          showToast(d.error || "Thao tác thất bại", "err");
+        }
+      } catch (e) {
+        modalBusy = false;
+        cancelBtn.disabled = false;
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = origHtml;
+        showToast("Lỗi kết nối: " + e.message, "err");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      const open = document.getElementById("actionModal")?.classList.contains("open");
+      if (!open) return;
+      if (e.key === "Escape") closeActionModal();
+      if (e.key === "Enter" && modalMode === "sl") { e.preventDefault(); submitActionModal(); }
+    });
+
+    function moveSlBE(sym) { openActionModal("be", sym); }
+    function openSlModal(sym, curSl) { openActionModal("sl", sym, curSl); }
+    function closePos(sym) { openActionModal("close", sym); }
 
     setInterval(() => {
       if (nextScanSec > 0) nextScanSec--;

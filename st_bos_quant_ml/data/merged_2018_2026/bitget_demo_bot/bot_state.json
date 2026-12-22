@@ -1,163 +1,179 @@
 {
   "positions": {
-    "ADA/USDT:USDT": {
-      "side": "short",
-      "entry_price": 0.1303,
-      "init_sl": 0.1324,
-      "active_sl": 0.12988123887860303,
-      "risk_unit": 0.002093805606984883,
-      "qty": 23879.0,
-      "trail_on": true,
-      "td_triggered": false,
-      "max_r": 1.5760775446351274,
-      "bars_held": 13,
-      "entry_order_id": "1518816555272962049",
-      "sl_order_id": "1518863853214515200",
-      "opened_at_utc": "2026-12-21T08:00:08.180590+00:00"
-    },
-    "BNB/USDT:USDT": {
-      "side": "short",
-      "entry_price": 443.44,
-      "init_sl": 448.75,
-      "active_sl": 448.75,
-      "risk_unit": 5.310079871441815,
-      "qty": 9.41,
-      "trail_on": false,
-      "td_triggered": false,
-      "max_r": 0.6459413197241944,
-      "bars_held": 11,
-      "entry_order_id": "1518824099047473153",
-      "sl_order_id": "1518824100423286784",
-      "opened_at_utc": "2026-12-21T08:30:06.615132+00:00"
-    },
-    "DOGE/USDT:USDT": {
-      "side": "short",
-      "entry_price": 0.04805,
-      "init_sl": 0.04872,
-      "active_sl": 0.04872,
-      "risk_unit": 0.0006654938548630515,
-      "qty": 75132.0,
-      "trail_on": false,
-      "td_triggered": false,
-      "max_r": 0.48084591264310317,
-      "bars_held": 11,
-      "entry_order_id": "1518824110313373697",
-      "sl_order_id": "1518824111416557568",
-      "opened_at_utc": "2026-12-21T08:30:09.238238+00:00"
-    },
     "BTC/USDT:USDT": {
       "side": "short",
-      "entry_price": 45265.1,
+      "entry_price": 45277.28141025641,
       "init_sl": 46066.2,
       "active_sl": 46066.2,
-      "risk_unit": 801.1261844729088,
+      "risk_unit": 788.9185897435891,
       "qty": 0.0624,
       "trail_on": false,
       "td_triggered": false,
-      "max_r": 0.40255830635742473,
-      "bars_held": 9,
+      "max_r": 0.7922001311434856,
+      "bars_held": 70,
       "entry_order_id": "1518831640997462017",
       "sl_order_id": "1518831642922729472",
       "opened_at_utc": "2026-12-21T09:00:04.970224+00:00"
     },
     "ETH/USDT:USDT": {
       "side": "short",
-      "entry_price": 1490.15,
+      "entry_price": 1491.08,
       "init_sl": 1521.53,
-      "active_sl": 1521.53,
-      "risk_unit": 31.379835984091415,
+      "active_sl": 1488.0349999999999,
+      "risk_unit": 30.450000000000045,
       "qty": 1.59,
+      "trail_on": true,
+      "td_triggered": true,
+      "max_r": 1.3779967159277495,
+      "bars_held": 70,
+      "entry_order_id": "1518831648383631362",
+      "sl_order_id": "1519144965706903552",
+      "opened_at_utc": "2026-12-21T09:00:06.486695+00:00"
+    },
+    "AVAX/USDT:USDT": {
+      "side": "short",
+      "entry_price": 5.743,
+      "init_sl": 5.852,
+      "active_sl": 5.7321,
+      "risk_unit": 0.10899999999999999,
+      "qty": 453.2,
+      "trail_on": true,
+      "td_triggered": true,
+      "max_r": 1.073394495412844,
+      "bars_held": 52,
+      "entry_order_id": "1518910959694315521",
+      "sl_order_id": "1519144994299473920",
+      "opened_at_utc": "2026-12-21T14:15:15.753965+00:00"
+    },
+    "SOL/USDT:USDT": {
+      "side": "short",
+      "entry_price": 56.790378109452,
+      "init_sl": 58.145,
+      "active_sl": 58.145,
+      "risk_unit": 1.3546218905480032,
+      "qty": 40.2,
       "trail_on": false,
       "td_triggered": false,
-      "max_r": 0.11376732503669047,
-      "bars_held": 9,
-      "entry_order_id": "1518831648383631362",
-      "sl_order_id": "1518831649604255744",
-      "opened_at_utc": "2026-12-21T09:00:06.486695+00:00"
+      "max_r": 0.3309987182258016,
+      "bars_held": 24,
+      "entry_order_id": "1519141193798582273",
+      "sl_order_id": "1519141197841985536",
+      "opened_at_utc": "2026-12-22T05:30:06.556445+00:00"
+    },
+    "XRP/USDT:USDT": {
+      "side": "short",
+      "entry_price": 0.7432,
+      "init_sl": 0.76,
+      "active_sl": 0.76,
+      "risk_unit": 0.016800000000000037,
+      "qty": 3285.0,
+      "trail_on": false,
+      "td_triggered": false,
+      "max_r": 0.33333333333332893,
+      "bars_held": 24,
+      "entry_order_id": "1519141205169340417",
+      "sl_order_id": "1519141208709427200",
+      "opened_at_utc": "2026-12-22T05:30:09.145929+00:00"
+    },
+    "ADA/USDT:USDT": {
+      "side": "short",
+      "entry_price": 0.129920185099,
+      "init_sl": 0.1324,
+      "active_sl": 0.129424,
+      "risk_unit": 0.002479814901,
+      "qty": 23879.0,
+      "trail_on": true,
+      "td_triggered": false,
+      "max_r": 2.871256679733932,
+      "bars_held": 73,
+      "entry_order_id": "VIRTUAL_RESTORED",
+      "sl_order_id": "VIRTUAL_SL",
+      "opened_at_utc": "2026-12-21T08:00:08+00:00",
+      "virtual": true
     }
   },
   "last_bar_ts": {
-    "BTC/USDT:USDT": 1797853500000,
-    "ETH/USDT:USDT": 1797853500000,
-    "SOL/USDT:USDT": 1797853500000,
-    "BNB/USDT:USDT": 1797853500000,
-    "XRP/USDT:USDT": 1797853500000,
-    "ADA/USDT:USDT": 1797853500000,
-    "DOGE/USDT:USDT": 1797853500000,
-    "LINK/USDT:USDT": 1797853500000,
-    "DOT/USDT:USDT": 1797853500000,
-    "UNI/USDT:USDT": 1797853500000,
-    "AVAX/USDT:USDT": 1797853500000,
-    "BCH/USDT:USDT": 1797853500000,
-    "LTC/USDT:USDT": 1797853500000,
-    "NEAR/USDT:USDT": 1797853500000,
-    "PEPE/USDT:USDT": 1797853500000,
-    "TRX/USDT:USDT": 1797853500000
+    "BTC/USDT:USDT": 1797946200000,
+    "ETH/USDT:USDT": 1797946200000,
+    "SOL/USDT:USDT": 1797946200000,
+    "BNB/USDT:USDT": 1797946200000,
+    "XRP/USDT:USDT": 1797946200000,
+    "ADA/USDT:USDT": 1797946200000,
+    "DOGE/USDT:USDT": 1797946200000,
+    "LINK/USDT:USDT": 1797946200000,
+    "DOT/USDT:USDT": 1797946200000,
+    "UNI/USDT:USDT": 1797946200000,
+    "AVAX/USDT:USDT": 1797946200000,
+    "BCH/USDT:USDT": 1797946200000,
+    "LTC/USDT:USDT": 1797946200000,
+    "NEAR/USDT:USDT": 1797946200000,
+    "PEPE/USDT:USDT": 1797946200000,
+    "TRX/USDT:USDT": 1797946200000
   },
   "watchlist": {
     "BTC/USDT:USDT": {
-      "last_close": 45131.8,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 45181.8,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "ETH/USDT:USDT": {
-      "last_close": 1498.27,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 1468.31,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "SOL/USDT:USDT": {
-      "last_close": 57.689,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 57.052,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "BNB/USDT:USDT": {
-      "last_close": 442.17,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 442.44,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "XRP/USDT:USDT": {
-      "last_close": 0.7595,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 0.7397,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "ADA/USDT:USDT": {
-      "last_close": 0.1276,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 0.1238,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "DOGE/USDT:USDT": {
-      "last_close": 0.04795,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 0.04714,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "LINK/USDT:USDT": {
-      "last_close": 7.75,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 7.593,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "DOT/USDT:USDT": {
-      "last_close": 0.557,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 0.525,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "UNI/USDT:USDT": {
-      "last_close": 4.438,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 4.257,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "AVAX/USDT:USDT": {
-      "last_close": 5.832,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 5.657,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "BCH/USDT:USDT": {
-      "last_close": 177.18,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 177.55,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "LTC/USDT:USDT": {
-      "last_close": 42.7,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 43.2,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "NEAR/USDT:USDT": {
-      "last_close": 2.276,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 2.125,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "PEPE/USDT:USDT": {
-      "last_close": 3.9181e-06,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 3.8637e-06,
+      "last_bar_time": "2026-12-22 20:45"
     },
     "TRX/USDT:USDT": {
-      "last_close": 0.27909,
-      "last_bar_time": "2026-12-21 19:00"
+      "last_close": 0.27885,
+      "last_bar_time": "2026-12-22 20:45"
     }
   },
   "history": [
@@ -178,6 +194,54 @@
       "r_multiple": -1.0,
       "reason": "Chạm SL Gốc",
       "closed_at": "2026-12-21 11:58"
+    },
+    {
+      "symbol": "BNB/USDT:USDT",
+      "side": "short",
+      "entry_price": 443.411721572793,
+      "exit_price": 442.8778937300723,
+      "r_multiple": 0.1,
+      "reason": "Khóa Kép 2H",
+      "closed_at": "2026-12-22 09:30"
+    },
+    {
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "entry_price": 0.04805,
+      "exit_price": 0.0479834506145137,
+      "r_multiple": 0.1,
+      "reason": "Khóa Kép 2H",
+      "closed_at": "2026-12-22 09:45"
+    },
+    {
+      "symbol": "BNB/USDT:USDT",
+      "side": "short",
+      "qty": 8.02,
+      "entry_price": 437.676583541145,
+      "exit_price": 444.14,
+      "gross_r": -1.0,
+      "fee_r": 0.08,
+      "r_multiple": -1.08,
+      "fee_usdt": 4.24,
+      "net_pnl_usdt": -56.08,
+      "fee_included": true,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-22 16:15"
+    },
+    {
+      "symbol": "LTC/USDT:USDT",
+      "side": "short",
+      "qty": 67.2,
+      "entry_price": 42.537574404761,
+      "exit_price": 43.47,
+      "gross_r": -1.0,
+      "fee_r": 0.06,
+      "r_multiple": -1.06,
+      "fee_usdt": 3.47,
+      "net_pnl_usdt": -66.13,
+      "fee_included": true,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-22 19:35"
     }
   ],
   "paused": false
