@@ -49,6 +49,12 @@ class StrategyConfig:
     rsi_long_max: float = 78.0
     rsi_short_min: float = 22.0
     use_r3_wknd: bool = True  # Bỏ tối T7–CN >= 18:00 UTC
+    use_st_flip_filter: bool = False  # Lọc răng cưa: bỏ khi ST M15 lật >= max_st_flips_12h trong 12h
+    st_flip_lookback: int = 48        # 48 nến M15 = 12 giờ
+    max_st_flips_12h: int = 4         # Ngưỡng chặn số lần lật ST M15
+    use_late_wall_filter: bool = False  # Lọc đuối sức sát tường Box 1H trong vùng xám (ST=3 & EMA>=4)
+    use_lm_filter: bool = False  # Bật/tắt bộ lọc AI ML v4 Final (Dream 7 · 85f · Pure 0x/1x Fixed 1.0R)
+    lm_boost_mult: float = 1.0   # 1.0 = Không phân bổ vốn (chỉ lọc thuần 0x chặn SL hoặc 1x đánh đủ 1R)
 
     # --- 4. Quản trị vốn (Fixed 1R), Khóa Kép 2H & Time-Decay 4h ---
     risk_pct: float = 0.5            # 0.5% Equity / lệnh
@@ -80,6 +86,65 @@ class StrategyConfig:
     td_min_close_rr: float = 0.2     # Giá đóng cửa hiện tại >= +0.2R
     td_floor_rr: float = 0.1         # Khóa sàn +0.1R
     taker_fee_rate: float = 0.0006   # Phí Taker Bitget Futures mỗi chiều (0.06% -> 0.12% khứ hồi)
+
+
+STRATEGY_SETTINGS_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "strategy_settings.json"
+)
+
+
+def strategy_config_to_dict(cfg: StrategyConfig) -> dict:
+    from dataclasses import asdict
+    return asdict(cfg)
+
+
+def strategy_config_from_dict(data: dict, base: StrategyConfig | None = None) -> StrategyConfig:
+    from dataclasses import fields
+    ref = base if base is not None else StrategyConfig()
+    kwargs = strategy_config_to_dict(ref)
+    for f in fields(StrategyConfig):
+        if f.name not in data or data[f.name] is None:
+            continue
+        raw = data[f.name]
+        cur = kwargs[f.name]
+        try:
+            if isinstance(cur, bool):
+                if isinstance(raw, str):
+                    kwargs[f.name] = raw.strip().lower() in ("1", "true", "yes", "on")
+                else:
+                    kwargs[f.name] = bool(raw)
+            elif isinstance(cur, int):
+                kwargs[f.name] = int(round(float(raw)))
+            elif isinstance(cur, float):
+                kwargs[f.name] = float(raw)
+            else:
+                kwargs[f.name] = str(raw)
+        except Exception:
+            pass
+    return StrategyConfig(**kwargs)
+
+
+def load_strategy_config(path: str = STRATEGY_SETTINGS_FILE) -> StrategyConfig:
+    import json
+    base = StrategyConfig()
+    if not os.path.exists(path):
+        return base
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            return strategy_config_from_dict(data, base)
+    except Exception:
+        pass
+    return base
+
+
+def save_strategy_config(cfg: StrategyConfig, path: str = STRATEGY_SETTINGS_FILE) -> None:
+    import json
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(strategy_config_to_dict(cfg), f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
 
 
 @dataclass

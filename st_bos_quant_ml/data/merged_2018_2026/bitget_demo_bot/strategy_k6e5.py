@@ -313,6 +313,12 @@ def evaluate_entry_signal(
     if np.isnan(st_val[i]) or np.isnan(atr_core[i]) or np.isnan(ema200_m15[i]):
         return None
 
+    # --- Bộ lọc răng cưa: Bỏ khi ST M15 lật >= max_st_flips_12h trong cửa sổ lookback ---
+    lb = max(1, int(getattr(cfg, "st_flip_lookback", 48)))
+    st_flips_12h = int(np.sum(np.diff(st_dir[-(lb + 1):]) != 0)) if len(st_dir) > lb else 0
+    if getattr(cfg, "use_st_flip_filter", False) and st_flips_12h >= int(getattr(cfg, "max_st_flips_12h", 4)):
+        return None
+
     # --- HTF 4H & 1H EMA200 (chỉ dùng nến đã đóng gần nhất) ---
     cl_4h = df_4h_closed["close"].to_numpy(dtype=np.float64)
     ema_4h = pine_ema(cl_4h, cfg.htf_ema_len)
@@ -432,10 +438,13 @@ def update_position_sl(
     bar_close: float,
     trail_ctx: TrailContext,
     cfg: StrategyConfig,
+    wide_trail_ctx: Optional[TrailContext] = None,
+    ml_trail_decider=None,
 ) -> tuple[float, bool, str]:
     """
     Cập nhật trạng thái BE 1.4R (+0.2R) + Time-Decay 4h + Trailing Khóa Kép 2H
     khớp 100% Section 6 trong Pine Script v6.
+    Khi bật ML (`ml_trail_decider` != None): tự động áp dụng ML Trailing Cách 1 (BASE -> WIDE).
     Trả về: (new_sl, sl_changed, event_note).
     """
     side = pos_state["side"]
@@ -446,41 +455,73 @@ def update_position_sl(
     td_triggered = bool(pos_state.get("td_triggered", False))
     max_r = float(pos_state.get("max_r", 0.0))
     bars_held = int(pos_state.get("bars_held", 0)) + 1
+    bars_since_peak = int(pos_state.get("bars_since_peak", 0))
 
     old_sl = active_sl
     note = ""
 
+    def _decide_ml_mode() -> str:
+        if ml_trail_decider is None:
+            return "base"
+        cur_m = pos_state.get("ml_trail_mode")
+        if cur_m in ("wide", "base"):
+            return cur_m
+        try:
+            res = ml_trail_decider()
+            m = str(res.get("mode", "base"))
+            pos_state["ml_trail_mode"] = m
+            pos_state["ml_trail_score"] = float(res.get("score", 0.0))
+            return m
+        except Exception:
+            return "base"
+
+    eff_td_floor = max(cfg.td_floor_rr, 0.18) if getattr(cfg, "use_lm_filter", False) else cfg.td_floor_rr
+    eff_td_min_close = max(cfg.td_min_close_rr, 0.22) if getattr(cfg, "use_lm_filter", False) else cfg.td_min_close_rr
+
     if side == "long":
         cur_best_r = (bar_high - ep) / risk_unit
         cur_close_r = (bar_close - ep) / risk_unit
-        max_r = max(max_r, cur_best_r)
+        if cur_best_r > max_r:
+            max_r = cur_best_r
+            bars_since_peak = 0
+        else:
+            bars_since_peak += 1
+        pos_state["max_r"] = float(max_r)
+        pos_state["bars_held"] = bars_held
+        pos_state["bars_since_peak"] = bars_since_peak
 
         if cfg.use_trailing_st:
             if not trail_on and cur_best_r >= cfg.be_trigger_rr:
+                ml_mode = _decide_ml_mode()
                 lock_px = ep + risk_unit * cfg.profit_floor_rr
                 active_sl = max(active_sl, min(lock_px, bar_close))
                 trail_on = True
-                note = f"Kích hoạt BE +{cfg.be_trigger_rr:.1f}R -> khóa sàn +{cfg.profit_floor_rr:.1f}R"
+                tag = " [ML-WIDE ST4.8]" if ml_mode == "wide" else ""
+                note = f"Kích hoạt BE +{cfg.be_trigger_rr:.1f}R -> khóa sàn +{cfg.profit_floor_rr:.1f}R{tag}"
             elif (
                 not trail_on
                 and cfg.use_time_decay_be
                 and bars_held >= cfg.td_bars
                 and max_r >= cfg.td_peak_rr
-                and cur_close_r >= cfg.td_min_close_rr
+                and cur_close_r >= eff_td_min_close
             ):
-                lock_px = ep + risk_unit * cfg.td_floor_rr
-                active_sl = max(active_sl, min(lock_px, bar_close))
-                trail_on = True
-                td_triggered = True
-                note = f"Kích hoạt Time-Decay ({bars_held} nến, Peak {max_r:.2f}R) -> khóa +{cfg.td_floor_rr:.1f}R"
+                ml_mode = _decide_ml_mode()
+                if ml_mode != "wide":
+                    lock_px = ep + risk_unit * eff_td_floor
+                    active_sl = max(active_sl, min(lock_px, bar_close))
+                    trail_on = True
+                    td_triggered = True
+                    note = f"Kích hoạt Time-Decay ({bars_held} nến, Peak {max_r:.2f}R) -> khóa +{eff_td_floor:.2f}R"
 
             if trail_on:
+                use_wide = (ml_trail_decider is not None) and (pos_state.get("ml_trail_mode") == "wide") and (wide_trail_ctx is not None)
+                ctx_use = wide_trail_ctx if use_wide else trail_ctx
                 st_cand = (
-                    (trail_ctx.st_val - trail_ctx.st_atr * cfg.trail_buf_atr)
-                    if (trail_ctx.st_dir < 0 and not np.isnan(trail_ctx.st_val) and not np.isnan(trail_ctx.st_atr))
+                    (ctx_use.st_val - ctx_use.st_atr * cfg.trail_buf_atr)
+                    if (ctx_use.st_dir < 0 and not np.isnan(ctx_use.st_val) and not np.isnan(ctx_use.st_atr))
                     else np.nan
                 )
-                dc_cand = trail_ctx.dc_lo if (cfg.use_donchian_dual and not np.isnan(trail_ctx.dc_lo)) else np.nan
+                dc_cand = np.nan if use_wide else (trail_ctx.dc_lo if (cfg.use_donchian_dual and not np.isnan(trail_ctx.dc_lo)) else np.nan)
                 if not np.isnan(st_cand) and not np.isnan(dc_cand):
                     cand_sl = max(st_cand, dc_cand)
                 elif not np.isnan(st_cand):
@@ -493,38 +534,51 @@ def update_position_sl(
                     if new_candidate > active_sl:
                         active_sl = new_candidate
                         if not note:
-                            note = "Dời SL Khóa Kép 2H (Long)"
+                            note = "Dời SL ML-WIDE 2H (ST 4.8 · Long)" if use_wide else "Dời SL Khóa Kép 2H (Long)"
     else:
         cur_best_r = (ep - bar_low) / risk_unit
         cur_close_r = (ep - bar_close) / risk_unit
-        max_r = max(max_r, cur_best_r)
+        if cur_best_r > max_r:
+            max_r = cur_best_r
+            bars_since_peak = 0
+        else:
+            bars_since_peak += 1
+        pos_state["max_r"] = float(max_r)
+        pos_state["bars_held"] = bars_held
+        pos_state["bars_since_peak"] = bars_since_peak
 
         if cfg.use_trailing_st:
             if not trail_on and cur_best_r >= cfg.be_trigger_rr:
+                ml_mode = _decide_ml_mode()
                 lock_px = ep - risk_unit * cfg.profit_floor_rr
                 active_sl = min(active_sl, max(lock_px, bar_close))
                 trail_on = True
-                note = f"Kích hoạt BE +{cfg.be_trigger_rr:.1f}R -> khóa sàn +{cfg.profit_floor_rr:.1f}R"
+                tag = " [ML-WIDE ST4.8]" if ml_mode == "wide" else ""
+                note = f"Kích hoạt BE +{cfg.be_trigger_rr:.1f}R -> khóa sàn +{cfg.profit_floor_rr:.1f}R{tag}"
             elif (
                 not trail_on
                 and cfg.use_time_decay_be
                 and bars_held >= cfg.td_bars
                 and max_r >= cfg.td_peak_rr
-                and cur_close_r >= cfg.td_min_close_rr
+                and cur_close_r >= eff_td_min_close
             ):
-                lock_px = ep - risk_unit * cfg.td_floor_rr
-                active_sl = min(active_sl, max(lock_px, bar_close))
-                trail_on = True
-                td_triggered = True
-                note = f"Kích hoạt Time-Decay ({bars_held} nến, Peak {max_r:.2f}R) -> khóa +{cfg.td_floor_rr:.1f}R"
+                ml_mode = _decide_ml_mode()
+                if ml_mode != "wide":
+                    lock_px = ep - risk_unit * eff_td_floor
+                    active_sl = min(active_sl, max(lock_px, bar_close))
+                    trail_on = True
+                    td_triggered = True
+                    note = f"Kích hoạt Time-Decay ({bars_held} nến, Peak {max_r:.2f}R) -> khóa +{eff_td_floor:.2f}R"
 
             if trail_on:
+                use_wide = (ml_trail_decider is not None) and (pos_state.get("ml_trail_mode") == "wide") and (wide_trail_ctx is not None)
+                ctx_use = wide_trail_ctx if use_wide else trail_ctx
                 st_cand = (
-                    (trail_ctx.st_val + trail_ctx.st_atr * cfg.trail_buf_atr)
-                    if (trail_ctx.st_dir > 0 and not np.isnan(trail_ctx.st_val) and not np.isnan(trail_ctx.st_atr))
+                    (ctx_use.st_val + ctx_use.st_atr * cfg.trail_buf_atr)
+                    if (ctx_use.st_dir > 0 and not np.isnan(ctx_use.st_val) and not np.isnan(ctx_use.st_atr))
                     else np.nan
                 )
-                dc_cand = trail_ctx.dc_hi if (cfg.use_donchian_dual and not np.isnan(trail_ctx.dc_hi)) else np.nan
+                dc_cand = np.nan if use_wide else (trail_ctx.dc_hi if (cfg.use_donchian_dual and not np.isnan(trail_ctx.dc_hi)) else np.nan)
                 if not np.isnan(st_cand) and not np.isnan(dc_cand):
                     cand_sl = min(st_cand, dc_cand)
                 elif not np.isnan(st_cand):
@@ -537,13 +591,154 @@ def update_position_sl(
                     if new_candidate < active_sl:
                         active_sl = new_candidate
                         if not note:
-                            note = "Dời SL Khóa Kép 2H (Short)"
+                            note = "Dời SL ML-WIDE 2H (ST 4.8 · Short)" if use_wide else "Dời SL Khóa Kép 2H (Short)"
 
     pos_state["active_sl"] = float(active_sl)
     pos_state["trail_on"] = trail_on
     pos_state["td_triggered"] = td_triggered
     pos_state["max_r"] = float(max_r)
     pos_state["bars_held"] = bars_held
+    pos_state["bars_since_peak"] = bars_since_peak
 
     sl_changed = abs(active_sl - old_sl) > 1e-12
     return float(active_sl), sl_changed, note
+
+
+def compute_radar_snapshot(
+    df_15m: pd.DataFrame,
+    df_1h: pd.DataFrame,
+    df_4h: pd.DataFrame,
+    cfg: StrategyConfig,
+) -> dict[str, Any]:
+    """
+    Tính Radar sắp nổ lệnh (Proximity Indicator) cho Watchlist 16 Coin:
+      - Xu hướng 3 khung: dir_4h, dir_1h, dir_m15 ('up' | 'down' | 'flat')
+      - Điểm sẵn sàng 0..5 theo bias hiện tại của ST M15:
+          1. HTF 4H/1H thuận pha
+          2. M15 EMA200 & ST21 đồng pha
+          3. Nén ATR14/ATR50 & RSI đạt chuẩn
+          4. SL gốc nằm trong trần R4/E5
+          5. Cận đường BOS chưa phá (<= 0.60% tới Swing High/Low)
+      - Khoảng cách % tới đường BOS (bos_dist_pct) & mức giá BOS (bos_price)
+    """
+    empty = {
+        "bias": "",
+        "dir_4h": "flat",
+        "dir_1h": "flat",
+        "dir_m15": "flat",
+        "radar_score": 0,
+        "radar_max": 5,
+        "radar_label": "Đang chờ dữ liệu",
+        "radar_level": "muted",
+        "bos_price": None,
+        "bos_dist_pct": None,
+        "sl_pct": None,
+    }
+    if len(df_15m) < max(cfg.ema200_m15_len + 10, 220) or len(df_1h) < cfg.htf_ema_len + 5 or len(df_4h) < cfg.htf_ema_len + 5:
+        return empty
+
+    hi = df_15m["high"].to_numpy(dtype=np.float64)
+    lo = df_15m["low"].to_numpy(dtype=np.float64)
+    cl = df_15m["close"].to_numpy(dtype=np.float64)
+
+    st_val, st_dir, atr_core = pine_supertrend(hi, lo, cl, cfg.st_factor, cfg.st_atr_len)
+    atr14 = pine_atr(hi, lo, cl, 14)
+    atr50 = pine_atr(hi, lo, cl, 50)
+    ema200 = pine_ema(cl, cfg.ema200_m15_len)
+    rsi14 = pine_rsi(cl, cfg.rsi_len)
+    bull_bos, bear_bos, last_sh_arr, last_sl_arr = pine_bos_series(hi, lo, cl, cfg.swing_len, cfg.use_body_break)
+
+    cl1 = df_1h["close"].to_numpy(dtype=np.float64)
+    ema1 = pine_ema(cl1, cfg.htf_ema_len)
+    cl4 = df_4h["close"].to_numpy(dtype=np.float64)
+    ema4 = pine_ema(cl4, cfg.htf_ema_len)
+
+    i = len(cl) - 1
+    px = float(cl[i])
+    if px <= 0 or np.isnan(st_val[i]) or np.isnan(ema200[i]) or np.isnan(ema1[-1]) or np.isnan(ema4[-1]):
+        return empty
+
+    ok4_b = bool(cl4[-1] > ema4[-1])
+    ok1_b = bool(cl1[-1] > ema1[-1])
+    dir_4h = "up" if ok4_b else "down"
+    dir_1h = "up" if ok1_b else "down"
+
+    is_bull = bool(st_dir[i] < 0)
+    bias = "long" if is_bull else "short"
+    ema_m15_bull = bool(px > ema200[i])
+    if is_bull and ema_m15_bull:
+        dir_m15 = "up"
+    elif (not is_bull) and (not ema_m15_bull):
+        dir_m15 = "down"
+    else:
+        dir_m15 = "flat"
+
+    # 1. HTF aligned
+    if is_bull:
+        htf_ok = (not cfg.use_htf_4h) or ((ok4_b or ok1_b) if cfg.use_htf_1h_or else ok4_b)
+        m15_ok = (not cfg.use_ema200_m15) or ema_m15_bull
+    else:
+        htf_ok = (not cfg.use_htf_4h) or (((not ok4_b) or (not ok1_b)) if cfg.use_htf_1h_or else (not ok4_b))
+        m15_ok = (not cfg.use_ema200_m15) or (not ema_m15_bull)
+
+    # 3. Squeeze + RSI
+    m15_vr = float(atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0) else 9.9
+    sq_ok = (not cfg.use_squeeze_cap) or (m15_vr <= cfg.max_m15_vol_ratio)
+    rsi_ok = (not cfg.use_rsi_filter) or np.isnan(rsi14[i]) or (rsi14[i] <= cfg.rsi_long_max if is_bull else rsi14[i] >= cfg.rsi_short_min)
+    cond3_ok = bool(sq_ok and rsi_ok)
+
+    # 4. SL % within cap
+    sl_px = float(st_val[i] - atr_core[i] * cfg.sl_buffer_atr) if is_bull else float(st_val[i] + atr_core[i] * cfg.sl_buffer_atr)
+    sl_dist = (px - sl_px) if is_bull else (sl_px - px)
+    sl_pct = (sl_dist / px * 100.0) if sl_dist > 0 else 99.0
+    if is_bull:
+        cap = min(cfg.max_sl_long_pct, cfg.max_sl_counter_4h_pct) if (cfg.use_e5_counter_4h_sl and not ok4_b) else cfg.max_sl_long_pct
+    else:
+        cap = min(cfg.max_sl_short_pct, cfg.max_sl_counter_4h_pct) if (cfg.use_e5_counter_4h_sl and ok4_b) else cfg.max_sl_short_pct
+    sl_ok = bool(sl_dist > 0 and ((not cfg.use_max_sl_pct) or sl_pct <= cap))
+
+    # 5. BOS proximity (check unbroken swing high/low)
+    bos_price = None
+    bos_dist_pct = None
+    bos_near = False
+    if is_bull and not np.isnan(last_sh_arr[i]):
+        sh = float(last_sh_arr[i])
+        if sh > px * 0.999:
+            bos_price = sh
+            bos_dist_pct = round(max(0.0, (sh - px) / px * 100.0), 2)
+            bos_near = bool(bull_bos[i] or bos_dist_pct <= 0.60)
+    elif (not is_bull) and not np.isnan(last_sl_arr[i]):
+        sl_lv = float(last_sl_arr[i])
+        if sl_lv < px * 1.001:
+            bos_price = sl_lv
+            bos_dist_pct = round(max(0.0, (px - sl_lv) / px * 100.0), 2)
+            bos_near = bool(bear_bos[i] or bos_dist_pct <= 0.60)
+
+    score = int(htf_ok) + int(m15_ok) + int(cond3_ok) + int(sl_ok) + int(bos_near)
+
+    if score >= 5 or (score == 4 and htf_ok and m15_ok and bos_dist_pct is not None and bos_dist_pct <= 0.35):
+        radar_label = f"Sắp phá BOS {'↑' if is_bull else '↓'}"
+        radar_level = "hot"
+    elif score == 4:
+        radar_label = f"Sẵn sàng ({'Long' if is_bull else 'Short'})"
+        radar_level = "warm"
+    elif score == 3:
+        radar_label = "Đang gom sóng"
+        radar_level = "cool"
+    else:
+        radar_label = "Chờ xu hướng"
+        radar_level = "muted"
+
+    return {
+        "bias": bias,
+        "dir_4h": dir_4h,
+        "dir_1h": dir_1h,
+        "dir_m15": dir_m15,
+        "radar_score": score,
+        "radar_max": 5,
+        "radar_label": radar_label,
+        "radar_level": radar_level,
+        "bos_price": bos_price,
+        "bos_dist_pct": bos_dist_pct,
+        "sl_pct": round(sl_pct, 2) if sl_pct < 50 else None,
+    }

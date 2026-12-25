@@ -19,7 +19,14 @@ import ccxt
 import numpy as np
 import pandas as pd
 
-from config import BotRuntimeConfig, StrategyConfig
+from backtest_engine import DEFAULT_COINS_16, run_interactive_backtest
+from config import (
+    BotRuntimeConfig,
+    StrategyConfig,
+    save_strategy_config,
+    strategy_config_from_dict,
+    strategy_config_to_dict,
+)
 from strategy_k6e5 import (
     compute_htf_trail_context,
     pine_atr,
@@ -45,8 +52,16 @@ class DashboardContext:
         cancel_sl_fn: Callable[[ccxt.bitget, str, logging.Logger], None],
         place_sl_fn: Callable[[ccxt.bitget, str, str, float, float, logging.Logger], Any],
         next_m15_fn: Callable[[int], float],
+        ex_market: ccxt.bitget | None = None,
+        ws_feed: Any = None,
+        candle_cache: Any = None,
+        retrain_scheduler: Any = None,
     ) -> None:
         self.ex = ex
+        self.ex_market = ex_market if ex_market is not None else ex
+        self.ws_feed = ws_feed
+        self.candle_cache = candle_cache
+        self.retrain_scheduler = retrain_scheduler
         self.cfg = cfg
         self.runtime = runtime
         self.state = state
@@ -453,7 +468,7 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
                 preview_history = loaded
         except Exception as exc:
             ctx.logger.warning(f"[UI] Không đọc được preview_month_history.json: {exc}")
-    history = preview_history + live_history
+    history = sorted(preview_history + live_history, key=lambda h: str(h.get("closed_at") or ""))
 
     merged_positions: list[dict[str, Any]] = []
     seen_syms: set[str] = set()
@@ -475,14 +490,22 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
 
         side = (lp["side"] if lp else bp["side"]).lower()
         entry_px = float(lp["entry_price"] if lp and lp["entry_price"] > 0 else (bp["entry_price"] if bp else 0.0))
-        mark_px = float(lp["mark_price"] if lp else watchlist_map.get(sym, {}).get("last_close", entry_px))
+        ws_px = ctx.ws_feed.get_price(sym) if ctx.ws_feed is not None else None
+        # Trên Bitget Demo (SUSDT-FUTURES), giá đánh dấu & PnL trên sàn có thể lệch với Mainnet WS (USDT-FUTURES).
+        # Khi ở chế độ Demo và có vị thế thật (lp), luôn dùng trực tiếp mark_price & unrealized_pnl từ API Bitget để khớp 100%.
+        use_ws_for_pos = (ws_px is not None) and (is_virtual or (lp is None) or (not ctx.runtime.demo_mode))
+        mark_px = float(ws_px if use_ws_for_pos else (lp["mark_price"] if (lp and lp.get("mark_price", 0) > 0) else watchlist_map.get(sym, {}).get("last_close", entry_px)))
         contracts = float(lp["contracts"] if lp else (bp["qty"] if bp else 0.0))
-        notional = float(lp["notional"] if lp else contracts * mark_px)
-        if lp is not None:
+        notional = float(contracts * mark_px if (use_ws_for_pos and contracts > 0) else (lp["notional"] if lp else contracts * mark_px))
+        if lp is not None and not use_ws_for_pos:
             upnl = float(lp["unrealized_pnl"])
             total_upnl += upnl
-        elif is_virtual and contracts > 0 and entry_px > 0 and mark_px > 0:
+        elif contracts > 0 and entry_px > 0 and mark_px > 0 and (use_ws_for_pos or is_virtual):
             upnl = ((mark_px - entry_px) * contracts) if side == "long" else ((entry_px - mark_px) * contracts)
+            total_upnl += upnl
+        elif lp is not None:
+            upnl = float(lp["unrealized_pnl"])
+            total_upnl += upnl
         else:
             upnl = 0.0
 
@@ -519,13 +542,33 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
     for sym in ctx.valid_symbols:
         w = watchlist_map.get(sym, {})
         op = open_by_sym.get(sym)
+        ws_px = ctx.ws_feed.get_price(sym) if ctx.ws_feed is not None else None
         watchlist_rows.append({
             "symbol": sym,
-            "last_close": w.get("last_close"),
+            "last_close": ws_px if ws_px else w.get("last_close"),
             "last_bar_time": w.get("last_bar_time"),
             "in_position": op is not None,
             "pos_side": op["side"] if op else "",
+            "bias": w.get("bias", ""),
+            "dir_4h": w.get("dir_4h", "flat"),
+            "dir_1h": w.get("dir_1h", "flat"),
+            "dir_m15": w.get("dir_m15", "flat"),
+            "radar_score": int(w.get("radar_score") or 0),
+            "radar_max": int(w.get("radar_max") or 5),
+            "radar_label": w.get("radar_label", "Đang quét..."),
+            "radar_level": w.get("radar_level", "muted"),
+            "bos_price": w.get("bos_price"),
+            "bos_dist_pct": w.get("bos_dist_pct"),
+            "sl_pct": w.get("sl_pct"),
         })
+    # Sắp xếp ưu tiên: đang mở lệnh -> điểm radar cao nhất -> khoảng cách tới BOS gần nhất
+    watchlist_rows.sort(
+        key=lambda r: (
+            0 if r["in_position"] else 1,
+            -r["radar_score"],
+            r["bos_dist_pct"] if r["bos_dist_pct"] is not None else 999.0,
+        )
+    )
 
     eq = float(ctx._cache_account.get("equity", 0.0))
     risk_eq = ctx.runtime.virtual_equity_usdt if ctx.runtime.virtual_equity_usdt > 0 else eq
@@ -554,6 +597,13 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         "demo_mode": ctx.runtime.demo_mode,
         "dry_run": ctx.runtime.dry_run,
         "paused": paused,
+        "use_lm_filter": bool(getattr(ctx.cfg, "use_lm_filter", False)),
+        "lm_boost_mult": float(getattr(ctx.cfg, "lm_boost_mult", 1.25)),
+        "lm_blocked": list(ctx.state.get("lm_blocked", []))[-20:],
+        "lm_reasoning_logs": list(ctx.state.get("lm_reasoning_logs", []))[-50:],
+        "ws_connected": bool(ctx.ws_feed.is_connected) if ctx.ws_feed is not None else False,
+        "candle_cache": ctx.candle_cache.stats() if ctx.candle_cache is not None else {},
+        "auto_retrain": ctx.retrain_scheduler.status() if ctx.retrain_scheduler is not None else {},
         "symbols": ctx.valid_symbols,
         "next_m15_sec": ctx.next_m15_fn(ctx.runtime.bar_close_delay_sec),
         "updated_at": datetime.now().strftime("%H:%M:%S"),
@@ -605,10 +655,10 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
     t0 = time.time()
     cfg = ctx.cfg
     with ctx.lock:
-        df_15m_all = _fetch_ohlcv_df(ctx.ex, symbol, "15m", limit=320, include_open=True)
-        df_1h = _fetch_ohlcv_df(ctx.ex, symbol, "1h", limit=240, include_open=(tf == "1h"))
-        df_4h = _fetch_ohlcv_df(ctx.ex, symbol, "4h", limit=240, include_open=(tf == "4h"))
-        df_2h = _fetch_ohlcv_df(ctx.ex, symbol, "2h", limit=220, include_open=(tf == "2h"))
+        df_15m_all = _fetch_ohlcv_df(ctx.ex_market, symbol, "15m", limit=320, include_open=True)
+        df_1h = _fetch_ohlcv_df(ctx.ex_market, symbol, "1h", limit=240, include_open=(tf == "1h"))
+        df_4h = _fetch_ohlcv_df(ctx.ex_market, symbol, "4h", limit=240, include_open=(tf == "4h"))
+        df_2h = _fetch_ohlcv_df(ctx.ex_market, symbol, "2h", limit=220, include_open=(tf == "2h"))
         bp = dict(ctx.state.get("positions", {}).get(symbol, {})) or None
         lp = dict(ctx._cache_live_pos.get(symbol, {})) or None
 
@@ -906,16 +956,34 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                 return
 
             if parsed.path == "/api/stats_8y":
-                p8y = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview_8y_stats.json")
+                qs = parse_qs(parsed.query)
+                lm_q = (qs.get("lm", [""])[0] or "").strip().lower()
+                with ctx.lock:
+                    cur_lm = bool(getattr(ctx.cfg, "use_lm_filter", False))
+                use_lm = (lm_q in ("1", "true", "on")) if lm_q != "" else cur_lm
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+                p8y_lm = os.path.join(base_dir, "preview_8y_stats_lm.json")
+                p8y = p8y_lm if (use_lm and os.path.exists(p8y_lm)) else os.path.join(base_dir, "preview_8y_stats.json")
                 if not os.path.exists(p8y):
                     self._send_json(404, {"error": "Chưa có file preview_8y_stats.json"})
                     return
                 try:
                     with open(p8y, "r", encoding="utf-8") as f:
                         data = json.load(f)
+                    data["lm_enabled"] = bool(use_lm and os.path.exists(p8y_lm))
                     self._send_json(200, data)
                 except Exception as exc:
                     self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/settings":
+                with ctx.lock:
+                    cur = strategy_config_to_dict(ctx.cfg)
+                self._send_json(200, {
+                    "current": cur,
+                    "defaults": strategy_config_to_dict(StrategyConfig()),
+                    "symbols": ctx.valid_symbols if ctx.valid_symbols else DEFAULT_COINS_16,
+                })
                 return
 
             self._send_json(404, {"error": "Not found"})
@@ -925,6 +993,30 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                 body = self._read_json()
             except Exception:
                 self._send_json(400, {"error": "JSON không hợp lệ"})
+                return
+
+            if self.path == "/api/toggle_lm":
+                enabled = bool(body.get("enabled", False))
+                try:
+                    with ctx.lock:
+                        new_cfg = strategy_config_from_dict({"use_lm_filter": enabled}, ctx.cfg)
+                        ctx.cfg = new_cfg
+                        ctx._chart_cache.clear()
+                        save_strategy_config(new_cfg)
+                    msg = (
+                        "Đã BẬT lọc AI Sniper S6 + TD0.18 (Bot Live lọc bẫy Funding/AI Cờ Đỏ + sàn TD +0.18R & thống kê chuyển sang chế độ ML)."
+                        if enabled
+                        else "Đã TẮT lọc AI Sniper S6 (Bot Live & thống kê quay về K6-E5 gốc nguyên trạng TD +0.10R)."
+                    )
+                    ctx.logger.info(f"[UI] {msg}")
+                    self._send_json(200, {
+                        "ok": True,
+                        "use_lm_filter": enabled,
+                        "current": strategy_config_to_dict(new_cfg),
+                        "message": msg,
+                    })
+                except Exception as exc:
+                    self._send_json(500, {"error": f"Không đổi được trạng thái ML: {exc}"})
                 return
 
             if self.path == "/api/toggle_pause":
@@ -1059,6 +1151,37 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                 msg = f"Đã dời SL {sym} -> {sl_rounded:.6g}"
                 ctx.logger.info(f"[UI] {msg}")
                 self._send_json(200, {"ok": True, "message": msg})
+                return
+
+            if self.path == "/api/backtest":
+                cfg_in = body.get("config") or {}
+                only_sym = str(body.get("symbol") or "ALL").strip()
+                try:
+                    with ctx.lock:
+                        base_cfg = ctx.cfg
+                    test_cfg = strategy_config_from_dict(cfg_in, base_cfg)
+                    syms = ctx.valid_symbols if ctx.valid_symbols else DEFAULT_COINS_16
+                    res = run_interactive_backtest(test_cfg, symbols=syms, only_symbol=only_sym)
+                    self._send_json(200, res)
+                except Exception as exc:
+                    ctx.logger.error(f"[UI] Lỗi chạy backtest: {exc}")
+                    self._send_json(500, {"error": f"Lỗi chạy backtest: {exc}"})
+                return
+
+            if self.path == "/api/settings/apply":
+                cfg_in = body.get("config") or {}
+                reset = bool(body.get("reset", False))
+                try:
+                    with ctx.lock:
+                        new_cfg = StrategyConfig() if reset else strategy_config_from_dict(cfg_in, ctx.cfg)
+                        ctx.cfg = new_cfg
+                        ctx._chart_cache.clear()
+                        save_strategy_config(new_cfg)
+                    msg = "Đã khôi phục thông số mặc định K6-E5 và áp dụng cho Bot Live." if reset else "Đã lưu & áp dụng thông số chiến lược mới cho Bot Live."
+                    ctx.logger.info(f"[UI] {msg}")
+                    self._send_json(200, {"ok": True, "message": msg, "current": strategy_config_to_dict(new_cfg)})
+                except Exception as exc:
+                    self._send_json(500, {"error": f"Không lưu được cài đặt: {exc}"})
                 return
 
             self._send_json(404, {"error": "Not found"})

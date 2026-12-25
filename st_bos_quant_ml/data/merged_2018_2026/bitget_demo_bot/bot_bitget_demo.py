@@ -23,7 +23,7 @@ import ccxt
 import pandas as pd
 import requests
 
-from config import BotRuntimeConfig, StrategyConfig
+from config import BotRuntimeConfig, StrategyConfig, load_strategy_config
 from dashboard_server import DashboardContext, start_dashboard_server
 from strategy_k6e5 import (
     compute_htf_trail_context,
@@ -110,6 +110,18 @@ def build_exchange(runtime: BotRuntimeConfig) -> ccxt.bitget:
         # Gửi header PAPTRADING=1 theo chuẩn Bitget Futures Demo API v2
         ex.set_sandbox_mode(True)
     return ex
+
+
+def build_market_exchange() -> ccxt.bitget:
+    """Kết nối public Bitget Futures LIVE (KHÔNG sandbox) để lấy nến USDT-FUTURES thật khớp TradingView."""
+    ex_mkt = ccxt.bitget({
+        "enableRateLimit": True,
+        "options": {
+            "defaultType": "swap",
+        },
+    })
+    ex_mkt.options.setdefault("fetchOHLCV", {}).setdefault("maxRecentDaysPerTimeframe", {})["2h"] = 120
+    return ex_mkt
 
 
 def fetch_closed_df(ex: ccxt.bitget, symbol: str, tf: str, limit: int) -> pd.DataFrame:
@@ -255,6 +267,28 @@ def seconds_until_next_m15(delay_sec: int) -> float:
     return max(1.0, (next_close + delay_sec) - now)
 
 
+def _prefetch_symbol_candles(
+    mkt_ex: ccxt.bitget,
+    symbol: str,
+    candle_cache: Any,
+    last_processed_ts: int | None,
+) -> tuple[str, tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame] | None]:
+    """I/O-bound parallel fetcher (8 workers): fetches M15 + cached 1H/2H/4H closed candles."""
+    df_15m = candle_cache.get_or_fetch(
+        symbol, "15m", lambda: fetch_closed_df(mkt_ex, symbol, "15m", limit=1000)
+    )
+    if df_15m is None or df_15m.empty:
+        return symbol, None
+    latest_bar_ts = int(df_15m["timestamp"].iloc[-1])
+    if last_processed_ts == latest_bar_ts:
+        return symbol, None
+
+    df_1h = candle_cache.get_or_fetch(symbol, "1h", lambda: fetch_closed_df(mkt_ex, symbol, "1h", limit=1000))
+    df_2h = candle_cache.get_or_fetch(symbol, "2h", lambda: fetch_closed_df(mkt_ex, symbol, "2h", limit=300))
+    df_4h = candle_cache.get_or_fetch(symbol, "4h", lambda: fetch_closed_df(mkt_ex, symbol, "4h", limit=1000))
+    return symbol, (df_15m, df_1h, df_2h, df_4h)
+
+
 def process_symbol(
     ex: ccxt.bitget,
     symbol: str,
@@ -263,22 +297,33 @@ def process_symbol(
     state: dict[str, Any],
     logger: logging.Logger,
     max_lev_override: Optional[float] = None,
+    ex_market: Optional[ccxt.bitget] = None,
+    prefetched: Optional[tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]] = None,
 ) -> None:
+    mkt_ex = ex_market if ex_market is not None else ex
     market = ex.market(symbol)
     mintick = float(market.get("precision", {}).get("price") or 1e-6)
 
-    df_15m = fetch_closed_df(ex, symbol, "15m", limit=350)
-    if df_15m.empty:
-        return
-    latest_bar_ts = int(df_15m["timestamp"].iloc[-1])
+    if prefetched is not None:
+        df_15m, df_1h, df_2h, df_4h = prefetched
+        if df_15m is None or df_15m.empty:
+            return
+        latest_bar_ts = int(df_15m["timestamp"].iloc[-1])
+        if state["last_bar_ts"].get(symbol) == latest_bar_ts:
+            return
+    else:
+        df_15m = fetch_closed_df(mkt_ex, symbol, "15m", limit=1000)
+        if df_15m.empty:
+            return
+        latest_bar_ts = int(df_15m["timestamp"].iloc[-1])
 
-    # Bỏ qua nếu cây nến M15 này đã được xử lý rồi
-    if state["last_bar_ts"].get(symbol) == latest_bar_ts:
-        return
+        # Bỏ qua nếu cây nến M15 này đã được xử lý rồi
+        if state["last_bar_ts"].get(symbol) == latest_bar_ts:
+            return
 
-    df_1h = fetch_closed_df(ex, symbol, "1h", limit=300)
-    df_2h = fetch_closed_df(ex, symbol, "2h", limit=150)
-    df_4h = fetch_closed_df(ex, symbol, "4h", limit=300)
+        df_1h = fetch_closed_df(mkt_ex, symbol, "1h", limit=1000)
+        df_2h = fetch_closed_df(mkt_ex, symbol, "2h", limit=300)
+        df_4h = fetch_closed_df(mkt_ex, symbol, "4h", limit=1000)
 
     # Khớp 100% Pine request.security(..., expr[1], lookahead_on):
     # chỉ lấy nến HTF đã đóng trước hoặc đúng thời điểm MỞ của cây nến M15 (latest_bar_ts)
@@ -291,9 +336,12 @@ def process_symbol(
     bar_lo = float(df_15m["low"].iloc[-1])
     bar_cl = float(df_15m["close"].iloc[-1])
 
+    from strategy_k6e5 import compute_radar_snapshot
+    radar = compute_radar_snapshot(df_15m, df_1h, df_4h, cfg)
     state.setdefault("watchlist", {})[symbol] = {
         "last_close": bar_cl,
         "last_bar_time": datetime.fromtimestamp(m15_close_ms / 1000).strftime("%Y-%m-%d %H:%M"),
+        **radar,
     }
 
     # 1. Kiểm tra vị thế đang mở (đồng bộ với Bitget)
@@ -332,6 +380,16 @@ def process_symbol(
         msg = f"[{symbol}] Vị thế {pos_state['side'].upper()} đã ĐÓNG trên Bitget ({reason} @ {sl_px:.6g}, ~{net_r:+.2f}R sau phí -{fee_r:.2f}R)."
         logger.info(msg)
         send_telegram(runtime, msg, logger)
+        try:
+            from lm_v4_live import append_closed_trade_to_memory
+            ex_type = "trail" if (pos_state.get("trail_on") and gross_r >= 0.5) else ("be" if (pos_state.get("trail_on") or pos_state.get("td_triggered")) else "sl")
+            append_closed_trade_to_memory(
+                symbol, pos_state["side"],
+                int(pos_state.get("entry_ts_ms") or latest_bar_ts), int(m15_close_ms),
+                float(net_r), float(pos_state.get("max_r") or 0.0), ex_type, pos_state.get("lm_snapshot"),
+            )
+        except Exception:
+            pass
         cancel_sl_orders(ex, symbol, logger)
         state["positions"].pop(symbol, None)
         pos_state = None
@@ -373,6 +431,16 @@ def process_symbol(
                 msg = f"[{tag}][{symbol}] Đóng {pos_state['side'].upper()} @ {sl_px:.6g} ({net_r:+.2f}R sau phí -{fee_r:.2f}R)"
                 logger.info(msg)
                 send_telegram(runtime, msg, logger)
+                try:
+                    from lm_v4_live import append_closed_trade_to_memory
+                    ex_type = "trail" if (pos_state.get("trail_on") and gross_r >= 0.5) else ("be" if (pos_state.get("trail_on") or pos_state.get("td_triggered")) else "sl")
+                    append_closed_trade_to_memory(
+                        symbol, pos_state["side"],
+                        int(pos_state.get("entry_ts_ms") or latest_bar_ts), int(m15_close_ms),
+                        float(net_r), float(pos_state.get("max_r") or 0.0), ex_type, pos_state.get("lm_snapshot"),
+                    )
+                except Exception:
+                    pass
                 state["positions"].pop(symbol, None)
                 state["last_bar_ts"][symbol] = latest_bar_ts
                 return
@@ -393,11 +461,12 @@ def process_symbol(
                     f"(1R mới: {pos_state['risk_unit']:.6g})"
                 )
 
-            # Nếu lệnh đã bật BE/Trailing mà SL hiện tại chưa đạt đủ sàn +0.2R/+0.1R theo giá khớp thật -> kéo chặt lại
+            # Nếu lệnh đã bật BE/Trailing mà SL hiện tại chưa đạt đủ sàn +0.2R/+0.1R (hoặc +0.18R khi bật ML) -> kéo chặt lại
             if pos_state.get("trail_on") and float(pos_state.get("risk_unit") or 0.0) > 0:
                 ru_now = float(pos_state["risk_unit"])
                 ep_now = float(pos_state["entry_price"])
-                floor_rr = cfg.td_floor_rr if pos_state.get("td_triggered") else cfg.profit_floor_rr
+                eff_td_fl = max(cfg.td_floor_rr, 0.18) if getattr(cfg, "use_lm_filter", False) else cfg.td_floor_rr
+                floor_rr = eff_td_fl if pos_state.get("td_triggered") else cfg.profit_floor_rr
                 if pos_state["side"] == "long":
                     floor_px = min(ep_now + ru_now * floor_rr, bar_cl)
                     if floor_px > float(pos_state["active_sl"]) + 1e-12:
@@ -410,7 +479,25 @@ def process_symbol(
                         synced_floor_changed = True
 
         trail_ctx = compute_htf_trail_context(df_2h, cfg)
-        new_sl, sl_changed, note = update_position_sl(pos_state, bar_hi, bar_lo, bar_cl, trail_ctx, cfg)
+        wide_trail_ctx = None
+        ml_trail_decider = None
+        if getattr(cfg, "use_lm_filter", False):
+            try:
+                from dataclasses import replace as _dc_replace
+                from lm_v4_live import evaluate_live_trailing_mode
+                wide_cfg = _dc_replace(cfg, trail_st_factor=4.8, use_donchian_dual=False)
+                wide_trail_ctx = compute_htf_trail_context(df_2h, wide_cfg)
+                btc_2h_df = None
+                if candle_cache is not None:
+                    btc_2h_df = candle_cache.get_cached("BTC/USDT:USDT", "2h")
+                ml_trail_decider = lambda: evaluate_live_trailing_mode(symbol, pos_state, df_15m, df_2h, btc_df_2h=btc_2h_df)
+            except Exception as _mt_err:
+                logger.warning(f"[{symbol}] Lỗi ML Trailing (fallback Base): {_mt_err}")
+
+        new_sl, sl_changed, note = update_position_sl(
+            pos_state, bar_hi, bar_lo, bar_cl, trail_ctx, cfg,
+            wide_trail_ctx=wide_trail_ctx, ml_trail_decider=ml_trail_decider,
+        )
         if synced_floor_changed and not sl_changed:
             sl_changed = True
             new_sl = float(pos_state["active_sl"])
@@ -439,8 +526,41 @@ def process_symbol(
 
     sig = evaluate_entry_signal(df_15m, df_1h, df_4h, cfg, mintick=mintick)
     if sig is not None:
+        lm_mult = 1.0
+        lm_note = ""
+        lm_snapshot = None
+        if getattr(cfg, "use_lm_filter", False):
+            try:
+                from lm_v4_live import evaluate_live_signal
+                lm_res = evaluate_live_signal(symbol, sig.side, sig, df_15m, df_1h, df_4h, cfg, state=state)
+                lm_mult = float(lm_res.get("size_mult", 1.0))
+                lm_note = f" | {lm_res.get('reason', '')}"
+                lm_snapshot = lm_res.get("feature_snapshot")
+                r_log = lm_res.get("reasoning_log")
+                if r_log:
+                    state.setdefault("lm_reasoning_logs", []).append(r_log)
+                    state["lm_reasoning_logs"] = state["lm_reasoning_logs"][-60:]
+                if lm_mult <= 0.0:
+                    block_msg = f"[LM v4 CHẶN][{symbol}] Bỏ qua tín hiệu {sig.side.upper()}: {lm_res.get('reason', '')}"
+                    logger.info(block_msg)
+                    send_telegram(runtime, block_msg, logger)
+                    state.setdefault("lm_blocked", []).append({
+                        "symbol": symbol,
+                        "side": sig.side,
+                        "time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+                        "reason": lm_res.get("reason", ""),
+                        "p_sl": lm_res.get("p_sl", 0.0),
+                        "utility": lm_res.get("utility", 0.0),
+                    })
+                    state["lm_blocked"] = state["lm_blocked"][-50:]
+                    state["last_bar_ts"][symbol] = latest_bar_ts
+                    return
+            except Exception as lm_err:
+                logger.warning(f"[{symbol}] Lỗi chấm điểm LM v4 (fallback 1.0x): {lm_err}")
+                lm_mult = 1.0
+
         equity = get_equity_usdt(ex, runtime, logger)
-        qty = calc_order_qty(sig.signal_close, sig.init_sl, equity, cfg, market, max_lev_override=max_lev_override)
+        qty = calc_order_qty(sig.signal_close, sig.init_sl, equity, cfg, market, max_lev_override=max_lev_override) * lm_mult
         if qty <= 0:
             logger.warning(
                 f"[{symbol}] Có tín hiệu {sig.side.upper()} nhưng khối lượng quá nhỏ (< minNotional 5 USDT) với vốn {equity:.2f} USDT."
@@ -473,6 +593,18 @@ def process_symbol(
                 else:
                     entry_px = sig.signal_close
             oid = str(order.get("id", ""))
+            # Nếu chạy Bitget Demo mà giá sổ lệnh Demo lệch >0.3% so với nến Mainnet,
+            # tự căn chỉnh SL gốc theo đúng % SL của tín hiệu quanh entry_px thật để giữ chuẩn 1R (~$50).
+            if runtime.demo_mode and sig.signal_close > 0 and entry_px > 0:
+                basis_diff = abs(entry_px - sig.signal_close) / sig.signal_close
+                if basis_diff > 0.003:
+                    sig_sl_pct = abs(sig.signal_close - sig.init_sl) / sig.signal_close
+                    adj_sl = entry_px * (1.0 - sig_sl_pct) if sig.side == "long" else entry_px * (1.0 + sig_sl_pct)
+                    sl_rounded = float(ex.price_to_precision(symbol, adj_sl))
+                    logger.warning(
+                        f"[{symbol}] Giá Demo ({entry_px:.6g}) lệch Mainnet ({sig.signal_close:.6g}) {basis_diff*100:.2f}% "
+                        f"-> Căn chỉnh SL gốc theo đúng {sig_sl_pct*100:.2f}% để giữ chuẩn 1R: {sl_rounded:.6g}"
+                    )
             cancel_sl_orders(ex, symbol, logger)
             sl_oid = place_sl_trigger_order(ex, symbol, sig.side, qty_rounded, sl_rounded, logger)
 
@@ -487,6 +619,9 @@ def process_symbol(
             "active_sl": sl_rounded,
             "risk_unit": real_risk_unit,
             "qty": qty_rounded,
+            "lm_mult": lm_mult,
+            "lm_snapshot": lm_snapshot,
+            "entry_ts_ms": int(m15_close_ms),
             "trail_on": False,
             "td_triggered": False,
             "max_r": 0.0,
@@ -498,8 +633,8 @@ def process_symbol(
 
         mode_tag = "DRY-RUN" if runtime.dry_run else ("DEMO" if runtime.demo_mode else "LIVE")
         msg = (
-            f"[{mode_tag}][{symbol}] VÀO LỆNH {sig.summary}\n"
-            f"Entry ~ {entry_px:.6g} | SL gốc: {sl_rounded:.6g} | Qty: {qty_rounded} | Vốn tính R: {equity:.2f} USDT"
+            f"[{mode_tag}][{symbol}] VÀO LỆNH {sig.summary}{lm_note}\n"
+            f"Entry ~ {entry_px:.6g} | SL gốc: {sl_rounded:.6g} | Qty: {qty_rounded} (x{lm_mult:.2f}) | Vốn tính R: {equity:.2f} USDT"
         )
         logger.info(msg)
         send_telegram(runtime, msg, logger)
@@ -508,7 +643,7 @@ def process_symbol(
 
 
 def main() -> None:
-    cfg = StrategyConfig()
+    cfg = load_strategy_config()
     runtime = BotRuntimeConfig()
     logger = setup_logger(runtime.log_file)
 
@@ -525,6 +660,12 @@ def main() -> None:
 
     ex = build_exchange(runtime)
     ex.load_markets()
+    if runtime.demo_mode:
+        ex_market = build_market_exchange()
+        ex_market.load_markets()
+        logger.info("Nguồn nến tín hiệu: BITGET FUTURES LIVE (USDT-FUTURES, limit=1000) — tách riêng khỏi sổ lệnh Demo.")
+    else:
+        ex_market = ex
 
     if not runtime.dry_run:
         try:
@@ -559,6 +700,26 @@ def main() -> None:
     state = load_state(runtime.state_file)
     lock = threading.RLock()
 
+    # 1. Khởi chạy Bitget Live WebSocket Price Feed & Smart Closed-Bar Candle Cache
+    from concurrent.futures import ThreadPoolExecutor, as_completed
+    from live_market_feed import BitgetLivePriceFeed, SmartCandleCache
+    from auto_retrain_scheduler import AutoRetrainScheduler
+    from lm_v4_live import reload_lm_v4_models
+
+    ws_feed = BitgetLivePriceFeed(valid_symbols, logger=logger)
+    ws_feed.start()
+    candle_cache = SmartCandleCache()
+
+    # 2. Khởi chạy bộ lập lịch Tự động cập nhật dữ liệu & Retrain LM v4 hàng tháng (100% tự động)
+    retrain_sched = AutoRetrainScheduler(
+        logger=logger,
+        notify_fn=lambda m: send_telegram(runtime, m, logger),
+        on_reload_fn=reload_lm_v4_models,
+        interval_days=30,
+    )
+    retrain_sched.start()
+    logger.info("[SYSTEM] Đã bật: Quét song song 8 luồng + Bitget WebSocket Live + Smart Candle Cache + Auto-Retrain hàng tháng.")
+
     ui_host = "127.0.0.1"
     ui_port = int(os.getenv("UI_PORT", "8765"))
     ui_ctx = DashboardContext(
@@ -573,6 +734,10 @@ def main() -> None:
         cancel_sl_fn=cancel_sl_orders,
         place_sl_fn=place_sl_trigger_order,
         next_m15_fn=seconds_until_next_m15,
+        ex_market=ex_market,
+        ws_feed=ws_feed,
+        candle_cache=candle_cache,
+        retrain_scheduler=retrain_sched,
     )
     try:
         start_dashboard_server(ui_ctx, host=ui_host, port=ui_port)
@@ -582,21 +747,58 @@ def main() -> None:
     except Exception as ui_err:
         logger.warning(f"Không khởi động được màn hình UI (cổng {ui_port}): {ui_err}")
 
+    scan_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="M15Scan")
     while True:
         try:
+            t_scan = time.time()
+            # Bước A: Tải song song 8 luồng (M15 + Smart Candle Cache cho 1H/2H/4H -> chỉ ~2-3 giây!)
+            futs = {
+                scan_pool.submit(
+                    _prefetch_symbol_candles, ex_market, sym, candle_cache, state["last_bar_ts"].get(sym)
+                ): sym
+                for sym in valid_symbols
+            }
+            fetched_map: dict[str, Any] = {}
+            for fut in as_completed(futs):
+                sym_k = futs[fut]
+                try:
+                    _, dfs = fut.result()
+                    if dfs is not None:
+                        fetched_map[sym_k] = dfs
+                except Exception as f_err:
+                    logger.error(f"[{sym_k}] Lỗi tải nến song song: {f_err}")
+
+            # Bước B: Xử lý tín hiệu & đặt lệnh tuần tự an toàn dưới lock
             for sym in valid_symbols:
+                dfs = fetched_map.get(sym)
+                if dfs is None:
+                    continue
                 with lock:
                     try:
-                        process_symbol(ex, sym, cfg, runtime, state, logger, max_lev_override=symbol_max_lev.get(sym))
+                        process_symbol(
+                            ex, sym, ui_ctx.cfg, runtime, state, logger,
+                            max_lev_override=symbol_max_lev.get(sym),
+                            ex_market=ex_market,
+                            prefetched=dfs,
+                        )
                     except Exception as sym_err:
                         logger.error(f"[{sym}] Lỗi xử lý: {sym_err}")
                     save_state(runtime.state_file, state)
 
+            scan_dt = time.time() - t_scan
             wait_s = seconds_until_next_m15(runtime.bar_close_delay_sec)
-            logger.info(f"Quét xong. Đợi {wait_s:.0f}s tới nến M15 kế tiếp...")
+            c_st = candle_cache.stats()
+            logger.info(
+                f"Quét song song {len(valid_symbols)} coin xong trong {scan_dt:.2f}s "
+                f"(Cache hit={c_st['hits']}/miss={c_st['misses']}, WS={'ON' if ws_feed.is_connected else 'OFF'}). "
+                f"Đợi {wait_s:.0f}s tới nến M15 kế tiếp..."
+            )
             time.sleep(wait_s)
         except KeyboardInterrupt:
             logger.info("Đã dừng bot theo yêu cầu người dùng (Ctrl+C).")
+            ws_feed.stop()
+            retrain_sched.stop()
+            scan_pool.shutdown(wait=False)
             break
         except Exception as loop_err:
             logger.error(f"Lỗi vòng lặp chính: {loop_err}")

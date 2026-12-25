@@ -4,111 +4,167 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ST+BOS K6-E5 · Bitget Futures</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     :root {
       --sidebar-bg: #111315;
-      --sidebar-hover: #1d2024;
+      --sidebar-bg-2: #171a1f;
+      --sidebar-hover: rgba(255, 255, 255, 0.07);
+      --sidebar-border: rgba(255, 255, 255, 0.08);
       --sidebar-text: #9ca3af;
       --sidebar-text-active: #111315;
       --lime: #c8f169;
+      --lime-bright: #d7fa7f;
       --lime-dark: #a6d63b;
       --purple: #b8b5ff;
-      --purple-bg: #ecebff;
+      --purple-strong: #6d5dfc;
+      --purple-bg: #eeecff;
 
       /* Light theme workspace */
-      --bg: #f2f3f5;
+      --bg: #f1f3f7;
+      --bg-mesh:
+        radial-gradient(circle at 12% 0%, rgba(200, 241, 105, 0.22), transparent 34%),
+        radial-gradient(circle at 92% 4%, rgba(184, 181, 255, 0.28), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(184, 181, 255, 0.12), transparent 42%);
       --card: #ffffff;
-      --card-soft: #f7f8fa;
-      --border: #e5e7eb;
+      --card-soft: #f6f8fb;
+      --card-hover: #f9fafc;
+      --border: #e5e9f0;
+      --border-strong: #d2d9e4;
       --text: #111315;
-      --muted: #6b7280;
+      --muted: #647082;
       --btn-dark: #111315;
       --btn-dark-text: #ffffff;
 
       --green: #059669;
-      --green-bg: #dcfce7;
+      --green-bg: rgba(5, 150, 105, 0.12);
       --red: #dc2626;
-      --red-bg: #fee2e2;
+      --red-bg: rgba(220, 38, 38, 0.11);
       --amber: #d97706;
-      --amber-bg: #fef3c7;
+      --amber-bg: rgba(217, 119, 6, 0.13);
       --blue: #2563eb;
-      --blue-bg: #dbeafe;
+      --blue-bg: rgba(37, 99, 235, 0.11);
 
-      --shadow: 0 2px 10px rgba(17, 19, 21, 0.04);
+      --shadow: 0 2px 10px rgba(17, 19, 21, 0.04), 0 1px 2px rgba(17, 19, 21, 0.03);
+      --shadow-md: 0 8px 24px rgba(17, 19, 21, 0.07), 0 2px 6px rgba(17, 19, 21, 0.04);
       --chart-bg: #ffffff;
       --chart-grid: #f1f3f5;
       --chart-text: #374151;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0c0e11;
-      --card: #15181d;
-      --card-soft: #1b1f26;
-      --border: #262b35;
-      --text: #eef1f5;
-      --muted: #8b94a3;
-      --btn-dark: #eef1f5;
+      --bg: #0b0d10;
+      --bg-mesh:
+        radial-gradient(circle at 12% 0%, rgba(200, 241, 105, 0.08), transparent 32%),
+        radial-gradient(circle at 92% 6%, rgba(184, 181, 255, 0.11), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(109, 93, 252, 0.06), transparent 45%);
+      --card: #14171d;
+      --card-soft: #1a1f27;
+      --card-hover: #1e242e;
+      --border: #252b36;
+      --border-strong: #343d4d;
+      --text: #f1f5f9;
+      --muted: #8b95a7;
+      --btn-dark: #f1f5f9;
       --btn-dark-text: #111315;
 
       --green: #10b981;
       --green-bg: rgba(16, 185, 129, 0.16);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.16);
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.15);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.15);
       --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.16);
-      --purple-bg: rgba(184, 181, 255, 0.18);
+      --blue-bg: rgba(56, 189, 248, 0.15);
+      --purple-bg: rgba(184, 181, 255, 0.16);
 
-      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      --chart-bg: #15181d;
-      --chart-grid: #1f242d;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      --chart-bg: #14171d;
+      --chart-grid: #1e242e;
       --chart-text: #cbd5e1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
       color: var(--text);
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.48;
       min-height: 100vh;
       display: flex;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    /* === SIDEBAR (Template Dark Charcoal) === */
+    /* Custom sleek scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.06); }
+    }
+    @keyframes viewFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === SIDEBAR (Template Dark Charcoal · Elevated) === */
     .sidebar {
-      width: 224px;
-      min-width: 224px;
-      background: var(--sidebar-bg);
+      width: 232px;
+      min-width: 232px;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(200, 241, 105, 0.12), transparent 28%),
+        linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
-      padding: 18px 14px;
+      padding: 18px 14px 16px;
       position: sticky;
       top: 0;
       height: 100vh;
       z-index: 40;
+      border-right: 1px solid var(--sidebar-border);
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14);
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       padding: 4px 8px 18px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--sidebar-border);
     }
     .brand-icon {
-      width: 28px; height: 28px; border-radius: 8px;
-      background: rgba(200, 241, 105, 0.14);
-      color: var(--lime);
+      width: 34px; height: 34px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--lime-bright), var(--lime));
+      color: #111315;
       display: grid; place-items: center;
       font-weight: 900; font-size: 14px;
+      box-shadow: 0 4px 14px rgba(200, 241, 105, 0.28);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
     }
-    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-sub { font-size: 10.5px; color: var(--sidebar-text); margin-top: 1px; }
+    .brand:hover .brand-icon { transform: scale(1.05) rotate(-3deg); }
+    .brand-title { font-size: 14.5px; font-weight: 800; letter-spacing: 0.25px; color: #ffffff; }
+    .brand-sub { font-size: 10.5px; color: var(--sidebar-text); margin-top: 1px; font-weight: 500; }
 
-    .nav { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .nav { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
     .nav-item {
       display: flex;
       align-items: center;
@@ -116,61 +172,102 @@
       gap: 10px;
       width: 100%;
       padding: 10px 14px;
-      border-radius: 999px;
-      border: none;
+      border-radius: 14px;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--sidebar-text);
+      font-family: inherit;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
       text-align: left;
     }
-    .nav-item:hover { background: var(--sidebar-hover); color: #fff; }
-    .nav-item.active { background: #ffffff; color: var(--sidebar-text-active); }
-    .nav-left { display: flex; align-items: center; gap: 9px; }
+    .nav-item:hover {
+      background: var(--sidebar-hover);
+      color: #ffffff;
+      transform: translateX(2px);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, #ffffff 0%, #f3f5f8 100%);
+      color: var(--sidebar-text-active);
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transform: none;
+    }
+    .nav-item.active svg { color: #111315; }
+    .nav-left { display: flex; align-items: center; gap: 10px; }
     .nav-badge {
       background: var(--lime);
       color: #111315;
+      font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 800;
-      min-width: 20px;
+      min-width: 22px;
       height: 20px;
       border-radius: 999px;
       display: inline-grid;
       place-items: center;
       padding: 0 6px;
+      box-shadow: 0 2px 8px rgba(200, 241, 105, 0.35);
     }
 
     .sidebar-spacer { flex: 1; }
 
-    /* Bottom Lime Status Card */
+    /* Bottom Lime Status Card (Decorative Geometric Sheen) */
     .lime-card {
-      background: var(--lime);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, #d7fa7f 0%, var(--lime) 52%, #b4e44b 100%);
       color: #111315;
-      border-radius: 18px;
-      padding: 15px 14px;
+      border-radius: 20px;
+      padding: 16px 14px 14px;
+      box-shadow: 0 12px 28px rgba(200, 241, 105, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .lime-card::before {
+      content: "";
+      position: absolute;
+      width: 96px; height: 96px;
+      right: -28px; top: -32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.45), transparent 70%);
+      pointer-events: none;
+    }
+    .lime-card::after {
+      content: "";
+      position: absolute;
+      width: 64px; height: 64px;
+      right: 14px; top: -18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(17, 19, 21, 0.08);
+      pointer-events: none;
     }
     .lime-card h4 {
+      position: relative;
       font-size: 12.5px;
       font-weight: 900;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.45px;
       text-transform: uppercase;
     }
     .lime-card p {
-      font-size: 11.5px;
-      margin-top: 4px;
-      opacity: 0.85;
-      line-height: 1.38;
+      position: relative;
+      font-size: 11px;
+      margin-top: 5px;
+      opacity: 0.84;
+      line-height: 1.42;
+      font-weight: 500;
     }
     .lime-status {
-      margin-top: 10px;
+      position: relative;
+      margin-top: 11px;
       background: rgba(17, 19, 21, 0.1);
-      border-radius: 10px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(17, 19, 21, 0.08);
+      border-radius: 12px;
       padding: 7px 10px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       font-size: 11.5px;
       font-weight: 700;
     }
@@ -178,9 +275,12 @@
       width: 8px; height: 8px; border-radius: 50%;
       background: #15803d;
       flex-shrink: 0;
+      animation: pulseRing 2.2s infinite;
     }
-    .lime-dot.paused { background: #b45309; }
+    .lime-dot.paused { background: #b45309; animation: none; }
+    #nextScan { font-family: var(--font-mono); font-weight: 800; }
     .lime-btn {
+      position: relative;
       width: 100%;
       margin-top: 10px;
       padding: 9px 12px;
@@ -188,21 +288,28 @@
       border: none;
       background: #111315;
       color: #fff;
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.15s;
+      box-shadow: 0 4px 12px rgba(17, 19, 21, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
-    .lime-btn:hover { opacity: 0.88; }
+    .lime-btn:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(17, 19, 21, 0.34);
+    }
+    .lime-btn:active { transform: translateY(0); }
 
     /* === MAIN WORKSPACE === */
     .main {
       flex: 1;
       min-width: 0;
-      padding: 14px 18px 28px;
+      padding: 16px 22px 32px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     /* Header Bar */
@@ -212,16 +319,31 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 2px 4px;
+      padding: 2px 4px 4px;
     }
-    .header-title { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .header-title h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.1px; text-transform: uppercase; }
-    .header-title .sub { font-size: 12px; color: var(--muted); }
+    .header-title { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
+    .header-title h1 {
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      position: relative;
+      padding-left: 12px;
+    }
+    .header-title h1::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 3px; bottom: 3px;
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, var(--lime), var(--purple));
+    }
+    .header-title .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .pill-status {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 12px;
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px;
       border-radius: 999px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -231,7 +353,7 @@
     .dot-live {
       width: 7px; height: 7px; border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.22);
+      animation: pulseRing 2.2s infinite;
     }
     .dot-warn {
       width: 7px; height: 7px; border-radius: 50%;
@@ -240,18 +362,24 @@
     }
 
     .theme-btn, .ghost-btn {
-      padding: 6px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: all 0.15s;
+      transition: all 0.16s ease;
     }
-    .theme-btn:hover, .ghost-btn:hover { border-color: var(--text); }
+    .theme-btn:hover, .ghost-btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .theme-btn:active, .ghost-btn:active { transform: translateY(0); }
 
     /* Cards */
     .card {
@@ -259,38 +387,84 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    /* Compact KPI Strip */
+    /* Compact KPI Strip (6 Accent-Coded Bento Cards) */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(130px, 1fr));
-      gap: 10px;
+      gap: 11px;
     }
     @media (max-width: 1280px) { .kpi-strip { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 720px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
     .kpi {
+      position: relative;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 12px 15px;
+      padding: 13px 15px 12px 17px;
       box-shadow: var(--shadow);
-      transition: border-color 0.15s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .kpi:hover { border-color: var(--muted); }
-    .kpi .k-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.35px; }
-    .kpi .k-val { font-size: 18px; font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
-    .kpi .k-sub { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 12px; bottom: 12px;
+      width: 3.5px;
+      border-radius: 0 4px 4px 0;
+      background: var(--border-strong);
+      transition: transform 0.18s ease;
+    }
+    .kpi-strip .kpi:nth-child(1)::before,
+    .stats-grid .kpi:nth-child(1)::before { background: var(--lime); }
+    .kpi-strip .kpi:nth-child(2)::before,
+    .stats-grid .kpi:nth-child(2)::before { background: var(--purple-strong); }
+    .kpi-strip .kpi:nth-child(3)::before,
+    .stats-grid .kpi:nth-child(3)::before { background: var(--green); }
+    .kpi-strip .kpi:nth-child(4)::before,
+    .stats-grid .kpi:nth-child(4)::before { background: var(--amber); }
+    .kpi-strip .kpi:nth-child(5)::before { background: var(--green); }
+    .kpi-strip .kpi:nth-child(6)::before { background: var(--purple); }
+
+    .kpi:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .kpi .k-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.45px;
+    }
+    .kpi .k-val {
+      font-family: var(--font-mono);
+      font-size: 18.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi .k-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
     .pos { color: var(--green) !important; }
     .neg { color: var(--red) !important; }
     .warn { color: var(--amber) !important; }
 
-    /* Toolbar (Template White Rounded Bar) */
+    /* Toolbar (Elevated Rounded Bar) */
     .toolbar {
-      padding: 10px 14px;
+      padding: 11px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
     .toolbar-row {
       display: flex;
@@ -299,43 +473,57 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .tb-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tb-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     select.sym-select {
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--card-soft);
       color: var(--text);
+      font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       cursor: pointer;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    select.sym-select:hover, select.sym-select:focus {
+      border-color: var(--purple-strong);
+      box-shadow: 0 0 0 3px var(--purple-bg);
     }
     .tf-group {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding-left: 8px;
-      border-left: 1px solid var(--border);
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
     }
     .tf-btn {
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .tf-btn:hover { background: var(--card-soft); color: var(--text); }
-    .tf-btn.active { background: var(--btn-dark); color: var(--btn-dark-text); }
+    .tf-btn:hover { color: var(--text); }
+    .tf-btn.active {
+      background: var(--btn-dark);
+      color: var(--btn-dark-text);
+      box-shadow: 0 2px 6px rgba(17, 19, 21, 0.18);
+    }
 
     .ov-group {
       display: flex;
       align-items: center;
       gap: 5px;
-      padding-left: 8px;
+      padding-left: 9px;
       border-left: 1px solid var(--border);
       flex-wrap: wrap;
     }
@@ -343,54 +531,71 @@
       padding: 5px 11px;
       border-radius: 999px;
       border: 1px solid transparent;
+      font-family: inherit;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s;
-      opacity: 0.52;
+      transition: all 0.16s ease;
+      opacity: 0.45;
     }
-    .ov-pill.on { opacity: 1; }
+    .ov-pill:hover { opacity: 0.85; transform: translateY(-1px); }
+    .ov-pill.on { opacity: 1; box-shadow: 0 2px 8px rgba(17, 19, 21, 0.1); }
     .ov-purple { background: var(--purple); color: #111315; }
     .ov-dark { background: #111315; color: #ffffff; }
-    html[data-theme="dark"] .ov-dark.on { background: #e5e7eb; color: #111315; }
+    html[data-theme="dark"] .ov-dark.on { background: #eef1f5; color: #111315; }
     .ov-lime { background: var(--lime); color: #111315; }
 
     .meta-tag {
-      font-size: 11.5px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
       color: var(--muted);
       background: var(--card-soft);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
     .src-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--card-soft);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 11px;
       border-radius: 999px;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.35px;
+    }
+    .src-badge::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseRing 2s infinite;
     }
     .btn-dark-pill {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       border: none;
       background: var(--btn-dark);
       color: var(--btn-dark-text);
+      font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 3px 10px rgba(17, 19, 21, 0.14);
+      transition: all 0.16s ease;
     }
-    .btn-dark-pill:hover { opacity: 0.88; }
+    .btn-dark-pill:hover { opacity: 0.9; transform: translateY(-1px); }
 
     /* 2-Column Main Chart Area (Template Style) */
     .chart-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 295px;
-      gap: 12px;
+      grid-template-columns: minmax(0, 1fr) 304px;
+      gap: 13px;
       align-items: stretch;
     }
     .chart-grid.collapsed { grid-template-columns: 1fr; }
@@ -399,22 +604,25 @@
 
     .chart-shell {
       display: flex;
-      padding: 10px;
-      gap: 8px;
-      min-height: 490px;
+      padding: 11px;
+      gap: 9px;
+      min-height: 496px;
     }
     .tool-rail {
-      width: 36px;
+      width: 38px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      padding-top: 4px;
+      padding: 6px 0;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
     }
     .rail-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--muted);
@@ -423,67 +631,84 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: all 0.14s ease;
     }
-    .rail-btn:hover { background: var(--card-soft); color: var(--text); }
-    .rail-btn.active { background: var(--lime); color: #111315; }
+    .rail-btn:hover { background: var(--card); color: var(--text); border-color: var(--border); }
+    .rail-btn.active {
+      background: var(--lime);
+      color: #111315;
+      box-shadow: 0 2px 8px rgba(200, 241, 105, 0.4);
+    }
     .rail-sep { width: 18px; height: 1px; background: var(--border); margin: 2px 0; }
 
     .chart-canvas-wrap {
       flex: 1;
       min-width: 0;
       position: relative;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--chart-bg);
-      min-height: 468px;
+      min-height: 472px;
     }
-    #tvChart { width: 100%; height: 100%; min-height: 468px; }
+    #tvChart { width: 100%; height: 100%; min-height: 472px; }
     .ohlc-float {
       position: absolute;
       top: 10px;
       left: 12px;
       z-index: 10;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.86);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 11px;
+      border-radius: 12px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
       font-size: 11px;
       color: #111315;
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       font-variant-numeric: tabular-nums;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
     }
     html[data-theme="dark"] .ohlc-float {
-      background: rgba(21, 24, 29, 0.86);
+      background: rgba(20, 23, 29, 0.84);
       color: #e5e7eb;
     }
 
     /* Right Inspector Card */
     .inspector-card {
-      padding: 14px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
     }
     .insp-head {
-      background: var(--card-soft);
+      background: linear-gradient(135deg, var(--card-soft) 0%, var(--card) 100%);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 11px 13px;
     }
-    .insp-head .t { font-size: 13.5px; font-weight: 800; }
-    .insp-head .d { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .insp-head .t { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
+    .insp-head .d { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .insp-sec-title {
       font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.45px;
-      color: var(--text);
+      letter-spacing: 0.55px;
+      color: var(--muted);
       text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .insp-sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
     .diag-list { display: flex; flex-direction: column; gap: 6px; }
     .diag-row {
@@ -491,31 +716,34 @@
       align-items: center;
       justify-content: space-between;
       font-size: 12px;
-      padding: 7px 11px;
+      padding: 8px 11px;
       border-radius: 12px;
       background: var(--card-soft);
       border: 1px solid var(--border);
       font-variant-numeric: tabular-nums;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .diag-row span.lbl { color: var(--muted); }
-    .diag-row b { font-weight: 700; }
+    .diag-row:hover { border-color: var(--border-strong); transform: translateX(2px); }
+    .diag-row span.lbl { color: var(--muted); font-weight: 600; }
+    .diag-row b { font-family: var(--font-mono); font-weight: 700; font-size: 11.5px; }
     .chip {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      letter-spacing: 0.15px;
+      letter-spacing: 0.2px;
     }
     .chip-lime { background: var(--lime); color: #111315; }
-    .chip-purple { background: var(--purple-bg); color: #4338ca; border: 1px solid var(--purple); }
-    html[data-theme="dark"] .chip-purple { color: var(--purple); }
+    .chip-purple { background: var(--purple-bg); color: #4f46e5; border: 1px solid rgba(184, 181, 255, 0.7); }
+    html[data-theme="dark"] .chip-purple { color: var(--purple); border-color: rgba(184, 181, 255, 0.3); }
     .chip-dark { background: var(--btn-dark); color: var(--btn-dark-text); }
     .chip-ok { background: var(--green-bg); color: var(--green); }
     .chip-bad { background: var(--red-bg); color: var(--red); }
     .chip-warn { background: var(--amber-bg); color: var(--amber); }
-    .chip-blue { background: var(--purple-bg); color: #4338ca; }
+    .chip-blue { background: var(--purple-bg); color: #4f46e5; }
     html[data-theme="dark"] .chip-blue { color: var(--purple); }
     .chip-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
 
@@ -531,8 +759,8 @@
       padding: 8px 10px;
       font-variant-numeric: tabular-nums;
     }
-    .pos-mini-box .lbl { font-size: 10.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.25px; }
-    .pos-mini-box .val { font-size: 12.5px; font-weight: 800; margin-top: 2px; }
+    .pos-mini-box .lbl { font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; }
+    .pos-mini-box .val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; margin-top: 2px; }
 
     .insp-cta {
       margin-top: auto;
@@ -551,17 +779,29 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      background: linear-gradient(180deg, var(--card) 0%, var(--card-hover) 100%);
     }
     .card-head h2 {
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.35px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.45px;
       text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-head h2::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.28);
+      flex-shrink: 0;
     }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td {
-      padding: 10px 14px;
+      padding: 10px 15px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
@@ -572,12 +812,13 @@
       font-weight: 800;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.45px;
       background: var(--card-soft);
     }
     tr:last-child td { border-bottom: none; }
+    tbody tr { transition: background-color 0.12s ease; }
     tbody tr:hover td { background: var(--card-soft); }
-    .empty { padding: 26px 14px; text-align: center; color: var(--muted); }
+    .empty { padding: 28px 14px; text-align: center; color: var(--muted); font-weight: 500; }
 
     .btn-sm {
       padding: 5px 11px;
@@ -585,11 +826,13 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      font-size: 11.5px;
-      font-weight: 800;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
+    .btn-sm:hover { transform: translateY(-1px); }
     .btn-sm:active { transform: scale(0.97); }
     .btn-sm-chart, .btn-sm-blue {
       background: var(--card-soft); color: var(--text); border-color: var(--border);
@@ -599,6 +842,7 @@
     }
     .btn-sm-lime, .btn-sm-green {
       background: var(--lime); color: #111315; border-color: transparent;
+      box-shadow: 0 2px 6px rgba(200, 241, 105, 0.35);
     }
     .btn-sm-lime:hover, .btn-sm-green:hover {
       background: var(--lime-dark);
@@ -607,7 +851,7 @@
       background: var(--purple); color: #111315; border-color: transparent;
     }
     .btn-sm-purple:hover, .btn-sm-amber:hover {
-      opacity: 0.86;
+      opacity: 0.88;
     }
     .btn-sm-red {
       background: var(--red-bg); color: var(--red); border-color: transparent;
@@ -620,33 +864,98 @@
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(160px, 1fr));
-      gap: 10px;
+      gap: 11px;
     }
     @media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
-    .split-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    .split-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 13px; }
     @media (max-width: 1080px) { .split-2 { grid-template-columns: 1fr; } }
-    #eqChartWrap { height: 260px; padding: 10px 14px; }
+    #eqChartWrap { height: 266px; padding: 12px 15px; }
     #eqChart { width: 100%; height: 100%; }
 
-    /* Logs */
+    /* Logs (Terminal-grade polish) */
     .log-box {
-      font-family: Consolas, "JetBrains Mono", monospace;
+      font-family: var(--font-mono);
       font-size: 11.5px;
-      line-height: 1.55;
-      padding: 12px 14px;
-      height: 460px;
+      line-height: 1.62;
+      padding: 14px 16px;
+      height: 465px;
       overflow-y: auto;
-      background: #111315;
-      color: #d1d5db;
+      background: linear-gradient(180deg, #0d1015 0%, #11151c 100%);
+      color: #d1d9e6;
       border-radius: 0 0 20px 20px;
     }
-    .log-line { white-space: pre-wrap; word-break: break-word; margin-bottom: 2px; }
+    .log-line {
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 3px;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    .log-line:hover { background: rgba(255, 255, 255, 0.04); }
     .log-warn { color: #fbbf24; }
     .log-err { color: #f87171; }
 
+    /* AI Reasoning Log Panel (Replaces bot.log in Watchlist & Log tab) */
+    .ai-reason-box {
+      padding: 12px 14px;
+      height: 520px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--card-soft);
+      border-radius: 0 0 20px 20px;
+    }
+    .ai-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 14px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: var(--shadow);
+    }
+    .ai-card.blocked { border-left-color: var(--red); }
+    .ai-card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .ai-card-sym { font-family: var(--font-mono); font-weight: 800; font-size: 13px; }
+    .ai-card-summary {
+      font-size: 12px; color: var(--text); font-weight: 600;
+      padding: 6px 9px; border-radius: 9px; background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .ai-metrics {
+      display: flex; gap: 6px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px;
+    }
+    .ai-m-pill {
+      padding: 2px 8px; border-radius: 999px; background: var(--card-soft);
+      border: 1px solid var(--border); color: var(--muted); font-weight: 700;
+    }
+    .ai-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    @media (max-width: 720px) { .ai-cols { grid-template-columns: 1fr; } }
+    .ai-list {
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 9px; font-size: 11px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .ai-list-t { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 2px; }
+    .ai-factor { display: flex; justify-content: space-between; gap: 6px; color: var(--text); }
+    .ai-factor .fv { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+    .ai-cases {
+      font-size: 11px; color: var(--muted);
+      border-top: 1px dashed var(--border); padding-top: 6px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .ai-case-row { display: flex; justify-content: space-between; gap: 6px; font-family: var(--font-mono); font-size: 10.5px; }
+
     /* Views */
-    .view { display: none; flex-direction: column; gap: 12px; }
-    .view.active { display: flex; }
+    .view { display: none; flex-direction: column; gap: 13px; }
+    .view.active { display: flex; animation: viewFadeIn 0.22s ease-out; }
 
     /* Modal & Toast (ND Trade Theme: Charcoal #111315 · Lime #c8f169 · Lavender #b8b5ff) */
     @keyframes modalBackdropIn {
@@ -657,11 +966,15 @@
       from { opacity: 0; transform: translateY(10px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes drawerSlideIn {
+      from { opacity: 0; transform: translateX(28px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     .modal-backdrop {
       position: fixed; inset: 0;
-      background: rgba(17, 19, 21, 0.56);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(11, 13, 16, 0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center;
       padding: 16px;
       z-index: 999;
@@ -672,12 +985,12 @@
     }
     .modal {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       border-radius: 22px;
-      width: 448px;
+      width: 452px;
       max-width: 94vw;
       overflow: hidden;
-      box-shadow: 0 24px 64px rgba(17, 19, 21, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
       animation: modalCardIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .modal-head {
@@ -699,7 +1012,7 @@
     .modal-icon.danger { background: #111315; color: #f87171; }
     .modal-title-wrap { min-width: 0; }
     .modal-title-wrap h3 {
-      font-size: 14.5px; font-weight: 900; line-height: 1.25;
+      font-size: 14.5px; font-weight: 800; line-height: 1.25;
       letter-spacing: 0.3px; text-transform: uppercase;
       color: var(--text); margin: 0;
     }
@@ -707,7 +1020,7 @@
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       margin-top: 5px; font-size: 12px; color: var(--muted);
     }
-    .modal-sym-name { font-weight: 800; color: var(--text); }
+    .modal-sym-name { font-family: var(--font-mono); font-weight: 800; color: var(--text); }
     .modal-pill-dark {
       background: var(--btn-dark); color: var(--btn-dark-text);
       font-size: 10px; font-weight: 800; letter-spacing: 0.3px;
@@ -728,7 +1041,7 @@
       cursor: pointer; flex-shrink: 0;
       transition: all 0.14s;
     }
-    .modal-close-x:hover { color: var(--text); border-color: var(--text); }
+    .modal-close-x:hover { color: var(--text); border-color: var(--text); transform: rotate(90deg); }
     .modal-body {
       padding: 16px 20px;
       display: flex; flex-direction: column; gap: 12px;
@@ -754,6 +1067,7 @@
       text-transform: uppercase; letter-spacing: 0.3px;
     }
     .modal-stat .ms-val {
+      font-family: var(--font-mono);
       font-size: 14px; font-weight: 800; color: var(--text);
       margin-top: 3px;
     }
@@ -812,14 +1126,16 @@
       border: 1.5px solid var(--border);
       background: var(--card-soft);
       color: var(--text);
+      font-family: var(--font-mono);
       font-size: 15px; font-weight: 800;
       font-variant-numeric: tabular-nums;
       outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
     .modal-input-wrap input:focus {
-      border-color: var(--text);
+      border-color: var(--purple-strong);
       background: var(--card);
+      box-shadow: 0 0 0 3px var(--purple-bg);
     }
     .modal-input-unit {
       position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
@@ -867,6 +1183,7 @@
       padding: 9px 18px;
       border-radius: 999px;
       border: 1px solid transparent;
+      font-family: inherit;
       font-size: 12.5px; font-weight: 700;
       cursor: pointer;
       display: inline-flex; align-items: center; gap: 7px;
@@ -952,7 +1269,7 @@
       padding: 11px 16px;
       border-radius: 999px;
       font-size: 12.5px; font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.36);
       display: none;
       align-items: center; gap: 9px;
       z-index: 1000;
@@ -966,21 +1283,67 @@
     .toast.err { border-color: #ef4444; }
     .toast.err .toast-dot { background: #ef4444; }
     .clickable-sym {
-      cursor: pointer; font-weight: 800; color: var(--text);
+      cursor: pointer; font-family: var(--font-mono); font-weight: 800; color: var(--text);
       transition: color 0.14s;
     }
-    .clickable-sym:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .row-active-lime td { background: rgba(200, 241, 105, 0.22) !important; }
-    html[data-theme="dark"] .row-active-lime td { background: rgba(200, 241, 105, 0.11) !important; }
+    .clickable-sym:hover { color: var(--purple-strong); text-decoration: underline; text-underline-offset: 3px; }
+    .row-active-lime td { background: rgba(200, 241, 105, 0.2) !important; }
+    html[data-theme="dark"] .row-active-lime td { background: rgba(200, 241, 105, 0.1) !important; }
 
     @media (max-width: 860px) {
       body { flex-direction: column; }
       .sidebar { width: 100%; min-width: 0; height: auto; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .brand { border-bottom: none; padding: 4px 8px; margin-bottom: 0; }
       .sidebar-spacer, .lime-card p { display: none; }
       .nav { flex-direction: row; flex-wrap: wrap; }
       .lime-card { padding: 8px 12px; display: flex; align-items: center; gap: 10px; }
       .lime-btn { margin-top: 0; width: auto; }
     }
+
+    /* === TRADINGVIEW-STYLE STRATEGY SETTINGS DRAWER === */
+    .tv-drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,.58); backdrop-filter: blur(5px); z-index: 950; display: none; justify-content: flex-end; }
+    .tv-drawer-backdrop.open { display: flex; animation: modalBackdropIn 0.16s ease-out; }
+    .tv-drawer {
+      width: min(520px, 96vw); height: 100vh;
+      background: var(--card); color: var(--text);
+      border-left: 1px solid var(--border-strong);
+      display: flex; flex-direction: column;
+      box-shadow: -16px 0 42px rgba(0,0,0,.32);
+      animation: drawerSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .tv-drawer-head { padding: 15px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .tv-drawer-head h3 { margin: 0; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .tv-drawer-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .tv-tabs { display: flex; gap: 6px; padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--card-soft); flex-wrap: wrap; }
+    .tv-tab { border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: inherit; font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; transition: all 0.15s; }
+    .tv-tab:hover { color: var(--text); border-color: var(--border-strong); }
+    .tv-tab.active { background: var(--purple-strong); color: #fff; border-color: var(--purple-strong); box-shadow: 0 3px 10px rgba(109, 93, 252, 0.3); }
+    .tv-drawer-body { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+    .tv-sec { display: none; flex-direction: column; gap: 9px; }
+    .tv-sec.active { display: flex; }
+    .tv-group-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 6px; }
+    .tv-row { display: grid; grid-template-columns: 1fr 120px; align-items: center; gap: 10px; padding: 8px 11px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-soft); transition: border-color 0.15s; }
+    .tv-row:hover { border-color: var(--border-strong); }
+    .tv-row.highlight { border-color: rgba(109, 93, 252, 0.55); background: var(--purple-bg); }
+    .tv-row label { font-size: 12.5px; font-weight: 600; display: flex; flex-direction: column; gap: 2px; cursor: pointer; }
+    .tv-row label small { font-size: 11px; font-weight: 400; color: var(--muted); }
+    .tv-inp { width: 100%; padding: 6px 9px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; text-align: right; outline: none; }
+    .tv-inp:focus { border-color: var(--purple-strong); box-shadow: 0 0 0 3px var(--purple-bg); }
+    .tv-chk-wrap { display: flex; justify-content: flex-end; align-items: center; gap: 6px; }
+    .tv-chk { width: 18px; height: 18px; accent-color: var(--purple-strong); cursor: pointer; }
+    .tv-scope-bar { padding: 10px 18px; border-top: 1px solid var(--border); background: var(--card-soft); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .tv-drawer-foot { padding: 12px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tv-btn { border: none; border-radius: 999px; padding: 8px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+    .tv-btn:hover { transform: translateY(-1px); }
+    .tv-btn-ghost { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    .tv-btn-run { background: var(--purple-strong); color: #fff; box-shadow: 0 4px 12px rgba(109, 93, 252, 0.3); }
+    .tv-btn-run:disabled { opacity: .6; cursor: wait; }
+    .tv-btn-save { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.28); }
+    .delta-banner { padding: 11px 15px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border: 1.5px solid var(--purple-strong) !important; background: var(--purple-bg); }
+    .delta-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .delta-pill { font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
+    .delta-pill.up { color: var(--green); border-color: rgba(16, 185, 129, 0.38); }
+    .delta-pill.down { color: var(--red); border-color: rgba(239, 68, 68, 0.38); }
   </style>
 </head>
 <body>
@@ -1042,41 +1405,9 @@
           <span id="connDot" class="dot-live"></span>
           <span id="connText">Đã kết nối máy chủ</span>
         </div>
+        <button id="lmToggleBtnHeader" class="theme-btn" onclick="toggleLmFilter()" title="Bật/Tắt bộ lọc AI LM v4 Champion cho Bot Live & Thống kê 8 năm">ML LM v4: TẮT</button>
+        <button id="openSettingsBtn" class="theme-btn" onclick="openSettingsDrawer()" title="Đổi thông số K6-E5 & xem thống kê như TradingView">⚙ Thông số</button>
         <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">☾ Tối</button>
-      </div>
-    </div>
-
-    <!-- TOP KPI STRIP -->
-    <div class="kpi-strip">
-      <div class="kpi">
-        <div class="k-lbl">Equity Futures</div>
-        <div id="kpiEquity" class="k-val">--</div>
-        <div id="kpiFree" class="k-sub">Khả dụng: --</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">PnL Chưa Chốt</div>
-        <div id="kpiPnl" class="k-val">$0.00</div>
-        <div id="kpiPnlPct" class="k-sub">0.00% Equity</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">Vị Thế / Rủi Ro Mở</div>
-        <div id="kpiOpenCount" class="k-val">0 lệnh</div>
-        <div id="kpiOpenRisk" class="k-sub">Open Risk: 0.00R</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">Ký Quỹ / Đòn Bẩy Thực</div>
-        <div id="kpiMarginPct" class="k-val">0.0%</div>
-        <div id="kpiEffLev" class="k-sub">Notional: $0 · 0.00x</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">Tổng R Đã Đóng</div>
-        <div id="kpiHistR" class="k-val">0.00R</div>
-        <div id="kpiHistCount" class="k-sub">0 lệnh · WR 0.0%</div>
-      </div>
-      <div class="kpi">
-        <div class="k-lbl">PF / Kỳ Vọng</div>
-        <div id="kpiPF" class="k-val">0.00</div>
-        <div id="kpiExp" class="k-sub">Exp: 0.00R · MaxDD: 0.0R</div>
       </div>
     </div>
 
@@ -1190,6 +1521,40 @@
 
     <!-- ================= VIEW 2: POSITIONS & HISTORY ================= -->
     <section id="view-positions" class="view">
+      <!-- TOP KPI STRIP (Chỉ hiển thị trong tab Vị thế & Lịch sử) -->
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="k-lbl">Equity Futures</div>
+          <div id="kpiEquity" class="k-val">--</div>
+          <div id="kpiFree" class="k-sub">Khả dụng: --</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">PnL Chưa Chốt</div>
+          <div id="kpiPnl" class="k-val">$0.00</div>
+          <div id="kpiPnlPct" class="k-sub">0.00% Equity</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Vị Thế / Rủi Ro Mở</div>
+          <div id="kpiOpenCount" class="k-val">0 lệnh</div>
+          <div id="kpiOpenRisk" class="k-sub">Open Risk: 0.00R</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Ký Quỹ / Đòn Bẩy Thực</div>
+          <div id="kpiMarginPct" class="k-val">0.0%</div>
+          <div id="kpiEffLev" class="k-sub">Notional: $0 · 0.00x</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">Tổng R Đã Đóng</div>
+          <div id="kpiHistR" class="k-val">0.00R</div>
+          <div id="kpiHistCount" class="k-sub">0 lệnh · WR 0.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="k-lbl">PF / Kỳ Vọng</div>
+          <div id="kpiPF" class="k-val">0.00</div>
+          <div id="kpiExp" class="k-sub">Exp: 0.00R · MaxDD: 0.0R</div>
+        </div>
+      </div>
+
       <div class="card table-card">
         <div class="card-head">
           <h2>Toàn Bộ Vị Thế Đang Mở</h2>
@@ -1257,9 +1622,12 @@
             <option value="ALL">Tất cả 16 coin (Danh mục)</option>
           </select>
           <button id="resetCoinBtn" class="ghost-btn" style="display:none;" onclick="setStatsCoin('ALL')">↺ Toàn danh mục</button>
+          <button id="lmToggleBtnStats" class="ghost-btn" onclick="toggleLmFilter()" title="Bật/Tắt lọc AI LM v4 Champion — tự động đổi toàn bộ thống kê 8 năm & Bot Live">ML LM v4: TẮT</button>
+          <button class="btn-dark-pill" style="background:#7c3aed;color:#fff;" onclick="openSettingsDrawer()">⚙ Cài đặt thông số (TradingView)</button>
         </div>
         <span id="statsRangeLabel" class="meta-tag">01/01/2018 → 15/12/2026 · 16 coin · Phí 0.12%/vòng</span>
       </div>
+      <div id="btDeltaBanner" class="card delta-banner" style="display:none;"></div>
 
       <!-- Group 1: Core Performance -->
       <div class="insp-sec-title" style="margin:2px 4px -4px;">1 · Hiệu Suất & Độ Ổn Định</div>
@@ -1407,24 +1775,35 @@
     <section id="view-logs" class="view">
       <div class="split-2">
         <div class="card table-card">
-          <div class="card-head"><h2>Watchlist 16 Coin (Bấm Để Mở Chart)</h2></div>
+          <div class="card-head">
+            <h2>Watchlist 16 Coin · Radar Sắp Nổ Lệnh</h2>
+            <span style="font-size:11px;color:var(--muted);">Tự xếp coin sát BOS nhất lên đầu · Bấm để mở Chart</span>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Cặp Coin</th><th>Giá Đóng M15</th><th>Trạng Thái</th><th>Nến Gần Nhất</th></tr>
+                <tr>
+                  <th>Cặp Coin</th>
+                  <th>Giá M15</th>
+                  <th>4H · 1H · M15</th>
+                  <th>Radar Sắp Nổ Lệnh</th>
+                  <th>Trạng Thái</th>
+                </tr>
               </thead>
               <tbody id="watchlistBody">
-                <tr><td colspan="4" class="empty">Đang tải watchlist...</td></tr>
+                <tr><td colspan="5" class="empty">Đang tải watchlist...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="card" style="overflow:hidden;">
           <div class="card-head">
-            <h2>Nhật Ký Bot (bot.log)</h2>
-            <span style="font-size:11.5px;color:var(--muted);">100 dòng mới nhất</span>
+            <h2>Luồng Suy Luận AI (Sniper S6 + TD0.18)</h2>
+            <span id="aiReasonBadge" class="chip chip-muted">ML đang TẮT</span>
           </div>
-          <div id="logBox" class="log-box">Đang tải log...</div>
+          <div id="aiReasoningBox" class="ai-reason-box">
+            <div class="empty">Đang tải luồng suy luận AI...</div>
+          </div>
         </div>
       </div>
     </section>
@@ -1447,6 +1826,108 @@
       <div class="modal-foot">
         <button id="actCancelBtn" class="modal-btn modal-btn-ghost" type="button" onclick="closeActionModal()">Hủy</button>
         <button id="actConfirmBtn" class="modal-btn modal-btn-green" type="button" onclick="submitActionModal()">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRADINGVIEW-STYLE STRATEGY SETTINGS DRAWER -->
+  <div id="settingsDrawer" class="tv-drawer-backdrop" onclick="if(event.target===this) closeSettingsDrawer()">
+    <div class="tv-drawer" role="dialog" aria-modal="true">
+      <div class="tv-drawer-head">
+        <div>
+          <h3>⚙ Cài Đặt Thông Số K6-E5</h3>
+          <div class="tv-drawer-sub">Chỉnh thông số trực tiếp & cập nhật thống kê tức thì như TradingView</div>
+        </div>
+        <button class="modal-close-x" type="button" onclick="closeSettingsDrawer()" title="Đóng (Esc)">✕</button>
+      </div>
+      <div class="tv-tabs">
+        <button class="tv-tab active" data-stab="core" onclick="switchSettingsTab('core')">1. Xu hướng & ST/BOS</button>
+        <button class="tv-tab" data-stab="filters" onclick="switchSettingsTab('filters')">2. Bộ lọc & Răng cưa</button>
+        <button class="tv-tab" data-stab="risk" onclick="switchSettingsTab('risk')">3. SL, Trailing 2H & Vốn</button>
+      </div>
+      <div class="tv-drawer-body" id="tvSettingsBody">
+        <!-- TAB 1: CORE -->
+        <div class="tv-sec active" data-stab="core">
+          <div class="tv-group-lbl">Xu hướng lõi (M15 + HTF K6)</div>
+          <div class="tv-row"><label for="cfg_use_ema200_m15">Bật lọc EMA200 M15<small>Giá phải nằm thuận chiều EMA M15</small></label><div class="tv-chk-wrap"><input id="cfg_use_ema200_m15" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_ema200_m15_len">Chu kỳ EMA M15<small>Mặc định: 200</small></label><input id="cfg_ema200_m15_len" type="number" step="1" min="20" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_htf_4h">Bật lọc HTF 4H EMA<small>Xu hướng khung lớn 4H</small></label><div class="tv-chk-wrap"><input id="cfg_use_htf_4h" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_use_htf_1h_or">Mở khóa 1H OR 4H (K6)<small>Cho phép vào sớm khi 1H thuận EMA</small></label><div class="tv-chk-wrap"><input id="cfg_use_htf_1h_or" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_htf_ema_len">Chu kỳ EMA HTF (1H/4H)<small>Mặc định: 200</small></label><input id="cfg_htf_ema_len" type="number" step="1" min="20" class="tv-inp"></div>
+          <div class="tv-group-lbl">Lõi Supertrend + BOS</div>
+          <div class="tv-row"><label for="cfg_st_atr_len">Supertrend ATR Length<small>Mặc định: 21</small></label><input id="cfg_st_atr_len" type="number" step="1" min="5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_st_factor">Supertrend Factor<small>Mặc định: 3.0</small></label><input id="cfg_st_factor" type="number" step="0.1" min="1" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_swing_len">Swing Pivot Length (BOS)<small>Mặc định: 5</small></label><input id="cfg_swing_len" type="number" step="1" min="2" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_body_break">BOS phá bằng giá đóng cửa<small>Tắt = phá bằng râu nến</small></label><div class="tv-chk-wrap"><input id="cfg_use_body_break" type="checkbox" class="tv-chk"></div></div>
+        </div>
+
+        <!-- TAB 2: FILTERS & CHOP -->
+        <div class="tv-sec" data-stab="filters">
+          <div class="tv-group-lbl">Bộ lọc AI Machine Learning (LM v4 Champion)</div>
+          <div class="tv-row highlight"><label for="cfg_use_lm_filter">Bật lọc AI LM v4 Champion<small>Lọc SL nhảm bằng Derivatives + CVD + 8Y Memory + 1D-CNN (Tắt = chạy gốc nguyên trạng)</small></label><div class="tv-chk-wrap"><input id="cfg_use_lm_filter" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row highlight"><label for="cfg_lm_boost_mult">Hệ số tăng size Setup tinh hoa<small>1.00 = chỉ chặn/hạ 0.5x · 1.25 = Continuous Sizing tối ưu</small></label><input id="cfg_lm_boost_mult" type="number" step="0.05" min="1.0" max="1.5" class="tv-inp"></div>
+
+          <div class="tv-group-lbl">Bộ lọc răng cưa mới (Từ Backtest)</div>
+          <div class="tv-row highlight"><label for="cfg_use_st_flip_filter">Bật lọc răng cưa ST 12h<small>Bỏ lệnh khi ST M15 lật quá nhiều trong 12h (+36.3R)</small></label><div class="tv-chk-wrap"><input id="cfg_use_st_flip_filter" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row highlight"><label for="cfg_st_flip_lookback">Cửa sổ đếm ST lật (nến M15)<small>48 nến = 12 giờ</small></label><input id="cfg_st_flip_lookback" type="number" step="4" min="8" class="tv-inp"></div>
+          <div class="tv-row highlight"><label for="cfg_max_st_flips_12h">Chặn khi số lần lật ST >=<small>Mặc định tối ưu: 4</small></label><input id="cfg_max_st_flips_12h" type="number" step="1" min="2" class="tv-inp"></div>
+          <div class="tv-row highlight"><label for="cfg_use_late_wall_filter">Lọc đuối sức sát tường 1H (Vùng xám)<small>Chặn lệnh đuối sức sát Box 1H khi ST_flip=3 & EMA_x>=4</small></label><div class="tv-chk-wrap"><input id="cfg_use_late_wall_filter" type="checkbox" class="tv-chk"></div></div>
+
+          <div class="tv-group-lbl">Bộ lọc chất lượng K6-E5</div>
+          <div class="tv-row"><label for="cfg_use_vol_confirm">Lọc Volume xác nhận<small>Vol >= tỷ lệ x SMA20</small></label><div class="tv-chk-wrap"><input id="cfg_use_vol_confirm" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_min_vol_ratio">Min Vol Ratio<small>Mặc định: 1.20</small></label><input id="cfg_min_vol_ratio" type="number" step="0.05" min="0.5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_body_filter">Lọc thân nến tín hiệu<small>Thân nến / biên độ >= ngưỡng</small></label><div class="tv-chk-wrap"><input id="cfg_use_body_filter" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_min_body_ratio">Min Body Ratio<small>Mặc định: 0.45 (45%)</small></label><input id="cfg_min_body_ratio" type="number" step="0.05" min="0.1" max="0.95" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_opp_wick_flt">Lọc râu ngược tối đa<small>Mặc định: bật</small></label><div class="tv-chk-wrap"><input id="cfg_use_opp_wick_flt" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_max_opp_wick_ratio">Max Opp Wick Ratio<small>Mặc định: 0.35 (35%)</small></label><input id="cfg_max_opp_wick_ratio" type="number" step="0.05" min="0.05" max="0.8" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_squeeze_cap">Trần biến động ATR14/ATR50<small>Tránh vào khi giá đã giãn quá mạnh</small></label><div class="tv-chk-wrap"><input id="cfg_use_squeeze_cap" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_max_m15_vol_ratio">Max ATR14 / ATR50<small>Mặc định: 1.35</small></label><input id="cfg_max_m15_vol_ratio" type="number" step="0.05" min="0.8" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_rsi_filter">Bật lọc RSI quá mua/bán<small>Mặc định: Long <= 78 / Short >= 22</small></label><div class="tv-chk-wrap"><input id="cfg_use_rsi_filter" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_rsi_long_max">RSI Long Max<small>Mặc định: 78</small></label><input id="cfg_rsi_long_max" type="number" step="1" min="50" max="95" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_rsi_short_min">RSI Short Min<small>Mặc định: 22</small></label><input id="cfg_rsi_short_min" type="number" step="1" min="5" max="50" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_r3_wknd">R3: Bỏ tối T7–CN >= 18:00 UTC<small>Tránh phiên thanh khoản thấp cuối tuần</small></label><div class="tv-chk-wrap"><input id="cfg_use_r3_wknd" type="checkbox" class="tv-chk"></div></div>
+        </div>
+
+        <!-- TAB 3: SL, TRAILING & RISK -->
+        <div class="tv-sec" data-stab="risk">
+          <div class="tv-group-lbl">Stop Loss & Khóa Ngược 4H (E5)</div>
+          <div class="tv-row"><label for="cfg_sl_buffer_atr">Đệm SL ngoài ST (x ATR21)<small>Mặc định: 0.25</small></label><input id="cfg_sl_buffer_atr" type="number" step="0.05" min="0" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_max_sl_long_pct">Max SL Long thuận 4H (%)<small>Mặc định: 2.20%</small></label><input id="cfg_max_sl_long_pct" type="number" step="0.1" min="0.3" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_max_sl_short_pct">Max SL Short thuận 4H (%)<small>Mặc định: 2.20%</small></label><input id="cfg_max_sl_short_pct" type="number" step="0.1" min="0.3" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_e5_counter_4h_sl">E5: Siết SL khi ngược 4H<small>Giới hạn rủi ro lệnh vào sớm theo 1H</small></label><div class="tv-chk-wrap"><input id="cfg_use_e5_counter_4h_sl" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_max_sl_counter_4h_pct">Max SL ngược 4H (%)<small>Mặc định: 1.50%</small></label><input id="cfg_max_sl_counter_4h_pct" type="number" step="0.1" min="0.3" class="tv-inp"></div>
+          <div class="tv-group-lbl">Trailing Khóa Kép 2H & Time-Decay 4h</div>
+          <div class="tv-row"><label for="cfg_use_trailing_st">Bật Trailing 2H (Tắt = TP cố định)<small>Mặc định: bật</small></label><div class="tv-chk-wrap"><input id="cfg_use_trailing_st" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_be_trigger_rr">Mức chạm kích hoạt BE / Trail (R)<small>Mặc định: 1.4R</small></label><input id="cfg_be_trigger_rr" type="number" step="0.1" min="0.5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_profit_floor_rr">Khóa sàn BE (R)<small>Mặc định: +0.2R</small></label><input id="cfg_profit_floor_rr" type="number" step="0.05" min="0" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_trail_st_factor">ST 2H Factor<small>Mặc định: 3.9</small></label><input id="cfg_trail_st_factor" type="number" step="0.1" min="1.5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_donchian_dual">Khóa Kép Donchian 2H<small>Kết hợp ST 2H + Donchian 2H</small></label><div class="tv-chk-wrap"><input id="cfg_use_donchian_dual" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_donchian_len">Chu kỳ Donchian 2H<small>Mặc định: 30</small></label><input id="cfg_donchian_len" type="number" step="1" min="5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_use_time_decay_be">Bật Time-Decay 4h<small>Sau 16 nến chạm >=1R thì khóa +0.1R</small></label><div class="tv-chk-wrap"><input id="cfg_use_time_decay_be" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row"><label for="cfg_td_bars">Số nến M15 Time-Decay<small>Mặc định: 16 (4 giờ)</small></label><input id="cfg_td_bars" type="number" step="1" min="4" class="tv-inp"></div>
+          <div class="tv-group-lbl">Quản trị vốn Bot Live</div>
+          <div class="tv-row"><label for="cfg_risk_pct">Rủi ro mỗi lệnh (% Equity)<small>Mặc định: 0.5%</small></label><input id="cfg_risk_pct" type="number" step="0.1" min="0.1" max="5" class="tv-inp"></div>
+          <div class="tv-row"><label for="cfg_max_leverage">Đòn bẩy tối đa (x)<small>Mặc định: 10x</small></label><input id="cfg_max_leverage" type="number" step="1" min="1" max="50" class="tv-inp"></div>
+        </div>
+      </div>
+      <div class="tv-scope-bar">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="color:var(--muted);font-weight:700;">Phạm vi test:</span>
+          <select id="btScopeSelect" class="sym-select" style="padding:4px 8px;font-size:12px;">
+            <option value="ALL">Tất cả 16 coin (~2-4s)</option>
+          </select>
+        </div>
+        <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--muted);">
+          <input id="btAutoRunChk" type="checkbox" class="tv-chk" style="width:15px;height:15px;" checked>
+          <span>Tự chạy khi đổi số (1 coin)</span>
+        </label>
+      </div>
+      <div class="tv-drawer-foot">
+        <button class="tv-btn tv-btn-ghost" type="button" onclick="resetSettingsDefaults()">↺ Mặc định</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btRunBtn" class="tv-btn tv-btn-run" type="button" onclick="runSettingsBacktest(false)">▶ Chạy Backtest</button>
+          <button id="btSaveBtn" class="tv-btn tv-btn-save" type="button" onclick="applySettingsLive()">✓ Lưu Bot Live</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1531,7 +2012,7 @@
         chart: "BIỂU ĐỒ & GIÁM SÁT",
         positions: "VỊ THẾ & LỊCH SỬ LỆNH",
         stats: "THỐNG KÊ ĐỊNH LƯỢNG K6-E5",
-        logs: "WATCHLIST & NHẬT KÝ BOT",
+        logs: "WATCHLIST & LUỒNG SUY LUẬN AI",
       };
       document.getElementById("pageHeading").textContent = titles[v] || "ST+BOS K6-E5";
       if (v === "chart" && chart) setTimeout(() => fitChart(), 60);
@@ -1755,12 +2236,76 @@
       return base;
     }
 
-    async function ensureStats8y() {
-      if (stats8y) return;
+    let lmFilterEnabled = false;
+    let stats8yOffCache = null;
+    let stats8yOnCache = null;
+
+    function syncLmToggleUI(enabled) {
+      lmFilterEnabled = Boolean(enabled);
+      const label = lmFilterEnabled ? "ML LM v4: BẬT ✓" : "ML LM v4: TẮT";
+      const hBtn = document.getElementById("lmToggleBtnHeader");
+      if (hBtn) {
+        hBtn.textContent = label;
+        hBtn.style.background = lmFilterEnabled ? "linear-gradient(135deg,#059669,#10b981)" : "";
+        hBtn.style.color = lmFilterEnabled ? "#ffffff" : "";
+        hBtn.style.borderColor = lmFilterEnabled ? "#059669" : "";
+      }
+      const sBtn = document.getElementById("lmToggleBtnStats");
+      if (sBtn) {
+        sBtn.textContent = label;
+        sBtn.className = lmFilterEnabled ? "btn-dark-pill" : "ghost-btn";
+        sBtn.style.background = lmFilterEnabled ? "linear-gradient(135deg,#059669,#10b981)" : "";
+        sBtn.style.color = lmFilterEnabled ? "#ffffff" : "";
+      }
+      const chk = document.getElementById("cfg_use_lm_filter");
+      if (chk) chk.checked = lmFilterEnabled;
+    }
+
+    async function ensureStats8y(forceLm = null) {
+      const wantLm = (forceLm !== null) ? Boolean(forceLm) : lmFilterEnabled;
+      if (!wantLm && stats8yOffCache) { stats8y = stats8yOffCache; return; }
+      if (wantLm && stats8yOnCache) { stats8y = stats8yOnCache; return; }
       try {
-        const r = await fetch("/api/stats_8y");
-        if (r.ok) stats8y = await r.json();
+        const r = await fetch(`/api/stats_8y?lm=${wantLm ? 1 : 0}`);
+        if (r.ok) {
+          const d = await r.json();
+          if (wantLm) { stats8yOnCache = d; } else { stats8yOffCache = d; stats8yBaseline = d; }
+          stats8y = d;
+        }
       } catch (e) {}
+    }
+
+    async function toggleLmFilter() {
+      const nextVal = !lmFilterEnabled;
+      try {
+        const res = await fetch("/api/toggle_lm", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ enabled: nextVal }),
+        });
+        const d = await res.json();
+        if (!res.ok || !d.ok) {
+          showToast(d.error || "Không đổi được trạng thái ML", "err");
+          return;
+        }
+        syncLmToggleUI(d.use_lm_filter);
+        if (settingsCurrent) settingsCurrent.use_lm_filter = d.use_lm_filter;
+        // Đảm bảo có baseline gốc để so sánh Delta khi BẬT ML
+        if (!stats8yOffCache) await ensureStats8y(false);
+        await ensureStats8y(d.use_lm_filter);
+        if (statsSource === "8y") {
+          renderStatsView();
+          if (d.use_lm_filter && stats8yOnCache) {
+            renderDeltaBanner(stats8yOnCache, statsCoinFilter || "ALL");
+          } else {
+            const box = document.getElementById("btDeltaBanner");
+            if (box) box.style.display = "none";
+          }
+        }
+        showToast(d.message);
+      } catch (e) {
+        showToast("Lỗi kết nối ML toggle: " + e.message, "err");
+      }
     }
 
     async function setStatsSource(src) {
@@ -1959,6 +2504,9 @@
       const st = data.stats || {};
 
       document.getElementById("sideModeTitle").textContent = data.mode_label;
+      if (typeof data.use_lm_filter === "boolean" && data.use_lm_filter !== lmFilterEnabled) {
+        syncLmToggleUI(data.use_lm_filter);
+      }
       document.getElementById("sideDot").className = "lime-dot" + (data.paused ? " paused" : "");
       document.getElementById("sideStatusText").textContent = data.paused ? "Đã tạm dừng mở lệnh" : "Đang quét K6-E5";
       document.getElementById("pauseBtn").textContent = data.paused ? "Tiếp tục vào lệnh" : "Tạm dừng vào lệnh";
@@ -2046,22 +2594,109 @@
       // Stats View (renders either 8Y backtest or Live/Preview depending on toggle)
       renderStatsView();
 
-      // Watchlist
+      // Watchlist with Proximity Radar (4H/1H/M15 arrows + 5-bar progress + BOS distance)
+      const tfBadge = (lbl, dir) => {
+        const up = dir === "up", dn = dir === "down";
+        const arrow = up ? "↑" : (dn ? "↓" : "•");
+        const bg = up ? "rgba(16,185,129,0.16)" : (dn ? "rgba(239,68,68,0.16)" : "rgba(148,163,184,0.16)");
+        const col = up ? "#10b981" : (dn ? "#ef4444" : "var(--muted)");
+        return `<span style="display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:5px;font-size:10.5px;font-weight:700;background:${bg};color:${col};">${lbl}${arrow}</span>`;
+      };
+      const radarCell = (w) => {
+        const sc = Number(w.radar_score || 0);
+        const mx = Number(w.radar_max || 5);
+        const lvl = w.radar_level || "muted";
+        const barCol = lvl === "hot" ? "#f97316" : (lvl === "warm" ? "#eab308" : (lvl === "cool" ? "#38bdf8" : "#64748b"));
+        const segs = Array.from({length: mx}, (_, idx) =>
+          `<span style="flex:1;height:5px;border-radius:3px;background:${idx < sc ? barCol : 'rgba(148,163,184,0.22)'};"></span>`
+        ).join("");
+        const distTxt = (w.bos_dist_pct !== null && w.bos_dist_pct !== undefined)
+          ? ` · <span style="color:${Number(w.bos_dist_pct)<=0.4 ? '#f97316' : 'var(--muted)'};font-weight:700;">${Number(w.bos_dist_pct).toFixed(2)}% tới BOS</span>`
+          : "";
+        return `
+          <div style="min-width:148px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+              <span style="font-weight:800;color:${lvl==='hot'?'#f97316':(lvl==='warm'?'#eab308':'var(--text)')};">${sc}/${mx} · ${esc(w.radar_label || 'Đang quét')}</span>
+            </div>
+            <div style="display:flex;gap:3px;margin-bottom:3px;">${segs}</div>
+            <div style="font-size:10px;color:var(--muted);">${w.sl_pct ? `SL ~${Number(w.sl_pct).toFixed(2)}%` : ''}${distTxt}</div>
+          </div>`;
+      };
       document.getElementById("watchlistBody").innerHTML = (data.watchlist || []).map(w => `
-        <tr style="cursor:pointer;" onclick="openChartFor('${esc(w.symbol)}')">
-          <td><span class="clickable-sym">${esc(shortSym(w.symbol))}</span></td>
-          <td>${fmtPx(w.last_close)}</td>
-          <td>${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`}</td>
-          <td style="color:var(--muted);">${esc(w.last_bar_time || '--')}</td>
+        <tr style="cursor:pointer;${w.radar_level==='hot' && !w.in_position ? 'background:rgba(249,115,22,0.06);' : ''}" onclick="openChartFor('${esc(w.symbol)}')">
+          <td>
+            <span class="clickable-sym">${esc(shortSym(w.symbol))}</span>
+            <div style="font-size:10px;color:var(--muted);">${esc((w.last_bar_time || '--').slice(5))}</div>
+          </td>
+          <td style="font-weight:700;">${fmtPx(w.last_close)}</td>
+          <td><div style="display:flex;gap:4px;flex-wrap:nowrap;">${tfBadge("4H", w.dir_4h)}${tfBadge("1H", w.dir_1h)}${tfBadge("15m", w.dir_m15)}</div></td>
+          <td>${radarCell(w)}</td>
+          <td>${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : (w.radar_level==='hot' ? `<span class="chip" style="background:rgba(249,115,22,0.18);color:#f97316;font-weight:800;">⚡ SÁT BOS</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`)}</td>
         </tr>`).join("");
 
-      // Logs
-      const logBox = document.getElementById("logBox");
-      logBox.innerHTML = (data.logs || []).map(line => {
-        const cls = /ERROR|FAIL|LỖI/.test(line) ? "log-err" : (/WARN|TẠM DỪNG|HỦY/.test(line) ? "log-warn" : "");
-        return `<div class="log-line ${cls}">${esc(line)}</div>`;
-      }).join("");
-      logBox.scrollTop = logBox.scrollHeight;
+      // AI Reasoning Log (Sniper S6 + TD0.18: Funding Physics + TreeSHAP + Red Flags + 8Y Memory)
+      const aiBox = document.getElementById("aiReasoningBox");
+      const aiBadge = document.getElementById("aiReasonBadge");
+      if (aiBadge) {
+        if (lmFilterEnabled) {
+          aiBadge.className = "chip chip-lime";
+          aiBadge.textContent = "SNIPER S6 + TD0.18 · BẬT";
+        } else {
+          aiBadge.className = "chip chip-muted";
+          aiBadge.textContent = "ML đang TẮT";
+        }
+      }
+      if (aiBox) {
+        const rLogs = (data.lm_reasoning_logs || []).slice().reverse();
+        if (!rLogs.length) {
+          aiBox.innerHTML = lmFilterEnabled
+            ? `<div class="empty">AI <b>Sniper S6 + TD0.18</b> đang hoạt động.<br>Luồng suy luận chi tiết (Cờ Đỏ + TreeSHAP + Ký ức 8 năm) sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới.</div>`
+            : `<div class="empty">Bộ lọc AI đang <b>TẮT</b> (chạy K6-E5 gốc nguyên trạng).<br>Nhấn nút <b>ML LM v4</b> trên thanh tiêu đề để bật <b>Sniper S6 + TD0.18</b> và xem luồng suy luận tại đây.</div>`;
+        } else {
+          aiBox.innerHTML = rLogs.map(item => {
+            const isBlk = Boolean(item.blocked);
+            const sideUp = String(item.side || "").toUpperCase();
+            const rfHtml = (item.red_flags || []).length
+              ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">${item.red_flags.map(f => `<span class="chip chip-bad" style="font-size:10px;">⚑ ${esc(f)}</span>`).join("")}</div>`
+              : "";
+            const layerBadge = item.layer_hit ? `<span class="chip ${isBlk ? 'chip-bad' : 'chip-muted'}" style="font-size:10px;">${esc(item.layer_hit)}</span>` : "";
+            const risksHtml = (item.risks || []).length
+              ? item.risks.map(r => `<div class="ai-factor"><span>• ${esc(r.label)}</span><span class="fv neg">${r.value !== null && r.value !== undefined ? r.value : "—"} (${r.impact >= 0 ? "+" : ""}${r.impact})</span></div>`).join("")
+              : `<div style="color:var(--muted);">Không phát hiện rủi ro nổi bật</div>`;
+            const strHtml = (item.strengths || []).length
+              ? item.strengths.map(s => `<div class="ai-factor"><span>• ${esc(s.label)}</span><span class="fv pos">${s.value !== null && s.value !== undefined ? s.value : "—"} (${s.impact >= 0 ? "+" : ""}${s.impact})</span></div>`).join("")
+              : `<div style="color:var(--muted);">Bối cảnh trung tính</div>`;
+            const casesHtml = (item.similar_cases || []).length
+              ? `<div class="ai-cases"><div style="font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:0.35px;">Ký ức 8 năm · 3 ca giống nhất (Tỷ lệ SL 35 ca gần nhất: ${item.mem_sl_pct ?? "—"}%)</div>${item.similar_cases.map(c => `<div class="ai-case-row"><span>${esc(c.date)} · <b>${esc(c.symbol)}</b> ${esc(c.side)} (giống ${c.sim_pct}%)</span><span class="${c.net_r >= 0 ? "pos" : "neg"}"><b>${esc(c.outcome)} ${c.net_r >= 0 ? "+" : ""}${c.net_r}R</b> (Peak ${c.max_r}R)</span></div>`).join("")}</div>`
+              : "";
+            return `
+              <div class="ai-card ${isBlk ? "blocked" : ""}">
+                <div class="ai-card-head">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="chip ${isBlk ? "chip-bad" : "chip-lime"}">${isBlk ? "✕ CHẶN BẪY SL" : "✓ DUYỆT 1.0R"}</span>
+                    <span class="ai-card-sym clickable-sym" onclick="openSymbolChart('${esc(item.symbol)}')">${esc(item.symbol.replace(':USDT',''))}</span>
+                    <span class="chip ${sideUp === 'LONG' ? 'chip-ok' : 'chip-bad'}">${sideUp}</span>
+                    ${layerBadge}
+                  </div>
+                  <span class="meta-tag">${esc(item.time || "")}</span>
+                </div>
+                ${rfHtml}
+                <div class="ai-card-summary">${esc(item.summary_vi || "")}</div>
+                <div class="ai-metrics">
+                  <span class="ai-m-pill">Điểm: <b>${item.score >= 0 ? "+" : ""}${item.score}</b> (Ngưỡng ${item.threshold})</span>
+                  <span class="ai-m-pill">P(Bẫy SL nhanh): <b class="${item.p_doa_trap >= 35 ? 'neg' : ''}">${item.p_doa_trap}%</b></span>
+                  <span class="ai-m-pill">P(SL tổng): <b>${item.p_sl}%</b></span>
+                  <span class="ai-m-pill">SL gốc: <b>${item.sl_pct}%</b></span>
+                </div>
+                <div class="ai-cols">
+                  <div class="ai-list"><div class="ai-list-t neg">[-] Rủi ro kéo điểm xuống</div>${risksHtml}</div>
+                  <div class="ai-list"><div class="ai-list-t pos">[+] Lợi thế ủng hộ</div>${strHtml}</div>
+                </div>
+                ${casesHtml}
+              </div>`;
+          }).join("");
+        }
+      }
 
       if (!lastChartPayload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
     }
@@ -2571,6 +3206,217 @@
       if (nextScanSec > 0) nextScanSec--;
       document.getElementById("nextScan").textContent = `${String(Math.floor(nextScanSec/60)).padStart(2,'0')}:${String(nextScanSec%60).padStart(2,'0')}`;
     }, 1000);
+
+    /* === TRADINGVIEW-STYLE SETTINGS & LIVE BACKTEST CONTROLLER === */
+    const CFG_KEYS = [
+      "use_ema200_m15","ema200_m15_len","use_htf_4h","use_htf_1h_or","htf_ema_len",
+      "st_atr_len","st_factor","swing_len","use_body_break",
+      "use_st_flip_filter","st_flip_lookback","max_st_flips_12h","use_late_wall_filter",
+      "use_lm_filter","lm_boost_mult",
+      "use_vol_confirm","min_vol_ratio","use_body_filter","min_body_ratio",
+      "use_opp_wick_flt","max_opp_wick_ratio","use_squeeze_cap","max_m15_vol_ratio",
+      "use_rsi_filter","rsi_long_max","rsi_short_min","use_r3_wknd",
+      "sl_buffer_atr","max_sl_long_pct","max_sl_short_pct","use_e5_counter_4h_sl","max_sl_counter_4h_pct",
+      "use_trailing_st","be_trigger_rr","profit_floor_rr","trail_st_factor",
+      "use_donchian_dual","donchian_len","use_time_decay_be","td_bars",
+      "risk_pct","max_leverage"
+    ];
+    let settingsDefaults = null;
+    let settingsCurrent = null;
+    let stats8yBaseline = null;
+    let btRunning = false;
+    let btAutoTimer = null;
+
+    function switchSettingsTab(tab) {
+      document.querySelectorAll(".tv-tab").forEach(b => b.classList.toggle("active", b.dataset.stab === tab));
+      document.querySelectorAll(".tv-sec").forEach(s => s.classList.toggle("active", s.dataset.stab === tab));
+    }
+
+    function populateSettingsForm(cfg) {
+      if (!cfg) return;
+      CFG_KEYS.forEach(k => {
+        const el = document.getElementById("cfg_" + k);
+        if (!el || cfg[k] === undefined) return;
+        if (el.type === "checkbox") el.checked = Boolean(cfg[k]);
+        else el.value = cfg[k];
+      });
+    }
+
+    function collectSettingsForm() {
+      const out = Object.assign({}, settingsCurrent || {});
+      CFG_KEYS.forEach(k => {
+        const el = document.getElementById("cfg_" + k);
+        if (!el) return;
+        if (el.type === "checkbox") out[k] = Boolean(el.checked);
+        else out[k] = Number(el.value);
+      });
+      return out;
+    }
+
+    async function openSettingsDrawer() {
+      document.getElementById("settingsDrawer").classList.add("open");
+      await ensureStats8y();
+      if (stats8y && !stats8yBaseline) stats8yBaseline = stats8y;
+      try {
+        const r = await fetch("/api/settings");
+        if (r.ok) {
+          const d = await r.json();
+          settingsDefaults = d.defaults;
+          settingsCurrent = d.current;
+          populateSettingsForm(settingsCurrent);
+          const sc = document.getElementById("btScopeSelect");
+          const prevVal = sc.value || (statsCoinFilter !== "ALL" ? statsCoinFilter : "ALL");
+          const syms = d.symbols || [];
+          sc.innerHTML = `<option value="ALL">Tất cả ${syms.length} coin (~2-4s)</option>` +
+            syms.map(s => `<option value="${esc(s)}">${esc(shortSym(s))} (tức thì <0.5s)</option>`).join("");
+          sc.value = syms.includes(prevVal) ? prevVal : "ALL";
+        }
+      } catch (e) {
+        showToast("Không tải được cài đặt: " + e.message, "err");
+      }
+    }
+
+    function closeSettingsDrawer() {
+      document.getElementById("settingsDrawer").classList.remove("open");
+    }
+
+    function resetSettingsDefaults() {
+      if (!settingsDefaults) return;
+      populateSettingsForm(settingsDefaults);
+      showToast("Đã điền lại thông số gốc K6-E5 (bấm Chạy Backtest hoặc Lưu)");
+      if (document.getElementById("btAutoRunChk").checked && document.getElementById("btScopeSelect").value !== "ALL") {
+        runSettingsBacktest(true);
+      }
+    }
+
+    function renderDeltaBanner(res, scopeSym) {
+      const box = document.getElementById("btDeltaBanner");
+      if (!box) return;
+      if (!res || !stats8yBaseline) { box.style.display = "none"; return; }
+      const baseObj = (scopeSym !== "ALL" && stats8yBaseline.by_coin_detail && stats8yBaseline.by_coin_detail[scopeSym])
+        ? stats8yBaseline.by_coin_detail[scopeSym]
+        : stats8yBaseline;
+      const dR = Number(res.total_r || 0) - Number(baseObj.total_r || 0);
+      const dPF = Number(res.profit_factor || 0) - Number(baseObj.profit_factor || 0);
+      const dWR = Number(res.win_rate || 0) - Number(baseObj.win_rate || 0);
+      const dDD = Number(res.max_dd_r || 0) - Number(baseObj.max_dd_r || 0);
+      const dN = Number(res.total_trades || 0) - Number(baseObj.total_trades || 0);
+      const pill = (lbl, val, fmt, goodIfPos = true) => {
+        const cls = Math.abs(val) < 1e-6 ? "" : ((goodIfPos ? val > 0 : val < 0) ? "up" : "down");
+        return `<span class="delta-pill ${cls}">${lbl}: ${val >= 0 ? "+" : ""}${fmt(val)}</span>`;
+      };
+      const scopeTxt = scopeSym === "ALL" ? "Toàn danh mục" : shortSym(scopeSym);
+      box.style.display = "flex";
+      box.innerHTML = `
+        <div class="delta-pills">
+          <span style="font-size:12px;font-weight:800;color:#7c3aed;">★ Kết quả thông số mới (${esc(scopeTxt)} · ${res.elapsed_sec}s) vs Gốc:</span>
+          ${pill("Δ Tổng R", dR, v => v.toFixed(2) + "R", true)}
+          ${pill("Δ PF", dPF, v => v.toFixed(2), true)}
+          ${pill("Δ WR", dWR, v => v.toFixed(1) + "%", true)}
+          ${pill("Δ MaxDD", dDD, v => v.toFixed(2) + "R", false)}
+          ${pill("Δ Số lệnh", dN, v => Math.round(v), true)}
+        </div>
+        <button class="ghost-btn" onclick="clearCustomBacktest()">↺ Quay về thống kê gốc</button>
+      `;
+    }
+
+    function clearCustomBacktest() {
+      if (stats8yBaseline) {
+        stats8y = stats8yBaseline;
+        statsCoinFilter = "ALL";
+        document.getElementById("btDeltaBanner").style.display = "none";
+        renderStatsView();
+        showToast("Đã quay lại thống kê gốc K6-E5");
+      }
+    }
+
+    async function runSettingsBacktest(isAuto = false) {
+      if (btRunning) return;
+      btRunning = true;
+      const btn = document.getElementById("btRunBtn");
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang tính...";
+      try {
+        await ensureStats8y();
+        if (stats8y && !stats8yBaseline) stats8yBaseline = stats8y;
+        const cfg = collectSettingsForm();
+        const scopeSym = document.getElementById("btScopeSelect").value || "ALL";
+        const r = await fetch("/api/backtest", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ config: cfg, symbol: scopeSym }),
+        });
+        const d = await r.json();
+        if (!r.ok || d.error) {
+          showToast(d.error || "Lỗi chạy backtest", "err");
+        } else {
+          stats8y = d;
+          statsSource = "8y";
+          statsCoinFilter = scopeSym !== "ALL" ? scopeSym : "ALL";
+          if (!document.getElementById("view-stats").classList.contains("active")) {
+            switchView("stats");
+          }
+          document.getElementById("src8yBtn").className = "btn-dark-pill";
+          document.getElementById("srcLiveBtn").className = "ghost-btn";
+          renderStatsView();
+          renderDeltaBanner(d, scopeSym);
+          if (!isAuto) {
+            showToast(`Backtest xong (${d.elapsed_sec}s): ${d.total_trades} lệnh · ${d.total_r >= 0 ? "+" : ""}${Number(d.total_r).toFixed(2)}R · PF ${Number(d.profit_factor).toFixed(2)}`);
+          }
+        }
+      } catch (e) {
+        showToast("Lỗi kết nối backtest: " + e.message, "err");
+      } finally {
+        btRunning = false;
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    async function applySettingsLive() {
+      const btn = document.getElementById("btSaveBtn");
+      const orig = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Đang lưu...";
+      try {
+        const cfg = collectSettingsForm();
+        const r = await fetch("/api/settings/apply", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ config: cfg }),
+        });
+        const d = await r.json();
+        if (d.ok) {
+          settingsCurrent = d.current;
+          if (typeof d.current.use_lm_filter === "boolean") {
+            syncLmToggleUI(d.current.use_lm_filter);
+          }
+          showToast(d.message);
+          if (selectedSymbol) loadChart(selectedSymbol, selectedTf, true);
+        } else {
+          showToast(d.error || "Không lưu được", "err");
+        }
+      } catch (e) {
+        showToast("Lỗi lưu cài đặt: " + e.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orig;
+      }
+    }
+
+    // Auto-run backtest when tweaking inputs in single-coin mode (TradingView feel)
+    document.getElementById("tvSettingsBody")?.addEventListener("change", () => {
+      if (!document.getElementById("btAutoRunChk")?.checked) return;
+      if (document.getElementById("btScopeSelect")?.value === "ALL") return;
+      clearTimeout(btAutoTimer);
+      btAutoTimer = setTimeout(() => runSettingsBacktest(true), 250);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && document.getElementById("settingsDrawer")?.classList.contains("open")) {
+        closeSettingsDrawer();
+      }
+    });
 
     fetchData(false);
     setInterval(() => fetchData(false), 5000);
