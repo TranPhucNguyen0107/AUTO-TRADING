@@ -5,15 +5,22 @@ Mặc định chạy trên cổng 8765 (localhost).
 """
 from __future__ import annotations
 
+import gzip
 import json
 import logging
 import os
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any, Callable
 from urllib.parse import parse_qs, urlparse
+
+try:
+    import orjson as _orjson
+except ImportError:
+    _orjson = None
 
 import ccxt
 import numpy as np
@@ -76,14 +83,39 @@ class DashboardContext:
         self._cache_account: dict[str, Any] = {"equity": 0.0, "free": 0.0, "used": 0.0}
         self._cache_live_pos: dict[str, dict[str, Any]] = {}
         self._chart_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+        self._refresh_lock = threading.Lock()
+        self._chart_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="UIChart")
+        self._preview_hist_cache: tuple[float, list[dict[str, Any]]] = (-1.0, [])
+        self._hist_stats_cache_key: tuple[Any, ...] | None = None
+        self._hist_stats_cache_val: tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]]] | None = None
+        self._static_file_cache: dict[str, tuple[float, bytes, bytes]] = {}
+
+
+def _json_dumps_bytes(payload: Any) -> bytes:
+    if _orjson is not None:
+        try:
+            return _orjson.dumps(payload)
+        except Exception:
+            pass
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 def _read_tail_logs(log_file: str, max_lines: int = 80) -> list[str]:
     if not os.path.exists(log_file):
         return []
     try:
-        with open(log_file, "r", encoding="utf-8", errors="replace") as f:
-            lines = f.read().splitlines()
+        size = os.path.getsize(log_file)
+        read_bytes = min(size, max(32768, max_lines * 320))
+        with open(log_file, "rb") as f:
+            if size > read_bytes:
+                f.seek(size - read_bytes)
+                raw = f.read()
+                nl = raw.find(b"\n")
+                if nl != -1:
+                    raw = raw[nl + 1 :]
+            else:
+                raw = f.read()
+        lines = raw.decode("utf-8", errors="replace").splitlines()
         return lines[-max_lines:]
     except Exception:
         return []
@@ -103,14 +135,21 @@ def _refresh_exchange_snapshot(ctx: DashboardContext, force: bool = False) -> No
         ctx._cache_ts = now
         return
 
-    with ctx.lock:
+    # Prevent thundering herd without holding ctx.lock during slow network I/O
+    if not ctx._refresh_lock.acquire(blocking=force):
+        return
+    try:
+        now = time.time()
+        if not force and (now - ctx._cache_ts) < 3.0:
+            return
+        new_account = dict(ctx._cache_account)
         try:
             bal = ctx.ex.fetch_balance({"type": "swap"})
             usdt = bal.get("USDT", {}) or {}
             total = float(usdt.get("total") or bal.get("total", {}).get("USDT") or 0.0)
             free = float(usdt.get("free") or bal.get("free", {}).get("USDT") or 0.0)
             used = float(usdt.get("used") or bal.get("used", {}).get("USDT") or 0.0)
-            ctx._cache_account = {"equity": total, "free": free, "used": used}
+            new_account = {"equity": total, "free": free, "used": used}
         except Exception as exc:
             ctx.logger.warning(f"[UI] Không đọc được số dư Bitget: {exc}")
 
@@ -136,8 +175,11 @@ def _refresh_exchange_snapshot(ctx: DashboardContext, force: bool = False) -> No
         except Exception as exc:
             ctx.logger.warning(f"[UI] Không đọc được danh sách vị thế Bitget: {exc}")
 
+        ctx._cache_account = new_account
         ctx._cache_live_pos = live_map
-        ctx._cache_ts = now
+        ctx._cache_ts = time.time()
+    finally:
+        ctx._refresh_lock.release()
 
 
 def _parse_closed_dt(raw: Any) -> datetime | None:
@@ -397,6 +439,7 @@ def _compute_stats_payload(
     history: list[dict[str, Any]],
     merged_positions: list[dict[str, Any]],
     account: dict[str, Any],
+    precomputed_hist: tuple[dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]]] | None = None,
 ) -> dict[str, Any]:
     eq = float(account.get("equity") or 0.0)
     used = float(account.get("used") or 0.0)
@@ -422,29 +465,31 @@ def _compute_stats_payload(
         else:
             total_open_risk_r += 1.0
 
-    agg = _aggregate_history_stats(history)
+    if precomputed_hist is not None:
+        agg, coin_rows, by_coin_detail = precomputed_hist
+    else:
+        agg = _aggregate_history_stats(history)
+        by_coin_trades: dict[str, list[dict[str, Any]]] = {}
+        for h in history:
+            sym = str(h.get("symbol") or "UNKNOWN")
+            by_coin_trades.setdefault(sym, []).append(h)
 
-    by_coin_trades: dict[str, list[dict[str, Any]]] = {}
-    for h in history:
-        sym = str(h.get("symbol") or "UNKNOWN")
-        by_coin_trades.setdefault(sym, []).append(h)
-
-    coin_rows: list[dict[str, Any]] = []
-    by_coin_detail: dict[str, dict[str, Any]] = {}
-    for sym, sym_trades in by_coin_trades.items():
-        st_c = _aggregate_history_stats(sym_trades)
-        by_coin_detail[sym] = st_c
-        coin_rows.append({
-            "symbol": sym,
-            "n": st_c["total_trades"],
-            "wr": st_c["win_rate"],
-            "pf": st_c["profit_factor"],
-            "total_r": st_c["total_r"],
-            "avg_r": st_c["expectancy_r"],
-            "best_r": st_c["best_r"],
-            "worst_r": st_c["worst_r"],
-        })
-    coin_rows.sort(key=lambda x: x["total_r"], reverse=True)
+        coin_rows = []
+        by_coin_detail = {}
+        for sym, sym_trades in by_coin_trades.items():
+            st_c = _aggregate_history_stats(sym_trades)
+            by_coin_detail[sym] = st_c
+            coin_rows.append({
+                "symbol": sym,
+                "n": st_c["total_trades"],
+                "wr": st_c["win_rate"],
+                "pf": st_c["profit_factor"],
+                "total_r": st_c["total_r"],
+                "avg_r": st_c["expectancy_r"],
+                "best_r": st_c["best_r"],
+                "worst_r": st_c["worst_r"],
+            })
+        coin_rows.sort(key=lambda x: x["total_r"], reverse=True)
 
     total_open_fee_usdt = sum(float(p.get("est_fee_usdt") or 0.0) for p in merged_positions)
     return {
@@ -459,6 +504,27 @@ def _compute_stats_payload(
     }
 
 
+def _load_preview_history_cached(ctx: DashboardContext) -> tuple[float, list[dict[str, Any]]]:
+    preview_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview_month_history.json")
+    if not os.path.exists(preview_path):
+        if ctx._preview_hist_cache[0] != 0.0:
+            ctx._preview_hist_cache = (0.0, [])
+        return 0.0, []
+    try:
+        mtime = os.path.getmtime(preview_path)
+        if ctx._preview_hist_cache[0] == mtime:
+            return mtime, ctx._preview_hist_cache[1]
+        with open(preview_path, "rb") as f:
+            raw = f.read()
+        loaded = _orjson.loads(raw) if _orjson is not None else json.loads(raw.decode("utf-8"))
+        out = loaded if isinstance(loaded, list) else []
+        ctx._preview_hist_cache = (mtime, out)
+        return mtime, out
+    except Exception as exc:
+        ctx.logger.warning(f"[UI] Không đọc được preview_month_history.json: {exc}")
+        return ctx._preview_hist_cache
+
+
 def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
     _refresh_exchange_snapshot(ctx, force=False)
 
@@ -467,20 +533,17 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         watchlist_map = dict(ctx.state.get("watchlist", {}))
         live_history = list(ctx.state.get("history", []))
         paused = bool(ctx.state.get("paused", False))
+        lm_blocked_tail = list(ctx.state.get("lm_blocked", []))[-20:]
+        lm_reason_tail = list(ctx.state.get("lm_reasoning_logs", []))[-50:]
 
     # Gộp tạm dữ liệu mô phỏng tháng này (nếu có file preview_month_history.json) chỉ để hiển thị,
     # tuyệt đối không ghi đè vào bot_state.json. Xóa file này để quay lại 100% lịch sử thật.
-    preview_history: list[dict[str, Any]] = []
-    preview_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "preview_month_history.json")
-    if os.path.exists(preview_path):
-        try:
-            with open(preview_path, "r", encoding="utf-8") as f:
-                loaded = json.load(f)
-            if isinstance(loaded, list):
-                preview_history = loaded
-        except Exception as exc:
-            ctx.logger.warning(f"[UI] Không đọc được preview_month_history.json: {exc}")
-    history = sorted(preview_history + live_history, key=lambda h: str(h.get("closed_at") or ""))
+    preview_mtime, preview_history = _load_preview_history_cached(ctx)
+    live_last_key = (
+        len(live_history),
+        str(live_history[-1].get("closed_at") or "") if live_history else "",
+        float(live_history[-1].get("r_multiple") or 0.0) if live_history else 0.0,
+    )
 
     merged_positions: list[dict[str, Any]] = []
     seen_syms: set[str] = set()
@@ -594,7 +657,37 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
     risk_eq = ctx.runtime.virtual_equity_usdt if ctx.runtime.virtual_equity_usdt > 0 else eq
     risk_1r_usdt = risk_eq * float(ctx.cfg.risk_pct) / 100.0
     fee_rate = float(getattr(ctx.cfg, "taker_fee_rate", 0.0006))
-    enriched_history = _enrich_history_with_fee(history, fee_rate, risk_1r_usdt)
+
+    hist_cache_key = (preview_mtime, live_last_key, round(fee_rate, 6), round(risk_1r_usdt, 2))
+    if ctx._hist_stats_cache_key == hist_cache_key and ctx._hist_stats_cache_val is not None:
+        enriched_history, cached_agg, cached_coin_rows, cached_by_coin_detail = ctx._hist_stats_cache_val
+    else:
+        history = sorted(preview_history + live_history, key=lambda h: str(h.get("closed_at") or ""))
+        enriched_history = _enrich_history_with_fee(history, fee_rate, risk_1r_usdt)
+        cached_agg = _aggregate_history_stats(enriched_history)
+        by_coin_trades: dict[str, list[dict[str, Any]]] = {}
+        for h in enriched_history:
+            s_c = str(h.get("symbol") or "UNKNOWN")
+            by_coin_trades.setdefault(s_c, []).append(h)
+        cached_coin_rows = []
+        cached_by_coin_detail = {}
+        for s_c, sym_trades in by_coin_trades.items():
+            st_c = _aggregate_history_stats(sym_trades)
+            cached_by_coin_detail[s_c] = st_c
+            cached_coin_rows.append({
+                "symbol": s_c,
+                "n": st_c["total_trades"],
+                "wr": st_c["win_rate"],
+                "pf": st_c["profit_factor"],
+                "total_r": st_c["total_r"],
+                "avg_r": st_c["expectancy_r"],
+                "best_r": st_c["best_r"],
+                "worst_r": st_c["worst_r"],
+            })
+        cached_coin_rows.sort(key=lambda x: x["total_r"], reverse=True)
+        ctx._hist_stats_cache_key = hist_cache_key
+        ctx._hist_stats_cache_val = (enriched_history, cached_agg, cached_coin_rows, cached_by_coin_detail)
+
     total_open_fee_usdt = sum(float(p.get("est_fee_usdt") or 0.0) for p in merged_positions if not p.get("virtual"))
 
     account_payload = {
@@ -605,7 +698,12 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         "est_open_fee_usdt": round(total_open_fee_usdt, 2),
         "risk_equity": risk_eq,
     }
-    stats_payload = _compute_stats_payload(enriched_history, merged_positions, account_payload)
+    stats_payload = _compute_stats_payload(
+        enriched_history,
+        merged_positions,
+        account_payload,
+        precomputed_hist=(cached_agg, cached_coin_rows, cached_by_coin_detail),
+    )
 
     mode_label = (
         "DRY-RUN" if ctx.runtime.dry_run
@@ -619,8 +717,8 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         "paused": paused,
         "use_lm_filter": bool(getattr(ctx.cfg, "use_lm_filter", False)),
         "lm_boost_mult": float(getattr(ctx.cfg, "lm_boost_mult", 1.25)),
-        "lm_blocked": list(ctx.state.get("lm_blocked", []))[-20:],
-        "lm_reasoning_logs": list(ctx.state.get("lm_reasoning_logs", []))[-50:],
+        "lm_blocked": lm_blocked_tail,
+        "lm_reasoning_logs": lm_reason_tail,
         "ws_connected": bool(ctx.ws_feed.is_connected) if ctx.ws_feed is not None else False,
         "candle_cache": ctx.candle_cache.stats() if ctx.candle_cache is not None else {},
         "auto_retrain": ctx.retrain_scheduler.status() if ctx.retrain_scheduler is not None else {},
@@ -673,14 +771,27 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
         return cached[1]
 
     t0 = time.time()
-    cfg = ctx.cfg
     with ctx.lock:
-        df_15m_all = _fetch_ohlcv_df(ctx.ex_market, symbol, "15m", limit=320, include_open=True)
-        df_1h = _fetch_ohlcv_df(ctx.ex_market, symbol, "1h", limit=240, include_open=(tf == "1h"))
-        df_4h = _fetch_ohlcv_df(ctx.ex_market, symbol, "4h", limit=240, include_open=(tf == "4h"))
-        df_2h = _fetch_ohlcv_df(ctx.ex_market, symbol, "2h", limit=220, include_open=(tf == "2h"))
+        cfg = ctx.cfg
         bp = dict(ctx.state.get("positions", {}).get(symbol, {})) or None
         lp = dict(ctx._cache_live_pos.get(symbol, {})) or None
+
+    # Fetch 4 timeframes in parallel OUTSIDE ctx.lock, reusing SmartCandleCache for closed HTF bars!
+    def _get_tf(tf_name: str, limit: int, include_open: bool) -> pd.DataFrame:
+        if not include_open and not force and ctx.candle_cache is not None:
+            return ctx.candle_cache.get_or_fetch(
+                symbol, tf_name, lambda: _fetch_ohlcv_df(ctx.ex_market, symbol, tf_name, limit=limit, include_open=False)
+            )
+        return _fetch_ohlcv_df(ctx.ex_market, symbol, tf_name, limit=limit, include_open=include_open)
+
+    f15 = ctx._chart_pool.submit(_get_tf, "15m", 320, True)
+    f1h = ctx._chart_pool.submit(_get_tf, "1h", 240, tf == "1h")
+    f4h = ctx._chart_pool.submit(_get_tf, "4h", 240, tf == "4h")
+    f2h = ctx._chart_pool.submit(_get_tf, "2h", 220, tf == "2h")
+    df_15m_all = f15.result()
+    df_1h = f1h.result()
+    df_4h = f4h.result()
+    df_2h = f2h.result()
 
     if len(df_15m_all) < 50:
         raise ValueError(f"Không đủ dữ liệu nến M15 cho {symbol}")
@@ -919,35 +1030,63 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
 def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
     html_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
 
+    def _get_cached_static_bytes(path: str, extra_json_patch: dict[str, Any] | None = None) -> tuple[bytes, bytes]:
+        mtime = os.path.getmtime(path)
+        cache_key = f"{path}|{extra_json_patch}"
+        hit = ctx._static_file_cache.get(cache_key)
+        if hit is not None and hit[0] == mtime:
+            return hit[1], hit[2]
+        with open(path, "rb") as f:
+            raw = f.read()
+        if extra_json_patch is not None:
+            data = _orjson.loads(raw) if _orjson is not None else json.loads(raw.decode("utf-8"))
+            data.update(extra_json_patch)
+            raw = _json_dumps_bytes(data)
+        gz = gzip.compress(raw, compresslevel=5)
+        ctx._static_file_cache[cache_key] = (mtime, raw, gz)
+        return raw, gz
+
     class Handler(BaseHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
         def log_message(self, format: str, *args: Any) -> None:
             return
 
+        def _accepts_gzip(self) -> bool:
+            return "gzip" in (self.headers.get("Accept-Encoding") or "").lower()
+
+        def _send_bytes(self, code: int, content_type: str, raw: bytes, gz: bytes | None = None) -> None:
+            use_gz = self._accepts_gzip() and (gz is not None or len(raw) >= 1024)
+            body = (gz if gz is not None else gzip.compress(raw, compresslevel=5)) if use_gz else raw
+            try:
+                self.send_response(code)
+                self.send_header("Content-Type", content_type)
+                if use_gz:
+                    self.send_header("Content-Encoding", "gzip")
+                    self.send_header("Vary", "Accept-Encoding")
+                self.send_header("Content-Length", str(len(body)))
+                self.send_header("Cache-Control", "no-store")
+                self.end_headers()
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
+
         def _send_json(self, code: int, payload: dict[str, Any]) -> None:
-            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
-            self.send_response(code)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Content-Length", str(len(raw)))
-            self.end_headers()
-            self.wfile.write(raw)
+            raw = _json_dumps_bytes(payload)
+            self._send_bytes(code, "application/json; charset=utf-8", raw)
 
         def _read_json(self) -> dict[str, Any]:
             length = int(self.headers.get("Content-Length", "0") or 0)
             if length <= 0:
                 return {}
             body = self.rfile.read(length)
-            return json.loads(body.decode("utf-8"))
+            return _orjson.loads(body) if _orjson is not None else json.loads(body.decode("utf-8"))
 
         def do_GET(self) -> None:
             if self.path in ("/", "/index.html"):
                 try:
-                    with open(html_path, "rb") as f:
-                        data = f.read()
-                    self.send_response(200)
-                    self.send_header("Content-Type", "text/html; charset=utf-8")
-                    self.send_header("Content-Length", str(len(data)))
-                    self.end_headers()
-                    self.wfile.write(data)
+                    raw, gz = _get_cached_static_bytes(html_path)
+                    self._send_bytes(200, "text/html; charset=utf-8", raw, gz)
                 except Exception as exc:
                     self._send_json(500, {"error": f"Không đọc được dashboard.html: {exc}"})
                 return
@@ -988,10 +1127,9 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                     self._send_json(404, {"error": "Chưa có file preview_8y_stats.json"})
                     return
                 try:
-                    with open(p8y, "r", encoding="utf-8") as f:
-                        data = json.load(f)
-                    data["lm_enabled"] = bool(use_lm and os.path.exists(p8y_lm))
-                    self._send_json(200, data)
+                    lm_flag = bool(use_lm and os.path.exists(p8y_lm))
+                    raw, gz = _get_cached_static_bytes(p8y, extra_json_patch={"lm_enabled": lm_flag})
+                    self._send_bytes(200, "application/json; charset=utf-8", raw, gz)
                 except Exception as exc:
                     self._send_json(500, {"error": str(exc)})
                 return
@@ -1206,7 +1344,11 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
 
             self._send_json(404, {"error": "Not found"})
 
-    server = ThreadingHTTPServer((host, port), Handler)
+    class _FastHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    server = _FastHTTPServer((host, port), Handler)
     th = threading.Thread(target=server.serve_forever, daemon=True)
     th.start()
     return server

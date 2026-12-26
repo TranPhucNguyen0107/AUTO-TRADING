@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 import os
 import re
 import threading
@@ -22,6 +23,8 @@ from typing import Any, Optional
 import ccxt
 import pandas as pd
 import requests
+
+_TG_SESSION = requests.Session()
 
 from config import BotRuntimeConfig, StrategyConfig, load_strategy_config
 from dashboard_server import DashboardContext, start_dashboard_server
@@ -49,7 +52,7 @@ def setup_logger(log_file: str) -> logging.Logger:
     ch.setFormatter(fmt)
     logger.addHandler(ch)
 
-    fh = logging.FileHandler(log_file, encoding="utf-8")
+    fh = RotatingFileHandler(log_file, maxBytes=5 * 1024 * 1024, backupCount=3, encoding="utf-8")
     fh.setFormatter(fmt)
     logger.addHandler(fh)
     return logger
@@ -58,11 +61,16 @@ def setup_logger(log_file: str) -> logging.Logger:
 def send_telegram(runtime: BotRuntimeConfig, text: str, logger: logging.Logger) -> None:
     if not runtime.telegram_token or not runtime.telegram_chat_id:
         return
-    try:
-        url = f"https://api.telegram.org/bot{runtime.telegram_token}/sendMessage"
-        requests.post(url, json={"chat_id": runtime.telegram_chat_id, "text": text}, timeout=8)
-    except Exception as exc:
-        logger.warning(f"Không gửi được Telegram: {exc}")
+    url = f"https://api.telegram.org/bot{runtime.telegram_token}/sendMessage"
+    payload = {"chat_id": runtime.telegram_chat_id, "text": text}
+
+    def _dispatch() -> None:
+        try:
+            _TG_SESSION.post(url, json=payload, timeout=8)
+        except Exception as exc:
+            logger.warning(f"Không gửi được Telegram: {exc}")
+
+    threading.Thread(target=_dispatch, name="TelegramNotify", daemon=True).start()
 
 
 def load_state(path: str) -> dict[str, Any]:
@@ -789,11 +797,18 @@ def main() -> None:
                     logger.error(f"[{sym_k}] Lỗi tải nến song song: {f_err}")
 
             # Bước B: Xử lý tín hiệu & đặt lệnh tuần tự an toàn dưới lock
+            any_processed = False
             for sym in valid_symbols:
                 dfs = fetched_map.get(sym)
                 if dfs is None:
                     continue
+                any_processed = True
                 with lock:
+                    pos_before = (
+                        len(state.get("positions", {})),
+                        len(state.get("history", [])),
+                        (state.get("positions", {}).get(sym) or {}).get("active_sl"),
+                    )
                     try:
                         process_symbol(
                             ex, sym, ui_ctx.cfg, runtime, state, logger,
@@ -804,6 +819,16 @@ def main() -> None:
                         )
                     except Exception as sym_err:
                         logger.error(f"[{sym}] Lỗi xử lý: {sym_err}")
+                    pos_after = (
+                        len(state.get("positions", {})),
+                        len(state.get("history", [])),
+                        (state.get("positions", {}).get(sym) or {}).get("active_sl"),
+                    )
+                    # Chỉ ghi đĩa ngay lập tức khi có thay đổi vị thế/SL/lịch sử; watchlist lưu 1 lần cuối vòng lặp
+                    if pos_after != pos_before:
+                        save_state(runtime.state_file, state)
+            if any_processed:
+                with lock:
                     save_state(runtime.state_file, state)
 
             scan_dt = time.time() - t_scan

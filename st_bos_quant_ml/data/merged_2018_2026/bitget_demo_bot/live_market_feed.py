@@ -15,6 +15,11 @@ from typing import Any, Callable
 
 import pandas as pd
 
+try:
+    import orjson as _orjson
+except ImportError:
+    _orjson = None
+
 TF_MS = {
     "15m": 15 * 60 * 1000,
     "1h": 60 * 60 * 1000,
@@ -99,7 +104,7 @@ class BitgetLivePriceFeed:
                     if message == "pong":
                         return
                     try:
-                        obj = json.loads(message)
+                        obj = _orjson.loads(message) if _orjson is not None else json.loads(message)
                     except Exception:
                         return
                     data = obj.get("data")

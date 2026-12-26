@@ -2063,23 +2063,43 @@
       stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 2, title: "ST↓", priceLineVisible: false, lastValueVisible: false });
       applyChartTheme();
 
+      const ohlcEl = document.getElementById("ohlcFloat");
+      let lastCrossTime = null;
+      let crossRaf = 0;
+      let pendingCrossParam = null;
       chart.subscribeCrosshairMove(param => {
         if (!param || !param.time || !lastChartPayload) return;
-        const c = param.seriesData.get(candleSeries);
-        if (!c) return;
-        const v = param.seriesData.get(volSeries);
-        const em = param.seriesData.get(emaSeries);
-        const d = new Date(param.time * 1000);
-        const ts = `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;
-        document.getElementById("ohlcFloat").innerHTML =
-          `<b>${ts}</b> · O <b>${fmtPx(c.open)}</b> H <b>${fmtPx(c.high)}</b> L <b>${fmtPx(c.low)}</b> C <b class="${c.close>=c.open?'pos':'neg'}">${fmtPx(c.close)}</b>` +
-          (v ? ` · Vol <b>${fmtNum(v.value, 0)}</b>` : "") +
-          (em ? ` · <span style="color:#7c3aed">EMA ${fmtPx(em.value)}</span>` : "");
+        if (param.time === lastCrossTime) return;
+        pendingCrossParam = param;
+        if (crossRaf) return;
+        crossRaf = requestAnimationFrame(() => {
+          crossRaf = 0;
+          const p = pendingCrossParam;
+          if (!p || !p.time || !lastChartPayload) return;
+          const c = p.seriesData.get(candleSeries);
+          if (!c) return;
+          lastCrossTime = p.time;
+          const v = p.seriesData.get(volSeries);
+          const em = p.seriesData.get(emaSeries);
+          const d = new Date(p.time * 1000);
+          const ts = `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;
+          if (ohlcEl) {
+            ohlcEl.innerHTML =
+              `<b>${ts}</b> · O <b>${fmtPx(c.open)}</b> H <b>${fmtPx(c.high)}</b> L <b>${fmtPx(c.low)}</b> C <b class="${c.close>=c.open?'pos':'neg'}">${fmtPx(c.close)}</b>` +
+              (v ? ` · Vol <b>${fmtNum(v.value, 0)}</b>` : "") +
+              (em ? ` · <span style="color:#7c3aed">EMA ${fmtPx(em.value)}</span>` : "");
+          }
+        });
       });
 
+      let resizeRaf = 0;
       window.addEventListener("resize", () => {
-        if (chart) chart.applyOptions({ width: container.clientWidth });
-        if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth });
+        if (resizeRaf) return;
+        resizeRaf = requestAnimationFrame(() => {
+          resizeRaf = 0;
+          if (chart) chart.applyOptions({ width: container.clientWidth });
+          if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth });
+        });
       });
     }
 
@@ -2113,12 +2133,16 @@
       loadChart(selectedSymbol, tf, false);
     }
 
+    let _chartAbort = null;
     async function loadChart(sym, tf = "15m", force = false) {
       if (!sym) return;
       if (!chart) initChart();
+      if (_chartAbort) { try { _chartAbort.abort(); } catch (e) {} }
+      _chartAbort = new AbortController();
+      const signal = _chartAbort.signal;
       document.getElementById("chartUpdated").textContent = `Đang tải ${shortSym(sym)} (${tf})...`;
       try {
-        const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&force=${force ? 1 : 0}`);
+        const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&force=${force ? 1 : 0}`, { signal });
         const d = await res.json();
         if (!res.ok) throw new Error(d.error || "Lỗi tải dữ liệu biểu đồ");
         lastChartPayload = d;
@@ -2127,6 +2151,7 @@
         document.getElementById("chartMeta").textContent = `${d.meta?.bars || d.candles.length} nến · ${d.tf} · ${d.meta?.latency_ms || 0} ms`;
         document.getElementById("chartUpdated").textContent = `Cập nhật ${nowStr} · Bitget API`;
       } catch (e) {
+        if (e && e.name === "AbortError") return;
         document.getElementById("chartUpdated").textContent = `Lỗi: ${e.message}`;
       }
     }
@@ -2557,54 +2582,71 @@
       document.getElementById("kpiPF").textContent = (st.profit_factor||0).toFixed(2);
       document.getElementById("kpiExp").textContent = `Exp ${(st.expectancy_r||0)>=0?'+':''}${(st.expectancy_r||0).toFixed(2)}R · DD ${(st.max_dd_r||0).toFixed(1)}R`;
 
-      // Symbol dropdown (open positions first)
+      // Symbol dropdown (open positions first) — only rebuild DOM when symbol list or open-position tags change
       const openMap = new Map(data.positions.map(p => [p.symbol, p]));
       const ordered = [...data.positions.map(p => p.symbol), ...(data.symbols || []).filter(s => !openMap.has(s))];
       const sel = document.getElementById("symSelect");
       if (!selectedSymbol && ordered.length) selectedSymbol = ordered[0];
-      sel.innerHTML = ordered.map(s => {
-        const op = openMap.get(s);
-        const tag = op ? ` (${op.side.toUpperCase()})` : "";
-        return `<option value="${esc(s)}" ${s===selectedSymbol?'selected':''}>${esc(shortSym(s))}${tag}</option>`;
-      }).join("");
+      const selKey = ordered.map(s => `${s}:${openMap.get(s)?.side || ""}`).join("|") + "::" + selectedSymbol;
+      if (selKey !== window._lastSelKey) {
+        window._lastSelKey = selKey;
+        sel.innerHTML = ordered.map(s => {
+          const op = openMap.get(s);
+          const tag = op ? ` (${op.side.toUpperCase()})` : "";
+          return `<option value="${esc(s)}" ${s===selectedSymbol?'selected':''}>${esc(shortSym(s))}${tag}</option>`;
+        }).join("");
+      }
 
-      // Positions tables
+      // Positions tables (skip DOM write if unchanged)
       const posHtml = buildPosRows(data.positions);
-      document.getElementById("positionsBodyMini").innerHTML = posHtml;
-      document.getElementById("positionsBodyFull").innerHTML = posHtml;
+      if (posHtml !== window._lastPosHtml) {
+        window._lastPosHtml = posHtml;
+        document.getElementById("positionsBodyMini").innerHTML = posHtml;
+        document.getElementById("positionsBodyFull").innerHTML = posHtml;
+      }
 
-      // History
-      const hist = [...(data.history || [])].reverse();
-      const histFeeUsd = hist.reduce((a, h) => a + Number(h.fee_usdt || 0), 0);
-      const histFeeR = hist.reduce((a, h) => a + Number(h.fee_r || 0), 0);
-      const histNetR = hist.reduce((a, h) => a + Number(h.r_multiple || 0), 0);
-      const histGrossR = hist.reduce((a, h) => a + Number(h.gross_r != null ? h.gross_r : (Number(h.r_multiple || 0) + Number(h.fee_r || 0))), 0);
-      document.getElementById("histCountSub").textContent = hist.length > 0
-        ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
-        : "0 lệnh";
-      document.getElementById("historyBody").innerHTML = hist.length === 0
-        ? `<tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>`
-        : hist.map(h => {
-            const rv = Number(h.r_multiple || 0);
-            const feeR = Number(h.fee_r || 0);
-            const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
-            const feeUsd = Number(h.fee_usdt || 0);
-            const netUsd = h.net_pnl_usdt != null ? Number(h.net_pnl_usdt) : null;
-            const grossUsd = netUsd != null ? (netUsd + feeUsd) : null;
-            return `<tr>
-              <td>${esc(h.closed_at)}</td>
-              <td><b>${esc(shortSym(h.symbol))}</b></td>
-              <td><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}">${String(h.side||'').toUpperCase()}</span></td>
-              <td>${fmtPx(h.entry_price)} → ${fmtPx(h.exit_price)}</td>
-              <td class="${gv>=0?'pos':'neg'}"><b>${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? `<div style="font-size:10.5px;">${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)}</div>` : ""}</td>
-              <td style="color:var(--muted);">-$${fmtNum(feeUsd, 2)}<div style="font-size:10.5px;">(-${feeR.toFixed(2)}R)</div></td>
-              <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div style="font-size:10.5px;">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
-              <td>${esc(h.reason)}</td>
-            </tr>`;
-          }).join("");
+      // History (skip rebuild if unchanged)
+      const histRaw = data.history || [];
+      const histKey = `${histRaw.length}:${histRaw.length ? (histRaw[histRaw.length - 1].closed_at + "_" + histRaw[histRaw.length - 1].r_multiple) : ""}`;
+      if (histKey !== window._lastHistKey) {
+        window._lastHistKey = histKey;
+        const hist = [...histRaw].reverse();
+        const histFeeUsd = hist.reduce((a, h) => a + Number(h.fee_usdt || 0), 0);
+        const histFeeR = hist.reduce((a, h) => a + Number(h.fee_r || 0), 0);
+        const histNetR = hist.reduce((a, h) => a + Number(h.r_multiple || 0), 0);
+        const histGrossR = hist.reduce((a, h) => a + Number(h.gross_r != null ? h.gross_r : (Number(h.r_multiple || 0) + Number(h.fee_r || 0))), 0);
+        document.getElementById("histCountSub").textContent = hist.length > 0
+          ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
+          : "0 lệnh";
+        document.getElementById("historyBody").innerHTML = hist.length === 0
+          ? `<tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>`
+          : hist.map(h => {
+              const rv = Number(h.r_multiple || 0);
+              const feeR = Number(h.fee_r || 0);
+              const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
+              const feeUsd = Number(h.fee_usdt || 0);
+              const netUsd = h.net_pnl_usdt != null ? Number(h.net_pnl_usdt) : null;
+              const grossUsd = netUsd != null ? (netUsd + feeUsd) : null;
+              return `<tr>
+                <td>${esc(h.closed_at)}</td>
+                <td><b>${esc(shortSym(h.symbol))}</b></td>
+                <td><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}">${String(h.side||'').toUpperCase()}</span></td>
+                <td>${fmtPx(h.entry_price)} → ${fmtPx(h.exit_price)}</td>
+                <td class="${gv>=0?'pos':'neg'}"><b>${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? `<div style="font-size:10.5px;">${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)}</div>` : ""}</td>
+                <td style="color:var(--muted);">-$${fmtNum(feeUsd, 2)}<div style="font-size:10.5px;">(-${feeR.toFixed(2)}R)</div></td>
+                <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div style="font-size:10.5px;">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
+                <td>${esc(h.reason)}</td>
+              </tr>`;
+            }).join("");
+      }
 
-      // Stats View (renders either 8Y backtest or Live/Preview depending on toggle)
-      renderStatsView();
+      // Stats View: only re-render when stats view is active AND live stats actually changed (never redraw 8Y static chart every 5s!)
+      const statsViewActive = document.getElementById("view-stats")?.classList.contains("active");
+      const liveStatsKey = `${st.total_trades || 0}:${st.total_r || 0}:${st.open_risk_r || 0}:${st.margin_used_pct || 0}`;
+      if (statsViewActive && statsSource !== "8y" && liveStatsKey !== window._lastLiveStatsKey) {
+        window._lastLiveStatsKey = liveStatsKey;
+        renderStatsView();
+      }
 
       // Watchlist with Proximity Radar (4H/1H/M15 arrows + 5-bar progress + BOS distance)
       const tfBadge = (lbl, dir) => {
@@ -2634,7 +2676,7 @@
             <div style="font-size:10px;color:var(--muted);">${w.sl_pct ? `SL ~${Number(w.sl_pct).toFixed(2)}%` : ''}${distTxt}</div>
           </div>`;
       };
-      document.getElementById("watchlistBody").innerHTML = (data.watchlist || []).map(w => `
+      const watchHtml = (data.watchlist || []).map(w => `
         <tr style="cursor:pointer;${w.radar_level==='hot' && !w.in_position ? 'background:rgba(249,115,22,0.06);' : ''}" onclick="openChartFor('${esc(w.symbol)}')">
           <td>
             <span class="clickable-sym">${esc(shortSym(w.symbol))}</span>
@@ -2645,6 +2687,10 @@
           <td>${radarCell(w)}</td>
           <td>${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : (w.radar_level==='hot' ? `<span class="chip" style="background:rgba(249,115,22,0.18);color:#f97316;font-weight:800;">⚡ SÁT BOS</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`)}</td>
         </tr>`).join("");
+      if (watchHtml !== window._lastWatchHtml) {
+        window._lastWatchHtml = watchHtml;
+        document.getElementById("watchlistBody").innerHTML = watchHtml;
+      }
 
       // AI Reasoning Log (Sniper S6 + TD0.18: Funding Physics + TreeSHAP + Red Flags + 8Y Memory)
       const aiBox = document.getElementById("aiReasoningBox");
@@ -2658,8 +2704,11 @@
           aiBadge.textContent = "ML đang TẮT";
         }
       }
-      if (aiBox) {
-        const rLogs = (data.lm_reasoning_logs || []).slice().reverse();
+      const rLogsRaw = data.lm_reasoning_logs || [];
+      const aiKey = `${lmFilterEnabled}:${rLogsRaw.length}:${rLogsRaw.length ? (rLogsRaw[rLogsRaw.length - 1].time + "_" + rLogsRaw[rLogsRaw.length - 1].symbol) : ""}`;
+      if (aiBox && aiKey !== window._lastAiKey) {
+        window._lastAiKey = aiKey;
+        const rLogs = rLogsRaw.slice().reverse();
         if (!rLogs.length) {
           aiBox.innerHTML = lmFilterEnabled
             ? `<div class="empty">AI <b>Sniper S9b + TD0.18</b> đang hoạt động (1m + Spot/Perp + Breadth).<br>Luồng suy luận chi tiết (Cờ Đỏ + TreeSHAP + Ký ức 8 năm) sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới.</div>`
@@ -2713,7 +2762,10 @@
       if (!lastChartPayload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
     }
 
+    let _fetchInFlight = false;
     async function fetchData(manual = false) {
+      if (_fetchInFlight && !manual) return;
+      _fetchInFlight = true;
       try {
         const res = await fetch("/api/status");
         const data = await res.json();
@@ -2726,6 +2778,8 @@
         document.getElementById("connDot").className = "dot-warn";
         document.getElementById("connText").textContent = "Mất kết nối bot";
         if (manual) showToast("Lỗi: " + e.message, "err");
+      } finally {
+        _fetchInFlight = false;
       }
     }
 
@@ -3432,8 +3486,11 @@
     });
 
     fetchData(false);
-    setInterval(() => fetchData(false), 5000);
-    setInterval(() => { if (selectedSymbol && document.getElementById("view-chart").classList.contains("active")) loadChart(selectedSymbol, selectedTf, false); }, 30000);
+    setInterval(() => { if (!document.hidden) fetchData(false); }, 5000);
+    setInterval(() => { if (!document.hidden && selectedSymbol && document.getElementById("view-chart").classList.contains("active")) loadChart(selectedSymbol, selectedTf, false); }, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) fetchData(false);
+    });
   </script>
 </body>
 </html>

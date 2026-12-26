@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any
 
@@ -548,8 +549,17 @@ def run_interactive_backtest(
     by_coin_rows: list[dict[str, Any]] = []
     by_coin_detail: dict[str, dict[str, Any]] = {}
 
-    for sym in target_syms:
-        c_trades = _run_single_coin(sym, cfg)
+    if len(target_syms) > 1 and bool(getattr(cfg, "use_s9_btc_ema_guard", False)):
+        _load_coin_data("BTC/USDT:USDT")
+
+    if len(target_syms) > 1:
+        max_w = min(len(target_syms), max(2, min(8, (os.cpu_count() or 4))))
+        with ThreadPoolExecutor(max_workers=max_w, thread_name_prefix="BTWorker") as pool:
+            coin_results = list(pool.map(lambda s: (s, _run_single_coin(s, cfg)), target_syms))
+    else:
+        coin_results = [(s, _run_single_coin(s, cfg)) for s in target_syms]
+
+    for sym, c_trades in coin_results:
         all_trades.extend(c_trades)
         c_agg = _aggregate_trades(c_trades)
         by_coin_detail[sym] = c_agg

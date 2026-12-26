@@ -13,116 +13,90 @@ import pandas as pd
 
 from config import StrategyConfig
 
+try:
+    from numba import njit as _njit
+except ImportError:
+    def _njit(*args, **kwargs):
+        def _dec(fn):
+            return fn
+        return _dec
 
-def pine_ema(src: np.ndarray, length: int) -> np.ndarray:
-    """Exact TradingView ta.ema (SMA seed at index length-1, then recursive)."""
+
+@_njit(cache=True, nogil=True)
+def _ema_core(src: np.ndarray, length: int) -> np.ndarray:
     n = len(src)
     out = np.full(n, np.nan, dtype=np.float64)
     if n < length or length <= 0:
         return out
     alpha = 2.0 / (length + 1.0)
-    # Find first window of `length` valid (non-NaN) values
+    one_m = 1.0 - alpha
     start = -1
     for i in range(length - 1, n):
-        w = src[i - length + 1 : i + 1]
-        if not np.isnan(w).any():
-            out[i] = float(np.mean(w))
+        s = 0.0
+        ok = True
+        for j in range(i - length + 1, i + 1):
+            v = src[j]
+            if np.isnan(v):
+                ok = False
+                break
+            s += v
+        if ok:
+            out[i] = s / length
             start = i + 1
             break
     if start == -1:
         return out
     for i in range(start, n):
-        out[i] = alpha * src[i] + (1.0 - alpha) * out[i - 1]
+        out[i] = alpha * src[i] + one_m * out[i - 1]
     return out
 
 
-def pine_rma(src: np.ndarray, length: int) -> np.ndarray:
-    """Exact TradingView ta.rma (Wilder's moving average, SMA seed)."""
+@_njit(cache=True, nogil=True)
+def _rma_core(src: np.ndarray, length: int) -> np.ndarray:
     n = len(src)
     out = np.full(n, np.nan, dtype=np.float64)
     if n < length or length <= 0:
         return out
     alpha = 1.0 / length
+    one_m = 1.0 - alpha
     start = -1
     for i in range(length - 1, n):
-        w = src[i - length + 1 : i + 1]
-        if not np.isnan(w).any():
-            out[i] = float(np.mean(w))
+        s = 0.0
+        ok = True
+        for j in range(i - length + 1, i + 1):
+            v = src[j]
+            if np.isnan(v):
+                ok = False
+                break
+            s += v
+        if ok:
+            out[i] = s / length
             start = i + 1
             break
     if start == -1:
         return out
     for i in range(start, n):
-        out[i] = alpha * src[i] + (1.0 - alpha) * out[i - 1]
+        out[i] = alpha * src[i] + one_m * out[i - 1]
     return out
 
 
-def pine_sma(src: np.ndarray, length: int) -> np.ndarray:
-    n = len(src)
-    out = np.full(n, np.nan, dtype=np.float64)
-    if n < length or length <= 0:
-        return out
-    csum = np.cumsum(np.insert(src, 0, 0.0))
-    out[length - 1 :] = (csum[length:] - csum[:-length]) / length
-    return out
-
-
-def pine_true_range(hi: np.ndarray, lo: np.ndarray, cl: np.ndarray) -> np.ndarray:
+@_njit(cache=True, nogil=True)
+def _supertrend_core(
+    hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, atr: np.ndarray, factor: float
+) -> tuple[np.ndarray, np.ndarray]:
     n = len(cl)
-    tr = np.empty(n, dtype=np.float64)
-    tr[0] = hi[0] - lo[0]
-    for i in range(1, n):
-        hl = hi[i] - lo[i]
-        hc = abs(hi[i] - cl[i - 1])
-        lc = abs(lo[i] - cl[i - 1])
-        tr[i] = max(hl, hc, lc)
-    return tr
-
-
-def pine_atr(hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, length: int) -> np.ndarray:
-    return pine_rma(pine_true_range(hi, lo, cl), length)
-
-
-def pine_rsi(cl: np.ndarray, length: int) -> np.ndarray:
-    n = len(cl)
-    out = np.full(n, np.nan, dtype=np.float64)
-    if n <= length:
-        return out
-    diff = np.diff(cl, prepend=np.nan)
-    up = np.where(np.isnan(diff), np.nan, np.maximum(diff, 0.0))
-    dn = np.where(np.isnan(diff), np.nan, np.maximum(-diff, 0.0))
-    rma_up = pine_rma(up, length)
-    rma_dn = pine_rma(dn, length)
-    for i in range(n):
-        if np.isnan(rma_up[i]) or np.isnan(rma_dn[i]):
-            continue
-        if rma_dn[i] == 0.0:
-            out[i] = 100.0
-        elif rma_up[i] == 0.0:
-            out[i] = 0.0
-        else:
-            rs = rma_up[i] / rma_dn[i]
-            out[i] = 100.0 - (100.0 / (1.0 + rs))
-    return out
-
-
-def pine_supertrend(
-    hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, factor: float, atr_len: int
-) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Exact TradingView ta.supertrend(factor, atr_len). dir: -1 = Bull, +1 = Bear."""
-    n = len(cl)
-    atr = pine_atr(hi, lo, cl, atr_len)
-    hl2 = (hi + lo) * 0.5
     upper = np.full(n, np.nan, dtype=np.float64)
     lower = np.full(n, np.nan, dtype=np.float64)
     st_val = np.full(n, np.nan, dtype=np.float64)
     st_dir = np.full(n, np.nan, dtype=np.float64)
 
     for i in range(n):
-        if np.isnan(atr[i]):
+        a = atr[i]
+        if np.isnan(a):
             continue
-        basic_u = hl2[i] + factor * atr[i]
-        basic_l = hl2[i] - factor * atr[i]
+        hl2 = (hi[i] + lo[i]) * 0.5
+        basic_u = hl2 + factor * a
+        basic_l = hl2 - factor * a
 
         if i == 0 or np.isnan(upper[i - 1]):
             upper[i] = basic_u
@@ -140,31 +114,22 @@ def pine_supertrend(
         upper[i] = basic_u if (basic_u < prev_u or prev_c > prev_u) else prev_u
 
         if prev_d == 1.0:
-            if cl[i] > upper[i]:
-                st_dir[i] = -1.0
-            else:
-                st_dir[i] = 1.0
+            st_dir[i] = -1.0 if cl[i] > upper[i] else 1.0
         else:
-            if cl[i] < lower[i]:
-                st_dir[i] = 1.0
-            else:
-                st_dir[i] = -1.0
+            st_dir[i] = 1.0 if cl[i] < lower[i] else -1.0
 
         st_val[i] = lower[i] if st_dir[i] < 0 else upper[i]
 
-    return st_val, st_dir, atr
+    return st_val, st_dir
 
 
-def pine_bos_series(
+@_njit(cache=True, nogil=True)
+def _bos_core(
     hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, swing_len: int, use_body_break: bool
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """
-    Exact TradingView Pivot (swing_len, swing_len) + single-use BOS detection.
-    Returns (bull_bos, bear_bos, last_sh_arr, last_sl_arr).
-    """
     n = len(cl)
-    bull_bos = np.zeros(n, dtype=bool)
-    bear_bos = np.zeros(n, dtype=bool)
+    bull_bos = np.zeros(n, dtype=np.bool_)
+    bear_bos = np.zeros(n, dtype=np.bool_)
     last_sh_arr = np.full(n, np.nan, dtype=np.float64)
     last_sl_arr = np.full(n, np.nan, dtype=np.float64)
 
@@ -172,13 +137,13 @@ def pine_bos_series(
     sh_broken = True
     last_sl = np.nan
     sl_broken = True
+    two_sw = 2 * swing_len
 
     for i in range(n):
-        if i >= 2 * swing_len:
+        if i >= two_sw:
             c = i - swing_len
             hc = hi[c]
             lc = lo[c]
-            # Pine ta.pivothigh(left, right): >= left bars and > right bars
             is_ph = True
             for j in range(c - swing_len, c):
                 if hi[j] > hc:
@@ -193,7 +158,6 @@ def pine_bos_series(
                 last_sh = hc
                 sh_broken = False
 
-            # Pine ta.pivotlow(left, right): <= left bars and < right bars
             is_pl = True
             for j in range(c - swing_len, c):
                 if lo[j] < lc:
@@ -224,6 +188,95 @@ def pine_bos_series(
                 sl_broken = True
 
     return bull_bos, bear_bos, last_sh_arr, last_sl_arr
+
+
+def pine_ema(src: np.ndarray, length: int) -> np.ndarray:
+    """Exact TradingView ta.ema (SMA seed at index length-1, then recursive)."""
+    return _ema_core(np.ascontiguousarray(src, dtype=np.float64), int(length))
+
+
+def pine_rma(src: np.ndarray, length: int) -> np.ndarray:
+    """Exact TradingView ta.rma (Wilder's moving average, SMA seed)."""
+    return _rma_core(np.ascontiguousarray(src, dtype=np.float64), int(length))
+
+
+def pine_sma(src: np.ndarray, length: int) -> np.ndarray:
+    n = len(src)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if n < length or length <= 0:
+        return out
+    csum = np.cumsum(np.insert(src, 0, 0.0))
+    out[length - 1 :] = (csum[length:] - csum[:-length]) / length
+    return out
+
+
+def pine_true_range(hi: np.ndarray, lo: np.ndarray, cl: np.ndarray) -> np.ndarray:
+    n = len(cl)
+    tr = np.empty(n, dtype=np.float64)
+    if n == 0:
+        return tr
+    tr[0] = hi[0] - lo[0]
+    if n > 1:
+        hl = hi[1:] - lo[1:]
+        hc = np.abs(hi[1:] - cl[:-1])
+        lc = np.abs(lo[1:] - cl[:-1])
+        np.maximum(hl, hc, out=tr[1:])
+        np.maximum(tr[1:], lc, out=tr[1:])
+    return tr
+
+
+def pine_atr(hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, length: int) -> np.ndarray:
+    return pine_rma(pine_true_range(hi, lo, cl), length)
+
+
+def pine_rsi(cl: np.ndarray, length: int) -> np.ndarray:
+    n = len(cl)
+    out = np.full(n, np.nan, dtype=np.float64)
+    if n <= length:
+        return out
+    diff = np.diff(cl, prepend=np.nan)
+    up = np.where(np.isnan(diff), np.nan, np.maximum(diff, 0.0))
+    dn = np.where(np.isnan(diff), np.nan, np.maximum(-diff, 0.0))
+    rma_up = pine_rma(up, length)
+    rma_dn = pine_rma(dn, length)
+    valid = (~np.isnan(rma_up)) & (~np.isnan(rma_dn))
+    zero_dn = valid & (rma_dn == 0.0)
+    zero_up = valid & (rma_dn != 0.0) & (rma_up == 0.0)
+    both = valid & (rma_dn != 0.0) & (rma_up != 0.0)
+    out[zero_dn] = 100.0
+    out[zero_up] = 0.0
+    with np.errstate(over="ignore", divide="ignore"):
+        rs = rma_up[both] / rma_dn[both]
+        out[both] = 100.0 - (100.0 / (1.0 + rs))
+    return out
+
+
+def pine_supertrend(
+    hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, factor: float, atr_len: int
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Exact TradingView ta.supertrend(factor, atr_len). dir: -1 = Bull, +1 = Bear."""
+    hi_c = np.ascontiguousarray(hi, dtype=np.float64)
+    lo_c = np.ascontiguousarray(lo, dtype=np.float64)
+    cl_c = np.ascontiguousarray(cl, dtype=np.float64)
+    atr = pine_atr(hi_c, lo_c, cl_c, atr_len)
+    st_val, st_dir = _supertrend_core(hi_c, lo_c, cl_c, atr, float(factor))
+    return st_val, st_dir, atr
+
+
+def pine_bos_series(
+    hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, swing_len: int, use_body_break: bool
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """
+    Exact TradingView Pivot (swing_len, swing_len) + single-use BOS detection.
+    Returns (bull_bos, bear_bos, last_sh_arr, last_sl_arr).
+    """
+    return _bos_core(
+        np.ascontiguousarray(hi, dtype=np.float64),
+        np.ascontiguousarray(lo, dtype=np.float64),
+        np.ascontiguousarray(cl, dtype=np.float64),
+        int(swing_len),
+        bool(use_body_break),
+    )
 
 
 @dataclass

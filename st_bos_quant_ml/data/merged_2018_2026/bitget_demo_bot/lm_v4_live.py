@@ -22,6 +22,12 @@ from typing import Any
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+
+_HTTP_SESSION = requests.Session()
+_HTTP_ADAPTER = HTTPAdapter(pool_connections=16, pool_maxsize=32)
+_HTTP_SESSION.mount("https://", _HTTP_ADAPTER)
+_HTTP_SESSION.mount("http://", _HTTP_ADAPTER)
 
 BOT_DIR = Path(__file__).resolve().parent
 DATA_DIR = BOT_DIR.parent
@@ -457,7 +463,7 @@ def _fetch_live_pa_a_micro(base: str, sgn: float, px: float, ru: float, df_4h: p
 
     bin_sym = "1000PEPEUSDT" if base == "PEPE" else f"{base}USDT"
     try:
-        sess = requests.Session()
+        sess = _HTTP_SESSION
         # 2. 1D PDH/PDL & 7D Weekly High/Low
         r1d = sess.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": bin_sym, "interval": "1d", "limit": 9}, timeout=2.5)
         if r1d.status_code == 200 and len(r1d.json()) >= 3:
@@ -515,7 +521,7 @@ def _fetch_live_binance_derivs(base_coin: str, sgn: float) -> dict[str, float]:
     bin_sym = "1000PEPEUSDT" if base_coin == "PEPE" else f"{base_coin}USDT"
     out: dict[str, float] = {"has_deriv": 0.0}
     try:
-        sess = requests.Session()
+        sess = _HTTP_SESSION
         # 1. Funding rate
         r_f = sess.get("https://fapi.binance.com/fapi/v1/fundingRate", params={"symbol": bin_sym, "limit": 90}, timeout=2.5)
         if r_f.status_code == 200:
@@ -607,7 +613,7 @@ def _fetch_live_1m_and_spot_perp(base: str, sgn: float, sig_open_ms: int) -> dic
     bin_fut = "1000PEPEUSDT" if base == "PEPE" else f"{base}USDT"
     bin_spot = f"{base}USDT"
     try:
-        sess = requests.Session()
+        sess = _HTTP_SESSION
         # 1. Live 1m Futures klines (last 35 closed 1m bars -> covers [sig_open_ms-900s .. sig_open_ms+840s])
         r1 = sess.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": bin_fut, "interval": "1m", "limit": 45}, timeout=2.5)
         if r1.status_code == 200 and len(r1.json()) >= 20:
@@ -928,8 +934,8 @@ def evaluate_live_signal(
     feat.setdefault("eth_btc_ret_4h_dir", 0.0)
     feat.setdefault("eth_btc_ret_24h_dir", 0.0)
     try:
-        r_eb = requests.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": "ETHUSDT", "interval": "1h", "limit": 26}, timeout=2.0)
-        r_bb = requests.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": "BTCUSDT", "interval": "1h", "limit": 26}, timeout=2.0)
+        r_eb = _HTTP_SESSION.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": "ETHUSDT", "interval": "1h", "limit": 26}, timeout=2.0)
+        r_bb = _HTTP_SESSION.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": "BTCUSDT", "interval": "1h", "limit": 26}, timeout=2.0)
         if r_eb.status_code == 200 and r_bb.status_code == 200:
             ec = [float(k[4]) for k in r_eb.json()[:-1]]
             bc = [float(k[4]) for k in r_bb.json()[:-1]]
