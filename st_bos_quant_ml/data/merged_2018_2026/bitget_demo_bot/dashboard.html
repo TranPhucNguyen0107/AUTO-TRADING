@@ -1713,6 +1713,7 @@
             <button id="perYearBtn" class="btn-dark-pill" onclick="setPeriodTab('year')">Theo Năm</button>
             <button id="perMonthBtn" class="ghost-btn" onclick="setPeriodTab('month')">Theo Tháng</button>
             <button id="perWeekBtn" class="ghost-btn" onclick="setPeriodTab('week')">Theo Tuần</button>
+            <button id="perDayBtn" class="ghost-btn" onclick="setPeriodTab('day')">Theo Ngày</button>
             <span id="periodCoinBadge" class="chip chip-purple">Toàn danh mục</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1733,12 +1734,13 @@
                 <th>Profit Factor</th>
                 <th>Tổng R</th>
                 <th>TB R/Lệnh</th>
+                <th>Max Drawdown</th>
                 <th>Cao Nhất</th>
                 <th>Thấp Nhất</th>
               </tr>
             </thead>
             <tbody id="periodTableBody">
-              <tr><td colspan="9" class="empty">Đang tải dữ liệu...</td></tr>
+              <tr><td colspan="10" class="empty">Đang tải dữ liệu...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1747,7 +1749,7 @@
       <!-- Group 5: Per-coin breakdown -->
       <div class="insp-sec-title" style="margin:2px 4px -4px;">5 · Hiệu Suất Theo Từng Cặp Coin (Bấm "Năm/Tháng/Tuần" để xem chi tiết từng coin)</div>
       <div class="card table-card">
-        <div class="card-head"><h2>Xếp Hạng 16 Coin (Sắp xếp theo Tổng R)</h2></div>
+        <div class="card-head"><h2>Xếp Hạng Top 8 Coin (Sắp xếp theo Tổng R)</h2></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -1798,7 +1800,7 @@
         </div>
         <div class="card" style="overflow:hidden;">
           <div class="card-head">
-            <h2>Luồng Suy Luận AI (Sniper S6 + TD0.18)</h2>
+            <h2>Luồng Suy Luận AI (Sniper S9b + TD0.18)</h2>
             <span id="aiReasonBadge" class="chip chip-muted">ML đang TẮT</span>
           </div>
           <div id="aiReasoningBox" class="ai-reason-box">
@@ -1872,6 +1874,11 @@
           <div class="tv-row highlight"><label for="cfg_st_flip_lookback">Cửa sổ đếm ST lật (nến M15)<small>48 nến = 12 giờ</small></label><input id="cfg_st_flip_lookback" type="number" step="4" min="8" class="tv-inp"></div>
           <div class="tv-row highlight"><label for="cfg_max_st_flips_12h">Chặn khi số lần lật ST >=<small>Mặc định tối ưu: 4</small></label><input id="cfg_max_st_flips_12h" type="number" step="1" min="2" class="tv-inp"></div>
           <div class="tv-row highlight"><label for="cfg_use_late_wall_filter">Lọc đuối sức sát tường 1H (Vùng xám)<small>Chặn lệnh đuối sức sát Box 1H khi ST_flip=3 & EMA_x>=4</small></label><div class="tv-chk-wrap"><input id="cfg_use_late_wall_filter" type="checkbox" class="tv-chk"></div></div>
+
+          <div class="tv-group-lbl">Bộ lọc Tối ưu MaxDD Mức 1 (S9 + H2 · Giữ 100% lãi)</div>
+          <div class="tv-row highlight"><label for="cfg_use_s9_btc_ema_guard">S9: Chặn đu xa khi ngược BTC 4H<small>Bỏ lệnh ngược BTC 4H EMA200 khi giá xa EMA200 M15 &gt; ngưỡng ATR14</small></label><div class="tv-chk-wrap"><input id="cfg_use_s9_btc_ema_guard" type="checkbox" class="tv-chk"></div></div>
+          <div class="tv-row highlight"><label for="cfg_s9_max_ema_dist_atr">S9: Ngưỡng xa EMA200 tối đa (x ATR14)<small>Mặc định tối ưu: 4.0</small></label><input id="cfg_s9_max_ema_dist_atr" type="number" step="0.5" min="1.5" max="10.0" class="tv-inp"></div>
+          <div class="tv-row highlight"><label for="cfg_use_h2_short_4h_slope">H2: Chặn SHORT ngược dốc EMA200 4H<small>Không vào SHORT khi đường EMA200 4H đang dốc lên (24h)</small></label><div class="tv-chk-wrap"><input id="cfg_use_h2_short_4h_slope" type="checkbox" class="tv-chk"></div></div>
 
           <div class="tv-group-lbl">Bộ lọc chất lượng K6-E5</div>
           <div class="tv-row"><label for="cfg_use_vol_confirm">Lọc Volume xác nhận<small>Vol >= tỷ lệ x SMA20</small></label><div class="tv-chk-wrap"><input id="cfg_use_vol_confirm" type="checkbox" class="tv-chk"></div></div>
@@ -2334,6 +2341,7 @@
       document.getElementById("perYearBtn").className = tab === "year" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perMonthBtn").className = tab === "month" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perWeekBtn").className = tab === "week" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perDayBtn").className = tab === "day" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("periodYearFilter").style.display = tab === "year" ? "none" : "inline-block";
       renderPeriodTable();
     }
@@ -2348,21 +2356,23 @@
         coinBadge.className = statsCoinFilter === "ALL" ? "chip chip-blue" : "chip chip-ok";
       }
       if (!st) {
-        body.innerHTML = `<tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="10" class="empty">Chưa có dữ liệu.</td></tr>`;
         badge.textContent = "0 dòng";
         return;
       }
-      let rows = periodTab === "year" ? (st.by_year || []) : (periodTab === "month" ? (st.by_month || []) : (st.by_week || []));
+      let rows = periodTab === "year" ? (st.by_year || []) : (periodTab === "month" ? (st.by_month || []) : (periodTab === "week" ? (st.by_week || []) : (st.by_day || [])));
       const yf = document.getElementById("periodYearFilter").value || "ALL";
       if (periodTab !== "year" && yf !== "ALL") {
         rows = rows.filter(r => String(r.period).startsWith(yf));
       }
       badge.textContent = `${rows.length} dòng`;
       if (rows.length === 0) {
-        body.innerHTML = `<tr><td colspan="9" class="empty">Không có dữ liệu cho bộ lọc hiện tại.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="10" class="empty">Không có dữ liệu cho bộ lọc hiện tại.</td></tr>`;
         return;
       }
-      body.innerHTML = rows.map(r => `<tr>
+      body.innerHTML = rows.map(r => {
+        const mdd = Number(r.max_dd_r || 0);
+        return `<tr>
         <td><b>${esc(r.period)}</b></td>
         <td>${r.n}</td>
         <td>${Number(r.wr||0).toFixed(1)}%</td>
@@ -2370,9 +2380,11 @@
         <td>${Number(r.pf||0).toFixed(2)}</td>
         <td class="${r.total_r>=0?'pos':'neg'}"><b>${r.total_r>=0?'+':''}${Number(r.total_r||0).toFixed(2)}R</b></td>
         <td class="${r.avg_r>=0?'pos':'neg'}">${r.avg_r>=0?'+':''}${Number(r.avg_r||0).toFixed(2)}R</td>
+        <td class="neg"><b>${mdd > 0 ? '-' : ''}${mdd.toFixed(2)}R</b></td>
         <td class="pos">+${Number(r.max_r||0).toFixed(2)}R</td>
         <td class="neg">${Number(r.min_r||0).toFixed(2)}R</td>
-      </tr>`).join("");
+      </tr>`;
+      }).join("");
     }
 
     function renderStatsView() {
@@ -2640,7 +2652,7 @@
       if (aiBadge) {
         if (lmFilterEnabled) {
           aiBadge.className = "chip chip-lime";
-          aiBadge.textContent = "SNIPER S6 + TD0.18 · BẬT";
+          aiBadge.textContent = "SNIPER S9b + TD0.18 · BẬT";
         } else {
           aiBadge.className = "chip chip-muted";
           aiBadge.textContent = "ML đang TẮT";
@@ -2650,8 +2662,8 @@
         const rLogs = (data.lm_reasoning_logs || []).slice().reverse();
         if (!rLogs.length) {
           aiBox.innerHTML = lmFilterEnabled
-            ? `<div class="empty">AI <b>Sniper S6 + TD0.18</b> đang hoạt động.<br>Luồng suy luận chi tiết (Cờ Đỏ + TreeSHAP + Ký ức 8 năm) sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới.</div>`
-            : `<div class="empty">Bộ lọc AI đang <b>TẮT</b> (chạy K6-E5 gốc nguyên trạng).<br>Nhấn nút <b>ML LM v4</b> trên thanh tiêu đề để bật <b>Sniper S6 + TD0.18</b> và xem luồng suy luận tại đây.</div>`;
+            ? `<div class="empty">AI <b>Sniper S9b + TD0.18</b> đang hoạt động (1m + Spot/Perp + Breadth).<br>Luồng suy luận chi tiết (Cờ Đỏ + TreeSHAP + Ký ức 8 năm) sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới.</div>`
+            : `<div class="empty">Bộ lọc AI đang <b>TẮT</b> (chạy K6-E5 gốc nguyên trạng).<br>Nhấn nút <b>ML LM v4</b> trên thanh tiêu đề để bật <b>Sniper S9b + TD0.18</b> và xem luồng suy luận tại đây.</div>`;
         } else {
           aiBox.innerHTML = rLogs.map(item => {
             const isBlk = Boolean(item.blocked);
@@ -3212,6 +3224,7 @@
       "use_ema200_m15","ema200_m15_len","use_htf_4h","use_htf_1h_or","htf_ema_len",
       "st_atr_len","st_factor","swing_len","use_body_break",
       "use_st_flip_filter","st_flip_lookback","max_st_flips_12h","use_late_wall_filter",
+      "use_s9_btc_ema_guard","s9_max_ema_dist_atr","use_h2_short_4h_slope",
       "use_lm_filter","lm_boost_mult",
       "use_vol_confirm","min_vol_ratio","use_body_filter","min_body_ratio",
       "use_opp_wick_flt","max_opp_wick_ratio","use_squeeze_cap","max_m15_vol_ratio",

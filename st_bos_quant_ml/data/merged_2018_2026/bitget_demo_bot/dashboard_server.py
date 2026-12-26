@@ -170,6 +170,14 @@ def _build_period_rows(buckets: dict[str, list[float]]) -> list[dict[str, Any]]:
         gl = abs(sum(losses))
         pf = (gp / gl) if gl > 0 else (99.9 if gp > 0 else 0.0)
         tot = sum(vals)
+        cum_p = peak_p = mdd_p = 0.0
+        for v in vals:
+            cum_p += v
+            if cum_p > peak_p:
+                peak_p = cum_p
+            dd_p = peak_p - cum_p
+            if dd_p > mdd_p:
+                mdd_p = dd_p
         rows.append({
             "period": period,
             "n": n,
@@ -180,6 +188,7 @@ def _build_period_rows(buckets: dict[str, list[float]]) -> list[dict[str, Any]]:
             "pf": round(pf, 2),
             "total_r": round(tot, 2),
             "avg_r": round(tot / n, 2),
+            "max_dd_r": round(mdd_p, 2),
             "max_r": round(max(vals), 2),
             "min_r": round(min(vals), 2),
         })
@@ -214,6 +223,7 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
     yr_buckets: dict[str, list[float]] = {}
     mo_buckets: dict[str, list[float]] = {}
     wk_buckets: dict[str, list[float]] = {}
+    day_buckets: dict[str, list[float]] = {}
 
     total_gross_r = 0.0
     total_fee_r = 0.0
@@ -270,6 +280,7 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
             mo_buckets.setdefault(f"{dt.year:04d}-{dt.month:02d}", []).append(rv)
             iso_y, iso_w, _ = dt.isocalendar()
             wk_buckets.setdefault(f"{iso_y:04d}-W{iso_w:02d}", []).append(rv)
+            day_buckets.setdefault(f"{dt.year:04d}-{dt.month:02d}-{dt.day:02d}", []).append(rv)
 
         sym = str(h.get("symbol") or "UNKNOWN")
         equity_curve.append({
@@ -336,6 +347,7 @@ def _aggregate_history_stats(trades: list[dict[str, Any]]) -> dict[str, Any]:
         "by_year": _build_period_rows(yr_buckets),
         "by_month": _build_period_rows(mo_buckets),
         "by_week": _build_period_rows(wk_buckets),
+        "by_day": _build_period_rows(day_buckets),
         "equity_curve": equity_curve,
     }
 
@@ -494,7 +506,15 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         # Trên Bitget Demo (SUSDT-FUTURES), giá đánh dấu & PnL trên sàn có thể lệch với Mainnet WS (USDT-FUTURES).
         # Khi ở chế độ Demo và có vị thế thật (lp), luôn dùng trực tiếp mark_price & unrealized_pnl từ API Bitget để khớp 100%.
         use_ws_for_pos = (ws_px is not None) and (is_virtual or (lp is None) or (not ctx.runtime.demo_mode))
-        mark_px = float(ws_px if use_ws_for_pos else (lp["mark_price"] if (lp and lp.get("mark_price", 0) > 0) else watchlist_map.get(sym, {}).get("last_close", entry_px)))
+        wl_px = watchlist_map.get(sym, {}).get("last_close")
+        if is_virtual and (ws_px is None) and (not wl_px):
+            try:
+                tk_v = ctx.ex_market.fetch_ticker(sym)
+                wl_px = float(tk_v.get("last") or tk_v.get("close") or entry_px)
+                watchlist_map.setdefault(sym, {})["last_close"] = wl_px
+            except Exception:
+                wl_px = entry_px
+        mark_px = float(ws_px if use_ws_for_pos else (lp["mark_price"] if (lp and lp.get("mark_price", 0) > 0) else (wl_px or entry_px)))
         contracts = float(lp["contracts"] if lp else (bp["qty"] if bp else 0.0))
         notional = float(contracts * mark_px if (use_ws_for_pos and contracts > 0) else (lp["notional"] if lp else contracts * mark_px))
         if lp is not None and not use_ws_for_pos:
@@ -1004,9 +1024,9 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                         ctx._chart_cache.clear()
                         save_strategy_config(new_cfg)
                     msg = (
-                        "Đã BẬT lọc AI Sniper S6 + TD0.18 (Bot Live lọc bẫy Funding/AI Cờ Đỏ + sàn TD +0.18R & thống kê chuyển sang chế độ ML)."
+                        "Đã BẬT lọc AI Sniper S9b + TD0.18 (1m + Spot/Perp + Breadth + Funding Cờ Đỏ + sàn TD +0.18R & thống kê chuyển sang chế độ ML)."
                         if enabled
-                        else "Đã TẮT lọc AI Sniper S6 (Bot Live & thống kê quay về K6-E5 gốc nguyên trạng TD +0.10R)."
+                        else "Đã TẮT lọc AI Sniper S9b (Bot Live & thống kê quay về K6-E5 gốc nguyên trạng TD +0.10R)."
                     )
                     ctx.logger.info(f"[UI] {msg}")
                     self._send_json(200, {

@@ -331,6 +331,52 @@ FEATURE_VI: dict[str, str] = {
     "coin_sl_streak": "Chuỗi SL liên tiếp của coin này",
     "mkt_sl_rate_6h": "Tỷ lệ SL toàn thị trường 6h qua",
     "mkt_sl_rate_24h": "Tỷ lệ SL toàn thị trường 24h qua",
+    "mf_spot_vol_share": "Tỷ trọng Volume Spot / (Spot+Futures)",
+    "mf_spot_vol_share_z24h": "Đột biến tỷ trọng Spot Z-score 24h",
+    "mf_spot_vol_share_chg4h": "Thay đổi tỷ trọng Spot 4h",
+    "mf_spot_cvd_1h_dir": "Tích lũy Spot CVD 1h thuận chiều",
+    "mf_spot_cvd_4h_dir": "Tích lũy Spot CVD 4h thuận chiều",
+    "mf_spot_cvd_24h_dir": "Tích lũy Spot CVD 24h thuận chiều",
+    "mf_fut_cvd_1h_dir": "Tích lũy Futures CVD 1h thuận chiều",
+    "mf_fut_cvd_4h_dir": "Tích lũy Futures CVD 4h thuận chiều",
+    "mf_fut_cvd_24h_dir": "Tích lũy Futures CVD 24h thuận chiều",
+    "mf_perp_spot_div_15m_dir": "Phân kỳ Futures vs Spot 15m",
+    "mf_perp_spot_div_1h_dir": "Phân kỳ Futures vs Spot 1h",
+    "mf_perp_spot_div_4h_dir": "Phân kỳ Futures vs Spot 4h",
+    "mf_perp_spot_div_24h_dir": "Phân kỳ Futures vs Spot 24h",
+    "mf_basis_4h_mean_dir": "Basis Futures-Spot trung bình 4h",
+    "mf_basis_z24h_dir": "Độ nóng Basis Z-score 24h",
+    "mf_basis_chg_1h_dir": "Tốc độ phình Basis 1h",
+    "mf_fut_trades_ratio": "Đột biến số lệnh khớp Futures 15m",
+    "br_mkt_green_1h_dir": "Độ rộng thị trường 1h thuận chiều",
+    "br_mkt_green_4h_dir": "Độ rộng thị trường 4h thuận chiều",
+    "br_mkt_med_ret_1h_dir": "Trung vị đà thị trường 1h",
+    "br_mkt_med_ret_4h_dir": "Trung vị đà thị trường 4h",
+    "br_alt_beat_btc_1h_dir": "Tỷ lệ Altcoin mạnh hơn BTC 1h",
+    "br_alt_beat_btc_4h_dir": "Tỷ lệ Altcoin mạnh hơn BTC 4h",
+    "br_btc_dom_4h_dir": "Áp lực hút máu BTC Dominance 4h",
+    "br_mkt_vol_surge": "Đột biến Volume toàn thị trường",
+    "br_eth_btc_1h_dir": "Đà ETH/BTC 1h thuận chiều",
+    "br_eth_btc_4h_dir": "Đà ETH/BTC 4h thuận chiều",
+    "br_eth_btc_24h_dir": "Đà ETH/BTC 24h thuận chiều",
+    "br_sol_btc_4h_dir": "Đà SOL/BTC 4h thuận chiều",
+    "br_sol_btc_24h_dir": "Đà SOL/BTC 24h thuận chiều",
+    "br_coin_excess_4h_dir": "Độ vượt trội coin vs thị trường 4h",
+    "br_herd_same_15m": "Số coin nổ tín hiệu cùng nến M15",
+    "m1_break_minute": "Phút phá BOS trong nến M15 (1m)",
+    "m1_hold_ratio": "Độ giữ giá sau khi phá (1m)",
+    "m1_last3_ret_ratio": "Biên độ giật 3 phút cuối (1m)",
+    "m1_last3_vol_share": "Tỷ trọng Volume 3 phút cuối (1m)",
+    "m1_last3_taker_dir": "Lực Taker 3 phút cuối (1m)",
+    "m1_last1_taker_dir": "Lực Taker phút 14 cuối nến (1m)",
+    "m1_cvd_slope_dir": "Độ dốc CVD 1 phút trong nến BOS",
+    "m1_cvd_end_div": "Phân kỳ tụt CVD 1m cuối nến",
+    "m1_max_vol_min": "Phút bùng nổ Volume lớn nhất (1m)",
+    "m1_climax_vol_ratio": "Độ dựng đứng Volume 1 phút cực đại",
+    "m1_green_mins_ratio": "Tỷ lệ phút 1m thuận chiều lệnh",
+    "m1_whale_last3": "Cỡ lệnh cá mập 3 phút cuối (1m)",
+    "m1_pre15_taker_dir": "Lực Taker 15 phút trước phá BOS",
+    "m1_vol_accel_ratio": "Gia tốc Volume nửa cuối nến M15",
 }
 
 
@@ -554,6 +600,192 @@ def _calc_chop_last(hi: np.ndarray, lo: np.ndarray, cl: np.ndarray, length: int 
     return float(100.0 * np.log10(tr_sum / rng) / np.log10(float(length)))
 
 
+def _fetch_live_1m_and_spot_perp(base: str, sgn: float, sig_open_ms: int) -> dict[str, float]:
+    """Fetch live 1m intra-bar BOS microstructure (14f) + 15m Spot-vs-Perp CVD/VolShare/Basis (17f)."""
+    out: dict[str, float] = {}
+    is_long = sgn > 0
+    bin_fut = "1000PEPEUSDT" if base == "PEPE" else f"{base}USDT"
+    bin_spot = f"{base}USDT"
+    try:
+        sess = requests.Session()
+        # 1. Live 1m Futures klines (last 35 closed 1m bars -> covers [sig_open_ms-900s .. sig_open_ms+840s])
+        r1 = sess.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": bin_fut, "interval": "1m", "limit": 45}, timeout=2.5)
+        if r1.status_code == 200 and len(r1.json()) >= 20:
+            raw1 = r1.json()
+            ts1 = np.array([int(b[0]) for b in raw1], dtype=np.int64)
+            k0 = int(np.searchsorted(ts1, sig_open_ms))
+            if k0 + 14 < len(raw1) and ts1[k0] == sig_open_ms:
+                bars15 = raw1[k0 : k0 + 15]
+                o15 = np.array([float(b[1]) for b in bars15], dtype=np.float64)
+                h15 = np.array([float(b[2]) for b in bars15], dtype=np.float64)
+                l15 = np.array([float(b[3]) for b in bars15], dtype=np.float64)
+                c15 = np.array([float(b[4]) for b in bars15], dtype=np.float64)
+                v15 = np.array([float(b[5]) for b in bars15], dtype=np.float64)
+                tr15 = np.maximum(np.array([float(b[8]) for b in bars15], dtype=np.float64), 1.0)
+                tb15 = np.array([float(b[9]) for b in bars15], dtype=np.float64)
+                vt = max(float(v15.sum()), 1e-9)
+                rng15 = max(float(h15.max() - l15.min()), 1e-9)
+                if is_long:
+                    above = c15 >= (float(l15.min()) + 0.75 * rng15)
+                    green_m = c15 >= o15
+                else:
+                    above = c15 <= (float(h15.max()) - 0.75 * rng15)
+                    green_m = c15 <= o15
+                hits = np.where(above)[0]
+                brk_min = float(hits[0]) if len(hits) > 0 else 14.0
+                v_last3 = float(v15[12:15].sum())
+                delta15 = (2.0 * tb15 - v15) * sgn
+                cvd = np.cumsum(delta15)
+                vpt_l3 = v_last3 / max(float(tr15[12:15].sum()), 1.0)
+                vpt_f12 = float(v15[:12].sum()) / max(float(tr15[:12].sum()), 1.0)
+                out.update({
+                    "m1_break_minute": brk_min,
+                    "m1_hold_ratio": float(np.mean(above[int(brk_min):])) if int(brk_min) < 15 else 0.0,
+                    "m1_last3_ret_ratio": float(np.clip(((c15[14] - o15[12]) / rng15) * sgn, -1.5, 1.5)),
+                    "m1_last3_vol_share": v_last3 / vt,
+                    "m1_last3_taker_dir": float(np.clip(delta15[12:15].sum() / max(v_last3, 1e-9), -1.0, 1.0)),
+                    "m1_last1_taker_dir": float(np.clip(delta15[14] / max(v15[14], 1e-9), -1.0, 1.0)),
+                    "m1_cvd_slope_dir": float(np.clip((delta15[8:15].sum() - delta15[:7].sum()) / vt, -2.0, 2.0)),
+                    "m1_cvd_end_div": float(np.clip((float(cvd.max()) - float(cvd[14])) / vt, 0.0, 2.0)),
+                    "m1_max_vol_min": float(np.argmax(v15)),
+                    "m1_climax_vol_ratio": float(np.clip(float(v15.max()) / max(vt / 15.0, 1e-9), 1.0, 15.0)),
+                    "m1_green_mins_ratio": float(np.mean(green_m)),
+                    "m1_whale_last3": float(np.clip(vpt_l3 / max(vpt_f12, 1e-9), 0.1, 8.0)),
+                    "m1_vol_accel_ratio": float(np.clip(float(v15[8:15].sum()) / max(float(v15[:7].sum()), 1e-9), 0.1, 10.0)),
+                })
+                if k0 >= 15 and ts1[k0 - 15] == sig_open_ms - 900_000:
+                    pre15 = raw1[k0 - 15 : k0]
+                    vp = sum(float(b[5]) for b in pre15)
+                    tbp = sum(float(b[9]) for b in pre15)
+                    out["m1_pre15_taker_dir"] = float(np.clip((2.0 * tbp / max(vp, 1e-9) - 1.0) * sgn, -1.0, 1.0))
+
+        # 2. Live 15m Futures vs Spot klines (last 98 bars = 24h) -> Spot-vs-Perp CVD, Vol Share, Basis 4h/Z24h
+        rf = sess.get("https://fapi.binance.com/fapi/v1/klines", params={"symbol": bin_fut, "interval": "15m", "limit": 98}, timeout=2.5)
+        rs = sess.get("https://api.binance.com/api/v3/klines", params={"symbol": bin_spot, "interval": "15m", "limit": 98}, timeout=2.5)
+        if rf.status_code == 200 and rs.status_code == 200:
+            bf = rf.json()[:-1]  # strictly closed
+            bs = rs.json()[:-1]
+            s_map = {int(b[0]): b for b in bs}
+            fdr_l, sdr_l, bas_l, svs_l, ftr_l = [], [], [], [], []
+            mult_px = 1000.0 if base == "PEPE" else 1.0
+            for b in bf:
+                t_b = int(b[0])
+                sb = s_map.get(t_b)
+                if sb is None:
+                    continue
+                fqv, ftq = float(b[7]), float(b[10])
+                sqv, stq = float(sb[7]), float(sb[10])
+                fcl, scl = float(b[4]), float(sb[4]) * mult_px
+                fdr_l.append((2.0 * ftq / max(fqv, 1e-9)) - 1.0)
+                sdr_l.append((2.0 * stq / max(sqv, 1e-9)) - 1.0)
+                bas_l.append(((fcl - scl) / max(scl, 1e-9)) * 10000.0)
+                svs_l.append(sqv / max(sqv + fqv, 1e-9))
+                ftr_l.append(float(b[8]))
+            if len(fdr_l) >= 16:
+                fdr_a, sdr_a = np.array(fdr_l), np.array(sdr_l)
+                bas_a, svs_a, ftr_a = np.array(bas_l), np.array(svs_l), np.array(ftr_l)
+                sc1, sc4, sc24 = float(sdr_a[-4:].mean() * sgn), float(sdr_a[-16:].mean() * sgn), float(sdr_a.mean() * sgn)
+                fc1, fc4, fc24 = float(fdr_a[-4:].mean() * sgn), float(fdr_a[-16:].mean() * sgn), float(fdr_a.mean() * sgn)
+                svs_sd = float(np.std(svs_a))
+                bas_sd = float(np.std(bas_a))
+                out.update({
+                    "mf_fut_delta_dir": float(fdr_a[-1] * sgn),
+                    "mf_spot_delta_dir": float(sdr_a[-1] * sgn),
+                    "mf_basis_dir": float(bas_a[-1] * sgn),
+                    "mf_spot_vol_share": float(svs_a[-1]),
+                    "mf_spot_vol_share_z24h": float(np.clip((svs_a[-1] - float(svs_a.mean())) / max(svs_sd, 1e-6), -5.0, 5.0)),
+                    "mf_spot_vol_share_chg4h": float(svs_a[-1] - float(svs_a[-16:].mean())),
+                    "mf_spot_cvd_1h_dir": sc1, "mf_spot_cvd_4h_dir": sc4, "mf_spot_cvd_24h_dir": sc24,
+                    "mf_fut_cvd_1h_dir": fc1, "mf_fut_cvd_4h_dir": fc4, "mf_fut_cvd_24h_dir": fc24,
+                    "mf_perp_spot_div_15m_dir": float((fdr_a[-1] - sdr_a[-1]) * sgn),
+                    "mf_perp_spot_div_1h_dir": fc1 - sc1,
+                    "mf_perp_spot_div_4h_dir": fc4 - sc4,
+                    "mf_perp_spot_div_24h_dir": fc24 - sc24,
+                    "mf_basis_4h_mean_dir": float(bas_a[-16:].mean() * sgn),
+                    "mf_basis_z24h_dir": float(np.clip((bas_a[-1] - float(bas_a.mean())) / max(bas_sd, 1e-6), -6.0, 6.0) * sgn),
+                    "mf_basis_chg_1h_dir": float(np.clip((bas_a[-1] - bas_a[-5]) * sgn, -50.0, 50.0)) if len(bas_a) >= 5 else 0.0,
+                    "mf_fut_trades_ratio": float(np.clip(ftr_a[-1] / max(float(ftr_a.mean()), 1e-9), 0.05, 15.0)),
+                })
+        sess.close()
+    except Exception:
+        pass
+    return out
+
+
+def _compute_live_breadth(
+    symbol: str,
+    sgn: float,
+    candle_cache: Any,
+    state: dict[str, Any] | None = None,
+) -> dict[str, float]:
+    """Compute 15 Altcoin Market Breadth features in <5ms directly from cached 15m candles (16 Bot Coins)."""
+    out: dict[str, float] = {}
+    is_long = sgn > 0
+    base_self = _sym_to_base(symbol)
+    if candle_cache is not None:
+        try:
+            r1_map, r4_map, r24_map, vs_map = {}, {}, {}, {}
+            coins_16 = [
+                "BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "BNB/USDT:USDT",
+                "XRP/USDT:USDT", "ADA/USDT:USDT", "DOGE/USDT:USDT", "LINK/USDT:USDT",
+                "DOT/USDT:USDT", "UNI/USDT:USDT", "AVAX/USDT:USDT", "BCH/USDT:USDT",
+                "LTC/USDT:USDT", "NEAR/USDT:USDT", "PEPE/USDT:USDT", "TRX/USDT:USDT",
+            ]
+            for s in coins_16:
+                d = candle_cache.get_cached(s, "15m")
+                if d is None or len(d) < 100:
+                    continue
+                b = _sym_to_base(s)
+                c = d["close"].to_numpy(dtype=np.float64)
+                v = d["volume"].to_numpy(dtype=np.float64)
+                r1_map[b] = (c[-1] / max(c[-5], 1e-9) - 1.0) * 100.0
+                r4_map[b] = (c[-1] / max(c[-17], 1e-9) - 1.0) * 100.0
+                if b in ("BTC", "ETH", "SOL"):
+                    r24_map[b] = (c[-1] / max(c[-97], 1e-9) - 1.0) * 100.0
+                vma = float(np.mean(v[-96:])) if len(v) >= 96 else float(np.mean(v))
+                vs_map[b] = float(np.clip(v[-1] / max(vma, 1e-9), 0.05, 10.0))
+
+            if len(r4_map) >= 4 and "BTC" in r4_map:
+                r1_vals = np.array(list(r1_map.values()))
+                r4_vals = np.array(list(r4_map.values()))
+                btc1, btc4 = r1_map["BTC"], r4_map["BTC"]
+                alt1 = np.array([val for k, val in r1_map.items() if k != "BTC"])
+                alt4 = np.array([val for k, val in r4_map.items() if k != "BTC"])
+                g1, g4 = float(np.mean(r1_vals > 0)), float(np.mean(r4_vals > 0))
+                ab1, ab4 = float(np.mean(alt1 > btc1)), float(np.mean(alt4 > btc4))
+                med1, med4 = float(np.median(r1_vals)), float(np.median(r4_vals))
+                out.update({
+                    "br_mkt_green_1h_dir": g1 if is_long else (1.0 - g1),
+                    "br_mkt_green_4h_dir": g4 if is_long else (1.0 - g4),
+                    "br_mkt_med_ret_1h_dir": med1 * sgn,
+                    "br_mkt_med_ret_4h_dir": med4 * sgn,
+                    "br_alt_beat_btc_1h_dir": ab1 if is_long else (1.0 - ab1),
+                    "br_alt_beat_btc_4h_dir": ab4 if is_long else (1.0 - ab4),
+                    "br_btc_dom_4h_dir": (btc4 - med4) * sgn,
+                    "br_mkt_vol_surge": float(np.median(list(vs_map.values()))),
+                })
+                if "ETH" in r1_map and "ETH" in r24_map and "BTC" in r24_map:
+                    out["br_eth_btc_1h_dir"] = (r1_map["ETH"] - btc1) * sgn
+                    out["br_eth_btc_4h_dir"] = (r4_map["ETH"] - btc4) * sgn
+                    out["br_eth_btc_24h_dir"] = (r24_map["ETH"] - r24_map["BTC"]) * sgn
+                if "SOL" in r4_map and "SOL" in r24_map and "BTC" in r24_map:
+                    out["br_sol_btc_4h_dir"] = (r4_map["SOL"] - btc4) * sgn
+                    out["br_sol_btc_24h_dir"] = (r24_map["SOL"] - r24_map["BTC"]) * sgn
+                if base_self in r4_map:
+                    out["br_coin_excess_4h_dir"] = (r4_map[base_self] - med4) * sgn
+        except Exception:
+            pass
+
+    herd_15 = 0
+    if state:
+        now_ms = int(time.time() * 1000)
+        for lg in (state.get("lm_reasoning_logs") or []):
+            if str(lg.get("side", "")).lower() == ("long" if is_long else "short") and (now_ms - int(lg.get("ts_ms") or 0)) <= 900_000 and str(lg.get("symbol", "")) != symbol:
+                herd_15 += 1
+    out["br_herd_same_15m"] = float(herd_15)
+    return out
+
+
 def evaluate_live_signal(
     symbol: str,
     side: str,
@@ -563,6 +795,7 @@ def evaluate_live_signal(
     df_4h: pd.DataFrame,
     cfg: Any,
     state: dict[str, Any] | None = None,
+    candle_cache: Any = None,
 ) -> dict[str, Any]:
     """
     Chấm điểm tín hiệu K6-E5 Live bằng LM v4 Champion.
@@ -664,12 +897,14 @@ def evaluate_live_signal(
         "ema_dist_atr": abs(px - float(ema200[-1])) / max(float(atr14[-1]), 1e-9),
     }
 
-    # Online SL Streak from live bot history + Live Derivatives + 8Y Episodic Memory + PA-A 5m/Wall Microstructure
+    # Online SL Streak + Live Derivatives + 8Y Memory + PA-A 5m/Walls + S9b 1m/Spot-vs-Perp/Breadth
     feat.update(_compute_online_memory_from_state(symbol, state))
     feat.update(_fetch_live_binance_derivs(base, sgn))
     mem_stats, top3_cases = _query_memory_with_cases(feat, top_cases=3)
     feat.update(mem_stats)
     feat.update(_fetch_live_pa_a_micro(base, sgn, px, ru, df_4h))
+    feat.update(_fetch_live_1m_and_spot_perp(base, sgn, ts_last))
+    feat.update(_compute_live_breadth(symbol, sgn, candle_cache, state=state))
 
     # Count herd signals fired in same direction in last 60 minutes from live reasoning logs
     herd_cnt = 0
@@ -708,9 +943,10 @@ def evaluate_live_signal(
     mb_cols = (_load_memory_bank() or {}).get("cols", [])
     feat_snap = {c: float(feat[c]) for c in mb_cols if c in feat and feat[c] is not None and not np.isnan(float(feat[c]))}
 
-    # Score with Surgical Sniper S6 (2-layer: Funding Physics + Fat-Tail-Safe AI Consensus), PA-A 20%, or fallback v4.5/v4
+    # Score with Surgical Sniper S9b / S6 (2-layer: Funding Physics + Fat-Tail-Safe AI Consensus), PA-A 20%, or fallback v4.5/v4
     ver = str(bundle.get("version") or "")
-    is_sniper_s6 = ver == "ML_SNIPER_S6_Pure01"
+    is_sniper_s9b = ver == "ML_SNIPER_S9B_Pure01"
+    is_sniper_s6 = ver in ("ML_SNIPER_S9B_Pure01", "ML_SNIPER_S6_Pure01")
     is_pa_a = ver == "ML_PA_A_20_Pure01"
     is_v45 = ver == "ML_v45_CryptoPure_Pure01"
 
@@ -934,7 +1170,7 @@ def evaluate_live_signal(
         "side": side,
         "verdict": "CHẶN BẪY SL" if is_blocked else "DUYỆT 1.0R",
         "blocked": bool(is_blocked),
-        "model": "Sniper S6 + TD0.18" if is_sniper_s6 else ("PA-A 20%" if is_pa_a else ver),
+        "model": "Sniper S9b + TD0.18" if is_sniper_s9b else ("Sniper S6 + TD0.18" if is_sniper_s6 else ("PA-A 20%" if is_pa_a else ver)),
         "layer_hit": layer_hit,
         "red_flags": red_flags_vi,
         "score": round(util, 3),
@@ -952,8 +1188,8 @@ def evaluate_live_signal(
     }
 
     # Pure Binary Filter 0x / 1x (Fixed 1.0R — KHÔNG phân bổ vốn!)
-    if ver in ("ML_SNIPER_S6_Pure01", "ML_PA_A_20_Pure01", "ML_v4_Final_Pure01", "ML_v45_CryptoPure_Pure01"):
-        tag_v = "AI Sniper S6" if is_sniper_s6 else ("AI PA-A 20%" if is_pa_a else ("ML v4.5 Crypto" if is_v45 else "ML v4"))
+    if ver in ("ML_SNIPER_S9B_Pure01", "ML_SNIPER_S6_Pure01", "ML_PA_A_20_Pure01", "ML_v4_Final_Pure01", "ML_v45_CryptoPure_Pure01"):
+        tag_v = "AI Sniper S9b" if is_sniper_s9b else ("AI Sniper S6" if is_sniper_s6 else ("AI PA-A 20%" if is_pa_a else ("ML v4.5 Crypto" if is_v45 else "ML v4")))
         if is_blocked:
             rf_short = ", ".join(red_flags_vi[:2]) if red_flags_vi else top_r_txt
             return {

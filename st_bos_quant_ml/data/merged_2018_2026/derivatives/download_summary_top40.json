@@ -1,0 +1,447 @@
+{
+  "elapsed_sec": 468.8,
+  "funding": [
+    {
+      "symbol": "ETC",
+      "funding_rows": 7602,
+      "start": "2020-01-16",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "XLM",
+      "funding_rows": 7592,
+      "start": "2020-01-19",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "JST",
+      "funding_rows": 3628,
+      "start": "2025-04-28",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "XMR",
+      "funding_rows": 7592,
+      "start": "2020-01-19",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "DASH",
+      "funding_rows": 7545,
+      "start": "2020-02-04",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "VET",
+      "funding_rows": 7515,
+      "start": "2020-02-14",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "LSK",
+      "funding_rows": 7532,
+      "start": "2024-01-25",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ATOM",
+      "funding_rows": 7538,
+      "start": "2020-02-06",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "HBAR",
+      "funding_rows": 6324,
+      "start": "2021-03-17",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "RVN",
+      "funding_rows": 8863,
+      "start": "2021-02-23",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "XTZ",
+      "funding_rows": 9149,
+      "start": "2020-02-04",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "KAVA",
+      "funding_rows": 8995,
+      "start": "2020-07-28",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "CHZ",
+      "funding_rows": 6561,
+      "start": "2020-12-28",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "EGLD",
+      "funding_rows": 6878,
+      "start": "2020-09-13",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ZIL",
+      "funding_rows": 8284,
+      "start": "2020-06-17",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ALGO",
+      "funding_rows": 7208,
+      "start": "2020-05-26",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "QNT",
+      "funding_rows": 4578,
+      "start": "2022-10-20",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "MANA",
+      "funding_rows": 6330,
+      "start": "2021-03-15",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "IOTX",
+      "funding_rows": 6106,
+      "start": "2021-08-11",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ZEC",
+      "funding_rows": 7545,
+      "start": "2020-02-04",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "FIL",
+      "funding_rows": 6780,
+      "start": "2020-10-16",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "SAND",
+      "funding_rows": 6477,
+      "start": "2021-01-25",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "COMP",
+      "funding_rows": 7104,
+      "start": "2020-06-30",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "OG",
+      "funding_rows": 3581,
+      "start": "2023-04-09",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "AUCTION",
+      "funding_rows": 6689,
+      "start": "2023-12-15",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "AAVE",
+      "funding_rows": 6780,
+      "start": "2020-10-16",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "AXS",
+      "funding_rows": 7852,
+      "start": "2020-11-20",
+      "end": "2026-12-24"
+    }
+  ],
+  "metrics": [
+    {
+      "symbol": "ETC",
+      "metrics_rows": 531928,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "XLM",
+      "metrics_rows": 531777,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "JST",
+      "metrics_rows": 173834,
+      "start": "2025-04-28",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "XMR",
+      "metrics_rows": 531777,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "DASH",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "VET",
+      "metrics_rows": 531959,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "LSK",
+      "metrics_rows": 305831,
+      "start": "2024-01-25",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ATOM",
+      "metrics_rows": 532064,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "HBAR",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "RVN",
+      "metrics_rows": 531928,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "XTZ",
+      "metrics_rows": 531770,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "KAVA",
+      "metrics_rows": 532063,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "CHZ",
+      "metrics_rows": 531975,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "EGLD",
+      "metrics_rows": 532062,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ZIL",
+      "metrics_rows": 532032,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ALGO",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22",
+      "cached": true
+    },
+    {
+      "symbol": "QNT",
+      "metrics_rows": 438913,
+      "start": "2022-10-20",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "MANA",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "IOTX",
+      "metrics_rows": 531776,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ZEC",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "FIL",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22",
+      "cached": true
+    },
+    {
+      "symbol": "SAND",
+      "metrics_rows": 531670,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "COMP",
+      "metrics_rows": 532008,
+      "start": "2021-12-01",
+      "end": "2026-12-22",
+      "cached": true
+    },
+    {
+      "symbol": "OG",
+      "metrics_rows": 169802,
+      "start": "2025-05-12",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "AUCTION",
+      "metrics_rows": 317652,
+      "start": "2023-12-15",
+      "end": "2026-12-22",
+      "cached": true
+    },
+    {
+      "symbol": "AAVE",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22",
+      "cached": true
+    },
+    {
+      "symbol": "AXS",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22",
+      "cached": true
+    }
+  ],
+  "merged_15m": [
+    {
+      "symbol": "ETC",
+      "merged_rows": 177362
+    },
+    {
+      "symbol": "XLM",
+      "merged_rows": 177267
+    },
+    {
+      "symbol": "JST",
+      "merged_rows": 57946
+    },
+    {
+      "symbol": "XMR",
+      "merged_rows": 177267
+    },
+    {
+      "symbol": "DASH",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "VET",
+      "merged_rows": 177362
+    },
+    {
+      "symbol": "LSK",
+      "merged_rows": 101950
+    },
+    {
+      "symbol": "ATOM",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "HBAR",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "RVN",
+      "merged_rows": 177361
+    },
+    {
+      "symbol": "XTZ",
+      "merged_rows": 177267
+    },
+    {
+      "symbol": "KAVA",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "CHZ",
+      "merged_rows": 177362
+    },
+    {
+      "symbol": "EGLD",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "ZIL",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "ALGO",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "QNT",
+      "merged_rows": 146345
+    },
+    {
+      "symbol": "MANA",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "IOTX",
+      "merged_rows": 177267
+    },
+    {
+      "symbol": "ZEC",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "FIL",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "SAND",
+      "merged_rows": 177266
+    },
+    {
+      "symbol": "COMP",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "OG",
+      "merged_rows": 56604
+    },
+    {
+      "symbol": "AUCTION",
+      "merged_rows": 105889
+    },
+    {
+      "symbol": "AAVE",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "AXS",
+      "merged_rows": 177363
+    }
+  ]
+}

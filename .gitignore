@@ -17,5 +17,12 @@ __pycache__/
 .vscode/
 **/.vscode/
 
-# Runtime logs
+# Runtime logs & training artifacts
 *.log
+*.bak.json
+catboost_info/
+**/catboost_info/
+**/Microsoft/
+
+# Large binary numpy tensors (re-generable via sl_filter_ai/ scripts)
+*.npy

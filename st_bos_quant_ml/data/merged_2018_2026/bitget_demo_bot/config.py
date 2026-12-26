@@ -53,6 +53,9 @@ class StrategyConfig:
     st_flip_lookback: int = 48        # 48 nến M15 = 12 giờ
     max_st_flips_12h: int = 4         # Ngưỡng chặn số lần lật ST M15
     use_late_wall_filter: bool = False  # Lọc đuối sức sát tường Box 1H trong vùng xám (ST=3 & EMA>=4)
+    use_s9_btc_ema_guard: bool = True   # S9: Chặn lệnh ngược BTC 4H EMA200 khi giá kéo xa EMA200 M15 > ngưỡng ATR14
+    s9_max_ema_dist_atr: float = 4.0    # S9: Ngưỡng khoảng cách tối đa tới EMA200 M15 (x ATR14) khi ngược BTC 4H
+    use_h2_short_4h_slope: bool = True  # H2: Chặn lệnh SHORT khi EMA200 khung 4H đang dốc lên (24h)
     use_lm_filter: bool = False  # Bật/tắt bộ lọc AI ML v4 Final (Dream 7 · 85f · Pure 0x/1x Fixed 1.0R)
     lm_boost_mult: float = 1.0   # 1.0 = Không phân bổ vốn (chỉ lọc thuần 0x chặn SL hoặc 1x đánh đủ 1R)
 
@@ -140,11 +143,26 @@ def load_strategy_config(path: str = STRATEGY_SETTINGS_FILE) -> StrategyConfig:
 
 
 def save_strategy_config(cfg: StrategyConfig, path: str = STRATEGY_SETTINGS_FILE) -> None:
-    import json
-    tmp = path + ".tmp"
+    import json, time, threading
+    payload = json.dumps(strategy_config_to_dict(cfg), ensure_ascii=False, indent=2)
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(strategy_config_to_dict(cfg), f, ensure_ascii=False, indent=2)
-    os.replace(tmp, path)
+        f.write(payload)
+    for attempt in range(8):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05 * (attempt + 1))
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(payload)
+    finally:
+        try:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        except OSError:
+            pass
 
 
 @dataclass
@@ -158,10 +176,8 @@ class BotRuntimeConfig:
     symbols: list[str] = field(default_factory=lambda: [
         s.strip() for s in os.getenv(
             "SYMBOLS",
-            "BTC/USDT:USDT,ETH/USDT:USDT,SOL/USDT:USDT,BNB/USDT:USDT,XRP/USDT:USDT,"
-            "ADA/USDT:USDT,DOGE/USDT:USDT,LINK/USDT:USDT,DOT/USDT:USDT,UNI/USDT:USDT,"
-            "AVAX/USDT:USDT,BCH/USDT:USDT,LTC/USDT:USDT,NEAR/USDT:USDT,PEPE/USDT:USDT,"
-            "TRX/USDT:USDT"
+            "BTC/USDT:USDT,ETH/USDT:USDT,SOL/USDT:USDT,BNB/USDT:USDT,"
+            "XRP/USDT:USDT,ADA/USDT:USDT,DOGE/USDT:USDT,LINK/USDT:USDT"
         ).split(",") if s.strip()
     ])
     telegram_token: str = field(default_factory=lambda: os.getenv("TELEGRAM_BOT_TOKEN", "").strip())

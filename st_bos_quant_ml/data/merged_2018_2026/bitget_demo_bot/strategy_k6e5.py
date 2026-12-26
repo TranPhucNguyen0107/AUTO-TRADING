@@ -272,6 +272,7 @@ def evaluate_entry_signal(
     df_4h_closed: pd.DataFrame,
     cfg: StrategyConfig,
     mintick: float = 1e-6,
+    btc_df_4h_closed: Optional[pd.DataFrame] = None,
 ) -> Optional[EntrySignal]:
     """
     Kiểm tra xem cây nến M15 vừa đóng (iloc[-1]) có kích hoạt tín hiệu vào lệnh K6-E5 không.
@@ -336,6 +337,18 @@ def evaluate_entry_signal(
     htf_bull_ok = (not cfg.use_htf_4h) or ((ok4_bull or ok1_bull) if cfg.use_htf_1h_or else ok4_bull)
     htf_bear_ok = (not cfg.use_htf_4h) or ((ok4_bear or ok1_bear) if cfg.use_htf_1h_or else ok4_bear)
 
+    # --- S9 (BTC 4H EMA200 Guard) & H2 (4H EMA200 Slope Guard cho SHORT) ---
+    ema_dist_atr = (abs(cl[i] - ema200_m15[i]) / atr14[i]) if (not np.isnan(atr14[i]) and atr14[i] > 0.0) else 0.0
+    h4_slope_up = bool(len(ema_4h) >= 7 and not np.isnan(ema_4h[-7]) and ema_4h[-1] > ema_4h[-7])
+    btc4_bull = True
+    btc4_bear = True
+    if btc_df_4h_closed is not None and len(btc_df_4h_closed) >= cfg.htf_ema_len + 2:
+        btc_cl_4h = btc_df_4h_closed["close"].to_numpy(dtype=np.float64)
+        btc_ema_4h = pine_ema(btc_cl_4h, cfg.htf_ema_len)
+        if not np.isnan(btc_ema_4h[-1]):
+            btc4_bull = bool(btc_cl_4h[-1] > btc_ema_4h[-1])
+            btc4_bear = bool(btc_cl_4h[-1] < btc_ema_4h[-1])
+
     # --- Bộ lọc chất lượng K6-E5 ---
     vol_ratio = (vol[i] / vol_ma[i]) if (not np.isnan(vol_ma[i]) and vol_ma[i] > 0.0) else 1.0
     m15_vol_ratio = (atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0.0) else np.nan
@@ -358,6 +371,8 @@ def evaluate_entry_signal(
 
     # --- Long Signal ---
     if bull_bos[i] and st_bull and ema_m15_bull and htf_bull_ok:
+        if getattr(cfg, "use_s9_btc_ema_guard", False) and (not btc4_bull) and ema_dist_atr > float(getattr(cfg, "s9_max_ema_dist_atr", 4.0)):
+            return None
         if cfg.use_opp_wick_flt and opp_wick_long > cfg.max_opp_wick_ratio:
             return None
         if cfg.use_rsi_filter and (not np.isnan(rsi14[i]) and rsi14[i] > cfg.rsi_long_max):
@@ -394,6 +409,10 @@ def evaluate_entry_signal(
 
     # --- Short Signal ---
     if bear_bos[i] and st_bear and ema_m15_bear and htf_bear_ok:
+        if getattr(cfg, "use_h2_short_4h_slope", False) and h4_slope_up:
+            return None
+        if getattr(cfg, "use_s9_btc_ema_guard", False) and (not btc4_bear) and ema_dist_atr > float(getattr(cfg, "s9_max_ema_dist_atr", 4.0)):
+            return None
         if cfg.use_opp_wick_flt and opp_wick_short > cfg.max_opp_wick_ratio:
             return None
         if cfg.use_rsi_filter and (not np.isnan(rsi14[i]) and rsi14[i] < cfg.rsi_short_min):

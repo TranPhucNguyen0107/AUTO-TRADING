@@ -31,8 +31,6 @@ DATA_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_COINS_16 = [
     "BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "BNB/USDT:USDT",
     "XRP/USDT:USDT", "ADA/USDT:USDT", "DOGE/USDT:USDT", "LINK/USDT:USDT",
-    "DOT/USDT:USDT", "UNI/USDT:USDT", "AVAX/USDT:USDT", "BCH/USDT:USDT",
-    "LTC/USDT:USDT", "NEAR/USDT:USDT", "PEPE/USDT:USDT", "TRX/USDT:USDT",
 ]
 
 _CACHE_LOCK = threading.RLock()
@@ -106,6 +104,7 @@ def _load_coin_data(sym: str) -> dict[str, Any] | None:
         "lo_2h": df_2h["low"].to_numpy(dtype=np.float64),
         "cl_2h": df_2h["close"].to_numpy(dtype=np.float64),
         "cl_4h": df_4h["close"].to_numpy(dtype=np.float64),
+        "ts_4h_c": ts_4h_c,
         "idx_1h": np.searchsorted(ts_1h_c, ts_m15_close, side="right") - 1,
         "idx_2h": np.searchsorted(ts_2h_c, ts_m15_close, side="right") - 1,
         "idx_4h": np.searchsorted(ts_4h_c, ts_m15_close, side="right") - 1,
@@ -172,6 +171,24 @@ def _run_single_coin(sym: str, cfg: StrategyConfig) -> list[dict[str, Any]]:
         (base, "ema_4h", cfg.htf_ema_len),
         lambda: pine_ema(cl_4h, cfg.htf_ema_len),
     )
+    use_s9 = bool(getattr(cfg, "use_s9_btc_ema_guard", False))
+    s9_thr = float(getattr(cfg, "s9_max_ema_dist_atr", 4.0))
+    use_h2 = bool(getattr(cfg, "use_h2_short_4h_slope", False))
+    btc_cl_4h = None
+    btc_ema_4h = None
+    idx_btc_4h = None
+    if use_s9:
+        d_btc = d if base == "BTC" else _load_coin_data("BTC/USDT:USDT")
+        if d_btc is not None and "ts_4h_c" in d_btc:
+            btc_cl_4h = d_btc["cl_4h"]
+            btc_ema_4h = _get_cached_ind(
+                ("BTC", "ema_4h", cfg.htf_ema_len),
+                lambda: pine_ema(d_btc["cl_4h"], cfg.htf_ema_len),
+            )
+            idx_btc_4h = idx_4h if base == "BTC" else _get_cached_ind(
+                (base, "idx_btc_4h"),
+                lambda: np.searchsorted(d_btc["ts_4h_c"], ts + 900_000, side="right") - 1,
+            )
     st2h_val, st2h_dir, st2h_atr = _get_cached_ind(
         (base, "st2h", cfg.trail_st_atr_len, round(cfg.trail_st_factor, 4)),
         lambda: pine_supertrend(hi_2h, lo_2h, cl_2h, cfg.trail_st_factor, cfg.trail_st_atr_len),
@@ -263,7 +280,7 @@ def _run_single_coin(sym: str, cfg: StrategyConfig) -> list[dict[str, Any]]:
 
         vr = (vol[i] / vol_ma[i]) if (not np.isnan(vol_ma[i]) and vol_ma[i] > 0) else 1.0
         m15vr = (atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0) else np.nan
-        br = max(hi[i] - lo[i], 1e-6)
+        br = max(hi[i] - lo[i], 1e-12)
         if cfg.use_vol_confirm and vr < cfg.min_vol_ratio:
             continue
         if cfg.use_body_filter and abs(cl[i] - op[i]) / br < cfg.min_body_ratio:
@@ -272,7 +289,17 @@ def _run_single_coin(sym: str, cfg: StrategyConfig) -> list[dict[str, Any]]:
             continue
 
         side, sl, sl_dist = None, 0.0, 0.0
+        ema_dist_atr = (abs(cl[i] - ema200[i]) / atr14[i]) if (not np.isnan(atr14[i]) and atr14[i] > 0.0) else 0.0
+        btc4_b, btc4_s = True, True
+        if use_s9 and btc_cl_4h is not None and btc_ema_4h is not None and idx_btc_4h is not None:
+            ib4 = int(idx_btc_4h[i])
+            if ib4 >= cfg.htf_ema_len and not np.isnan(btc_ema_4h[ib4]):
+                btc4_b = btc_cl_4h[ib4] > btc_ema_4h[ib4]
+                btc4_s = btc_cl_4h[ib4] < btc_ema_4h[ib4]
+
         if bull_bos[i] and st_dir[i] < 0 and (not cfg.use_ema200_m15 or cl[i] > ema200[i]) and htf_b:
+            if use_s9 and (not btc4_b) and ema_dist_atr > s9_thr:
+                continue
             if cfg.use_opp_wick_flt and (hi[i] - cl[i]) / br > cfg.max_opp_wick_ratio:
                 continue
             if cfg.use_rsi_filter and not np.isnan(rsi14[i]) and rsi14[i] > cfg.rsi_long_max:
@@ -281,10 +308,14 @@ def _run_single_coin(sym: str, cfg: StrategyConfig) -> list[dict[str, Any]]:
             sl_dist = float(cl[i] - sl)
             sl_pct = sl_dist / cl[i] * 100.0
             cap = min(cfg.max_sl_long_pct, cfg.max_sl_counter_4h_pct) if (cfg.use_e5_counter_4h_sl and not ok4_b) else cfg.max_sl_long_pct
-            if sl_dist < 2e-6 or (cfg.use_max_sl_pct and sl_pct > cap) or (cfg.use_min_sl_pct and sl_pct < cfg.min_sl_pct):
+            if sl_dist <= cl[i] * 1e-5 or (cfg.use_max_sl_pct and sl_pct > cap) or (cfg.use_min_sl_pct and sl_pct < cfg.min_sl_pct):
                 continue
             side = "long"
         elif bear_bos[i] and st_dir[i] > 0 and (not cfg.use_ema200_m15 or cl[i] < ema200[i]) and htf_s:
+            if use_h2 and i4 >= 6 and (not np.isnan(ema_4h[i4 - 6])) and ema_4h[i4] > ema_4h[i4 - 6]:
+                continue
+            if use_s9 and (not btc4_s) and ema_dist_atr > s9_thr:
+                continue
             if cfg.use_opp_wick_flt and (cl[i] - lo[i]) / br > cfg.max_opp_wick_ratio:
                 continue
             if cfg.use_rsi_filter and not np.isnan(rsi14[i]) and rsi14[i] < cfg.rsi_short_min:
@@ -293,7 +324,7 @@ def _run_single_coin(sym: str, cfg: StrategyConfig) -> list[dict[str, Any]]:
             sl_dist = float(sl - cl[i])
             sl_pct = sl_dist / cl[i] * 100.0
             cap = min(cfg.max_sl_short_pct, cfg.max_sl_counter_4h_pct) if (cfg.use_e5_counter_4h_sl and not ok4_s) else cfg.max_sl_short_pct
-            if sl_dist < 2e-6 or (cfg.use_max_sl_pct and sl_pct > cap) or (cfg.use_min_sl_pct and sl_pct < cfg.min_sl_pct):
+            if sl_dist <= cl[i] * 1e-5 or (cfg.use_max_sl_pct and sl_pct > cap) or (cfg.use_min_sl_pct and sl_pct < cfg.min_sl_pct):
                 continue
             side = "short"
 
@@ -346,10 +377,19 @@ def _build_period_rows(buckets: dict[str, list[float]]) -> list[dict[str, Any]]:
         gl = abs(sum(losses))
         pf = (gp / gl) if gl > 0 else (99.9 if gp > 0 else 0.0)
         tot = sum(vals)
+        cum_p = peak_p = mdd_p = 0.0
+        for v in vals:
+            cum_p += v
+            if cum_p > peak_p:
+                peak_p = cum_p
+            dd_p = peak_p - cum_p
+            if dd_p > mdd_p:
+                mdd_p = dd_p
         rows.append({
             "period": period, "n": n, "wr": round(len(wins) / n * 100.0, 1),
             "sl": sl, "be": be, "trail": trail, "pf": round(pf, 2),
             "total_r": round(tot, 2), "avg_r": round(tot / n, 2),
+            "max_dd_r": round(mdd_p, 2),
             "max_r": round(max(vals), 2), "min_r": round(min(vals), 2),
         })
     return rows
@@ -368,7 +408,7 @@ def _aggregate_trades(trades: list[dict[str, Any]]) -> dict[str, Any]:
             "max_win_streak": 0, "max_loss_streak": 0,
             "by_side": {"long": {"n": 0, "wr": 0.0, "r": 0.0}, "short": {"n": 0, "wr": 0.0, "r": 0.0}},
             "by_exit": {"sl": {"n": 0, "r": 0.0}, "be": {"n": 0, "r": 0.0}, "trail": {"n": 0, "r": 0.0}},
-            "by_year": [], "by_month": [], "by_week": [], "equity_curve": [],
+            "by_year": [], "by_month": [], "by_week": [], "by_day": [], "equity_curve": [],
         }
 
     wins, losses = [], []
@@ -382,6 +422,7 @@ def _aggregate_trades(trades: list[dict[str, Any]]) -> dict[str, Any]:
     yr_b: dict[str, list[float]] = {}
     mo_b: dict[str, list[float]] = {}
     wk_b: dict[str, list[float]] = {}
+    day_b: dict[str, list[float]] = {}
     mo_last_ts: dict[str, tuple[int, float]] = {}
 
     for t in trades_sorted:
@@ -430,9 +471,11 @@ def _aggregate_trades(trades: list[dict[str, Any]]) -> dict[str, Any]:
         mk = f"{dt.year}-{dt.month:02d}"
         iso = dt.isocalendar()
         wk = f"{iso.year}-W{iso.week:02d}"
+        dk = f"{dt.year}-{dt.month:02d}-{dt.day:02d}"
         yr_b.setdefault(yk, []).append(rv)
         mo_b.setdefault(mk, []).append(rv)
         wk_b.setdefault(wk, []).append(rv)
+        day_b.setdefault(dk, []).append(rv)
         mo_last_ts[mk] = (int(t["exit_ts"] // 1000), round(cum_r, 2))
 
     gp = sum(wins)
@@ -486,6 +529,7 @@ def _aggregate_trades(trades: list[dict[str, Any]]) -> dict[str, Any]:
         "by_year": _build_period_rows(yr_b),
         "by_month": _build_period_rows(mo_b),
         "by_week": _build_period_rows(wk_b),
+        "by_day": _build_period_rows(day_b),
         "equity_curve": eq_curve,
     }
 

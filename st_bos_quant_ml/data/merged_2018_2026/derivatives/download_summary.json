@@ -1,0 +1,266 @@
+{
+  "elapsed_sec": 390.5,
+  "out_dir": "E:\\LLM TRADING\\st_bos_quant_ml\\data\\merged_2018_2026\\derivatives",
+  "funding": [
+    {
+      "symbol": "BTC",
+      "funding_rows": 7986,
+      "start": "2019-09-10",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ETH",
+      "funding_rows": 7752,
+      "start": "2019-11-27",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "SOL",
+      "funding_rows": 6953,
+      "start": "2020-09-13",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "BNB",
+      "funding_rows": 7527,
+      "start": "2020-02-10",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "XRP",
+      "funding_rows": 7632,
+      "start": "2020-01-06",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "ADA",
+      "funding_rows": 7592,
+      "start": "2020-01-19",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "DOGE",
+      "funding_rows": 7074,
+      "start": "2020-07-10",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "LINK",
+      "funding_rows": 7599,
+      "start": "2020-01-17",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "DOT",
+      "funding_rows": 6951,
+      "start": "2020-08-20",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "UNI",
+      "funding_rows": 6867,
+      "start": "2020-09-17",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "AVAX",
+      "funding_rows": 6851,
+      "start": "2020-09-22",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "BCH",
+      "funding_rows": 7685,
+      "start": "2019-12-19",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "LTC",
+      "funding_rows": 7623,
+      "start": "2020-01-09",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "NEAR",
+      "funding_rows": 6785,
+      "start": "2020-10-14",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "PEPE",
+      "funding_rows": 3986,
+      "start": "2023-05-05",
+      "end": "2026-12-24"
+    },
+    {
+      "symbol": "TRX",
+      "funding_rows": 7605,
+      "start": "2020-01-15",
+      "end": "2026-12-24"
+    }
+  ],
+  "metrics": [
+    {
+      "symbol": "BTC",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ETH",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "SOL",
+      "metrics_rows": 532048,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "BNB",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "XRP",
+      "metrics_rows": 532064,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "ADA",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "DOGE",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "LINK",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "DOT",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "UNI",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "AVAX",
+      "metrics_rows": 532006,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "BCH",
+      "metrics_rows": 532028,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "LTC",
+      "metrics_rows": 532022,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "NEAR",
+      "metrics_rows": 532065,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "PEPE",
+      "metrics_rows": 382114,
+      "start": "2023-05-05",
+      "end": "2026-12-22"
+    },
+    {
+      "symbol": "TRX",
+      "metrics_rows": 532057,
+      "start": "2021-12-01",
+      "end": "2026-12-22"
+    }
+  ],
+  "merged_15m": [
+    {
+      "symbol": "BTC",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "ETH",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "SOL",
+      "merged_rows": 177359
+    },
+    {
+      "symbol": "BNB",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "XRP",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "ADA",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "DOGE",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "LINK",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "DOT",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "UNI",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "AVAX",
+      "merged_rows": 177361
+    },
+    {
+      "symbol": "BCH",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "LTC",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "NEAR",
+      "merged_rows": 177363
+    },
+    {
+      "symbol": "PEPE",
+      "merged_rows": 127377
+    },
+    {
+      "symbol": "TRX",
+      "merged_rows": 177361
+    }
+  ]
+}

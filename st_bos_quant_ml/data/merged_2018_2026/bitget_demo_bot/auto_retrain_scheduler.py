@@ -124,7 +124,8 @@ class AutoRetrainScheduler:
             ("Trích xuất Dataset v4", SL_AI_DIR / "extract_80coins_v4.py"),
             ("Trích xuất Dataset v5 (Bybit Spread)", SL_AI_DIR / "extract_80coins_v5.py"),
             ("Cập nhật 5m Taker Buy 16 coin Bot", DERIV_DIR / "download_5m_micro_16coins.py"),
-            ("Huấn luyện ML Surgical Sniper S6 (Funding + AI Cờ Đỏ + TD0.18)", SL_AI_DIR / "train_ml_sniper_s6.py"),
+            ("Cập nhật 1m Taker Buy 16 coin Bot", DERIV_DIR / "download_1m_micro_16coins.py"),
+            ("Huấn luyện ML Surgical Sniper S9b (1m + Spot/Perp + Breadth + TD0.18)", SL_AI_DIR / "train_ml_sniper_s9b.py"),
             ("Huấn luyện ML Trailing Cách 1 (BASE->WIDE)", SL_AI_DIR / "train_ml_dynamic_trail_c1.py"),
         ]
 

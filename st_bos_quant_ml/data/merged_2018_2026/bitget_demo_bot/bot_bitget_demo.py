@@ -85,10 +85,26 @@ def load_state(path: str) -> dict[str, Any]:
 
 
 def save_state(path: str, state: dict[str, Any]) -> None:
-    tmp = path + ".tmp"
+    payload = json.dumps(state, indent=2, ensure_ascii=False)
+    tmp = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=2, ensure_ascii=False)
-    os.replace(tmp, path)
+        f.write(payload)
+    for attempt in range(8):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            time.sleep(0.05 * (attempt + 1))
+    # Fallback ghi trực tiếp nếu Windows đang khóa handle đọc ngắn hạn
+    try:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(payload)
+    finally:
+        try:
+            if os.path.exists(tmp):
+                os.remove(tmp)
+        except OSError:
+            pass
 
 
 def build_exchange(runtime: BotRuntimeConfig) -> ccxt.bitget:
@@ -299,6 +315,7 @@ def process_symbol(
     max_lev_override: Optional[float] = None,
     ex_market: Optional[ccxt.bitget] = None,
     prefetched: Optional[tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]] = None,
+    candle_cache: Any = None,
 ) -> None:
     mkt_ex = ex_market if ex_market is not None else ex
     market = ex.market(symbol)
@@ -524,7 +541,10 @@ def process_symbol(
         state["last_bar_ts"][symbol] = latest_bar_ts
         return
 
-    sig = evaluate_entry_signal(df_15m, df_1h, df_4h, cfg, mintick=mintick)
+    btc_df_4h = df_4h if symbol == "BTC/USDT:USDT" else (
+        candle_cache.get_cached("BTC/USDT:USDT", "4h") if candle_cache is not None else None
+    )
+    sig = evaluate_entry_signal(df_15m, df_1h, df_4h, cfg, mintick=mintick, btc_df_4h_closed=btc_df_4h)
     if sig is not None:
         lm_mult = 1.0
         lm_note = ""
@@ -532,7 +552,7 @@ def process_symbol(
         if getattr(cfg, "use_lm_filter", False):
             try:
                 from lm_v4_live import evaluate_live_signal
-                lm_res = evaluate_live_signal(symbol, sig.side, sig, df_15m, df_1h, df_4h, cfg, state=state)
+                lm_res = evaluate_live_signal(symbol, sig.side, sig, df_15m, df_1h, df_4h, cfg, state=state, candle_cache=candle_cache)
                 lm_mult = float(lm_res.get("size_mult", 1.0))
                 lm_note = f" | {lm_res.get('reason', '')}"
                 lm_snapshot = lm_res.get("feature_snapshot")
@@ -710,7 +730,7 @@ def main() -> None:
     ws_feed.start()
     candle_cache = SmartCandleCache()
 
-    # 2. Khởi chạy bộ lập lịch Tự động cập nhật dữ liệu & Retrain LM v4 hàng tháng (100% tự động)
+    # 2. Khởi chạy bộ lập lịch Tự động cập nhật dữ liệu & Retrain Sniper S9b hàng tháng (100% tự động)
     retrain_sched = AutoRetrainScheduler(
         logger=logger,
         notify_fn=lambda m: send_telegram(runtime, m, logger),
@@ -780,6 +800,7 @@ def main() -> None:
                             max_lev_override=symbol_max_lev.get(sym),
                             ex_market=ex_market,
                             prefetched=dfs,
+                            candle_cache=candle_cache,
                         )
                     except Exception as sym_err:
                         logger.error(f"[{sym}] Lỗi xử lý: {sym_err}")
@@ -797,7 +818,8 @@ def main() -> None:
         except KeyboardInterrupt:
             logger.info("Đã dừng bot theo yêu cầu người dùng (Ctrl+C).")
             ws_feed.stop()
-            retrain_sched.stop()
+            if retrain_sched is not None:
+                retrain_sched.stop()
             scan_pool.shutdown(wait=False)
             break
         except Exception as loop_err:
