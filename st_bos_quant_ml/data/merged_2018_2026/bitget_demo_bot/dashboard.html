@@ -133,13 +133,13 @@
 
     /* === SIDEBAR (Coinest Pale Sage-Mint Sidebar · Lime-Mint Active Pill) === */
     .sidebar {
-      width: 224px;
-      min-width: 224px;
+      width: 184px;
+      min-width: 184px;
       background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
       color: var(--text);
       display: flex;
       flex-direction: column;
-      padding: 18px 14px 16px;
+      padding: 14px 10px 12px;
       position: sticky;
       top: 0;
       height: 100vh;
@@ -460,19 +460,19 @@
 
     /* Toolbar (Elevated Rounded Bar) */
     .toolbar {
-      padding: 11px 15px;
+      padding: 7px 11px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
     }
     .toolbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .tb-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .tb-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     select.sym-select {
       padding: 6px 13px;
       border-radius: 999px;
@@ -527,22 +527,23 @@
       flex-wrap: wrap;
     }
     .ov-pill {
-      padding: 5px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid transparent;
       font-family: inherit;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.16s ease;
-      opacity: 0.45;
+      opacity: 0.42;
     }
-    .ov-pill:hover { opacity: 0.85; transform: translateY(-1px); }
-    .ov-pill.on { opacity: 1; box-shadow: 0 2px 8px rgba(17, 19, 21, 0.1); }
-    .ov-purple { background: var(--purple); color: #111315; }
-    .ov-dark { background: #111315; color: #ffffff; }
-    html[data-theme="dark"] .ov-dark.on { background: #eef1f5; color: #111315; }
-    .ov-lime { background: var(--lime); color: #111315; }
+    .ov-pill:hover { opacity: 0.88; transform: translateY(-1px); }
+    .ov-pill.on { opacity: 1; box-shadow: 0 2px 8px rgba(17, 19, 21, 0.12); }
+    .ov-purple { background: var(--purple); color: #ffffff; }
+    html[data-theme="dark"] .ov-purple { color: #0e1712; }
+    .ov-dark { background: #183d32; color: #ffffff; }
+    html[data-theme="dark"] .ov-dark.on { background: #eef5ef; color: #0e1712; }
+    .ov-lime { background: var(--lime); color: #0f261d; }
 
     .meta-tag {
       font-family: var(--font-mono);
@@ -593,8 +594,8 @@
     /* 2-Column Main Chart Area (Template Style) */
     .chart-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 304px;
-      gap: 13px;
+      grid-template-columns: minmax(0, 1fr) 222px;
+      gap: 8px;
       align-items: stretch;
     }
     .chart-grid.collapsed { grid-template-columns: 1fr; }
@@ -603,21 +604,46 @@
 
     .chart-shell {
       display: flex;
-      padding: 11px;
-      gap: 9px;
-      min-height: 496px;
+      padding: 5px;
+      gap: 5px;
+      height: clamp(440px, calc(100vh - 152px), 590px);
+      min-height: 440px;
     }
     .tool-rail {
-      width: 38px;
+      width: 34px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 6px 0;
+      gap: 3px;
+      padding: 5px 0;
       background: var(--card-soft);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 10px;
+      overflow-y: auto;
+      scrollbar-width: none;
     }
+    .tool-rail::-webkit-scrollbar { display: none; }
+    .chart-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    #tvDrawCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #tvDrawCanvas.drawing {
+      pointer-events: auto;
+      cursor: crosshair;
+    }
+    .rail-btn svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; }
     .rail-btn {
       width: 28px;
       height: 28px;
@@ -679,16 +705,18 @@
 
     /* Right Inspector Card */
     .inspector-card {
-      padding: 15px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 7px;
+      height: clamp(440px, calc(100vh - 152px), 590px);
+      overflow-y: auto;
     }
     .insp-head {
       background: linear-gradient(135deg, var(--card-soft) 0%, var(--card) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 13px;
+      border-radius: 12px;
+      padding: 8px 10px;
     }
     .insp-head .t { font-family: var(--font-mono); font-size: 14.5px; font-weight: 800; letter-spacing: -0.01em; }
     .insp-head .d { font-size: 11px; color: var(--muted); margin-top: 3px; }
@@ -736,14 +764,14 @@
       letter-spacing: 0.2px;
     }
     .chip-lime { background: var(--lime); color: #111315; }
-    .chip-purple { background: var(--purple-bg); color: #4f46e5; border: 1px solid rgba(184, 181, 255, 0.7); }
-    html[data-theme="dark"] .chip-purple { color: var(--purple); border-color: rgba(184, 181, 255, 0.3); }
+    .chip-purple { background: var(--purple-bg); color: #183d32; border: 1px solid rgba(24, 61, 50, 0.22); }
+    html[data-theme="dark"] .chip-purple { color: #b8f582; border-color: rgba(184, 245, 130, 0.32); }
     .chip-dark { background: var(--btn-dark); color: var(--btn-dark-text); }
     .chip-ok { background: var(--green-bg); color: var(--green); }
     .chip-bad { background: var(--red-bg); color: var(--red); }
     .chip-warn { background: var(--amber-bg); color: var(--amber); }
-    .chip-blue { background: var(--purple-bg); color: #4f46e5; }
-    html[data-theme="dark"] .chip-blue { color: var(--purple); }
+    .chip-blue { background: var(--purple-bg); color: #183d32; border: 1px solid rgba(24, 61, 50, 0.22); }
+    html[data-theme="dark"] .chip-blue { color: #b8f582; border-color: rgba(184, 245, 130, 0.32); }
     .chip-muted { background: var(--card-soft); color: var(--muted); border: 1px solid var(--border); }
 
     .pos-mini-grid {
@@ -859,7 +887,10 @@
       background: var(--lime-dark);
     }
     .btn-sm-purple, .btn-sm-amber {
-      background: var(--purple); color: #111315; border-color: transparent;
+      background: var(--purple); color: #ffffff; border-color: transparent;
+    }
+    html[data-theme="dark"] .btn-sm-purple, html[data-theme="dark"] .btn-sm-amber {
+      color: #0e1712;
     }
     .btn-sm-purple:hover, .btn-sm-amber:hover {
       opacity: 0.88;
@@ -1018,8 +1049,9 @@
       display: grid; place-items: center;
       flex-shrink: 0;
     }
-    .modal-icon.lime { background: var(--lime); color: #111315; }
-    .modal-icon.purple { background: var(--purple); color: #111315; }
+    .modal-icon.lime { background: var(--lime); color: #0f261d; }
+    .modal-icon.purple { background: var(--purple); color: #ffffff; }
+    html[data-theme="dark"] .modal-icon.purple { color: #0e1712; }
     .modal-icon.danger { background: #111315; color: #f87171; }
     .modal-title-wrap { min-width: 0; }
     .modal-title-wrap h3 {
@@ -1038,10 +1070,11 @@
       padding: 2px 7px; border-radius: 999px;
     }
     .modal-pill-purple {
-      background: var(--purple); color: #111315;
+      background: var(--purple); color: #ffffff;
       font-size: 10px; font-weight: 800; letter-spacing: 0.3px;
       padding: 2px 7px; border-radius: 999px;
     }
+    html[data-theme="dark"] .modal-pill-purple { color: #0e1712; }
     .modal-close-x {
       width: 30px; height: 30px; border-radius: 999px;
       border: 1px solid var(--border);
@@ -2142,7 +2175,179 @@
       padding: 5px 10px;
       font-size: 11.5px;
       border-radius: 999px;
+      transition: all 0.15s ease;
     }
+    .stats-select.active-flt {
+      background: var(--btn-dark);
+      color: var(--btn-dark-text);
+      border-color: var(--btn-dark);
+      font-weight: 800;
+    }
+    #symSelect.sym-select {
+      background: var(--btn-dark);
+      color: var(--btn-dark-text);
+      border-color: var(--btn-dark);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .scope-bar {
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .scope-coin-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--btn-dark); color: var(--btn-dark-text);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+      box-shadow: 0 2px 8px rgba(24, 61, 50, 0.18);
+    }
+    .scope-coin-pill.is-single {
+      background: var(--lime); color: #0f261d;
+      border: 1.5px solid #183d32;
+    }
+    .scope-time-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--purple-bg); color: #183d32;
+      border: 1px solid rgba(24, 61, 50, 0.28);
+      font-size: 11.5px; font-weight: 800;
+    }
+    html[data-theme="dark"] .scope-time-pill {
+      color: #b8f582; border-color: rgba(184, 245, 130, 0.35);
+    }
+    .scope-x {
+      display: inline-grid; place-items: center;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: rgba(0,0,0,0.14); color: inherit;
+      font-size: 10px; font-weight: 900; border: none; cursor: pointer;
+      line-height: 1; padding: 0;
+    }
+    .scope-x:hover { background: rgba(0,0,0,0.28); }
+
+    /* === PRO CHART, MULTI-GRID, REPLAY, HEATMAP & TIMELINE === */
+    #tvChart { width: 100%; height: 100%; min-height: 390px; }
+    .tv-live-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.25);
+      animation: pulseLive 1.4s ease-in-out infinite;
+    }
+    .tv-live-dot.off { background: #94a3b8; box-shadow: none; animation: none; }
+    @keyframes pulseLive { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hm-nav-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .hm-crumb { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
+    .hm-back-btn {
+      padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text);
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+    }
+    .hm-back-btn:hover { background: var(--btn-dark); color: var(--btn-dark-text); border-color: var(--btn-dark); }
+    .tv-countdown {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--text);
+    }
+    .grid-mode-grp {
+      display: inline-flex; align-items: center; padding: 2px; border-radius: 999px;
+      background: var(--card-soft); border: 1px solid var(--border); gap: 2px;
+    }
+    .gm-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; cursor: pointer; transition: all 0.14s;
+    }
+    .gm-btn:hover { color: var(--text); }
+    .gm-btn.active { background: var(--btn-dark); color: var(--btn-dark-text); }
+    .replay-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 14px; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(24,61,50,0.96), rgba(32,78,64,0.92));
+      color: #ecfdf5; border: 1px solid rgba(184,245,130,0.35);
+      box-shadow: 0 8px 20px rgba(24,61,50,0.16);
+    }
+    .replay-banner.active { display: flex; }
+    .replay-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 600; }
+    .replay-pill {
+      padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(184,245,130,0.2); color: #b8f582; border: 1px solid rgba(184,245,130,0.35);
+    }
+    .multi-grid-wrap {
+      display: none; gap: 12px;
+    }
+    .multi-grid-wrap.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .multi-grid-wrap.g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (max-width: 1200px) { .multi-grid-wrap.g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .multi-grid-wrap.g2, .multi-grid-wrap.g4 { grid-template-columns: 1fr; } }
+    .mg-tile {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer; transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+    }
+    .mg-tile:hover { transform: translateY(-2px); border-color: var(--accent-strong); box-shadow: var(--shadow-md); }
+    .mg-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--card-soft);
+      font-size: 12px;
+    }
+    .mg-canvas { width: 100%; height: 220px; }
+    .multi-grid-wrap.g4 .mg-canvas { height: 185px; }
+    .sl-sim-box {
+      margin-top: 8px; padding: 9px 10px; border-radius: 12px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sl-sim-row { display: flex; align-items: center; gap: 6px; }
+    .sl-sim-inp {
+      flex: 1; min-width: 0; padding: 5px 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700;
+    }
+    .sl-sim-preview { font-size: 11px; font-family: var(--font-mono); font-weight: 700; }
+    /* Heatmap Matrix & Daily Calendar */
+    .hm-wrap { padding: 14px; overflow-x: auto; }
+    .hm-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 11.5px; }
+    .hm-table th {
+      font-size: 10.5px; font-weight: 700; color: var(--muted); padding: 4px 6px;
+      text-align: center; background: transparent !important; border: none !important;
+    }
+    .hm-cell {
+      text-align: center; padding: 7px 4px; border-radius: 8px; cursor: pointer;
+      font-family: var(--font-mono); font-weight: 700; font-size: 11px;
+      transition: transform 0.12s, box-shadow 0.12s; border: 1px solid transparent;
+    }
+    .hm-cell:hover { transform: scale(1.04); border-color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .hm-cell.empty-c { background: var(--card-soft); color: var(--muted); cursor: default; opacity: 0.45; }
+    .hm-cell.empty-c:hover { transform: none; border-color: transparent; box-shadow: none; }
+    .hm-sub { display: block; font-size: 9px; font-weight: 600; opacity: 0.78; margin-top: 1px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+    .cal-dow { text-align: center; font-size: 10.5px; font-weight: 800; color: var(--muted); padding-bottom: 4px; }
+    .cal-day {
+      min-height: 62px; padding: 6px 8px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card-soft);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .cal-day.has-data { cursor: pointer; }
+    .cal-day.has-data:hover { transform: translateY(-1px); border-color: var(--text); }
+    .cal-day-num { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .cal-day-r { font-family: var(--font-mono); font-size: 12px; font-weight: 800; }
+    .cal-day-n { font-size: 9.5px; color: var(--muted); }
+    /* Live Event Timeline (Tab 4) */
+    .tl-box { max-height: 320px; overflow-y: auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .tl-item {
+      display: grid; grid-template-columns: 74px 72px 1fr; gap: 10px; align-items: baseline;
+      padding: 7px 10px; border-radius: 10px; background: var(--card-soft);
+      border: 1px solid var(--border); font-size: 11.5px; line-height: 1.4;
+    }
+    .tl-time { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .tl-msg { color: var(--text); word-break: break-word; font-family: var(--font-mono); font-size: 11px; }
+    .btn-replay {
+      border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text);
+      font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      cursor: pointer; transition: all 0.14s; white-space: nowrap;
+    }
+    .btn-replay:hover { background: var(--btn-dark); color: var(--btn-dark-text); border-color: var(--btn-dark); }
 
     /* Circular View Transition for Dark/Light Mode */
     ::view-transition-old(root),
@@ -2219,6 +2424,7 @@
           <span id="connText">Đã kết nối máy chủ</span>
         </div>
         <button id="lmToggleBtnHeader" class="theme-btn" onclick="toggleLmFilter()" title="Bật/Tắt bộ lọc AI LM v4 Champion cho Bot Live & Thống kê 8 năm">ML LM v4: TẮT</button>
+        <button id="alertToggleBtn" class="theme-btn" onclick="toggleSoundAlerts()" title="Bật/Tắt âm thanh & cảnh báo sớm 5/6 + vào/đóng lệnh">🔔 Cảnh báo: BẬT</button>
         <button id="openSettingsBtn" class="theme-btn" onclick="openSettingsDrawer()" title="Đổi thông số K6-E5 & xem thống kê như TradingView">⚙ Thông số</button>
         <button id="themeBtn" class="theme-btn" onclick="toggleTheme(event)">☾ Tối</button>
       </div>
@@ -2244,50 +2450,82 @@
         </div>
       </div>
 
-      <!-- White Rounded Toolbar -->
-      <div class="card toolbar bento-anim" style="--stagger:1;">
-        <div class="toolbar-row">
-          <div class="tb-left">
-            <select id="symSelect" class="sym-select" onchange="onSelectSymbol(this.value)" style="display:none;"></select>
-            <div id="coinPillsBar" class="coin-pills"></div>
-          </div>
-          <span id="chartMeta" class="meta-tag">-- nến · -- ms</span>
-        </div>
-        <div class="toolbar-row">
-          <div class="tb-left">
+      <!-- Compact Single-Row TradingView Toolbar -->
+      <div class="card toolbar bento-anim" style="--stagger:1;padding:6px 10px;">
+        <div class="toolbar-row" style="gap:6px;">
+          <div class="tb-left" style="gap:5px;">
+            <select id="symSelect" class="sym-select" onchange="onSelectSymbol(this.value)" style="padding:4px 10px;font-size:12px;font-weight:800;min-width:128px;"></select>
+            <div id="coinPillsBar" class="coin-pills" style="display:none;"></div>
             <div class="tf-group">
               <button class="tf-btn active" data-tf="15m" onclick="onSelectTf('15m')">15m</button>
               <button class="tf-btn" data-tf="1h" onclick="onSelectTf('1h')">1h</button>
               <button class="tf-btn" data-tf="2h" onclick="onSelectTf('2h')">2h</button>
               <button class="tf-btn" data-tf="4h" onclick="onSelectTf('4h')">4h</button>
             </div>
-            <div class="ov-group">
-              <button id="ovEma" class="ov-pill ov-purple on" onclick="toggleOverlay('ema')">EMA200</button>
-              <button id="ovSt" class="ov-pill ov-purple on" onclick="toggleOverlay('st')">ST M15</button>
-              <button id="ovBos" class="ov-pill ov-dark on" onclick="toggleOverlay('bos')">BOS / ★XN</button>
-              <button id="ovLevels" class="ov-pill ov-lime on" onclick="toggleOverlay('levels')">Entry / SL / Kép 2H</button>
+            <div class="grid-mode-grp" title="Chế độ xem đơn hoặc lưới nhiều coin">
+              <button id="gm1" class="gm-btn active" onclick="setChartGridMode('1x1')">1×1</button>
+              <button id="gm2" class="gm-btn" onclick="setChartGridMode('2x2')">2×2</button>
+              <button id="gm4" class="gm-btn" onclick="setChartGridMode('4x2')">4×2</button>
             </div>
-            <button id="toggleInspBtn" class="btn-dark-pill" onclick="toggleInspector()">Ẩn bảng lọc ▸</button>
+            <div class="ov-group" style="gap:4px;">
+              <button id="ovEma" class="ov-pill ov-purple on" onclick="toggleOverlay('ema')">EMA</button>
+              <button id="ovSt" class="ov-pill ov-purple on" onclick="toggleOverlay('st')">ST</button>
+              <button id="ovVol" class="ov-pill ov-dark on" onclick="toggleOverlay('vol')">Vol</button>
+              <button id="ovBos" class="ov-pill ov-dark on" onclick="toggleOverlay('bos')">BOS</button>
+              <button id="ovLevels" class="ov-pill ov-lime on" onclick="toggleOverlay('levels')">Hộp Lệnh</button>
+            </div>
           </div>
-          <span id="chartUpdated" style="font-size:11.5px;color:var(--muted);">Đang tải nến Bitget...</span>
+          <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <span id="tvWsBadge" class="tv-countdown" title="Luồng giá WebSocket trực tiếp từ Bitget"><span id="tvWsDot" class="tv-live-dot off"></span><span id="tvWsTxt">WS</span></span>
+            <span id="barCountdown" class="tv-countdown" title="Đếm ngược đóng nến">⏱ --:--</span>
+            <span id="chartMeta" class="meta-tag" style="font-size:10.5px;">-- nến</span>
+            <span id="chartUpdated" style="display:none;">--</span>
+            <button id="toggleInspBtn" class="btn-dark-pill" style="padding:4px 10px;font-size:11px;" onclick="toggleInspector()">Ẩn lọc ▸</button>
+          </div>
         </div>
       </div>
+
+      <!-- Trade Replay Banner (only visible in Replay Mode) -->
+      <div id="replayBanner" class="replay-banner">
+        <div class="replay-meta">
+          <span class="replay-pill">▶ TRADE REPLAY</span>
+          <span id="replayInfoText">--</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn-sm btn-sm-lime" onclick="refocusReplay()">⌖ Focus lệnh</button>
+          <button class="btn-sm btn-sm-red" onclick="exitReplayMode()">✕ Thoát Replay</button>
+        </div>
+      </div>
+
+      <!-- Multi-Chart Grid (2x2 or 4x2 synchronized M15 charts) -->
+      <div id="multiGridWrap" class="multi-grid-wrap"></div>
 
       <!-- 2-Column Chart + Inspector -->
       <div id="chartGrid" class="chart-grid bento-anim" style="--stagger:2;">
         <div class="card chart-shell">
-          <div class="tool-rail">
-            <button class="rail-btn active" title="Tự động căn chỉnh" onclick="fitChart()">⌖</button>
-            <button class="rail-btn" title="Bật/tắt Volume" onclick="toggleOverlay('vol')">▤</button>
-            <button class="rail-btn" title="Bật/tắt EMA200" onclick="toggleOverlay('ema')">E</button>
-            <button class="rail-btn" title="Bật/tắt Supertrend" onclick="toggleOverlay('st')">S</button>
-            <button class="rail-btn" title="Bật/tắt Entry/SL/Kép 2H" onclick="toggleOverlay('levels')">—</button>
+          <div class="tool-rail" title="Công cụ vẽ TradingView">
+            <button id="dt_cursor" class="rail-btn active" title="Con trỏ / Kéo thả biểu đồ (Esc)" onclick="setDrawTool('cursor')"><svg viewBox="0 0 24 24"><line x1="12" y1="3" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="21"/><line x1="3" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="21" y2="12"/></svg></button>
+            <button id="dt_trendline" class="rail-btn" title="Kẻ đường xu hướng (Trend Line)" onclick="setDrawTool('trendline')"><svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><line x1="6.5" y1="17.5" x2="17.5" y2="6.5"/></svg></button>
+            <button id="dt_hline" class="rail-btn" title="Kẻ đường ngang Hỗ trợ / Kháng cự" onclick="setDrawTool('hline')"><svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2"/></svg></button>
+            <button id="dt_ray" class="rail-btn" title="Kẻ tia ngang từ 1 điểm (Horizontal Ray)" onclick="setDrawTool('ray')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><line x1="7" y1="12" x2="21" y2="12"/></svg></button>
+            <button id="dt_rect" class="rail-btn" title="Vẽ vùng hộp Supply / Demand / OB" onclick="setDrawTool('rect')"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></svg></button>
+            <button id="dt_rr_long" class="rail-btn" title="Đặt hộp Long R:R (Entry → SL)" onclick="setDrawTool('rr_long')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="9" fill="rgba(16,185,129,0.28)" stroke="#10b981"/><rect x="4" y="13" width="16" height="7" fill="rgba(239,68,68,0.28)" stroke="#ef4444"/></svg></button>
+            <button id="dt_rr_short" class="rail-btn" title="Đặt hộp Short R:R (Entry → SL)" onclick="setDrawTool('rr_short')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" fill="rgba(239,68,68,0.28)" stroke="#ef4444"/><rect x="4" y="11" width="16" height="9" fill="rgba(16,185,129,0.28)" stroke="#10b981"/></svg></button>
+            <button id="dt_measure" class="rail-btn" title="Thước đo giá & số nến (Ruler)" onclick="setDrawTool('measure')"><svg viewBox="0 0 24 24"><path d="M16 3l5 5L8 21l-5-5L16 3z"/><line x1="13" y1="6" x2="15" y2="8"/><line x1="10" y1="9" x2="12" y2="11"/><line x1="7" y1="12" x2="9" y2="14"/></svg></button>
             <div class="rail-sep"></div>
-            <button class="rail-btn" title="Tải lại dữ liệu Bitget" onclick="loadChart(selectedSymbol, selectedTf, true)">↻</button>
+            <button id="magnetBtn" class="rail-btn" title="Nam châm bắt điểm OHLC (Magnet)" onclick="toggleCrosshairMagnet()"><svg viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4"/><line x1="6" y1="8" x2="9" y2="8"/><line x1="15" y1="8" x2="18" y2="8"/></svg></button>
+            <button id="dt_eye" class="rail-btn" title="Ẩn / Hiện các nét vẽ" onclick="toggleDrawingsVisibility()"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            <button id="dt_trash" class="rail-btn" title="Click: Xóa nét vẽ cuối · Shift+Click: Xóa tất cả nét vẽ" onclick="deleteDrawings(event)"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
+            <div class="rail-sep"></div>
+            <button class="rail-btn" title="Về chuẩn 130 nến gần nhất (F)" onclick="resetChartView()">1:1</button>
+            <button id="tvAutoBtn" class="rail-btn active" title="Auto-Scale trục giá (A) — Tắt để kéo tự do 4 chiều" onclick="toggleChartAutoScale()">A</button>
+            <button id="tvLogBtn" class="rail-btn" title="Thang đo Logarit (L)" onclick="toggleChartLogScale()">L</button>
+            <button class="rail-btn" title="Tải lại nến (R)" onclick="loadChart(selectedSymbol, selectedTf, true)">↻</button>
           </div>
           <div class="chart-canvas-wrap">
             <div id="ohlcFloat" class="ohlc-float">Đang đọc dữ liệu OHLC...</div>
             <div id="tvChart"></div>
+            <canvas id="tvDrawCanvas"></canvas>
           </div>
         </div>
 
@@ -2322,8 +2560,9 @@
           </div>
 
           <div id="inspPosSection" style="display:none;">
-            <div class="insp-sec-title">▾ Vị thế đang mở của coin này</div>
+            <div class="insp-sec-title">▾ Vị thế đang mở & Mô phỏng SL trực tiếp</div>
             <div id="inspPosGrid" class="pos-mini-grid"></div>
+            <div id="inspSlSim" class="sl-sim-box"></div>
             <div id="inspPosActions" class="act-btns" style="margin-top:8px;"></div>
           </div>
 
@@ -2352,7 +2591,7 @@
             </div>
             <div class="hfc-bal-lbl">Tài Khoản Bitget Futures (Equity)</div>
             <div id="heroEquityVal" class="hfc-bal-val" data-odo="1">--</div>
-            <div id="heroPnlPctSub" style="position:relative;z-index:1;font-size:11.5px;font-weight:700;color:rgba(17,19,21,0.72);margin-top:3px;">0.00% Equity · 1R = --</div>
+            <div id="heroPnlPctSub" style="position:relative;z-index:1;font-size:11.5px;font-weight:700;color:rgba(232,245,238,0.85);margin-top:3px;">0.00% Equity · 1R = --</div>
           </div>
           <div class="hfc-meta-grid">
             <div>
@@ -2453,10 +2692,11 @@
                 <th>Trước Phí / Phí</th>
                 <th>Sau Phí (Ròng)</th>
                 <th>Lý Do Thoát</th>
+                <th>Chart</th>
               </tr>
             </thead>
             <tbody id="historyBody">
-              <tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>
+              <tr><td colspan="7" class="empty">Chưa có lệnh nào đóng.</td></tr>
             </tbody>
           </table>
         </div>
@@ -2473,20 +2713,21 @@
               <button id="src8yBtn" class="seg-btn active" onclick="setStatsSource('8y')">Toàn bộ dữ liệu</button>
               <button id="srcLiveBtn" class="seg-btn" onclick="setStatsSource('live')">Tài khoản Live</button>
             </div>
+            <select id="statsCoinFilter" class="sym-select stats-select" onchange="setStatsCoin(this.value)" title="Lọc theo cặp coin">
+              <option value="ALL">Tất cả 8 coin</option>
+            </select>
             <select id="statsYearSelect" class="sym-select stats-select" onchange="setStatsYear(this.value)" title="Lọc theo năm">
               <option value="ALL">Tất cả năm</option>
             </select>
             <select id="statsMonthSelect" class="sym-select stats-select" onchange="setStatsMonth(this.value)" title="Lọc theo tháng">
               <option value="ALL">Tất cả tháng</option>
             </select>
-            <select id="statsCoinFilter" class="sym-select stats-select" onchange="setStatsCoin(this.value)" title="Lọc theo cặp coin">
-              <option value="ALL">Tất cả 8 coin</option>
-            </select>
             <button id="resetCoinBtn" class="ghost-btn" style="display:none;padding:5px 10px;font-size:11.5px;" onclick="resetAllStatsFilters()" title="Đặt lại toàn bộ bộ lọc">↺ Đặt lại</button>
           </div>
           <div class="stats-tb-right">
             <span id="lmStatusBadgeStats" class="chip chip-muted" title="Bật/tắt bộ lọc AI bằng nút trên thanh tiêu đề">AI: Tắt</span>
-            <button class="btn-dark-pill" style="background:var(--purple-strong);color:#fff;padding:6px 13px;font-size:11.5px;" onclick="openSettingsDrawer()">⚙ Thông số</button>
+            <button class="ghost-btn" style="padding:6px 11px;font-size:11.5px;" onclick="exportStatsCsv()" title="Xuất dữ liệu đang lọc ra file CSV Excel">⬇ Xuất CSV</button>
+            <button class="btn-dark-pill" style="padding:6px 13px;font-size:11.5px;" onclick="openSettingsDrawer()">⚙ Thông số</button>
           </div>
         </div>
         <div class="stats-tb-meta">
@@ -2596,12 +2837,13 @@
         </div>
       </div>
 
-      <!-- Group 4: Time Breakdown (Year / Month / Week) -->
-      <div id="periodSection" class="insp-sec-title" style="margin:2px 4px -4px;">4 · Thống Kê Theo Thời Gian (Năm / Tháng / Tuần)</div>
+      <!-- Group 4: Time Breakdown (Heatmap Calendar + Year / Month / Week / Day) -->
+      <div id="periodSection" class="insp-sec-title" style="margin:2px 4px -4px;">4 · Ma Trận Heatmap & Thống Kê Theo Thời Gian</div>
       <div class="card table-card">
         <div class="card-head">
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <button id="perYearBtn" class="btn-dark-pill" onclick="setPeriodTab('year')">Theo Năm</button>
+            <button id="perHeatmapBtn" class="btn-dark-pill" onclick="setPeriodTab('heatmap')">Heatmap</button>
+            <button id="perYearBtn" class="ghost-btn" onclick="setPeriodTab('year')">Theo Năm</button>
             <button id="perMonthBtn" class="ghost-btn" onclick="setPeriodTab('month')">Theo Tháng</button>
             <button id="perWeekBtn" class="ghost-btn" onclick="setPeriodTab('week')">Theo Tuần</button>
             <button id="perDayBtn" class="ghost-btn" onclick="setPeriodTab('day')">Theo Ngày</button>
@@ -2614,7 +2856,8 @@
             <span id="periodCountBadge" class="meta-tag">0 dòng</span>
           </div>
         </div>
-        <div class="table-wrap" style="max-height:420px;overflow-y:auto;">
+        <div id="periodHeatmapWrap" class="hm-wrap" style="display:none;"></div>
+        <div id="periodTableWrap" class="table-wrap" style="max-height:420px;overflow-y:auto;">
           <table>
             <thead style="position:sticky;top:0;z-index:2;">
               <tr>
@@ -2711,6 +2954,26 @@
           <div id="aiReasoningBox" class="ai-reason-box">
             <div class="empty">Đang tải luồng suy luận AI...</div>
           </div>
+        </div>
+      </div>
+
+      <!-- Live Event Timeline (Replaces black terminal log checking) -->
+      <div class="card bento-anim" style="--stagger:2;overflow:hidden;">
+        <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h2>Nhật Ký Vận Hành Trực Tiếp (Live Event Timeline)</h2>
+            <div id="tlFilterPills" class="filter-pills">
+              <button class="f-pill active" data-tl="all" onclick="setTimelineFilter('all')">Tất cả</button>
+              <button class="f-pill" data-tl="trade" onclick="setTimelineFilter('trade')">Lệnh</button>
+              <button class="f-pill" data-tl="ai" onclick="setTimelineFilter('ai')">AI</button>
+              <button class="f-pill" data-tl="warn" onclick="setTimelineFilter('warn')">Cảnh báo</button>
+              <button class="f-pill" data-tl="sys" onclick="setTimelineFilter('sys')">Hệ thống</button>
+            </div>
+          </div>
+          <span id="tlCountBadge" class="meta-tag">0 sự kiện</span>
+        </div>
+        <div id="liveTimelineBox" class="tl-box">
+          <div class="empty">Đang kết nối luồng sự kiện bot...</div>
         </div>
       </div>
     </section>
@@ -2867,7 +3130,7 @@
     let statsCoinFilter = "ALL";
     let statsYearFilter = "ALL";
     let statsMonthFilter = "ALL";
-    let periodTab = "year";
+    let periodTab = "heatmap";
     let selectedSymbol = "";
     let selectedTf = "15m";
     let modalSymbol = "";
@@ -3220,20 +3483,47 @@
       }
     }
 
+    function updateDynamicPageHeading() {
+      const hEl = document.getElementById("pageHeading");
+      if (!hEl) return;
+      const activeView = document.querySelector(".view.active")?.id || "view-chart";
+      if (activeView === "view-chart") {
+        if (replayState?.payload?.symbol) {
+          hEl.textContent = `▶ Replay · ${shortSym(replayState.payload.symbol)} (15m)`;
+        } else if (selectedSymbol) {
+          hEl.textContent = `${shortSym(selectedSymbol)} · ${selectedTf}`;
+        } else {
+          hEl.textContent = "Biểu đồ & Giám sát";
+        }
+        return;
+      }
+      if (activeView === "view-stats") {
+        const coinPart = statsCoinFilter !== "ALL" ? shortSym(statsCoinFilter) : "8 Coin";
+        let timePart = statsSource === "live" ? "Live" : "Tất cả năm";
+        if (statsMonthFilter !== "ALL") {
+          const [yy, mm] = statsMonthFilter.split("-");
+          timePart = `Tháng ${parseInt(mm, 10)}/${yy}`;
+        } else if (statsYearFilter !== "ALL") {
+          timePart = `Năm ${statsYearFilter}`;
+        }
+        hEl.textContent = `${coinPart} · ${timePart}`;
+        return;
+      }
+      const titles = {
+        "view-positions": "Vị thế & Lịch sử",
+        "view-logs": "Watchlist & Suy luận AI",
+      };
+      hEl.textContent = titles[activeView] || "ST+BOS K6-E5";
+    }
+
     function switchView(v) {
       const doSwitch = () => {
         document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
         const targetEl = document.getElementById("view-" + v);
         targetEl.classList.add("active");
         document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-        const titles = {
-          chart: "Biểu đồ & Giám sát",
-          positions: "Vị thế & Lịch sử",
-          stats: "Thống kê hiệu suất",
-          logs: "Watchlist & Suy luận AI",
-        };
-        document.getElementById("pageHeading").textContent = titles[v] || "ST+BOS K6-E5";
-        if (v === "chart" && chart) setTimeout(() => fitChart(), 60);
+        updateDynamicPageHeading();
+        if (v === "chart" && chart) setTimeout(() => { const c = document.getElementById("tvChart"); if (c && c.clientWidth > 50) chart.applyOptions({ width: c.clientWidth, height: Math.max(390, c.clientHeight || 440) }); }, 60);
         if (v === "positions") {
           setTimeout(() => triggerHeroSheen(), 220);
         }
@@ -3257,14 +3547,239 @@
       }, 60);
     }
 
+    let chartGridMode = "1x1";
+    let multiCharts = [];
+    let replayState = null;
+    let previewSlLine = null;
+    let currentBarCloseMs = 0;
+    let currentTfMs = 900000;
+    let chartOldestTsMs = 0;
+    let chartHasMore = false;
+    let chartLoadingMore = false;
+    let isCrosshairHovering = false;
+    let chartWs = null;
+    let chartWsPing = null;
+    let chartWsReconn = null;
+    let chartWsKey = "";
+    let crosshairMagnet = false;
+    let soundAlertsEnabled = (localStorage.getItem("k6_alerts") !== "0");
+    let tlFilter = "all";
+    let _prevAlertSnap = { hot: new Set(), posCount: null, histLen: null };
+
+    function _bitgetWsChannel(tf) {
+      return { "15m": "candle15m", "1h": "candle1H", "2h": null, "4h": "candle4H" }[tf] || "candle15m";
+    }
+
+    function _setWsBadge(live, txt) {
+      const dot = document.getElementById("tvWsDot");
+      const el = document.getElementById("tvWsTxt");
+      if (dot) dot.className = live ? "tv-live-dot" : "tv-live-dot off";
+      if (el) el.textContent = txt || (live ? "LIVE" : "WS");
+    }
+
+    function disconnectChartWs() {
+      clearInterval(chartWsPing); chartWsPing = null;
+      clearTimeout(chartWsReconn); chartWsReconn = null;
+      chartWsKey = "";
+      if (chartWs) {
+        try { chartWs.onclose = null; chartWs.close(); } catch (e) {}
+        chartWs = null;
+      }
+      _setWsBadge(false, "WS");
+    }
+
+    function applyRealtimeTick(px, volVal = null, openTsMs = null, oVal = null, hVal = null, lVal = null) {
+      if (replayState || chartGridMode !== "1x1" || !candleSeries || !lastChartPayload) return;
+      const cs = lastChartPayload.candles || [];
+      if (!cs.length || !px || px <= 0) return;
+      const tzShift = 7 * 3600;
+      const lastBar = cs[cs.length - 1];
+      const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+      let targetTime = lastBar.time;
+      if (openTsMs && openTsMs > 0) {
+        targetTime = Math.floor(openTsMs / 1000) + tzShift;
+      } else {
+        const nowSlot = Math.floor(Date.now() / (currentTfMs || 900000)) * barTfSec + tzShift;
+        if (nowSlot > lastBar.time) targetTime = nowSlot;
+      }
+
+      let activeBar;
+      if (targetTime > lastBar.time) {
+        // Bar rolled over! Create brand-new live candle immediately like TradingView
+        activeBar = {
+          time: targetTime,
+          open: (oVal && oVal > 0) ? oVal : px,
+          high: (hVal && hVal > 0) ? Math.max(hVal, px) : px,
+          low: (lVal && lVal > 0) ? Math.min(lVal, px) : px,
+          close: px,
+        };
+        cs.push(activeBar);
+        currentBarCloseMs = (targetTime - tzShift + barTfSec) * 1000;
+        const vs = lastChartPayload.volumes || [];
+        const vObj = { time: targetTime, value: Number(volVal || 0), color: activeBar.close >= activeBar.open ? "rgba(5, 150, 105, 0.32)" : "rgba(220, 38, 38, 0.32)" };
+        vs.push(vObj);
+        try { candleSeries.update(activeBar); if (overlays.vol) volSeries.update(vObj); } catch (e) {}
+        // Refresh closed-bar indicators 2.5s after candle rollover
+        setTimeout(() => { if (!replayState && selectedSymbol) loadChart(selectedSymbol, selectedTf, true, true); }, 2500);
+      } else {
+        // Update current forming candle tick-by-tick!
+        if (oVal && oVal > 0) lastBar.open = oVal;
+        lastBar.close = px;
+        lastBar.high = Math.max(lastBar.high, hVal ? Math.max(hVal, px) : px);
+        lastBar.low = Math.min(lastBar.low, lVal ? Math.min(lVal, px) : px);
+        activeBar = lastBar;
+        try { candleSeries.update(activeBar); } catch (e) {}
+        if (volVal != null && overlays.vol && (lastChartPayload.volumes || []).length) {
+          const vLast = lastChartPayload.volumes[lastChartPayload.volumes.length - 1];
+          if (vLast.time === activeBar.time) {
+            vLast.value = Number(volVal);
+            vLast.color = activeBar.close >= activeBar.open ? "rgba(5, 150, 105, 0.32)" : "rgba(220, 38, 38, 0.32)";
+            try { volSeries.update(vLast); } catch (e) {}
+          }
+        }
+      }
+
+      if (!isCrosshairHovering) {
+        const ohlcEl = document.getElementById("ohlcFloat");
+        const pct = activeBar.open ? (((activeBar.close - activeBar.open) / activeBar.open) * 100) : 0;
+        if (ohlcEl) {
+          ohlcEl.innerHTML =
+            `<b>${shortSym(lastChartPayload.symbol)} (${lastChartPayload.tf})</b> · O <b>${fmtPx(activeBar.open)}</b> H <b>${fmtPx(activeBar.high)}</b> L <b>${fmtPx(activeBar.low)}</b> C <b class="${activeBar.close>=activeBar.open?'pos':'neg'}">${fmtPx(activeBar.close)} (${pct>=0?'+':''}${pct.toFixed(2)}%)</b>`;
+        }
+      }
+      scheduleDrawOverlay();
+    }
+
+    function connectChartRealtimeWs(sym, tf) {
+      if (!sym) return;
+      const base = sym.split("/")[0].split(":")[0].toUpperCase();
+      const instId = `${base}USDT`;
+      const key = `${instId}|${tf}`;
+      if (chartWsKey === key && chartWs && chartWs.readyState <= 1) return;
+      disconnectChartWs();
+      chartWsKey = key;
+      try {
+        const ws = new WebSocket("wss://ws.bitget.com/v2/ws/public");
+        chartWs = ws;
+        ws.onopen = () => {
+          if (chartWs !== ws) return;
+          _setWsBadge(true, "LIVE");
+          const args = [{ instType: "USDT-FUTURES", channel: "ticker", instId }];
+          const cCh = _bitgetWsChannel(tf);
+          if (cCh) args.push({ instType: "USDT-FUTURES", channel: cCh, instId });
+          ws.send(JSON.stringify({ op: "subscribe", args }));
+          chartWsPing = setInterval(() => {
+            if (ws.readyState === 1) { try { ws.send("ping"); } catch (e) {} }
+          }, 22000);
+        };
+        ws.onmessage = (ev) => {
+          if (ev.data === "pong" || chartWs !== ws) return;
+          try {
+            const msg = JSON.parse(ev.data);
+            if (!msg || !Array.isArray(msg.data) || !msg.data.length) return;
+            const ch = msg.arg?.channel || "";
+            if (ch === "ticker") {
+              const t = msg.data[0];
+              const lastPx = parseFloat(t.lastPr || t.markPrice || 0);
+              if (lastPx > 0) applyRealtimeTick(lastPx);
+            } else if (ch.startsWith("candle")) {
+              const row = msg.data[msg.data.length - 1];
+              if (Array.isArray(row) && row.length >= 6) {
+                applyRealtimeTick(
+                  parseFloat(row[4]),
+                  parseFloat(row[5]),
+                  parseInt(row[0], 10),
+                  parseFloat(row[1]),
+                  parseFloat(row[2]),
+                  parseFloat(row[3])
+                );
+              }
+            }
+          } catch (e) {}
+        };
+        ws.onerror = () => { _setWsBadge(false, "WS"); };
+        ws.onclose = () => {
+          clearInterval(chartWsPing); chartWsPing = null;
+          if (chartWs === ws) {
+            _setWsBadge(false, "WS");
+            chartWsReconn = setTimeout(() => {
+              if (!document.hidden && selectedSymbol && chartGridMode === "1x1" && !replayState) {
+                connectChartRealtimeWs(selectedSymbol, selectedTf);
+              }
+            }, 3000);
+          }
+        };
+      } catch (e) {
+        _setWsBadge(false, "WS");
+      }
+    }
+
+    async function loadMoreChartHistory() {
+      if (chartLoadingMore || !chartHasMore || !chartOldestTsMs || replayState || !lastChartPayload || !chart) return;
+      chartLoadingMore = true;
+      const sym = lastChartPayload.symbol;
+      const tf = lastChartPayload.tf;
+      const curRange = chart.timeScale().getVisibleLogicalRange();
+      try {
+        const res = await fetch(`/api/chart_history?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&before_ts=${chartOldestTsMs}`);
+        const d = await res.json();
+        if (!res.ok || !d.candles || !d.candles.length) {
+          chartHasMore = false;
+          return;
+        }
+        // Only splice if user is still viewing the same symbol & TF
+        if (!lastChartPayload || lastChartPayload.symbol !== sym || lastChartPayload.tf !== tf || replayState) return;
+        const firstExistingT = lastChartPayload.candles.length ? lastChartPayload.candles[0].time : Infinity;
+        const newCandles = d.candles.filter(c => c.time < firstExistingT);
+        if (!newCandles.length) { chartHasMore = false; return; }
+        const added = newCandles.length;
+        const newVols = (d.volumes || []).filter(v => v.time < firstExistingT);
+        const newEma = (d.ema200 || []).filter(e => e.time < firstExistingT);
+        const newStB = (d.st_bull || []).filter(s => s.time < firstExistingT);
+        const newStR = (d.st_bear || []).filter(s => s.time < firstExistingT);
+        const newMrk = (d.markers || []).filter(m => m.time < firstExistingT);
+
+        lastChartPayload.candles = newCandles.concat(lastChartPayload.candles);
+        lastChartPayload.volumes = newVols.concat(lastChartPayload.volumes || []);
+        lastChartPayload.ema200 = newEma.concat(lastChartPayload.ema200 || []);
+        lastChartPayload.st_bull = newStB.concat(lastChartPayload.st_bull || []);
+        lastChartPayload.st_bear = newStR.concat(lastChartPayload.st_bear || []);
+        lastChartPayload.markers = newMrk.concat(lastChartPayload.markers || []);
+        chartOldestTsMs = Number(d.oldest_ts_ms || 0);
+        chartHasMore = Boolean(d.has_more);
+
+        candleSeries.setData(lastChartPayload.candles);
+        volSeries.setData(overlays.vol ? lastChartPayload.volumes : []);
+        emaSeries.setData(overlays.ema ? lastChartPayload.ema200 : []);
+        stBullSeries.setData(overlays.st ? lastChartPayload.st_bull : []);
+        stBearSeries.setData(overlays.st ? lastChartPayload.st_bear : []);
+        candleSeries.setMarkers(overlays.bos ? lastChartPayload.markers : []);
+
+        if (curRange) {
+          chart.timeScale().setVisibleLogicalRange({ from: curRange.from + added, to: curRange.to + added });
+        }
+        document.getElementById("chartMeta").textContent = `${lastChartPayload.candles.length.toLocaleString("vi-VN")} nến · ${tf} · Kéo trái tải thêm`;
+      } catch (e) {
+      } finally {
+        chartLoadingMore = false;
+      }
+    }
+
     function initChart() {
       const container = document.getElementById("tvChart");
+      const initH = Math.max(390, container.clientHeight || 440);
       chart = LightweightCharts.createChart(container, {
         width: container.clientWidth,
-        height: 468,
-        crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
-        rightPriceScale: { borderColor: "#e5e7eb" },
-        timeScale: { timeVisible: true, secondsVisible: false, borderColor: "#e5e7eb" },
+        height: initH,
+        crosshair: { mode: crosshairMagnet ? LightweightCharts.CrosshairMode.Magnet : LightweightCharts.CrosshairMode.Normal },
+        rightPriceScale: { borderColor: "#e5e7eb", scaleMargins: { top: 0.08, bottom: 0.22 } },
+        timeScale: {
+          timeVisible: true, secondsVisible: false, borderColor: "#e5e7eb",
+          rightOffset: 12, barSpacing: 7, minBarSpacing: 2, fixLeftEdge: false,
+        },
+        kineticScroll: { touch: true, mouse: true },
+        handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: true },
+        handleScale: { axisPressedMouseMove: { time: true, price: true }, mouseWheel: true, pinch: true },
         localization: { priceFormatter: p => fmtPx(p) },
       });
       candleSeries = chart.addCandlestickSeries({
@@ -3275,19 +3790,26 @@
       volSeries = chart.addHistogramSeries({
         priceFormat: { type: "volume" },
         priceScaleId: "vol",
+        priceLineVisible: false,
+        lastValueVisible: false,
       });
-      chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.78, bottom: 0 } });
-      emaSeries = chart.addLineSeries({ color: "#7c3aed", lineWidth: 2, title: "EMA200", priceLineVisible: false, lastValueVisible: true });
-      stBullSeries = chart.addLineSeries({ color: "#059669", lineWidth: 2, title: "ST↑", priceLineVisible: false, lastValueVisible: false });
-      stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 2, title: "ST↓", priceLineVisible: false, lastValueVisible: false });
+      chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.80, bottom: 0 } });
+      emaSeries = chart.addLineSeries({ color: "#7c3aed", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
+      stBullSeries = chart.addLineSeries({ color: "#059669", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
+      stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
       applyChartTheme();
+      initDrawCanvasEngine();
 
       const ohlcEl = document.getElementById("ohlcFloat");
       let lastCrossTime = null;
       let crossRaf = 0;
       let pendingCrossParam = null;
       chart.subscribeCrosshairMove(param => {
-        if (!param || !param.time || !lastChartPayload) return;
+        if (!param || !param.time || !lastChartPayload) {
+          isCrosshairHovering = false;
+          return;
+        }
+        isCrosshairHovering = true;
         if (param.time === lastCrossTime) return;
         pendingCrossParam = param;
         if (crossRaf) return;
@@ -3302,38 +3824,835 @@
           const em = p.seriesData.get(emaSeries);
           const d = new Date(p.time * 1000);
           const ts = `${String(d.getUTCDate()).padStart(2,'0')}/${String(d.getUTCMonth()+1).padStart(2,'0')} ${String(d.getUTCHours()).padStart(2,'0')}:${String(d.getUTCMinutes()).padStart(2,'0')}`;
+          const pctChg = c.open ? (((c.close - c.open) / c.open) * 100) : 0;
           if (ohlcEl) {
             ohlcEl.innerHTML =
-              `<b>${ts}</b> · O <b>${fmtPx(c.open)}</b> H <b>${fmtPx(c.high)}</b> L <b>${fmtPx(c.low)}</b> C <b class="${c.close>=c.open?'pos':'neg'}">${fmtPx(c.close)}</b>` +
+              `<b>${ts}</b> · O <b>${fmtPx(c.open)}</b> H <b>${fmtPx(c.high)}</b> L <b>${fmtPx(c.low)}</b> C <b class="${c.close>=c.open?'pos':'neg'}">${fmtPx(c.close)} (${pctChg>=0?'+':''}${pctChg.toFixed(2)}%)</b>` +
               (v ? ` · Vol <b>${fmtNum(v.value, 0)}</b>` : "") +
               (em ? ` · <span style="color:#7c3aed">EMA ${fmtPx(em.value)}</span>` : "");
           }
         });
       });
 
+      // TRUE TradingView Infinite Scroll Left + 60fps Canvas Overlay Sync
+      chart.timeScale().subscribeVisibleLogicalRangeChange(range => {
+        scheduleDrawOverlay();
+        if (!range || replayState || chartLoadingMore || !chartHasMore) return;
+        if (range.from < 80) loadMoreChartHistory();
+      });
+
+      // Keep canvas synced during vertical price-axis drag & TradingView price-axis wheel zoom!
+      container.addEventListener("pointermove", (e) => {
+        if (e.buttons) scheduleDrawOverlay();
+      }, { passive: true });
+
+      container.addEventListener("wheel", (e) => {
+        const rect = container.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        const pScaleW = (chart && chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
+          ? chart.priceScale("right").width()
+          : 68;
+        const plotW = rect.width - Math.max(52, pScaleW);
+        // TradingView behavior: scrolling mouse wheel directly over right price axis scales Y-axis & unlocks 4-way drag!
+        if (relX >= plotW && chart && candleSeries) {
+          e.preventDefault();
+          e.stopPropagation();
+          const ps = chart.priceScale("right");
+          const curOpts = ps.options();
+          const sm = curOpts.scaleMargins || { top: 0.08, bottom: 0.22 };
+          // Smooth, gradual vertical scaling like TradingView (normalized for both mouse wheel & trackpad)
+          const normDelta = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 100) / 100;
+          const step = normDelta * 0.011;
+          const nextTop = Math.max(0.02, Math.min(0.34, sm.top + step));
+          const nextBot = Math.max(0.04, Math.min(0.38, sm.bottom + step));
+          ps.applyOptions({ autoScale: false, scaleMargins: { top: nextTop, bottom: nextBot } });
+          _syncAutoScaleBtn(false);
+          scheduleDrawOverlay();
+          return;
+        }
+        scheduleDrawOverlay();
+      }, { passive: false, capture: true });
+
+      // TradingView double-click on right price axis -> restore Auto-Scale cleanly
+      container.addEventListener("dblclick", (e) => {
+        const rect = container.getBoundingClientRect();
+        const relX = e.clientX - rect.left;
+        const pScaleW = (chart && chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
+          ? chart.priceScale("right").width()
+          : 68;
+        if (relX >= rect.width - Math.max(52, pScaleW) && chart) {
+          chart.priceScale("right").applyOptions({ autoScale: true, scaleMargins: { top: 0.08, bottom: 0.22 } });
+          _syncAutoScaleBtn(true);
+          scheduleDrawOverlay();
+        }
+      });
+
+      if (typeof ResizeObserver !== "undefined") {
+        let roRaf = 0;
+        const ro = new ResizeObserver(() => {
+          if (roRaf) return;
+          roRaf = requestAnimationFrame(() => {
+            roRaf = 0;
+            if (chart && container.clientWidth > 50) {
+              chart.applyOptions({ width: container.clientWidth, height: Math.max(390, container.clientHeight || 440) });
+              syncDrawCanvasSize();
+              scheduleDrawOverlay();
+            }
+          });
+        });
+        ro.observe(container);
+      }
+
       let resizeRaf = 0;
       window.addEventListener("resize", () => {
         if (resizeRaf) return;
         resizeRaf = requestAnimationFrame(() => {
           resizeRaf = 0;
-          if (chart) chart.applyOptions({ width: container.clientWidth });
-          if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth });
+          if (chart && container.clientWidth > 50) chart.applyOptions({ width: container.clientWidth, height: Math.max(390, container.clientHeight || 440) });
+          const eqEl = document.getElementById("eqChart");
+          if (eqChart && eqEl && eqEl.clientWidth > 50) eqChart.applyOptions({ width: eqEl.clientWidth });
         });
       });
     }
 
     function fitChart() { if (chart) chart.timeScale().fitContent(); }
 
+    function resetChartView() {
+      if (!chart || !lastChartPayload || !(lastChartPayload.candles || []).length) return;
+      const n = lastChartPayload.candles.length;
+      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 6 });
+    }
+
+    function zoomChart(factor) {
+      if (!chart) return;
+      const r = chart.timeScale().getVisibleLogicalRange();
+      if (!r) return;
+      const span = Math.max(15, (r.to - r.from) * factor);
+      chart.timeScale().setVisibleLogicalRange({ from: r.to - span, to: r.to });
+    }
+
+    function toggleCrosshairMagnet() {
+      crosshairMagnet = !crosshairMagnet;
+      const btn = document.getElementById("magnetBtn");
+      if (btn) btn.classList.toggle("active", crosshairMagnet);
+      if (chart) chart.applyOptions({ crosshair: { mode: crosshairMagnet ? LightweightCharts.CrosshairMode.Magnet : LightweightCharts.CrosshairMode.Normal } });
+    }
+
+    /* === TRADINGVIEW 60FPS CANVAS ENGINE: LONG/SHORT POSITION BOX + DRAWING TOOLS === */
+    let activeDrawTool = "cursor";
+    let showUserDrawings = true;
+    let drawPendingPt = null;
+    let drawHoverPt = null;
+    let _drawRaf = 0;
+    let _allDrawingsMap = (() => {
+      try { return JSON.parse(localStorage.getItem("k6_drawings_v1") || "{}"); } catch (e) { return {}; }
+    })();
+
+    function _curDrawKey() {
+      return (replayState?.payload?.symbol || lastChartPayload?.symbol || selectedSymbol || "GLOBAL");
+    }
+    function _getDrawings() {
+      const k = _curDrawKey();
+      if (!_allDrawingsMap[k]) _allDrawingsMap[k] = [];
+      return _allDrawingsMap[k];
+    }
+    function _saveDrawings() {
+      try { localStorage.setItem("k6_drawings_v1", JSON.stringify(_allDrawingsMap)); } catch (e) {}
+    }
+
+    function setDrawTool(tool) {
+      activeDrawTool = tool || "cursor";
+      drawPendingPt = null;
+      drawHoverPt = null;
+      ["cursor", "trendline", "hline", "ray", "rect", "rr_long", "rr_short", "measure"].forEach(t => {
+        const b = document.getElementById("dt_" + t);
+        if (b) b.classList.toggle("active", t === activeDrawTool);
+      });
+      const cv = document.getElementById("tvDrawCanvas");
+      if (cv) cv.classList.toggle("drawing", activeDrawTool !== "cursor");
+      scheduleDrawOverlay();
+    }
+
+    function toggleDrawingsVisibility() {
+      showUserDrawings = !showUserDrawings;
+      const b = document.getElementById("dt_eye");
+      if (b) b.classList.toggle("active", !showUserDrawings);
+      scheduleDrawOverlay();
+    }
+
+    function deleteDrawings(ev) {
+      const arr = _getDrawings();
+      if (!arr.length) return showToast("Không có nét vẽ nào trên coin này.");
+      if (ev && ev.shiftKey) {
+        _allDrawingsMap[_curDrawKey()] = [];
+        _saveDrawings();
+        showToast("Đã xóa toàn bộ nét vẽ của " + shortSym(_curDrawKey()));
+      } else {
+        arr.pop();
+        _saveDrawings();
+        showToast("Đã xóa nét vẽ gần nhất (Shift+Click để xóa hết).");
+      }
+      scheduleDrawOverlay();
+    }
+
+    function syncDrawCanvasSize() {
+      const cv = document.getElementById("tvDrawCanvas");
+      const wrap = document.getElementById("tvChart");
+      if (!cv || !wrap) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+      }
+    }
+
+    function _getActiveCandles() {
+      return (replayState ? replayState.payload?.candles : lastChartPayload?.candles) || [];
+    }
+
+    function _xyToPoint(x, y) {
+      const cs = _getActiveCandles();
+      if (!chart || !candleSeries || !cs.length) return null;
+      const logIdx = chart.timeScale().coordinateToLogical(x);
+      let price = candleSeries.coordinateToPrice(y);
+      if (logIdx == null || price == null || !isFinite(price)) return null;
+      const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+      const rounded = Math.round(logIdx);
+      let timeSec;
+      if (rounded >= 0 && rounded < cs.length) {
+        const bar = cs[rounded];
+        timeSec = bar.time;
+        if (crosshairMagnet) {
+          const cands = [bar.open, bar.high, bar.low, bar.close];
+          let best = price, bestD = Infinity;
+          for (const v of cands) {
+            const cy = candleSeries.priceToCoordinate(v);
+            if (cy != null && Math.abs(cy - y) < bestD) { bestD = Math.abs(cy - y); best = v; }
+          }
+          if (bestD < 26) price = best;
+        }
+      } else if (rounded >= cs.length) {
+        timeSec = cs[cs.length - 1].time + (rounded - (cs.length - 1)) * barTfSec;
+      } else {
+        timeSec = cs[0].time + rounded * barTfSec;
+      }
+      return { time: timeSec, price: Number(price), idx: rounded };
+    }
+
+    function _pointToXY(timeSec, price) {
+      const cs = _getActiveCandles();
+      if (!chart || !candleSeries || !cs.length) return null;
+      const y = candleSeries.priceToCoordinate(price);
+      if (y == null || !isFinite(y)) return null;
+      let x = chart.timeScale().timeToCoordinate(timeSec);
+      if (x == null) {
+        // Interpolate via logical index for future or off-series timestamps
+        const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+        const lastIdx = cs.length - 1;
+        const estLog = lastIdx + (timeSec - cs[lastIdx].time) / Math.max(1, barTfSec);
+        x = chart.timeScale().logicalToCoordinate(estLog);
+      }
+      if (x == null || !isFinite(x)) return null;
+      return { x, y };
+    }
+
+    function initDrawCanvasEngine() {
+      const cv = document.getElementById("tvDrawCanvas");
+      if (!cv || cv._bound) return;
+      cv._bound = true;
+      syncDrawCanvasSize();
+
+      cv.addEventListener("pointerdown", (e) => {
+        if (activeDrawTool === "cursor") return;
+        const rect = cv.getBoundingClientRect();
+        const pt = _xyToPoint(e.clientX - rect.left, e.clientY - rect.top);
+        if (!pt) return;
+
+        if (activeDrawTool === "hline" || activeDrawTool === "ray") {
+          _getDrawings().push({ type: activeDrawTool, p1: pt });
+          _saveDrawings();
+          setDrawTool("cursor");
+          return;
+        }
+        if (!drawPendingPt) {
+          drawPendingPt = pt;
+          drawHoverPt = pt;
+          scheduleDrawOverlay();
+        } else {
+          if (activeDrawTool === "measure") {
+            // Keep measure displayed until next click or Esc
+            drawHoverPt = pt;
+            _getDrawings().push({ type: "measure", p1: drawPendingPt, p2: pt });
+            _saveDrawings();
+            drawPendingPt = null;
+            setDrawTool("cursor");
+          } else {
+            _getDrawings().push({ type: activeDrawTool, p1: drawPendingPt, p2: pt });
+            _saveDrawings();
+            drawPendingPt = null;
+            drawHoverPt = null;
+            setDrawTool("cursor");
+          }
+        }
+      });
+
+      cv.addEventListener("pointermove", (e) => {
+        if (activeDrawTool === "cursor") return;
+        const rect = cv.getBoundingClientRect();
+        drawHoverPt = _xyToPoint(e.clientX - rect.left, e.clientY - rect.top);
+        scheduleDrawOverlay();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && activeDrawTool !== "cursor") {
+          setDrawTool("cursor");
+        }
+      });
+    }
+
+    function scheduleDrawOverlay() {
+      if (_drawRaf) return;
+      _drawRaf = requestAnimationFrame(() => {
+        _drawRaf = 0;
+        renderDrawOverlay();
+      });
+    }
+
+    function _syncAutoScaleBtn(isAuto) {
+      const b = document.getElementById("tvAutoBtn");
+      if (b) b.classList.toggle("active", Boolean(isAuto));
+    }
+
+    function toggleChartAutoScale() {
+      if (!chart) return;
+      const ps = chart.priceScale("right");
+      const next = !(ps.options().autoScale);
+      ps.applyOptions(next ? { autoScale: true, scaleMargins: { top: 0.08, bottom: 0.22 } } : { autoScale: false });
+      _syncAutoScaleBtn(next);
+      scheduleDrawOverlay();
+    }
+
+    let chartLogScale = false;
+    function toggleChartLogScale() {
+      if (!chart) return;
+      chartLogScale = !chartLogScale;
+      chart.priceScale("right").applyOptions({
+        mode: chartLogScale ? LightweightCharts.PriceScaleMode.Logarithmic : LightweightCharts.PriceScaleMode.Normal,
+      });
+      const b = document.getElementById("tvLogBtn");
+      if (b) b.classList.toggle("active", chartLogScale);
+      scheduleDrawOverlay();
+    }
+
+    function _drawPill(ctx, text, x, y, bg, fg = "#ffffff", align = "left", maxRightX = 99999) {
+      ctx.save();
+      ctx.font = "700 10.5px 'JetBrains Mono', monospace";
+      const tw = ctx.measureText(text).width;
+      const padX = 7, h = 19, w = tw + padX * 2;
+      let bx = x;
+      if (align === "right") bx = x - w;
+      else if (align === "center") bx = x - w / 2;
+      // Keep pill strictly inside the chart plot area (never overlapping right price axis!)
+      bx = Math.max(6, Math.min(bx, maxRightX - w - 6));
+      const by = y - h / 2;
+      ctx.fillStyle = bg;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, w, h, 5);
+      ctx.fill();
+      ctx.fillStyle = fg;
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, bx + padX, y + 0.5);
+      ctx.restore();
+    }
+
+    function _drawTradingViewPositionBox(ctx, plotW, plotH, box) {
+      const { side, entryPrice, initSl, activeSl, targetPrice, targetLabel, startTime, endTime, trailOn } = box;
+      if (!entryPrice || !initSl) return;
+      const pEntry = _pointToXY(startTime, entryPrice);
+      const pEnd = _pointToXY(endTime, entryPrice);
+      const yEntry = candleSeries.priceToCoordinate(entryPrice);
+      const yInitSl = candleSeries.priceToCoordinate(initSl);
+      const yTarget = targetPrice ? candleSeries.priceToCoordinate(targetPrice) : null;
+      if (yEntry == null || yInitSl == null) return;
+
+      // Strictly inside plotW so nothing touches the right price scale
+      const rawX1 = pEntry ? pEntry.x : 40;
+      const rawX2 = pEnd ? pEnd.x : (plotW - 10);
+      const x1 = Math.max(6, Math.min(rawX1, plotW - 76));
+      const x2 = Math.max(x1 + 56, Math.min(rawX2, plotW - 6));
+      const bw = x2 - x1;
+
+      const isLong = side === "long";
+      const slPct = Math.abs(entryPrice - initSl) / entryPrice * 100;
+
+      // 1. Red Risk Zone (Entry <-> Init SL)
+      const rTop = Math.min(yEntry, yInitSl);
+      const rH = Math.max(2, Math.abs(yInitSl - yEntry));
+      ctx.fillStyle = "rgba(239, 68, 68, 0.16)";
+      ctx.fillRect(x1, rTop, bw, rH);
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.75)";
+      ctx.lineWidth = 1.25;
+      ctx.strokeRect(x1, rTop, bw, rH);
+
+      // 2. Green Reward Zone (Entry <-> Target / BE / Exit)
+      if (yTarget != null) {
+        const gTop = Math.min(yEntry, yTarget);
+        const gH = Math.max(2, Math.abs(yTarget - yEntry));
+        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.fillRect(x1, gTop, bw, gH);
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.78)";
+        ctx.lineWidth = 1.25;
+        ctx.strokeRect(x1, gTop, bw, gH);
+      }
+
+      // 3. Blue Entry Line
+      ctx.strokeStyle = "#2563eb";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, yEntry);
+      ctx.lineTo(x2, yEntry);
+      ctx.stroke();
+
+      // 4. Active SL / Trailing 2H Dashed Amber Line (if moved from init_sl)
+      if (activeSl && Math.abs(activeSl - initSl) / entryPrice > 0.0003) {
+        const yAct = candleSeries.priceToCoordinate(activeSl);
+        if (yAct != null) {
+          ctx.save();
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x1, yAct);
+          ctx.lineTo(x2, yAct);
+          ctx.stroke();
+          ctx.restore();
+          _drawPill(ctx, `${trailOn ? "KÉP 2H" : "SL"} ${fmtPx(activeSl)}`, x2 - 4, yAct, "#d97706", "#ffffff", "right", plotW);
+        }
+      }
+
+      // Clean non-overlapping pills clamped strictly inside plotW
+      _drawPill(ctx, `SL GỐC -1.0R · ${fmtPx(initSl)} (-${slPct.toFixed(2)}%)`, x1 + 6, isLong ? (yInitSl + 12) : (yInitSl - 12), "#e11d48", "#ffffff", "left", plotW);
+      _drawPill(ctx, `ENTRY ${fmtPx(entryPrice)}`, x1 + 6, yEntry, "#2563eb", "#ffffff", "left", plotW);
+      if (yTarget != null && targetLabel) {
+        _drawPill(ctx, targetLabel, x1 + 6, isLong ? (yTarget - 12) : (yTarget + 12), "#059669", "#ffffff", "left", plotW);
+      }
+    }
+
+    function _renderOneDrawing(ctx, W, d, isPreview = false) {
+      ctx.save();
+      if (isPreview) ctx.globalAlpha = 0.78;
+      if (d.type === "hline" && d.p1) {
+        const y = candleSeries.priceToCoordinate(d.p1.price);
+        if (y != null) {
+          ctx.strokeStyle = "#0ea5e9";
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W - 64, y); ctx.stroke();
+          _drawPill(ctx, fmtPx(d.p1.price), W - 70, y, "#0284c7", "#ffffff", "right");
+        }
+      } else if (d.type === "ray" && d.p1) {
+        const p = _pointToXY(d.p1.time, d.p1.price);
+        if (p) {
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(W - 64, p.y); ctx.stroke();
+          ctx.fillStyle = "#f59e0b";
+          ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+          _drawPill(ctx, fmtPx(d.p1.price), p.x + 8, p.y - 12, "#d97706", "#ffffff", "left");
+        }
+      } else if (d.type === "trendline" && d.p1 && d.p2) {
+        const a = _pointToXY(d.p1.time, d.p1.price);
+        const b = _pointToXY(d.p2.time, d.p2.price);
+        if (a && b) {
+          ctx.strokeStyle = "#2563eb";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          ctx.fillStyle = "#2563eb";
+          ctx.beginPath(); ctx.arc(a.x, a.y, 3.5, 0, Math.PI * 2); ctx.arc(b.x, b.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      } else if (d.type === "rect" && d.p1 && d.p2) {
+        const a = _pointToXY(d.p1.time, d.p1.price);
+        const b = _pointToXY(d.p2.time, d.p2.price);
+        if (a && b) {
+          const rx = Math.min(a.x, b.x), ry = Math.min(a.y, b.y);
+          const rw = Math.abs(b.x - a.x), rh = Math.abs(b.y - a.y);
+          ctx.fillStyle = "rgba(124, 58, 237, 0.14)";
+          ctx.strokeStyle = "#7c3aed";
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeRect(rx, ry, rw, rh);
+        }
+      } else if ((d.type === "rr_long" || d.type === "rr_short") && d.p1 && d.p2) {
+        const isL = d.type === "rr_long";
+        const ep = d.p1.price;
+        const sl = d.p2.price;
+        const risk = Math.abs(ep - sl);
+        if (risk > 0) {
+          const tp = isL ? (ep + risk * 2.0) : (ep - risk * 2.0);
+          const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+          const endT = Math.max(d.p2.time, d.p1.time + barTfSec * 16);
+          _drawTradingViewPositionBox(ctx, W, 0, {
+            side: isL ? "long" : "short",
+            entryPrice: ep,
+            initSl: sl,
+            activeSl: null,
+            targetPrice: tp,
+            targetLabel: `TP +2.0R · ${fmtPx(tp)} (+${(risk * 2 / ep * 100).toFixed(2)}%)`,
+            startTime: d.p1.time,
+            endTime: endT,
+            trailOn: false,
+          });
+        }
+      } else if (d.type === "measure" && d.p1 && d.p2) {
+        const a = _pointToXY(d.p1.time, d.p1.price);
+        const b = _pointToXY(d.p2.time, d.p2.price);
+        if (a && b) {
+          const up = d.p2.price >= d.p1.price;
+          const col = up ? "#059669" : "#dc2626";
+          const fill = up ? "rgba(16, 185, 129, 0.16)" : "rgba(239, 68, 68, 0.16)";
+          const rx = Math.min(a.x, b.x), ry = Math.min(a.y, b.y);
+          const rw = Math.abs(b.x - a.x), rh = Math.abs(b.y - a.y);
+          ctx.fillStyle = fill; ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = col; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]); ctx.strokeRect(rx, ry, rw, rh);
+          ctx.setLineDash([]);
+          const pct = d.p1.price ? (((d.p2.price - d.p1.price) / d.p1.price) * 100) : 0;
+          const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+          const bars = Math.max(1, Math.round(Math.abs(d.p2.time - d.p1.time) / Math.max(1, barTfSec)));
+          const hrs = ((bars * barTfSec) / 3600).toFixed(1);
+          _drawPill(ctx, `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% · ${bars} nến (${hrs}h)`, (a.x + b.x) / 2, ry - 12, col, "#ffffff", "center");
+        }
+      }
+      ctx.restore();
+    }
+
+    function renderDrawOverlay() {
+      const cv = document.getElementById("tvDrawCanvas");
+      if (!cv || !chart || !candleSeries) return;
+      syncDrawCanvasSize();
+      const dpr = window.devicePixelRatio || 1;
+      const W = cv.width / dpr;
+      const H = cv.height / dpr;
+      const ctx = cv.getContext("2d");
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+
+      // Strictly clip all drawings & position boxes inside the candle plot area (never overlap right price scale or bottom time axis!)
+      const pScaleW = (chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
+        ? Math.max(54, chart.priceScale("right").width())
+        : 68;
+      const plotW = Math.max(100, W - pScaleW);
+      const plotH = Math.max(100, H - 28);
+      ctx.beginPath();
+      ctx.rect(0, 0, plotW, plotH);
+      ctx.clip();
+
+      const cs = _getActiveCandles();
+      const barTfSec = Math.round((currentTfMs || 900000) / 1000);
+
+      // 1. Draw Active Live Position Box OR Trade Replay Box (Screenshot #2 TradingView style!)
+      if (overlays.levels && cs.length) {
+        if (replayState) {
+          const d = replayState.payload;
+          const tr = replayState.trade;
+          const rVal = Number(tr.r_multiple ?? tr.net_r ?? 0);
+          const ep = Number(tr.entry_price || 0);
+          const sl = Number(tr.init_sl || 0) || (tr.side === "long" ? ep * 0.99 : ep * 1.01);
+          const exPx = Number(tr.exit_price || ep);
+          const pct = ep ? (Math.abs(exPx - ep) / ep * 100) : 0;
+          _drawTradingViewPositionBox(ctx, plotW, plotH, {
+            side: String(tr.side || "long").toLowerCase(),
+            entryPrice: ep,
+            initSl: sl,
+            activeSl: null,
+            targetPrice: exPx,
+            targetLabel: `EXIT ${rVal >= 0 ? "+" : ""}${rVal.toFixed(2)}R · ${fmtPx(exPx)} (${rVal>=0?'+':'-'}${pct.toFixed(2)}%)`,
+            startTime: d.entry_time || cs[Math.floor(cs.length / 3)].time,
+            endTime: d.exit_time || cs[cs.length - 1].time,
+            trailOn: false,
+          });
+        } else if (lastChartPayload?.position) {
+          const pos = lastChartPayload.position;
+          const lastT = cs[cs.length - 1].time;
+          const tzShift = 7 * 3600;
+          const entT = pos.entry_ts_ms > 0
+            ? (Math.floor(pos.entry_ts_ms / 1000) + tzShift)
+            : (lastT - Math.max(Number(pos.bars_held || 8), 8) * barTfSec);
+          const endT = lastT + barTfSec * 6;
+          const isL = pos.side === "long";
+          const ep = Number(pos.entry_price || 0);
+          const mark = Number(pos.mark_price || cs[cs.length - 1].close);
+          const bePx = pos.be_trigger_price ? Number(pos.be_trigger_price) : null;
+          let tgtPx = bePx;
+          let tgtLbl = bePx ? `BE +1.4R · ${fmtPx(bePx)}` : "";
+          if (pos.current_r != null && pos.current_r > 1.4) {
+            tgtPx = mark;
+            tgtLbl = `LIVE +${Number(pos.current_r).toFixed(2)}R · ${fmtPx(mark)}`;
+          } else if (bePx && pos.current_r != null) {
+            tgtLbl = `BE +1.4R · ${fmtPx(bePx)} (Hiện ${pos.current_r>=0?'+':''}${Number(pos.current_r).toFixed(2)}R)`;
+          }
+          _drawTradingViewPositionBox(ctx, plotW, plotH, {
+            side: pos.side,
+            entryPrice: ep,
+            initSl: Number(pos.init_sl || pos.active_sl || 0),
+            activeSl: pos.active_sl ? Number(pos.active_sl) : null,
+            targetPrice: tgtPx,
+            targetLabel: tgtLbl,
+            startTime: entT,
+            endTime: endT,
+            trailOn: Boolean(pos.trail_on),
+          });
+        }
+      }
+
+      // 2. Draw User Drawings (Trendlines, H-Lines, Rays, Rects, R:R Boxes, Ruler)
+      if (showUserDrawings) {
+        const list = _getDrawings();
+        for (const item of list) _renderOneDrawing(ctx, plotW, item, false);
+        if (activeDrawTool !== "cursor" && drawHoverPt) {
+          if (activeDrawTool === "hline" || activeDrawTool === "ray") {
+            _renderOneDrawing(ctx, plotW, { type: activeDrawTool, p1: drawHoverPt }, true);
+          } else if (drawPendingPt) {
+            _renderOneDrawing(ctx, plotW, { type: activeDrawTool, p1: drawPendingPt, p2: drawHoverPt }, true);
+          }
+        }
+      }
+      ctx.restore();
+    }
+
     function clearPriceLines() {
       priceLines.forEach(pl => { try { candleSeries.removePriceLine(pl); } catch(e){} });
       priceLines = [];
+      clearPreviewSlLine();
+    }
+
+    function clearPreviewSlLine() {
+      if (previewSlLine && candleSeries) {
+        try { candleSeries.removePriceLine(previewSlLine); } catch(e) {}
+      }
+      previewSlLine = null;
     }
 
     function toggleOverlay(k) {
       overlays[k] = !overlays[k];
-      const map = { ema: "ovEma", st: "ovSt", bos: "ovBos", levels: "ovLevels" };
-      if (map[k]) document.getElementById(map[k]).classList.toggle("on", overlays[k]);
-      if (lastChartPayload) applyChartPayload(lastChartPayload, false);
+      const map = { ema: "ovEma", st: "ovSt", vol: "ovVol", bos: "ovBos", levels: "ovLevels" };
+      if (map[k] && document.getElementById(map[k])) document.getElementById(map[k]).classList.toggle("on", overlays[k]);
+      if (replayState) renderReplayPayload(replayState);
+      else if (lastChartPayload) applyChartPayload(lastChartPayload, false);
+    }
+
+    function destroyMultiCharts() {
+      multiCharts.forEach(m => { try { m.chart.remove(); } catch(e) {} });
+      multiCharts = [];
+    }
+
+    async function setChartGridMode(mode) {
+      chartGridMode = mode;
+      ["1x1", "2x2", "4x2"].forEach(m => {
+        const id = m === "1x1" ? "gm1" : (m === "2x2" ? "gm2" : "gm4");
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle("active", m === mode);
+      });
+      const singleEl = document.getElementById("chartGrid");
+      const mgEl = document.getElementById("multiGridWrap");
+      if (mode === "1x1") {
+        destroyMultiCharts();
+        if (mgEl) { mgEl.className = "multi-grid-wrap"; mgEl.innerHTML = ""; }
+        if (singleEl) singleEl.style.display = "";
+        setTimeout(() => { if (chart) chart.applyOptions({ width: document.getElementById("tvChart").clientWidth }); }, 40);
+        return;
+      }
+      if (replayState) exitReplayMode(false);
+      if (singleEl) singleEl.style.display = "none";
+      if (mgEl) {
+        mgEl.className = "multi-grid-wrap " + (mode === "2x2" ? "g2" : "g4");
+        mgEl.innerHTML = `<div class="card" style="padding:28px;text-align:center;color:var(--muted);grid-column:1/-1;">Đang tải đồng bộ lưới ${mode} nến M15 từ Bitget...</div>`;
+      }
+      await loadMultiGrid(false);
+    }
+
+    async function loadMultiGrid(force = false) {
+      const mgEl = document.getElementById("multiGridWrap");
+      if (!mgEl || chartGridMode === "1x1") return;
+      try {
+        const res = await fetch(`/api/chart_mini_batch?force=${force ? 1 : 0}`);
+        const d = await res.json();
+        const items = (d.items || []).filter(x => x && x.symbol && (x.candles || []).length);
+        const maxCount = chartGridMode === "2x2" ? 4 : 8;
+        const shown = items.slice(0, maxCount);
+        destroyMultiCharts();
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        mgEl.innerHTML = shown.map((it, idx) => {
+          const chg = Number(it.chg24_pct || 0);
+          const posBadge = it.position ? `<span class="chip ${it.position.side==='long'?'chip-ok':'chip-bad'}" style="font-size:9.5px;padding:1px 6px;">${String(it.position.side).toUpperCase()}</span>` : "";
+          const stBadge = `<span class="chip ${it.st_dir==='BULL'?'chip-ok':'chip-bad'}" style="font-size:9.5px;padding:1px 6px;">ST ${it.st_dir==='BULL'?'↑':'↓'}</span>`;
+          return `
+            <div class="mg-tile" onclick="setChartGridMode('1x1'); onSelectSymbol('${esc(it.symbol)}');" title="Bấm để mở biểu đồ chi tiết ${esc(shortSym(it.symbol))}">
+              <div class="mg-head">
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <b>${esc(shortSym(it.symbol).replace('/USDT',''))}</b>
+                  ${posBadge}${stBadge}
+                </div>
+                <div style="font-family:var(--font-mono);font-size:11.5px;font-weight:700;">
+                  ${fmtPx(it.close)} <span class="${chg>=0?'pos':'neg'}">${chg>=0?'+':''}${chg.toFixed(2)}%</span>
+                </div>
+              </div>
+              <div id="mgCanvas_${idx}" class="mg-canvas"></div>
+            </div>`;
+        }).join("");
+
+        shown.forEach((it, idx) => {
+          const cEl = document.getElementById(`mgCanvas_${idx}`);
+          if (!cEl) return;
+          const mc = LightweightCharts.createChart(cEl, {
+            width: cEl.clientWidth,
+            height: chartGridMode === "2x2" ? 220 : 185,
+            layout: { background: { color: isDark ? "#131b17" : "#ffffff" }, textColor: isDark ? "#9eb3a8" : "#5a6b62", fontSize: 10 },
+            grid: { vertLines: { color: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)" }, horzLines: { color: isDark ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.04)" } },
+            rightPriceScale: { borderVisible: false },
+            timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false },
+            handleScroll: false, handleScale: false,
+          });
+          const cs = mc.addCandlestickSeries({
+            upColor: "#059669", downColor: "#dc2626", borderUpColor: "#059669", borderDownColor: "#dc2626",
+            wickUpColor: "#059669", wickDownColor: "#dc2626",
+            priceFormat: { type: "price", precision: it.precision || 4, minMove: it.min_move || 0.0001 },
+          });
+          cs.setData(it.candles || []);
+          const sb = mc.addLineSeries({ color: "#059669", lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false });
+          const sr = mc.addLineSeries({ color: "#dc2626", lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false });
+          sb.setData(it.st_bull || []);
+          sr.setData(it.st_bear || []);
+          if (it.position?.entry_price) cs.createPriceLine({ price: Number(it.position.entry_price), color: "#2563eb", lineWidth: 1, lineStyle: 2, title: "IN" });
+          if (it.position?.active_sl) cs.createPriceLine({ price: Number(it.position.active_sl), color: "#d97706", lineWidth: 1, lineStyle: 0, title: "SL" });
+          mc.timeScale().fitContent();
+          multiCharts.push({ chart: mc, el: cEl });
+        });
+      } catch (e) {
+        mgEl.innerHTML = `<div class="card" style="padding:20px;color:var(--red);grid-column:1/-1;">Lỗi tải lưới nhiều coin: ${esc(e.message)}</div>`;
+      }
+    }
+
+    async function openTradeReplay(trade) {
+      if (!trade || !trade.symbol) return;
+      if (chartGridMode !== "1x1") await setChartGridMode("1x1");
+      switchView("chart");
+      if (!chart) initChart();
+      const sym = trade.symbol;
+      const entMs = Number(trade.entry_ts || trade.entry_ts_ms || 0) || (trade.closed_at ? (Date.parse(trade.closed_at.replace(" ", "T") + "+07:00") - 4 * 3600000) : 0);
+      const extMs = Number(trade.exit_ts || trade.exit_ts_ms || 0) || (trade.closed_at ? Date.parse(trade.closed_at.replace(" ", "T") + "+07:00") : 0);
+      if (!entMs) return showToast("Lệnh này chưa có mốc thời gian để tua lại.", "err");
+      setTopLoading(true);
+      try {
+        const q = `symbol=${encodeURIComponent(sym)}&entry_ts=${Math.floor(entMs)}${extMs ? "&exit_ts=" + Math.floor(extMs) : ""}`;
+        const res = await fetch(`/api/chart_replay?${q}`);
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || "Không tải được dữ liệu Replay");
+        replayState = { payload: d, trade };
+        renderReplayPayload(replayState);
+      } catch (e) {
+        showToast("Lỗi Trade Replay: " + e.message, "err");
+      } finally {
+        setTopLoading(false);
+      }
+    }
+
+    function renderReplayPayload(rs) {
+      const { payload: d, trade: tr } = rs;
+      if (!chart || !d) return;
+      const prec = d.meta?.precision ?? 4;
+      const minMove = d.meta?.min_move ?? 0.0001;
+      candleSeries.applyOptions({ priceFormat: { type: "price", precision: prec, minMove } });
+      candleSeries.setData(d.candles || []);
+      volSeries.setData(overlays.vol ? (d.volumes || []) : []);
+      emaSeries.setData(overlays.ema ? (d.ema200 || []) : []);
+      stBullSeries.setData(overlays.st ? (d.st_bull || []) : []);
+      stBearSeries.setData(overlays.st ? (d.st_bear || []) : []);
+      clearPriceLines();
+
+      const side = String(tr.side || "").toLowerCase();
+      const isLong = side === "long";
+      const rVal = Number(tr.r_multiple ?? tr.net_r ?? 0);
+      const markers = [];
+      if (d.entry_time) {
+        markers.push({
+          time: d.entry_time,
+          position: isLong ? "belowBar" : "aboveBar",
+          color: isLong ? "#059669" : "#dc2626",
+          shape: isLong ? "arrowUp" : "arrowDown",
+          text: `${isLong ? "LONG" : "SHORT"} @ ${fmtPx(tr.entry_price)}`,
+        });
+      }
+      if (d.exit_time && tr.exit_price) {
+        markers.push({
+          time: d.exit_time,
+          position: isLong ? "aboveBar" : "belowBar",
+          color: rVal >= 0 ? "#10b981" : "#ef4444",
+          shape: "circle",
+          text: `EXIT ${rVal >= 0 ? "+" : ""}${rVal.toFixed(2)}R`,
+        });
+      }
+      markers.sort((a, b) => a.time - b.time);
+      candleSeries.setMarkers(markers);
+
+      const banner = document.getElementById("replayBanner");
+      const infoEl = document.getElementById("replayInfoText");
+      if (banner) banner.classList.add("active");
+      if (infoEl) {
+        infoEl.innerHTML = `<b>${esc(shortSym(d.symbol))}</b> · <span class="${isLong?'pos':'neg'}">${side.toUpperCase()}</span> · ${fmtPx(tr.entry_price)} → ${fmtPx(tr.exit_price || tr.entry_price)} · <b style="color:${rVal>=0?'#b8f582':'#fda4af'}">${rVal>=0?'+':''}${rVal.toFixed(2)}R</b> · ${esc(tr.reason || tr.closed_at || "")}`;
+      }
+      document.getElementById("chartMeta").textContent = `REPLAY · ${d.meta?.bars || 0} nến M15`;
+      refocusReplay();
+      scheduleDrawOverlay();
+      updateDynamicPageHeading();
+    }
+
+    function refocusReplay() {
+      if (!chart || !replayState) return;
+      chart.timeScale().fitContent();
+    }
+
+    function exitReplayMode(reload = true) {
+      replayState = null;
+      const banner = document.getElementById("replayBanner");
+      if (banner) banner.classList.remove("active");
+      if (reload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
+    }
+
+    function onInlineSlInput(sym) {
+      const inp = document.getElementById("inspSlInp");
+      const prevEl = document.getElementById("inspSlPrev");
+      const pos = lastChartPayload?.position;
+      if (!inp || !prevEl || !pos) return;
+      const val = parseFloat(inp.value);
+      if (!val || val <= 0) {
+        clearPreviewSlLine();
+        prevEl.textContent = "Nhập giá SL để xem trước trực tiếp trên biểu đồ";
+        return;
+      }
+      clearPreviewSlLine();
+      if (candleSeries) {
+        previewSlLine = candleSeries.createPriceLine({
+          price: val, color: "#06b6d4", lineWidth: 2, lineStyle: 1, axisLabelVisible: true, title: "PREVIEW SL",
+        });
+      }
+      const ep = Number(pos.entry_price || 0);
+      const ru = Number(pos.risk_unit || 0) || Math.abs(ep - Number(pos.init_sl || ep));
+      const qty = Number(pos.qty || 0);
+      const isLong = pos.side === "long";
+      const rLock = ru > 0 ? (isLong ? (val - ep) / ru : (ep - val) / ru) : null;
+      const usdLock = qty > 0 ? (isLong ? (val - ep) * qty : (ep - val) * qty) : null;
+      const cls = (rLock ?? 0) >= 0 ? "pos" : "neg";
+      prevEl.innerHTML = `<span class="${cls}">Khóa dự kiến: ${rLock!=null ? (rLock>=0?'+':'') + rLock.toFixed(2) + 'R' : '--'}${usdLock!=null ? ` (${usdLock>=0?'+':''}$${fmtNum(usdLock, 2)})` : ''}</span>`;
+    }
+
+    function applyInlineSl(sym) {
+      const val = parseFloat(document.getElementById("inspSlInp")?.value);
+      if (!val || val <= 0) return showToast("Nhập mức SL hợp lệ trước khi áp dụng.", "err");
+      openActionModal("sl", sym, val);
     }
 
     let _loadBarTimer = null;
@@ -3350,6 +4669,8 @@
     }
 
     function onSelectSymbol(sym) {
+      if (replayState) exitReplayMode(false);
+      if (chartGridMode !== "1x1") setChartGridMode("1x1");
       selectedSymbol = sym;
       const sel = document.getElementById("symSelect");
       if (sel) sel.value = sym;
@@ -3366,39 +4687,56 @@
     }
     function openSymbolChart(sym) { openChartFor(sym); }
     function onSelectTf(tf) {
+      if (replayState) exitReplayMode(false);
       selectedTf = tf;
       document.querySelectorAll(".tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === tf));
       loadChart(selectedSymbol, tf, false);
     }
 
     let _chartAbort = null;
-    async function loadChart(sym, tf = "15m", force = false) {
+    async function loadChart(sym, tf = "15m", force = false, preserveRange = false) {
       if (!sym) return;
       if (!chart) initChart();
       if (_chartAbort) { try { _chartAbort.abort(); } catch (e) {} }
       _chartAbort = new AbortController();
       const signal = _chartAbort.signal;
-      setTopLoading(true);
-      document.getElementById("chartUpdated").textContent = `Đang tải ${shortSym(sym)} (${tf})...`;
+      const prevRange = preserveRange ? chart.timeScale().getVisibleLogicalRange() : null;
+      if (!preserveRange) {
+        setTopLoading(true);
+        document.getElementById("chartUpdated").textContent = `Đang tải ${shortSym(sym)} (${tf})...`;
+      }
       try {
         const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&force=${force ? 1 : 0}`, { signal });
         const d = await res.json();
         if (!res.ok) throw new Error(d.error || "Lỗi tải dữ liệu biểu đồ");
         lastChartPayload = d;
-        applyChartPayload(d, true);
+        chartOldestTsMs = Number(d.meta?.oldest_ts_ms || 0);
+        chartHasMore = Boolean(d.meta?.has_more);
+        currentTfMs = Number(d.meta?.tf_ms || 900000);
+        applyChartPayload(d, !preserveRange);
+        if (preserveRange && prevRange) {
+          try { chart.timeScale().setVisibleLogicalRange(prevRange); } catch (e) {}
+        }
         const nowStr = new Date().toLocaleTimeString("vi-VN");
-        document.getElementById("chartMeta").textContent = `${d.meta?.bars || d.candles.length} nến · ${d.tf} · ${d.meta?.latency_ms || 0} ms`;
-        document.getElementById("chartUpdated").textContent = `Cập nhật ${nowStr} · Bitget API`;
+        document.getElementById("chartMeta").textContent = `${(d.meta?.bars || d.candles.length).toLocaleString("vi-VN")} nến · ${d.tf}${chartHasMore ? ' · Kéo trái tải thêm' : ''} · ${d.meta?.latency_ms || 0} ms`;
+        document.getElementById("chartUpdated").textContent = `Cập nhật ${nowStr}`;
+        // Connect direct Bitget Public WebSocket for true sub-second tick-by-tick live candle!
+        if (!replayState && chartGridMode === "1x1") connectChartRealtimeWs(sym, tf);
       } catch (e) {
         if (e && e.name === "AbortError") return;
         document.getElementById("chartUpdated").textContent = `Lỗi: ${e.message}`;
       } finally {
-        setTopLoading(false);
+        if (!preserveRange) setTopLoading(false);
       }
     }
 
     function applyChartPayload(d, refit = false) {
       if (!chart || !d) return;
+      if (replayState) return; // Don't overwrite active Trade Replay on background 30s refresh
+      const prec = d.meta?.precision ?? 4;
+      const minMove = d.meta?.min_move ?? 0.0001;
+      currentBarCloseMs = Number(d.meta?.bar_close_ms || 0);
+      candleSeries.applyOptions({ priceFormat: { type: "price", precision: prec, minMove } });
       candleSeries.setData(d.candles || []);
       volSeries.setData(overlays.vol ? (d.volumes || []) : []);
       emaSeries.setData(overlays.ema ? (d.ema200 || []) : []);
@@ -3408,18 +4746,9 @@
 
       clearPriceLines();
       const pos = d.position;
-      if (overlays.levels) {
-        if (pos) {
-          if (pos.entry_price) priceLines.push(candleSeries.createPriceLine({ price: pos.entry_price, color: "#2563eb", lineWidth: 2, lineStyle: 2, axisLabelVisible: true, title: "ENTRY" }));
-          if (pos.init_sl) priceLines.push(candleSeries.createPriceLine({ price: pos.init_sl, color: "#dc2626", lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "SL GỐC" }));
-          if (pos.active_sl) priceLines.push(candleSeries.createPriceLine({ price: pos.active_sl, color: "#d97706", lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title: pos.trail_on ? "KÉP 2H" : "SL HIỆN TẠI" }));
-          if (pos.be_trigger_price && !pos.trail_on) priceLines.push(candleSeries.createPriceLine({ price: pos.be_trigger_price, color: "#059669", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "BE +1.4R" }));
-        }
-        const lv = d.levels || {};
-        if (lv.kep2h_long && pos?.side === "long") priceLines.push(candleSeries.createPriceLine({ price: lv.kep2h_long, color: "#84cc16", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "KÉP 2H L" }));
-        if (lv.kep2h_short && pos?.side === "short") priceLines.push(candleSeries.createPriceLine({ price: lv.kep2h_short, color: "#84cc16", lineWidth: 1, lineStyle: 3, axisLabelVisible: true, title: "KÉP 2H S" }));
-      }
-      if (refit) fitChart();
+      if (refit) resetChartView();
+      scheduleDrawOverlay();
+      updateDynamicPageHeading();
 
       // Update right inspector
       const dg = d.diagnostics || {};
@@ -3486,6 +4815,17 @@
           <div class="pos-mini-box"><div class="lbl">Mốc BE (+1.4R)</div><div class="val pos">${fmtPx(pos.be_trigger_price)}</div></div>
           <div class="pos-mini-box"><div class="lbl">Peak R / Giữ</div><div class="val">+${(pos.max_r||0).toFixed(2)}R · ${pos.bars_held||0}n</div></div>
         `;
+        const simBox = document.getElementById("inspSlSim");
+        if (simBox) {
+          simBox.innerHTML = `
+            <div style="font-size:10.5px;font-weight:700;color:var(--muted);">Mô phỏng SL trực tiếp trên Chart</div>
+            <div class="sl-sim-row">
+              <input id="inspSlInp" class="sl-sim-inp" type="number" step="any" value="${pos.active_sl || ''}" placeholder="Nhập giá SL..." oninput="onInlineSlInput('${esc(d.symbol)}')" />
+              <button class="btn-sm btn-sm-purple" onclick="applyInlineSl('${esc(d.symbol)}')">Áp dụng</button>
+            </div>
+            <div id="inspSlPrev" class="sl-sim-preview" style="color:var(--muted);">Nhập giá SL để vẽ đường xem trước & tính R/USDT</div>
+          `;
+        }
         const actBox = document.getElementById("inspPosActions");
         if (actBox) {
           actBox.innerHTML = `
@@ -3627,13 +4967,14 @@
 
     function setStatsYear(yr) {
       statsYearFilter = yr || "ALL";
-      if (statsYearFilter !== "ALL" && statsMonthFilter !== "ALL" && !statsMonthFilter.startsWith(statsYearFilter + "-")) {
+      if (statsYearFilter === "ALL") {
+        statsMonthFilter = "ALL";
+      } else if (statsMonthFilter !== "ALL" && !statsMonthFilter.startsWith(statsYearFilter + "-")) {
         statsMonthFilter = "ALL";
       }
-      if (statsYearFilter !== "ALL" && periodTab === "year") {
-        periodTab = "month";
-      } else if (statsYearFilter === "ALL" && statsMonthFilter === "ALL") {
-        periodTab = "year";
+      if (periodTab !== "heatmap") {
+        if (statsYearFilter !== "ALL" && periodTab === "year") periodTab = "month";
+        else if (statsYearFilter === "ALL" && statsMonthFilter === "ALL" && periodTab === "day") periodTab = "year";
       }
       syncPeriodTabBtns();
       renderStatsView();
@@ -3644,7 +4985,7 @@
       if (statsMonthFilter !== "ALL") {
         statsYearFilter = statsMonthFilter.slice(0, 4);
         if (periodTab === "year" || periodTab === "month") periodTab = "day";
-      } else if (statsYearFilter !== "ALL") {
+      } else if (statsYearFilter !== "ALL" && periodTab === "day") {
         periodTab = "month";
       }
       syncPeriodTabBtns();
@@ -3655,7 +4996,7 @@
       statsCoinFilter = "ALL";
       statsYearFilter = "ALL";
       statsMonthFilter = "ALL";
-      periodTab = "year";
+      periodTab = "heatmap";
       syncPeriodTabBtns();
       renderStatsView();
     }
@@ -3670,18 +5011,146 @@
     }
 
     function syncPeriodTabBtns() {
+      const hmBtn = document.getElementById("perHeatmapBtn");
+      if (hmBtn) hmBtn.className = periodTab === "heatmap" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perYearBtn").className = periodTab === "year" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perMonthBtn").className = periodTab === "month" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perWeekBtn").className = periodTab === "week" ? "btn-dark-pill" : "ghost-btn";
       document.getElementById("perDayBtn").className = periodTab === "day" ? "btn-dark-pill" : "ghost-btn";
       const yfEl = document.getElementById("periodYearFilter");
-      if (yfEl) yfEl.style.display = "none"; // Master Year/Month dropdown on top bar now controls all periods!
+      if (yfEl) yfEl.style.display = "none";
     }
 
     function setPeriodTab(tab) {
+      const wasSame = (periodTab === tab);
       periodTab = tab;
+      let filtersChanged = false;
+      if (tab === "year" && (statsYearFilter !== "ALL" || statsMonthFilter !== "ALL")) {
+        statsYearFilter = "ALL";
+        statsMonthFilter = "ALL";
+        filtersChanged = true;
+      } else if (tab === "month" && statsMonthFilter !== "ALL") {
+        statsMonthFilter = "ALL";
+        filtersChanged = true;
+      } else if (tab === "heatmap" && wasSame && statsMonthFilter !== "ALL") {
+        statsMonthFilter = "ALL";
+        filtersChanged = true;
+      } else if (tab === "heatmap" && wasSame && statsYearFilter !== "ALL") {
+        statsYearFilter = "ALL";
+        filtersChanged = true;
+      }
       syncPeriodTabBtns();
-      renderPeriodTable();
+      if (filtersChanged) renderStatsView();
+      else renderPeriodTable();
+    }
+
+    function renderHeatmapView(st) {
+      const wrap = document.getElementById("periodHeatmapWrap");
+      const badge = document.getElementById("periodCountBadge");
+      if (!wrap) return;
+      if (statsMonthFilter !== "ALL") {
+        // Daily PnL Calendar Grid (Mon..Sun) for selected YYYY-MM with Back Breadcrumb!
+        const [yy, mm] = statsMonthFilter.split("-").map(Number);
+        const yrStr = String(yy);
+        const daysInMonth = new Date(Date.UTC(yy, mm, 0)).getUTCDate();
+        const firstDow = (new Date(Date.UTC(yy, mm - 1, 1)).getUTCDay() + 6) % 7; // Mon=0..Sun=6
+        const dayMap = new Map((st.by_day || []).filter(r => String(r.period).startsWith(statsMonthFilter)).map(r => [String(r.period), r]));
+        const maxAbs = Math.max(3, ...Array.from(dayMap.values()).map(x => Math.abs(Number(x.total_r || 0))));
+        const dows = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+        let html = `<div class="hm-nav-bar">
+          <div class="hm-crumb">
+            <button class="hm-back-btn" onclick="setStatsYear('ALL')">← Tất cả năm</button>
+            <button class="hm-back-btn" onclick="setStatsMonth('ALL')">← Năm ${yrStr} (12 tháng)</button>
+            <span style="color:var(--muted);">/</span>
+            <span>Lịch PnL Tháng ${statsMonthFilter}</span>
+          </div>
+          <span style="font-size:11px;color:var(--muted);">Bấm ô ngày để xem chi tiết từng ngày</span>
+        </div><div class="cal-grid">`;
+        html += dows.map(d => `<div class="cal-dow">${d}</div>`).join("");
+        for (let b = 0; b < firstDow; b++) html += `<div></div>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = `${statsMonthFilter}-${String(day).padStart(2, "0")}`;
+          const rec = dayMap.get(key);
+          if (!rec) {
+            html += `<div class="cal-day"><span class="cal-day-num">${day}</span><span class="cal-day-n" style="opacity:0.45;">—</span></div>`;
+          } else {
+            const rv = Number(rec.total_r || 0);
+            const intensity = Math.min(0.32, 0.08 + (Math.abs(rv) / maxAbs) * 0.24).toFixed(3);
+            const bg = rv >= 0 ? `rgba(16,185,129,${intensity})` : `rgba(239,68,68,${intensity})`;
+            html += `<div class="cal-day has-data" style="background:${bg};" onclick="setPeriodTab('day')" title="${key}: ${rv>=0?'+':''}${rv.toFixed(2)}R (${rec.n} lệnh · WR ${Number(rec.wr||0).toFixed(0)}%)">
+              <span class="cal-day-num">${day}</span>
+              <span class="cal-day-r ${rv>=0?'pos':'neg'}">${rv>=0?'+':''}${rv.toFixed(1)}R</span>
+              <span class="cal-day-n">${rec.n}L · ${Number(rec.wr||0).toFixed(0)}%</span>
+            </div>`;
+          }
+        }
+        html += `</div>`;
+        wrap.innerHTML = html;
+        if (badge) badge.textContent = `${dayMap.size} ngày có lệnh`;
+        return;
+      }
+
+      // Year x 12-Month PnL Heatmap Matrix
+      const mRows = (st.by_month || []).filter(r => statsYearFilter === "ALL" || String(r.period).startsWith(statsYearFilter));
+      const mMap = new Map(mRows.map(r => [String(r.period), r]));
+      const years = Array.from(new Set(mRows.map(r => String(r.period).slice(0, 4)))).sort((a, b) => b.localeCompare(a));
+      const yMap = new Map((st.by_year || []).map(r => [String(r.period), r]));
+      const maxAbs = Math.max(8, ...mRows.map(x => Math.abs(Number(x.total_r || 0))));
+      if (!years.length) {
+        wrap.innerHTML = `<div class="empty">Chưa có dữ liệu tháng để vẽ Heatmap.</div>`;
+        if (badge) badge.textContent = "0 tháng";
+        return;
+      }
+      const navHtml = statsYearFilter !== "ALL"
+        ? `<div class="hm-nav-bar"><div class="hm-crumb"><button class="hm-back-btn" onclick="setStatsYear('ALL')">← Quay lại Tất cả năm</button><span style="color:var(--muted);">/</span><span>Năm ${statsYearFilter} (12 tháng)</span></div><span style="font-size:11px;color:var(--muted);">Bấm vào ô tháng để xem Lịch PnL ngày</span></div>`
+        : `<div class="hm-nav-bar"><div class="hm-crumb"><span>Ma trận Năm × 12 Tháng</span></div><span style="font-size:11px;color:var(--muted);">Bấm ô tháng để mở Lịch ngày · Bấm năm để lọc theo năm</span></div>`;
+      let html = navHtml + `<table class="hm-table"><thead><tr><th>Năm</th>${Array.from({length:12},(_,i)=>`<th>T${i+1}</th>`).join("")}<th>Tổng Năm</th></tr></thead><tbody>`;
+      for (const yr of years) {
+        const nextYr = (statsYearFilter === yr) ? "ALL" : yr;
+        html += `<tr><td style="font-weight:800;text-align:center;cursor:pointer;" onclick="setStatsYear('${nextYr}')" title="${statsYearFilter===yr?'Bấm để quay lại tất cả năm':'Bấm để lọc riêng năm '+yr}">${yr}</td>`;
+        for (let m = 1; m <= 12; m++) {
+          const key = `${yr}-${String(m).padStart(2, "0")}`;
+          const rec = mMap.get(key);
+          if (!rec) {
+            html += `<td class="hm-cell empty-c">—</td>`;
+          } else {
+            const rv = Number(rec.total_r || 0);
+            const alpha = Math.min(0.38, 0.08 + (Math.abs(rv) / maxAbs) * 0.30).toFixed(3);
+            const bg = rv >= 0 ? `rgba(16,185,129,${alpha})` : `rgba(239,68,68,${alpha})`;
+            html += `<td class="hm-cell ${rv>=0?'pos':'neg'}" style="background:${bg};" onclick="setStatsMonth('${key}'); periodTab='heatmap'; syncPeriodTabBtns(); renderPeriodTable();" title="${key}: ${rv>=0?'+':''}${rv.toFixed(2)}R · ${rec.n} lệnh · WR ${Number(rec.wr||0).toFixed(1)}%">${rv>=0?'+':''}${rv.toFixed(1)}R<span class="hm-sub">${rec.n}L</span></td>`;
+          }
+        }
+        const yrObj = yMap.get(yr);
+        const yrR = yrObj ? Number(yrObj.total_r || 0) : 0;
+        html += `<td class="hm-cell ${yrR>=0?'pos':'neg'}" style="background:var(--card-soft);border-color:var(--border);" onclick="setStatsYear('${nextYr}')">${yrR>=0?'+':''}${yrR.toFixed(1)}R<span class="hm-sub">${yrObj?.n || 0}L</span></td></tr>`;
+      }
+      html += `</tbody></table>`;
+      wrap.innerHTML = html;
+      if (badge) badge.textContent = `${mRows.length} tháng`;
+    }
+
+    function exportStatsCsv() {
+      const st = getActiveStats();
+      if (!st) return showToast("Chưa có dữ liệu thống kê để xuất.", "err");
+      const mode = periodTab === "heatmap" ? (statsMonthFilter !== "ALL" ? "day" : "month") : periodTab;
+      let rows = mode === "year" ? (st.by_year || []) : (mode === "month" ? (st.by_month || []) : (mode === "week" ? (st.by_week || []) : (st.by_day || [])));
+      if (statsMonthFilter !== "ALL") rows = rows.filter(r => String(r.period).startsWith(mode === "day" || mode === "month" ? statsMonthFilter : statsYearFilter));
+      else if (statsYearFilter !== "ALL") rows = rows.filter(r => String(r.period).startsWith(statsYearFilter));
+      if (!rows.length) return showToast("Không có dòng dữ liệu nào khớp bộ lọc.", "err");
+      const header = ["Chu_Ky", "So_Lenh", "WR_Pct", "SL", "BE", "Trail", "PF", "Tong_R", "TB_R", "MaxDD_R", "Max_R", "Min_R"];
+      const lines = [header.join(",")].concat(rows.map(r => [
+        r.period, r.n, Number(r.wr||0).toFixed(2), r.sl||0, r.be||0, r.trail||0,
+        Number(r.pf||0).toFixed(2), Number(r.total_r||0).toFixed(2), Number(r.avg_r||0).toFixed(3),
+        Number(r.max_dd_r||0).toFixed(2), Number(r.max_r||0).toFixed(2), Number(r.min_r||0).toFixed(2),
+      ].join(",")));
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const tag = `${statsSource}_${statsCoinFilter === "ALL" ? "8coins" : shortSym(statsCoinFilter).replace("/","-")}_${statsMonthFilter !== "ALL" ? statsMonthFilter : statsYearFilter}_${mode}`;
+      a.download = `K6E5_Stats_${tag}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`Đã xuất ${rows.length} dòng ra file CSV.`);
     }
 
     function renderPeriodTable() {
@@ -3689,6 +5158,8 @@
       const body = document.getElementById("periodTableBody");
       const badge = document.getElementById("periodCountBadge");
       const coinBadge = document.getElementById("periodCoinBadge");
+      const hmWrap = document.getElementById("periodHeatmapWrap");
+      const tblWrap = document.getElementById("periodTableWrap");
       if (coinBadge) {
         const parts = [statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter)];
         if (statsMonthFilter !== "ALL") parts.push(statsMonthFilter);
@@ -3697,10 +5168,20 @@
         coinBadge.className = (statsCoinFilter === "ALL" && statsYearFilter === "ALL") ? "chip chip-blue" : "chip chip-ok";
       }
       if (!st) {
+        if (hmWrap) hmWrap.style.display = "none";
+        if (tblWrap) tblWrap.style.display = "";
         body.innerHTML = `<tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>`;
         badge.textContent = "0 dòng";
         return;
       }
+      if (periodTab === "heatmap") {
+        if (hmWrap) hmWrap.style.display = "block";
+        if (tblWrap) tblWrap.style.display = "none";
+        renderHeatmapView(st);
+        return;
+      }
+      if (hmWrap) hmWrap.style.display = "none";
+      if (tblWrap) tblWrap.style.display = "";
       let rows = periodTab === "year" ? (st.by_year || []) : (periodTab === "month" ? (st.by_month || []) : (periodTab === "week" ? (st.by_week || []) : (st.by_day || [])));
       if (statsMonthFilter !== "ALL") {
         if (periodTab === "day" || periodTab === "month") {
@@ -3834,13 +5315,32 @@
       if (resetBtn) resetBtn.style.display = hasAnyFilter ? "inline-block" : "none";
 
       // 3. Determine active KPI summary (Full vs Selected Year vs Selected Month!)
-      const scopeTxt = statsCoinFilter === "ALL" ? "Danh mục 8 coin" : shortSym(statsCoinFilter);
+      const scopeTxt = statsCoinFilter === "ALL" ? "TOÀN BỘ 8 COIN" : shortSym(statsCoinFilter);
       const rawRange = String(base.range || "2018 → 2026").replace(/\s*·\s*\d+\s*coin/gi, "").trim();
       const timeTxt = statsMonthFilter !== "ALL"
         ? `Tháng ${statsMonthFilter}`
-        : (statsYearFilter !== "ALL" ? `Năm ${statsYearFilter}` : (statsSource === "8y" ? rawRange : "Tài khoản Live"));
-      document.getElementById("statsRangeLabel").textContent = `${scopeTxt} · ${timeTxt}`;
+        : (statsYearFilter !== "ALL" ? `Năm ${statsYearFilter}` : (statsSource === "8y" ? "Toàn bộ các năm" : "Tài khoản Live"));
+      const srcTxt = statsSource === "8y" ? "Toàn bộ dữ liệu" : "Tài khoản Live";
+      const coinX = statsCoinFilter !== "ALL" ? `<button class="scope-x" onclick="setStatsCoin('ALL')" title="Quay lại tất cả 8 coin">✕</button>` : "";
+      const timeX = (statsMonthFilter !== "ALL")
+        ? `<button class="scope-x" onclick="setStatsMonth('ALL')" title="Quay lại cả năm">✕</button>`
+        : (statsYearFilter !== "ALL" ? `<button class="scope-x" onclick="setStatsYear('ALL')" title="Quay lại tất cả năm">✕</button>` : "");
+      document.getElementById("statsRangeLabel").innerHTML = `
+        <div class="scope-bar">
+          <span style="font-size:11px;font-weight:700;color:var(--muted);">Đang xem:</span>
+          <span class="scope-coin-pill ${statsCoinFilter !== 'ALL' ? 'is-single' : ''}">● ${esc(scopeTxt)} ${coinX}</span>
+          <span class="scope-time-pill">${esc(timeTxt)} ${timeX}</span>
+          <span style="font-size:11px;color:var(--muted);">${esc(srcTxt)} · ${esc(rawRange)}</span>
+        </div>`;
+      // Highlight active filter dropdowns so user instantly sees what is filtered
+      const cSelEl = document.getElementById("statsCoinFilter");
+      const ySelEl = document.getElementById("statsYearSelect");
+      const mSelEl = document.getElementById("statsMonthSelect");
+      if (cSelEl) cSelEl.classList.toggle("active-flt", statsCoinFilter !== "ALL");
+      if (ySelEl) ySelEl.classList.toggle("active-flt", statsYearFilter !== "ALL");
+      if (mSelEl) mSelEl.classList.toggle("active-flt", statsMonthFilter !== "ALL");
       document.getElementById("eqCurveSub").textContent = `${timeTxt} (${scopeTxt})`;
+      updateDynamicPageHeading();
 
       const pRow = statsMonthFilter !== "ALL"
         ? (st.by_month || []).find(x => String(x.period) === statsMonthFilter)
@@ -4049,9 +5549,10 @@
       document.getElementById("histCountSub").textContent = hist.length > 0
         ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
         : "0 lệnh";
+      window._histCache = hist;
       document.getElementById("historyBody").innerHTML = hist.length === 0
-        ? `<tr><td colspan="6" class="empty">Không có lệnh nào khớp bộ lọc.</td></tr>`
-        : hist.map(h => {
+        ? `<tr><td colspan="7" class="empty">Không có lệnh nào khớp bộ lọc.</td></tr>`
+        : hist.map((h, idx) => {
             const rv = Number(h.r_multiple || 0);
             const feeR = Number(h.fee_r || 0);
             const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
@@ -4065,6 +5566,7 @@
               <td class="nowrap"><b class="${gv>=0?'pos':'neg'}">${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? ` <span style="font-size:10.5px;color:var(--muted);">(${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)})</span>` : ""}<div class="sub-line">Phí: -$${fmtNum(feeUsd, 2)} (-${feeR.toFixed(2)}R)</div></td>
               <td class="nowrap ${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div class="sub-line ${rv>=0?'pos':'neg'}">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
               <td style="font-size:11.5px;">${esc(h.reason)}</td>
+              <td class="nowrap"><button class="btn-replay" onclick="openTradeReplay(window._histCache[${idx}])" title="Tua lại lệnh này trực tiếp trên biểu đồ M15">▶ Replay</button></td>
             </tr>`;
           }).join("");
     }
@@ -4352,7 +5854,120 @@
       // AI Reasoning Log (with filter pills)
       renderAiSection(data);
 
+      // Live Event Timeline (Tab 4)
+      renderLiveTimeline(data);
+
+      // Subtle Sound & Pre-Alert 5/6 Detector
+      checkLiveAlerts(data);
+
+      // Fallback WS tick from bot status if direct browser Bitget WS isn't connected
+      if ((!chartWs || chartWs.readyState !== 1) && !replayState && chartGridMode === "1x1" && selectedSymbol && data.ws_prices && data.ws_prices[selectedSymbol]) {
+        applyRealtimeTick(Number(data.ws_prices[selectedSymbol]));
+      }
+
       if (!lastChartPayload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
+    }
+
+    function toggleSoundAlerts() {
+      soundAlertsEnabled = !soundAlertsEnabled;
+      localStorage.setItem("k6_alerts", soundAlertsEnabled ? "1" : "0");
+      const btn = document.getElementById("alertToggleBtn");
+      if (btn) btn.textContent = soundAlertsEnabled ? "🔔 Cảnh báo: BẬT" : "🔕 Cảnh báo: TẮT";
+      if (soundAlertsEnabled) playChime("ping");
+    }
+
+    function playChime(kind = "ping") {
+      if (!soundAlertsEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const notes = kind === "trade" ? [587.33, 880] : (kind === "hot" ? [523.25, 659.25] : [660]);
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + i * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.11 + 0.22);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.11);
+          osc.stop(ctx.currentTime + i * 0.11 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function checkLiveAlerts(data) {
+      const wl = data.watchlist || [];
+      const curHot = new Set(wl.filter(w => w.radar_level === "hot" && !w.in_position).map(w => w.symbol));
+      const posCnt = (data.positions || []).length;
+      const histLen = (data.history || []).length;
+      if (_prevAlertSnap.posCount !== null) {
+        if (posCnt > _prevAlertSnap.posCount) {
+          playChime("trade");
+          showToast(`⚡ Bot vừa mở vị thế mới (${posCnt} lệnh đang mở)!`);
+        } else if (histLen > _prevAlertSnap.histLen) {
+          const lastH = (data.history || []).slice(-1)[0];
+          const rv = Number(lastH?.r_multiple || 0);
+          playChime("trade");
+          showToast(`✓ Đóng lệnh ${shortSym(lastH?.symbol || "")}: ${rv >= 0 ? "+" : ""}${rv.toFixed(2)}R`);
+        }
+        curHot.forEach(sym => {
+          if (!_prevAlertSnap.hot.has(sym)) {
+            playChime("hot");
+            showToast(`🔥 Pre-Alert: ${shortSym(sym)} vừa đạt sát BOS (sắp nổ tín hiệu)!`);
+          }
+        });
+      }
+      _prevAlertSnap = { hot: curHot, posCount: posCnt, histLen };
+    }
+
+    function setTimelineFilter(cat) {
+      tlFilter = cat;
+      document.querySelectorAll("#tlFilterPills .f-pill").forEach(b => b.classList.toggle("active", b.dataset.tl === cat));
+      window._lastTlKey = "";
+      if (currentState) renderLiveTimeline(currentState);
+    }
+
+    function renderLiveTimeline(data) {
+      const box = document.getElementById("liveTimelineBox");
+      const badge = document.getElementById("tlCountBadge");
+      if (!box) return;
+      const logs = data.logs || [];
+      const key = `${tlFilter}|${logs.length}|${logs.length ? logs[logs.length - 1] : ""}`;
+      if (key === window._lastTlKey) return;
+      window._lastTlKey = key;
+
+      const parsed = logs.slice().reverse().map(line => {
+        const m = String(line).match(/^(\d{4}-\d{2}-\d{2}\s+(\d{2}:\d{2}:\d{2}))\s+\[(\w+)\]\s*(.*)$/);
+        const tm = m ? m[2] : "--:--:--";
+        const lvl = m ? m[3].toUpperCase() : "INFO";
+        const msg = m ? m[4] : String(line);
+        let cat = "sys";
+        if (lvl === "ERROR" || lvl === "WARNING") cat = "warn";
+        else if (/VÀO LỆNH|ĐÓNG LỆNH|DỜI SL|BE |TRAILING|KÉP 2H/i.test(msg)) cat = "trade";
+        else if (/LM |SNIPER|AI |CHẶN BẪY|DUYỆT/i.test(msg)) cat = "ai";
+        return { tm, lvl, msg, cat };
+      }).filter(it => tlFilter === "all" || it.cat === tlFilter);
+
+      if (badge) badge.textContent = `${parsed.length} sự kiện`;
+      if (!parsed.length) {
+        box.innerHTML = `<div class="empty">Không có sự kiện nào thuộc nhóm này.</div>`;
+        return;
+      }
+      const chipMap = {
+        trade: `<span class="chip chip-ok" style="font-size:9.5px;padding:1px 6px;">LỆNH</span>`,
+        ai: `<span class="chip chip-purple" style="font-size:9.5px;padding:1px 6px;">AI</span>`,
+        warn: `<span class="chip chip-bad" style="font-size:9.5px;padding:1px 6px;">CẢNH BÁO</span>`,
+        sys: `<span class="chip chip-muted" style="font-size:9.5px;padding:1px 6px;">HỆ THỐNG</span>`,
+      };
+      box.innerHTML = parsed.slice(0, 80).map(it => `
+        <div class="tl-item">
+          <span class="tl-time">${esc(it.tm)}</span>
+          <span>${chipMap[it.cat] || chipMap.sys}</span>
+          <span class="tl-msg">${esc(it.msg)}</span>
+        </div>`).join("");
     }
 
     let _fetchInFlight = false;
@@ -4864,7 +6479,22 @@
     setInterval(() => {
       if (nextScanSec > 0) nextScanSec--;
       document.getElementById("nextScan").textContent = `${String(Math.floor(nextScanSec/60)).padStart(2,'0')}:${String(nextScanSec%60).padStart(2,'0')}`;
+      const cdEl = document.getElementById("barCountdown");
+      if (cdEl && currentBarCloseMs > 0) {
+        const rem = Math.max(0, Math.floor((currentBarCloseMs - Date.now()) / 1000));
+        const hh = Math.floor(rem / 3600);
+        const mm = Math.floor((rem % 3600) / 60);
+        const ss = rem % 60;
+        cdEl.textContent = hh > 0
+          ? `⏱ ${hh}:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`
+          : `⏱ ${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+      }
     }, 1000);
+    // Sync initial alert button text
+    (() => {
+      const btn = document.getElementById("alertToggleBtn");
+      if (btn) btn.textContent = soundAlertsEnabled ? "🔔 Cảnh báo: BẬT" : "🔕 Cảnh báo: TẮT";
+    })();
 
     /* === TRADINGVIEW-STYLE SETTINGS & LIVE BACKTEST CONTROLLER === */
     const CFG_KEYS = [
@@ -5118,7 +6748,7 @@
 
     fetchData(false);
     setInterval(() => { if (!document.hidden) fetchData(false); }, 5000);
-    setInterval(() => { if (!document.hidden && selectedSymbol && document.getElementById("view-chart").classList.contains("active")) loadChart(selectedSymbol, selectedTf, false); }, 30000);
+    setInterval(() => { if (!document.hidden && selectedSymbol && !replayState && chartGridMode === "1x1" && document.getElementById("view-chart").classList.contains("active")) loadChart(selectedSymbol, selectedTf, false, true); }, 60000);
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden) fetchData(false);
     });

@@ -140,16 +140,39 @@ def build_market_exchange() -> ccxt.bitget:
     """Kết nối public Bitget Futures LIVE (KHÔNG sandbox) để lấy nến USDT-FUTURES thật khớp TradingView."""
     ex_mkt = ccxt.bitget({
         "enableRateLimit": True,
+        "timeout": 15000,
         "options": {
             "defaultType": "swap",
         },
     })
     ex_mkt.options.setdefault("fetchOHLCV", {}).setdefault("maxRecentDaysPerTimeframe", {})["2h"] = 120
+    # Tăng kích thước connection pool cho 8 luồng tải nến song song, tránh nghẽn socket
+    try:
+        adapter = requests.adapters.HTTPAdapter(pool_connections=16, pool_maxsize=16)
+        ex_mkt.session.mount("https://", adapter)
+        ex_mkt.session.mount("http://", adapter)
+    except Exception:
+        pass
     return ex_mkt
 
 
-def fetch_closed_df(ex: ccxt.bitget, symbol: str, tf: str, limit: int) -> pd.DataFrame:
-    raw = ex.fetch_ohlcv(symbol, timeframe=tf, limit=limit)
+def fetch_closed_df(ex: ccxt.bitget, symbol: str, tf: str, limit: int, retries: int = 3) -> pd.DataFrame:
+    last_exc: Exception | None = None
+    raw = None
+    for attempt in range(retries):
+        try:
+            raw = ex.fetch_ohlcv(symbol, timeframe=tf, limit=limit)
+            break
+        except (ccxt.NetworkError, ccxt.ExchangeNotAvailable, ccxt.RateLimitExceeded, requests.RequestException) as exc:
+            last_exc = exc
+            if attempt < retries - 1:
+                time.sleep(0.6 * (attempt + 1))
+            else:
+                raise
+    if raw is None:
+        if last_exc is not None:
+            raise last_exc
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
     df = pd.DataFrame(raw, columns=["timestamp", "open", "high", "low", "close", "volume"])
     now_ms = int(time.time() * 1000)
     tf_ms = TF_MS[tf]

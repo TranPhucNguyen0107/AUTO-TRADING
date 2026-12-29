@@ -83,8 +83,10 @@ class DashboardContext:
         self._cache_account: dict[str, Any] = {"equity": 0.0, "free": 0.0, "used": 0.0}
         self._cache_live_pos: dict[str, dict[str, Any]] = {}
         self._chart_cache: dict[str, tuple[float, dict[str, Any]]] = {}
+        self._mini_batch_cache: tuple[float, dict[str, Any]] | None = None
+        self._pq_15m_cache: dict[str, tuple[float, pd.DataFrame]] = {}
         self._refresh_lock = threading.Lock()
-        self._chart_pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="UIChart")
+        self._chart_pool = ThreadPoolExecutor(max_workers=8, thread_name_prefix="UIChart")
         self._preview_hist_cache: tuple[float, list[dict[str, Any]]] = (-1.0, [])
         self._hist_stats_cache_key: tuple[Any, ...] | None = None
         self._hist_stats_cache_val: tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]], dict[str, dict[str, Any]]] | None = None
@@ -725,6 +727,11 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
         "lm_blocked": lm_blocked_tail,
         "lm_reasoning_logs": lm_reason_tail,
         "ws_connected": bool(ctx.ws_feed.is_connected) if ctx.ws_feed is not None else False,
+        "ws_prices": {
+            sym: float(ctx.ws_feed.get_price(sym))
+            for sym in ctx.valid_symbols
+            if ctx.ws_feed is not None and ctx.ws_feed.get_price(sym) is not None
+        },
         "candle_cache": ctx.candle_cache.stats() if ctx.candle_cache is not None else {},
         "auto_retrain": ctx.retrain_scheduler.status() if ctx.retrain_scheduler is not None else {},
         "symbols": ctx.valid_symbols,
@@ -753,8 +760,32 @@ def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
     }
 
 
-def _fetch_ohlcv_df(ex: ccxt.bitget, symbol: str, timeframe: str, limit: int, include_open: bool = False) -> pd.DataFrame:
-    raw = ex.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
+def _price_precision(px: float) -> tuple[int, float]:
+    ap = abs(float(px or 0.0))
+    if ap == 0:
+        return 4, 0.0001
+    if ap < 0.01:
+        return 6, 0.000001
+    if ap < 1.0:
+        return 5, 0.00001
+    if ap < 10.0:
+        return 4, 0.0001
+    if ap < 100.0:
+        return 3, 0.001
+    return 2, 0.01
+
+
+def _fetch_ohlcv_df(ex: ccxt.bitget, symbol: str, timeframe: str, limit: int, include_open: bool = False, retries: int = 3) -> pd.DataFrame:
+    raw = None
+    for attempt in range(retries):
+        try:
+            raw = ex.fetch_ohlcv(symbol, timeframe=timeframe, limit=limit)
+            break
+        except Exception:
+            if attempt < retries - 1:
+                time.sleep(0.5 * (attempt + 1))
+            else:
+                raise
     if not raw:
         return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
     df = pd.DataFrame(raw, columns=["timestamp", "open", "high", "low", "close", "volume"])
@@ -765,6 +796,178 @@ def _fetch_ohlcv_df(ex: ccxt.bitget, symbol: str, timeframe: str, limit: int, in
         if int(df.iloc[-1]["timestamp"]) + tf_ms > now_ms:
             df = df.iloc[:-1].reset_index(drop=True)
     return df
+
+
+def _load_local_15m_df(ctx: DashboardContext, symbol: str) -> pd.DataFrame:
+    """Loads & caches 8-year local 15m parquet for instant deep TradingView scrolling."""
+    base = symbol.split("/")[0].split(":")[0].upper()
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    pq_path = os.path.normpath(os.path.join(base_dir, "..", f"{base}_USDT_15m.parquet"))
+    if not os.path.exists(pq_path):
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+    mtime = os.path.getmtime(pq_path)
+    hit = ctx._pq_15m_cache.get(base)
+    if hit is not None and hit[0] == mtime:
+        return hit[1]
+    try:
+        df = pd.read_parquet(pq_path, columns=["timestamp", "open", "high", "low", "close", "volume"])
+        df["timestamp"] = df["timestamp"].astype(np.int64)
+        df = df.drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+        ctx._pq_15m_cache[base] = (mtime, df)
+        return df
+    except Exception:
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume"])
+
+
+def _resample_from_15m(df15: pd.DataFrame, tf: str) -> pd.DataFrame:
+    if tf == "15m" or df15.empty:
+        return df15
+    rule = {"1h": "1h", "2h": "2h", "4h": "4h"}.get(tf)
+    if not rule:
+        return df15
+    dt = pd.to_datetime(df15["timestamp"], unit="ms", utc=True)
+    g = df15.assign(_dt=dt).set_index("_dt").resample(rule, label="left", closed="left").agg({
+        "open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"
+    }).dropna(subset=["close"])
+    g["timestamp"] = (g.index.view("int64") // 10**6).astype(np.int64)
+    return g[["timestamp", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+
+
+def _fetch_stitched_live_15m(ctx: DashboardContext, symbol: str, tail_bars: int = 2400) -> pd.DataFrame:
+    """Stitches local 8Y parquet + live Bitget API 15m candles (paginating if needed) for gap-free deep history."""
+    df_live = _fetch_ohlcv_df(ctx.ex_market, symbol, "15m", limit=1000, include_open=True)
+    df_loc = _load_local_15m_df(ctx, symbol)
+    if df_loc.empty:
+        return df_live
+    if df_live.empty:
+        return df_loc.tail(tail_bars).reset_index(drop=True)
+    # If there's a small gap between local parquet end and Bitget live start, fetch 1 extra page
+    live_min_ts = int(df_live["timestamp"].iloc[0])
+    loc_max_ts = int(df_loc["timestamp"].iloc[-1])
+    parts = [df_loc.tail(max(tail_bars + 600, 3000))]
+    if live_min_ts > loc_max_ts + 15 * 60 * 1000:
+        try:
+            extra = ctx.ex_market.fetch_ohlcv(symbol, timeframe="15m", limit=1000, params={"endTime": live_min_ts - 1})
+            if extra:
+                parts.append(pd.DataFrame(extra, columns=["timestamp", "open", "high", "low", "close", "volume"]))
+        except Exception:
+            pass
+    parts.append(df_live)
+    merged = pd.concat(parts, ignore_index=True)
+    merged["timestamp"] = merged["timestamp"].astype(np.int64)
+    merged = merged.drop_duplicates(subset=["timestamp"], keep="last").sort_values("timestamp").reset_index(drop=True)
+    return merged.tail(tail_bars).reset_index(drop=True)
+
+
+def _build_chart_series_chunk(
+    disp_df: pd.DataFrame,
+    cfg: StrategyConfig,
+    tf: str,
+    keep_last: int,
+    include_bos_markers: bool = True,
+) -> dict[str, Any]:
+    """Computes OHLCV + Volume + EMA200 + Supertrend (+ BOS markers on 15m) over disp_df, returning last keep_last bars."""
+    ts_arr = disp_df["timestamp"].to_numpy(dtype=np.int64)
+    op = disp_df["open"].to_numpy(dtype=np.float64)
+    hi = disp_df["high"].to_numpy(dtype=np.float64)
+    lo = disp_df["low"].to_numpy(dtype=np.float64)
+    cl = disp_df["close"].to_numpy(dtype=np.float64)
+    vol = disp_df["volume"].to_numpy(dtype=np.float64)
+
+    st_factor = cfg.trail_st_factor if tf == "2h" else cfg.st_factor
+    st_len = cfg.trail_st_atr_len if tf == "2h" else cfg.st_atr_len
+    ema_len = cfg.ema200_m15_len if tf == "15m" else cfg.htf_ema_len
+
+    st_val, st_dir, _ = pine_supertrend(hi, lo, cl, st_factor, st_len)
+    ema200 = pine_ema(cl, ema_len) if len(cl) >= ema_len else np.full(len(cl), np.nan)
+
+    bull_bos = bear_bos = atr14 = atr50 = vol_ma = rsi14 = None
+    if tf == "15m" and include_bos_markers:
+        atr14 = pine_atr(hi, lo, cl, 14)
+        atr50 = pine_atr(hi, lo, cl, 50)
+        vol_ma = pine_sma(vol, cfg.vol_ma_len)
+        rsi14 = pine_rsi(cl, cfg.rsi_len)
+        bull_bos, bear_bos, _, _ = pine_bos_series(hi, lo, cl, cfg.swing_len, cfg.use_body_break)
+
+    tz_shift = 7 * 3600
+    now_ms = int(time.time() * 1000)
+    tf_ms = {"15m": 900_000, "1h": 3_600_000, "2h": 7_200_000, "4h": 14_400_000}.get(tf, 900_000)
+    has_forming = len(ts_arr) > 0 and (int(ts_arr[-1]) + tf_ms > now_ms)
+    closed_idx = len(cl) - 2 if (has_forming and len(cl) >= 2) else len(cl) - 1
+
+    start_i = max(0, len(cl) - keep_last)
+    candles, volumes, ema_pts, st_bull_pts, st_bear_pts, markers = [], [], [], [], [], []
+    for i in range(start_i, len(cl)):
+        t = int(ts_arr[i] // 1000) + tz_shift
+        candles.append({"time": t, "open": float(op[i]), "high": float(hi[i]), "low": float(lo[i]), "close": float(cl[i])})
+        is_up = cl[i] >= op[i]
+        volumes.append({
+            "time": t,
+            "value": float(vol[i]),
+            "color": "rgba(5, 150, 105, 0.32)" if is_up else "rgba(220, 38, 38, 0.32)",
+        })
+        if not np.isnan(ema200[i]):
+            ema_pts.append({"time": t, "value": float(ema200[i])})
+        if not np.isnan(st_val[i]):
+            if st_dir[i] < 0:
+                st_bull_pts.append({"time": t, "value": float(st_val[i])})
+                st_bear_pts.append({"time": t})
+            else:
+                st_bear_pts.append({"time": t, "value": float(st_val[i])})
+                st_bull_pts.append({"time": t})
+
+        if bull_bos is not None and i <= closed_idx and (bull_bos[i] or bear_bos[i]):
+            rng = max(hi[i] - lo[i], 1e-12)
+            vr = (vol[i] / vol_ma[i]) if (not np.isnan(vol_ma[i]) and vol_ma[i] > 0) else 1.0
+            br = abs(cl[i] - op[i]) / rng
+            sqz = (atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0) else 9.9
+            ow = ((hi[i] - cl[i]) / rng) if bull_bos[i] else ((cl[i] - lo[i]) / rng)
+            rsi_v = float(rsi14[i]) if not np.isnan(rsi14[i]) else 50.0
+            if bull_bos[i] and st_dir[i] < 0:
+                passed = (cl[i] > ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v <= cfg.rsi_long_max)
+                markers.append({
+                    "time": t, "position": "belowBar",
+                    "color": "#059669" if passed else "#0ea5e9",
+                    "shape": "arrowUp", "text": "★ XN LONG" if passed else "BOS↑",
+                })
+            elif bear_bos[i] and st_dir[i] > 0:
+                passed = (cl[i] < ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v >= cfg.rsi_short_min)
+                markers.append({
+                    "time": t, "position": "aboveBar",
+                    "color": "#dc2626" if passed else "#d97706",
+                    "shape": "arrowDown", "text": "★ XN SHORT" if passed else "BOS↓",
+                })
+
+    return {
+        "candles": candles,
+        "volumes": volumes,
+        "ema200": ema_pts,
+        "st_bull": st_bull_pts,
+        "st_bear": st_bear_pts,
+        "markers": markers,
+        "oldest_ts_ms": int(ts_arr[start_i]) if len(ts_arr) > start_i else 0,
+    }
+
+
+def _build_chart_history_payload(ctx: DashboardContext, symbol: str, tf: str, before_ts_ms: int, bars: int = 1200) -> dict[str, Any]:
+    """Lazy infinite-scroll-left loader: returns up to `bars` older candles strictly before `before_ts_ms`."""
+    tf = tf if tf in ("15m", "1h", "2h", "4h") else "15m"
+    df_loc = _load_local_15m_df(ctx, symbol)
+    if df_loc.empty:
+        return {"candles": [], "volumes": [], "ema200": [], "st_bull": [], "st_bear": [], "markers": [], "has_more": False, "oldest_ts_ms": before_ts_ms}
+    df_tf = _resample_from_15m(df_loc, tf)
+    sub = df_tf[df_tf["timestamp"] < before_ts_ms]
+    if sub.empty:
+        return {"candles": [], "volumes": [], "ema200": [], "st_bull": [], "st_bear": [], "markers": [], "has_more": False, "oldest_ts_ms": before_ts_ms}
+    # Keep 260 warmup bars before the requested chunk so EMA200 & ST are 100% seamless
+    take_n = min(len(sub), bars)
+    warm_start = max(0, len(sub) - take_n - 260)
+    win = sub.iloc[warm_start:].reset_index(drop=True)
+    with ctx.lock:
+        cfg = ctx.cfg
+    chunk = _build_chart_series_chunk(win, cfg, tf, keep_last=take_n, include_bos_markers=(tf == "15m"))
+    chunk["has_more"] = bool(len(sub) > take_n)
+    return chunk
 
 
 def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", force: bool = False) -> dict[str, Any]:
@@ -781,25 +984,18 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
         bp = dict(ctx.state.get("positions", {}).get(symbol, {})) or None
         lp = dict(ctx._cache_live_pos.get(symbol, {})) or None
 
-    # Fetch 4 timeframes in parallel OUTSIDE ctx.lock, reusing SmartCandleCache for closed HTF bars!
-    def _get_tf(tf_name: str, limit: int, include_open: bool) -> pd.DataFrame:
-        if not include_open and not force and ctx.candle_cache is not None:
-            return ctx.candle_cache.get_or_fetch(
-                symbol, tf_name, lambda: _fetch_ohlcv_df(ctx.ex_market, symbol, tf_name, limit=limit, include_open=False)
-            )
-        return _fetch_ohlcv_df(ctx.ex_market, symbol, tf_name, limit=limit, include_open=include_open)
-
-    f15 = ctx._chart_pool.submit(_get_tf, "15m", 320, True)
-    f1h = ctx._chart_pool.submit(_get_tf, "1h", 240, tf == "1h")
-    f4h = ctx._chart_pool.submit(_get_tf, "4h", 240, tf == "4h")
-    f2h = ctx._chart_pool.submit(_get_tf, "2h", 220, tf == "2h")
-    df_15m_all = f15.result()
-    df_1h = f1h.result()
-    df_4h = f4h.result()
-    df_2h = f2h.result()
-
-    if len(df_15m_all) < 50:
+    # Fetch stitched 15m (local 8Y parquet + live Bitget API!) -> supports 1,500+ bars on EVERY timeframe!
+    tf_mult = {"15m": 1, "1h": 4, "2h": 8, "4h": 16}.get(tf, 1)
+    need_15m = max(2400, (1500 + 260) * tf_mult)
+    df_15m_full = _fetch_stitched_live_15m(ctx, symbol, tail_bars=need_15m)
+    if len(df_15m_full) < 50:
         raise ValueError(f"Không đủ dữ liệu nến M15 cho {symbol}")
+
+    # Closed HTFs resampled cleanly from stitched 15m (zero extra Bitget rate-limit waits + 100% consistent!)
+    df_1h = _resample_from_15m(df_15m_full, "1h")
+    df_2h = _resample_from_15m(df_15m_full, "2h")
+    df_4h = _resample_from_15m(df_15m_full, "4h")
+    df_15m_all = df_15m_full.tail(2000).reset_index(drop=True)
 
     tf_ms = 15 * 60 * 1000
     now_ms = int(time.time() * 1000)
@@ -821,10 +1017,14 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
     rsi14 = pine_rsi(cl, cfg.rsi_len)
     bull_bos, bear_bos, last_sh, last_sl = pine_bos_series(hi, lo, cl, cfg.swing_len, cfg.use_body_break)
 
-    # HTF 4H & 1H EMA200 (closed)
-    cl_4h = df_4h["close"].to_numpy(dtype=np.float64) if len(df_4h) else np.array([])
+    # HTF 4H & 1H EMA200 (closed bars only)
+    df_4h_c = df_4h[df_4h["timestamp"] + 14_400_000 <= now_ms] if len(df_4h) else df_4h
+    df_1h_c = df_1h[df_1h["timestamp"] + 3_600_000 <= now_ms] if len(df_1h) else df_1h
+    df_2h_c = df_2h[df_2h["timestamp"] + 7_200_000 <= now_ms] if len(df_2h) else df_2h
+
+    cl_4h = df_4h_c["close"].to_numpy(dtype=np.float64) if len(df_4h_c) else np.array([])
     ema_4h = pine_ema(cl_4h, cfg.htf_ema_len) if len(cl_4h) >= cfg.htf_ema_len else np.array([np.nan])
-    cl_1h = df_1h["close"].to_numpy(dtype=np.float64) if len(df_1h) else np.array([])
+    cl_1h = df_1h_c["close"].to_numpy(dtype=np.float64) if len(df_1h_c) else np.array([])
     ema_1h = pine_ema(cl_1h, cfg.htf_ema_len) if len(cl_1h) >= cfg.htf_ema_len else np.array([np.nan])
 
     h4_close = float(cl_4h[-1]) if len(cl_4h) else None
@@ -840,8 +1040,8 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
     # HTF 2H Khóa Kép
     kep_long = None
     kep_short = None
-    if len(df_2h) >= max(cfg.donchian_len, cfg.trail_st_atr_len) + 5:
-        tc = compute_htf_trail_context(df_2h, cfg)
+    if len(df_2h_c) >= max(cfg.donchian_len, cfg.trail_st_atr_len) + 5:
+        tc = compute_htf_trail_context(df_2h_c, cfg)
         st_l = (tc.st_val - tc.st_atr * cfg.trail_buf_atr) if (tc.st_dir < 0 and not np.isnan(tc.st_val)) else None
         st_s = (tc.st_val + tc.st_atr * cfg.trail_buf_atr) if (tc.st_dir > 0 and not np.isnan(tc.st_val)) else None
         dc_l = tc.dc_lo if (cfg.use_donchian_dual and not np.isnan(tc.dc_lo)) else None
@@ -851,67 +1051,18 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
         kep_long = max(cand_l) if cand_l else None
         kep_short = min(cand_s) if cand_s else None
 
-    # Shift timestamps by +7h so Lightweight Charts displays Vietnam time directly
-    tz_shift = 7 * 3600
-    start_i = max(0, len(cl) - 180)
-    candles = []
-    volumes = []
-    ema_pts = []
-    st_bull_pts = []
-    st_bear_pts = []
-    markers = []
-
-    for i in range(start_i, len(cl)):
-        t = int(ts_arr[i] // 1000) + tz_shift
-        candles.append({
-            "time": t,
-            "open": float(op[i]),
-            "high": float(hi[i]),
-            "low": float(lo[i]),
-            "close": float(cl[i]),
-        })
-        is_up = cl[i] >= op[i]
-        volumes.append({
-            "time": t,
-            "value": float(vol[i]),
-            "color": "rgba(0, 200, 150, 0.35)" if is_up else "rgba(255, 77, 106, 0.35)",
-        })
-        if not np.isnan(ema200[i]):
-            ema_pts.append({"time": t, "value": float(ema200[i])})
-        if not np.isnan(st_val[i]):
-            if st_dir[i] < 0:
-                st_bull_pts.append({"time": t, "value": float(st_val[i])})
-                st_bear_pts.append({"time": t})
-            else:
-                st_bear_pts.append({"time": t, "value": float(st_val[i])})
-                st_bull_pts.append({"time": t})
-
-        # Mark BOS & K6-E5 confirmed bars (only closed bars)
-        if i <= closed_idx and (bull_bos[i] or bear_bos[i]):
-            rng = max(hi[i] - lo[i], 1e-12)
-            vr = (vol[i] / vol_ma[i]) if (not np.isnan(vol_ma[i]) and vol_ma[i] > 0) else 1.0
-            br = abs(cl[i] - op[i]) / rng
-            sqz = (atr14[i] / atr50[i]) if (not np.isnan(atr50[i]) and atr50[i] > 0) else 9.9
-            ow = ((hi[i] - cl[i]) / rng) if bull_bos[i] else ((cl[i] - lo[i]) / rng)
-            rsi_v = float(rsi14[i]) if not np.isnan(rsi14[i]) else 50.0
-            if bull_bos[i] and st_dir[i] < 0:
-                passed = (cl[i] > ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v <= cfg.rsi_long_max)
-                markers.append({
-                    "time": t,
-                    "position": "belowBar",
-                    "color": "#00c896" if passed else "#38bdf8",
-                    "shape": "arrowUp",
-                    "text": "★ XN LONG" if passed else "BOS↑",
-                })
-            elif bear_bos[i] and st_dir[i] > 0:
-                passed = (cl[i] < ema200[i]) and (vr >= cfg.min_vol_ratio) and (br >= cfg.min_body_ratio) and (ow <= cfg.max_opp_wick_ratio) and (sqz <= cfg.max_m15_vol_ratio) and (rsi_v >= cfg.rsi_short_min)
-                markers.append({
-                    "time": t,
-                    "position": "aboveBar",
-                    "color": "#ff4d6a" if passed else "#f5b731",
-                    "shape": "arrowDown",
-                    "text": "★ XN SHORT" if passed else "BOS↓",
-                })
+    # Build display chunk (1,500 candles!) for active TF
+    disp_df = df_15m_all if tf == "15m" else (df_1h if tf == "1h" else (df_2h if tf == "2h" else df_4h))
+    chunk = _build_chart_series_chunk(disp_df, cfg, tf, keep_last=1500, include_bos_markers=(tf == "15m"))
+    candles = chunk["candles"]
+    volumes = chunk["volumes"]
+    ema_pts = chunk["ema200"]
+    st_bull_pts = chunk["st_bull"]
+    st_bear_pts = chunk["st_bear"]
+    markers = chunk["markers"]
+    oldest_ts_ms = chunk["oldest_ts_ms"]
+    df_loc_check = _load_local_15m_df(ctx, symbol)
+    has_more = bool(len(df_loc_check) > 0 and int(df_loc_check["timestamp"].iloc[0]) < oldest_ts_ms)
 
     # Diagnostics on latest CLOSED M15 candle
     ci = closed_idx
@@ -938,6 +1089,9 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
             "side": side,
             "entry_price": ep,
             "mark_price": mark_px,
+            "entry_ts_ms": int(bp.get("entry_ts_ms") or 0) if bp else 0,
+            "qty": float(lp.get("contracts") or (bp.get("qty", 0.0) if bp else 0.0)) if lp else (float(bp.get("qty", 0.0)) if bp else 0.0),
+            "risk_unit": ru,
             "init_sl": float(bp["init_sl"]) if bp else None,
             "active_sl": float(bp["active_sl"]) if bp else None,
             "be_trigger_price": be_trig_px,
@@ -948,44 +1102,12 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
             "bars_held": int(bp.get("bars_held", 0)) if bp else 0,
         }
 
-    # If viewing HTF chart (1h / 2h / 4h), build candle series from that TF while keeping M15 diagnostics above
-    disp_df = df_15m_all if tf == "15m" else (df_1h if tf == "1h" else (df_2h if tf == "2h" else df_4h))
-    if tf != "15m" and len(disp_df) >= 30:
-        d_ts = disp_df["timestamp"].to_numpy(dtype=np.int64)
-        d_op = disp_df["open"].to_numpy(dtype=np.float64)
-        d_hi = disp_df["high"].to_numpy(dtype=np.float64)
-        d_lo = disp_df["low"].to_numpy(dtype=np.float64)
-        d_cl = disp_df["close"].to_numpy(dtype=np.float64)
-        d_vol = disp_df["volume"].to_numpy(dtype=np.float64)
-        d_sv, d_sd, _ = pine_supertrend(
-            d_hi, d_lo, d_cl,
-            cfg.trail_st_factor if tf == "2h" else cfg.st_factor,
-            cfg.trail_st_atr_len if tf == "2h" else cfg.st_atr_len,
-        )
-        d_ema = pine_ema(d_cl, cfg.htf_ema_len) if len(d_cl) >= cfg.htf_ema_len else np.full(len(d_cl), np.nan)
-        candles = []
-        volumes = []
-        ema_pts = []
-        st_bull_pts = []
-        st_bear_pts = []
-        markers = []
-        d_start = max(0, len(d_cl) - 180)
-        for j in range(d_start, len(d_cl)):
-            tj = int(d_ts[j] // 1000) + tz_shift
-            candles.append({"time": tj, "open": float(d_op[j]), "high": float(d_hi[j]), "low": float(d_lo[j]), "close": float(d_cl[j])})
-            up = d_cl[j] >= d_op[j]
-            volumes.append({"time": tj, "value": float(d_vol[j]), "color": "rgba(16, 185, 129, 0.35)" if up else "rgba(239, 68, 68, 0.35)"})
-            if not np.isnan(d_ema[j]):
-                ema_pts.append({"time": tj, "value": float(d_ema[j])})
-            if not np.isnan(d_sv[j]):
-                if d_sd[j] < 0:
-                    st_bull_pts.append({"time": tj, "value": float(d_sv[j])})
-                    st_bear_pts.append({"time": tj})
-                else:
-                    st_bear_pts.append({"time": tj, "value": float(d_sv[j])})
-                    st_bull_pts.append({"time": tj})
-
     latency_ms = int((time.time() - t0) * 1000)
+    tf_ms_map = {"15m": 900_000, "1h": 3_600_000, "2h": 7_200_000, "4h": 14_400_000}
+    cur_tf_ms = tf_ms_map.get(tf, 900_000)
+    last_bar_open_ms = int(disp_df["timestamp"].iloc[-1]) if len(disp_df) else int(ts_arr[-1])
+    bar_close_ms = last_bar_open_ms + cur_tf_ms
+    prec, min_move = _price_precision(float(candles[-1]["close"]) if candles else float(cl[-1]))
 
     payload = {
         "symbol": symbol,
@@ -993,7 +1115,13 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
         "meta": {
             "bars": len(candles),
             "latency_ms": latency_ms,
-            "source": "LIVE · BITGET FUTURES",
+            "source": "LIVE · BITGET + 8Y HISTORY",
+            "bar_close_ms": bar_close_ms,
+            "tf_ms": cur_tf_ms,
+            "oldest_ts_ms": oldest_ts_ms,
+            "has_more": has_more,
+            "precision": prec,
+            "min_move": min_move,
         },
         "candles": candles,
         "volumes": volumes,
@@ -1029,6 +1157,174 @@ def _build_chart_payload(ctx: DashboardContext, symbol: str, tf: str = "15m", fo
         },
     }
     ctx._chart_cache[cache_key] = (now, payload)
+    return payload
+
+
+def _build_chart_replay_payload(
+    ctx: DashboardContext,
+    symbol: str,
+    entry_ts_ms: int,
+    exit_ts_ms: int | None = None,
+) -> dict[str, Any]:
+    """Loads real 15m candles around any historical or live trade for instant Trade Replay."""
+    t0 = time.time()
+    base = symbol.split("/")[0].split(":")[0].upper()
+    norm_sym = f"{base}/USDT:USDT"
+    tf_ms = 15 * 60 * 1000
+    exit_ms = int(exit_ts_ms) if (exit_ts_ms and exit_ts_ms > entry_ts_ms) else (entry_ts_ms + 24 * tf_ms)
+    # Warmup 240 bars before entry for EMA200 & ST, display 70 bars before entry -> 45 bars after exit
+    win_start_ms = entry_ts_ms - 260 * tf_ms
+    win_end_ms = exit_ms + 50 * tf_ms
+
+    df_win = pd.DataFrame()
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    pq_path = os.path.normpath(os.path.join(base_dir, "..", f"{base}_USDT_15m.parquet"))
+    if os.path.exists(pq_path):
+        try:
+            df_pq = pd.read_parquet(pq_path, columns=["timestamp", "open", "high", "low", "close", "volume"])
+            df_pq["timestamp"] = df_pq["timestamp"].astype(np.int64)
+            sub = df_pq[(df_pq["timestamp"] >= win_start_ms) & (df_pq["timestamp"] <= win_end_ms)]
+            if len(sub) >= 30 and int(sub["timestamp"].max()) >= entry_ts_ms:
+                df_win = sub.drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+        except Exception:
+            df_win = pd.DataFrame()
+
+    # Fallback to live Bitget API for very recent trades beyond local parquet
+    if len(df_win) < 30:
+        df_live = _fetch_ohlcv_df(ctx.ex_market, norm_sym, "15m", limit=1000, include_open=True)
+        if len(df_live):
+            sub = df_live[(df_live["timestamp"] >= win_start_ms) & (df_live["timestamp"] <= win_end_ms)]
+            df_win = (sub if len(sub) >= 20 else df_live.tail(220)).reset_index(drop=True)
+
+    if len(df_win) < 15:
+        raise ValueError(f"Không tìm thấy dữ liệu nến M15 quanh thời điểm lệnh cho {base}")
+
+    with ctx.lock:
+        cfg = ctx.cfg
+
+    ts_arr = df_win["timestamp"].to_numpy(dtype=np.int64)
+    op = df_win["open"].to_numpy(dtype=np.float64)
+    hi = df_win["high"].to_numpy(dtype=np.float64)
+    lo = df_win["low"].to_numpy(dtype=np.float64)
+    cl = df_win["close"].to_numpy(dtype=np.float64)
+    vol = df_win["volume"].to_numpy(dtype=np.float64)
+
+    st_val, st_dir, _ = pine_supertrend(hi, lo, cl, cfg.st_factor, cfg.st_atr_len)
+    ema200 = pine_ema(cl, cfg.ema200_m15_len)
+
+    tz_shift = 7 * 3600
+    disp_start_ms = entry_ts_ms - 70 * tf_ms
+    start_i = int(np.searchsorted(ts_arr, disp_start_ms))
+    start_i = max(0, min(start_i, max(0, len(cl) - 40)))
+
+    candles, volumes, ema_pts, st_bull_pts, st_bear_pts = [], [], [], [], []
+    for i in range(start_i, len(cl)):
+        t = int(ts_arr[i] // 1000) + tz_shift
+        candles.append({"time": t, "open": float(op[i]), "high": float(hi[i]), "low": float(lo[i]), "close": float(cl[i])})
+        is_up = cl[i] >= op[i]
+        volumes.append({"time": t, "value": float(vol[i]), "color": "rgba(0, 200, 150, 0.35)" if is_up else "rgba(255, 77, 106, 0.35)"})
+        if not np.isnan(ema200[i]):
+            ema_pts.append({"time": t, "value": float(ema200[i])})
+        if not np.isnan(st_val[i]):
+            if st_dir[i] < 0:
+                st_bull_pts.append({"time": t, "value": float(st_val[i])})
+                st_bear_pts.append({"time": t})
+            else:
+                st_bear_pts.append({"time": t, "value": float(st_val[i])})
+                st_bull_pts.append({"time": t})
+
+    # Snap entry & exit timestamps to nearest candle time in display window
+    disp_ts = ts_arr[start_i:]
+    ent_snap_i = int(np.argmin(np.abs(disp_ts - entry_ts_ms)))
+    ext_snap_i = int(np.argmin(np.abs(disp_ts - exit_ms))) if exit_ts_ms else None
+    entry_time = int(disp_ts[ent_snap_i] // 1000) + tz_shift
+    exit_time = (int(disp_ts[ext_snap_i] // 1000) + tz_shift) if ext_snap_i is not None else None
+    prec, min_move = _price_precision(float(cl[-1]))
+
+    return {
+        "symbol": norm_sym,
+        "tf": "15m",
+        "replay": True,
+        "entry_time": entry_time,
+        "exit_time": exit_time,
+        "meta": {
+            "bars": len(candles),
+            "latency_ms": int((time.time() - t0) * 1000),
+            "source": "TRADE REPLAY · 15M",
+            "precision": prec,
+            "min_move": min_move,
+        },
+        "candles": candles,
+        "volumes": volumes,
+        "ema200": ema_pts,
+        "st_bull": st_bull_pts,
+        "st_bear": st_bear_pts,
+    }
+
+
+def _build_chart_mini_batch(ctx: DashboardContext, force: bool = False) -> dict[str, Any]:
+    """Parallel lightweight M15 batch for 2x2 / 4x2 Multi-Chart Grid across all 8 coins."""
+    now = time.time()
+    if not force and ctx._mini_batch_cache and (now - ctx._mini_batch_cache[0]) < 15.0:
+        return ctx._mini_batch_cache[1]
+    t0 = time.time()
+    with ctx.lock:
+        cfg = ctx.cfg
+        syms = list(ctx.valid_symbols) if ctx.valid_symbols else []
+        pos_map = {k: dict(v) for k, v in (ctx.state.get("positions") or {}).items()}
+        wl_map = {k: dict(v) for k, v in (ctx.state.get("watchlist") or {}).items()}
+
+    tz_shift = 7 * 3600
+
+    def _one(sym: str) -> dict[str, Any]:
+        df = _fetch_ohlcv_df(ctx.ex_market, sym, "15m", limit=130, include_open=True)
+        if len(df) < 25:
+            return {"symbol": sym, "error": "no_data"}
+        ts_arr = df["timestamp"].to_numpy(dtype=np.int64)
+        op = df["open"].to_numpy(dtype=np.float64)
+        hi = df["high"].to_numpy(dtype=np.float64)
+        lo = df["low"].to_numpy(dtype=np.float64)
+        cl = df["close"].to_numpy(dtype=np.float64)
+        st_val, st_dir, _ = pine_supertrend(hi, lo, cl, cfg.st_factor, cfg.st_atr_len)
+        start_i = max(0, len(cl) - 96)
+        candles, st_bull, st_bear = [], [], []
+        for i in range(start_i, len(cl)):
+            t = int(ts_arr[i] // 1000) + tz_shift
+            candles.append({"time": t, "open": float(op[i]), "high": float(hi[i]), "low": float(lo[i]), "close": float(cl[i])})
+            if not np.isnan(st_val[i]):
+                if st_dir[i] < 0:
+                    st_bull.append({"time": t, "value": float(st_val[i])})
+                    st_bear.append({"time": t})
+                else:
+                    st_bear.append({"time": t, "value": float(st_val[i])})
+                    st_bull.append({"time": t})
+        chg24 = ((cl[-1] / cl[max(0, len(cl) - 96)]) - 1.0) * 100.0 if cl[max(0, len(cl) - 96)] > 0 else 0.0
+        prec, min_move = _price_precision(float(cl[-1]))
+        bp = pos_map.get(sym)
+        wl = wl_map.get(sym) or {}
+        return {
+            "symbol": sym,
+            "close": float(cl[-1]),
+            "chg24_pct": round(float(chg24), 2),
+            "st_dir": "BULL" if st_dir[-1] < 0 else "BEAR",
+            "precision": prec,
+            "min_move": min_move,
+            "position": {"side": bp.get("side"), "entry_price": bp.get("entry_price"), "active_sl": bp.get("active_sl")} if bp else None,
+            "readiness": wl.get("readiness") or wl.get("score") or None,
+            "candles": candles,
+            "st_bull": st_bull,
+            "st_bear": st_bear,
+        }
+
+    futs = [ctx._chart_pool.submit(_one, s) for s in syms]
+    items = []
+    for f in futs:
+        try:
+            items.append(f.result())
+        except Exception as exc:
+            items.append({"error": str(exc)})
+    payload = {"items": items, "latency_ms": int((time.time() - t0) * 1000)}
+    ctx._mini_batch_cache = (now, payload)
     return payload
 
 
@@ -1114,6 +1410,47 @@ def start_dashboard_server(ctx: DashboardContext, host: str = "127.0.0.1", port:
                     sym = ctx.valid_symbols[0] if ctx.valid_symbols else "BTC/USDT:USDT"
                 try:
                     payload = _build_chart_payload(ctx, sym, tf=tf, force=force)
+                    self._send_json(200, payload)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/chart_history":
+                qs = parse_qs(parsed.query)
+                sym = (qs.get("symbol", [""])[0] or "").strip()
+                tf = (qs.get("tf", ["15m"])[0] or "15m").strip()
+                before_ts = int(float(qs.get("before_ts", ["0"])[0] or 0))
+                if not sym or before_ts <= 0:
+                    self._send_json(400, {"error": "Thiếu symbol hoặc before_ts"})
+                    return
+                try:
+                    payload = _build_chart_history_payload(ctx, sym, tf, before_ts, bars=1200)
+                    self._send_json(200, payload)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/chart_replay":
+                qs = parse_qs(parsed.query)
+                sym = (qs.get("symbol", [""])[0] or "").strip()
+                try:
+                    ent_ms = int(float(qs.get("entry_ts", ["0"])[0] or 0))
+                    ext_raw = qs.get("exit_ts", [""])[0]
+                    ext_ms = int(float(ext_raw)) if ext_raw else None
+                    if not sym or ent_ms <= 0:
+                        self._send_json(400, {"error": "Thiếu symbol hoặc entry_ts hợp lệ"})
+                        return
+                    payload = _build_chart_replay_payload(ctx, sym, ent_ms, ext_ms)
+                    self._send_json(200, payload)
+                except Exception as exc:
+                    self._send_json(500, {"error": str(exc)})
+                return
+
+            if parsed.path == "/api/chart_mini_batch":
+                qs = parse_qs(parsed.query)
+                force = (qs.get("force", ["0"])[0] == "1")
+                try:
+                    payload = _build_chart_mini_batch(ctx, force=force)
                     self._send_json(200, payload)
                 except Exception as exc:
                     self._send_json(500, {"error": str(exc)})
