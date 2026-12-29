@@ -10,84 +10,91 @@
   <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     :root {
-      --sidebar-bg: #111315;
-      --sidebar-bg-2: #171a1f;
-      --sidebar-hover: rgba(255, 255, 255, 0.07);
-      --sidebar-border: rgba(255, 255, 255, 0.08);
-      --sidebar-text: #9ca3af;
-      --sidebar-text-active: #111315;
-      --lime: #c8f169;
-      --lime-bright: #d7fa7f;
-      --lime-dark: #a6d63b;
-      --purple: #b8b5ff;
-      --purple-strong: #6d5dfc;
-      --purple-bg: #eeecff;
+      /* === COINEST FOREST-MINT DESIGN SYSTEM (LIGHT MODE) === */
+      --sidebar-bg: #eef5ef;
+      --sidebar-bg-2: #e7f0e9;
+      --sidebar-hover: rgba(24, 61, 50, 0.06);
+      --sidebar-border: #dce7df;
+      --sidebar-text: #5f726a;
+      --sidebar-text-active: #183d32;
+
+      --forest: #183d32;
+      --forest-deep: #112c24;
+      --lime: #b8f582;
+      --lime-bright: #c9fa9c;
+      --lime-dark: #8fd952;
+      --purple: #183d32;
+      --purple-strong: #183d32;
+      --purple-bg: #e8f3eb;
 
       /* Light theme workspace */
-      --bg: #f1f3f7;
-      --bg-mesh:
-        radial-gradient(circle at 12% 0%, rgba(200, 241, 105, 0.22), transparent 34%),
-        radial-gradient(circle at 92% 4%, rgba(184, 181, 255, 0.28), transparent 36%),
-        radial-gradient(circle at 50% 100%, rgba(184, 181, 255, 0.12), transparent 42%);
+      --bg: #f5f9f5;
+      --bg-mesh: none;
       --card: #ffffff;
-      --card-soft: #f6f8fb;
-      --card-hover: #f9fafc;
-      --border: #e5e9f0;
-      --border-strong: #d2d9e4;
-      --text: #111315;
-      --muted: #647082;
-      --btn-dark: #111315;
-      --btn-dark-text: #ffffff;
+      --card-soft: #edf5ee;
+      --card-hover: #f7fbf8;
+      --border: #e5ece7;
+      --border-strong: #d3e0d7;
+      --text: #162e27;
+      --muted: #6b7c75;
+      --btn-dark: #183d32;
+      --btn-dark-text: #f3faf5;
 
-      --green: #059669;
-      --green-bg: rgba(5, 150, 105, 0.12);
-      --red: #dc2626;
-      --red-bg: rgba(220, 38, 38, 0.11);
-      --amber: #d97706;
-      --amber-bg: rgba(217, 119, 6, 0.13);
-      --blue: #2563eb;
-      --blue-bg: rgba(37, 99, 235, 0.11);
+      --green: #1a5c3a;
+      --green-bg: #dcf9c4;
+      --red: #8b2626;
+      --red-bg: #fad4d4;
+      --amber: #8a5a00;
+      --amber-bg: #fef0c7;
+      --blue: #1d5b79;
+      --blue-bg: #e0f2fe;
 
-      --shadow: 0 2px 10px rgba(17, 19, 21, 0.04), 0 1px 2px rgba(17, 19, 21, 0.03);
-      --shadow-md: 0 8px 24px rgba(17, 19, 21, 0.07), 0 2px 6px rgba(17, 19, 21, 0.04);
+      --shadow: 0 1px 3px rgba(22, 46, 39, 0.04), 0 1px 2px rgba(22, 46, 39, 0.02);
+      --shadow-md: 0 8px 24px rgba(22, 46, 39, 0.06), 0 2px 6px rgba(22, 46, 39, 0.03);
       --chart-bg: #ffffff;
-      --chart-grid: #f1f3f5;
-      --chart-text: #374151;
+      --chart-grid: #edf5ee;
+      --chart-text: #4b5e56;
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       --font-mono: "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0b0d10;
-      --bg-mesh:
-        radial-gradient(circle at 12% 0%, rgba(200, 241, 105, 0.08), transparent 32%),
-        radial-gradient(circle at 92% 6%, rgba(184, 181, 255, 0.11), transparent 36%),
-        radial-gradient(circle at 50% 100%, rgba(109, 93, 252, 0.06), transparent 45%);
-      --card: #14171d;
-      --card-soft: #1a1f27;
-      --card-hover: #1e242e;
-      --border: #252b36;
-      --border-strong: #343d4d;
-      --text: #f1f5f9;
-      --muted: #8b95a7;
-      --btn-dark: #f1f5f9;
-      --btn-dark-text: #111315;
+      --sidebar-bg: #0f1b17;
+      --sidebar-bg-2: #0b1512;
+      --sidebar-hover: rgba(184, 245, 130, 0.08);
+      --sidebar-border: #1e312a;
+      --sidebar-text: #8ba399;
+      --sidebar-text-active: #112c24;
 
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.16);
-      --red: #f87171;
-      --red-bg: rgba(248, 113, 113, 0.15);
-      --amber: #fbbf24;
-      --amber-bg: rgba(251, 191, 36, 0.15);
-      --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.15);
-      --purple-bg: rgba(184, 181, 255, 0.16);
+      --bg: #0b1310;
+      --bg-mesh: none;
+      --card: #121e19;
+      --card-soft: #172721;
+      --card-hover: #1b2d26;
+      --border: #21342c;
+      --border-strong: #2d463c;
+      --text: #eef6f1;
+      --muted: #8aa096;
+      --btn-dark: #b8f582;
+      --btn-dark-text: #112c24;
+      --purple: #b8f582;
+      --purple-strong: #b8f582;
+      --purple-bg: rgba(184, 245, 130, 0.14);
 
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      --chart-bg: #14171d;
-      --chart-grid: #1e242e;
-      --chart-text: #cbd5e1;
+      --green: #6ee7a8;
+      --green-bg: rgba(110, 231, 168, 0.15);
+      --red: #fca5a5;
+      --red-bg: rgba(252, 165, 165, 0.16);
+      --amber: #fcd34d;
+      --amber-bg: rgba(252, 211, 77, 0.15);
+      --blue: #7dd3fc;
+      --blue-bg: rgba(125, 211, 252, 0.15);
+
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.34);
+      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.44);
+      --chart-bg: #121e19;
+      --chart-grid: #1b2d26;
+      --chart-text: #b7cbc2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,14 +131,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* === SIDEBAR (Template Dark Charcoal · Elevated) === */
+    /* === SIDEBAR (Coinest Pale Sage-Mint Sidebar · Lime-Mint Active Pill) === */
     .sidebar {
-      width: 232px;
-      min-width: 232px;
-      background:
-        radial-gradient(circle at 20% 0%, rgba(200, 241, 105, 0.12), transparent 28%),
-        linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
-      color: #fff;
+      width: 224px;
+      min-width: 224px;
+      background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--sidebar-bg-2) 100%);
+      color: var(--text);
       display: flex;
       flex-direction: column;
       padding: 18px 14px 16px;
@@ -140,29 +145,29 @@
       height: 100vh;
       z-index: 40;
       border-right: 1px solid var(--sidebar-border);
-      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.14);
+      box-shadow: none;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 4px 8px 18px;
+      padding: 4px 8px 16px;
       margin-bottom: 10px;
       border-bottom: 1px solid var(--sidebar-border);
     }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 11px;
-      background: linear-gradient(135deg, var(--lime-bright), var(--lime));
-      color: #111315;
+      background: var(--forest);
+      color: var(--lime-bright);
       display: grid; place-items: center;
-      font-weight: 900; font-size: 14px;
-      box-shadow: 0 4px 14px rgba(200, 241, 105, 0.28);
+      font-weight: 800; font-size: 14px;
+      box-shadow: 0 4px 12px rgba(24, 61, 50, 0.18);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
     .brand:hover .brand-icon { transform: scale(1.05) rotate(-3deg); }
-    .brand-title { font-size: 14.5px; font-weight: 800; letter-spacing: 0.25px; color: #ffffff; }
-    .brand-sub { font-size: 10.5px; color: var(--sidebar-text); margin-top: 1px; font-weight: 500; }
+    .brand-title { font-size: 15px; font-weight: 800; letter-spacing: 0.2px; color: var(--text); }
+    .brand-sub { font-size: 11px; color: var(--sidebar-text); margin-top: 1px; font-weight: 500; }
 
     .nav { display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
     .nav-item {
@@ -172,7 +177,7 @@
       gap: 10px;
       width: 100%;
       padding: 10px 14px;
-      border-radius: 14px;
+      border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--sidebar-text);
@@ -185,17 +190,17 @@
     }
     .nav-item:hover {
       background: var(--sidebar-hover);
-      color: #ffffff;
+      color: var(--text);
       transform: translateX(2px);
     }
     .nav-item.active {
-      background: linear-gradient(135deg, #ffffff 0%, #f3f5f8 100%);
+      background: var(--lime);
       color: var(--sidebar-text-active);
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 14px rgba(184, 245, 130, 0.42);
       transform: none;
     }
-    .nav-item.active svg { color: #111315; }
+    .nav-item.active svg { color: var(--sidebar-text-active); }
     .nav-left { display: flex; align-items: center; gap: 10px; }
     .nav-badge {
       background: var(--lime);
@@ -312,32 +317,26 @@
       gap: 14px;
     }
 
-    /* Header Bar */
+    /* Header Bar (Coinest Clean Title Case) */
     .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      padding: 2px 4px 4px;
+      padding: 2px 4px 6px;
     }
     .header-title { display: flex; align-items: baseline; gap: 11px; flex-wrap: wrap; }
     .header-title h1 {
-      font-size: 18.5px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 700;
       letter-spacing: -0.02em;
-      text-transform: uppercase;
+      text-transform: none;
       position: relative;
-      padding-left: 12px;
+      padding-left: 0;
+      color: var(--text);
     }
-    .header-title h1::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 3px; bottom: 3px;
-      width: 4px;
-      border-radius: 99px;
-      background: linear-gradient(180deg, var(--lime), var(--purple));
-    }
+    .header-title h1::before { display: none; }
     .header-title .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
@@ -769,67 +768,79 @@
     }
     .insp-cta button { flex: 1; }
 
-    /* Tables */
+    /* Tables (Coinest Clean SaaS Table: Sage-Mint Header, Airy Rows, Soft Hairlines, Title Case) */
     .table-card { overflow: hidden; }
     .card-head {
-      padding: 13px 18px;
+      padding: 14px 18px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: linear-gradient(180deg, var(--card) 0%, var(--card-hover) 100%);
+      background: var(--card);
     }
     .card-head h2 {
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.45px;
-      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-transform: none;
       display: flex;
       align-items: center;
       gap: 8px;
+      color: var(--text);
     }
     .card-head h2::before {
       content: "";
-      width: 6px; height: 6px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: var(--lime);
-      box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.28);
+      border: 1.5px solid var(--forest);
       flex-shrink: 0;
     }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .table-wrap { overflow-x: visible; padding: 0 12px 10px; }
+    @media (max-width: 960px) { .table-wrap { overflow-x: auto; } }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
     th, td {
-      padding: 10px 15px;
+      padding: 11px 11px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      white-space: nowrap;
+      white-space: normal;
       font-size: 12.5px;
+      line-height: 1.38;
+      vertical-align: middle;
     }
     th {
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.45px;
+      text-transform: none;
+      letter-spacing: 0;
       background: var(--card-soft);
+      border-bottom: none;
+      padding: 9px 11px;
     }
+    thead tr th:first-child { border-radius: 9px 0 0 9px; }
+    thead tr th:last-child { border-radius: 0 9px 9px 0; }
+    .nowrap { white-space: nowrap; }
+    .sub-line { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.28; font-weight: 500; }
+    .act-btns { display: flex; flex-wrap: wrap; gap: 4px; }
     tr:last-child td { border-bottom: none; }
     tbody tr { transition: background-color 0.12s ease; }
     tbody tr:hover td { background: var(--card-soft); }
     .empty { padding: 28px 14px; text-align: center; color: var(--muted); font-weight: 500; }
 
     .btn-sm {
-      padding: 5px 11px;
+      padding: 4px 8px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s ease;
     }
     .btn-sm:hover { transform: translateY(-1px); }
@@ -1344,33 +1355,830 @@
     .delta-pill { font-family: var(--font-mono); font-size: 12px; font-weight: 700; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); }
     .delta-pill.up { color: var(--green); border-color: rgba(16, 185, 129, 0.38); }
     .delta-pill.down { color: var(--red); border-color: rgba(239, 68, 68, 0.38); }
+
+    /* === UX POLISH v2: Tabular numbers, Loading Bar, 8-Coin Quick Pills, Mini Ribbon, R-Bar, Filter Pills, Heatbars === */
+    table td, .k-val, .k-sub, .meta-tag, .ohlc-float, #nextScan, .ms-val, .mini-rib-val {
+      font-variant-numeric: tabular-nums;
+    }
+    .top-load-bar {
+      position: fixed; top: 0; left: 0; height: 2.5px; width: 0%; z-index: 2000;
+      background: linear-gradient(90deg, #10b981, #7c3aed, #38bdf8);
+      opacity: 0; pointer-events: none; transition: width 0.25s ease, opacity 0.2s ease;
+    }
+    .top-load-bar.active { opacity: 1; width: 78%; }
+    .top-load-bar.done { opacity: 0; width: 100%; }
+
+    /* Mini Account Ribbon above Chart */
+    .mini-ribbon {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .mini-rib-items { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .mini-rib-item { display: inline-flex; align-items: center; gap: 6px; }
+    .mini-rib-lbl { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .mini-rib-val { font-family: var(--font-mono); font-weight: 800; font-size: 12.5px; color: var(--text); }
+    .mini-rib-sep { width: 1px; height: 14px; background: var(--border-strong); }
+    .kbd-hint { font-size: 10.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
+    .kbd-hint kbd {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 1px 5px;
+      border-radius: 5px; border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text);
+    }
+
+    /* Quick 8-Coin Pill Switcher */
+    .coin-pills { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .coin-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+      cursor: pointer; transition: all 0.14s ease; font-family: var(--font-mono);
+    }
+    .coin-pill:hover { border-color: var(--purple-strong); transform: translateY(-1px); }
+    .coin-pill.active {
+      background: var(--text); color: var(--card); border-color: var(--text);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+    }
+    .coin-pill .cp-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .coin-pill .cp-dot.long { background: #10b981; box-shadow: 0 0 6px rgba(16,185,129,0.7); }
+    .coin-pill .cp-dot.short { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.7); }
+    .coin-pill .cp-dot.hot { background: #f97316; animation: cpPulse 1.4s infinite; }
+    @keyframes cpPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+    /* Visual R-Progress Bar inside Open Positions */
+    .r-prog-wrap { margin-top: 4px; width: 96px; }
+    .r-prog-track {
+      position: relative; height: 5px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22); overflow: visible;
+    }
+    .r-prog-zero { position: absolute; left: 33.3%; top: -2px; width: 1.5px; height: 9px; background: var(--muted); opacity: 0.65; }
+    .r-prog-be { position: absolute; left: 80%; top: -2px; width: 1.5px; height: 9px; background: #10b981; opacity: 0.75; }
+    .r-prog-fill { position: absolute; top: 0; height: 100%; border-radius: 999px; transition: all 0.25s ease; }
+    .r-prog-labels { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); margin-top: 2px; font-family: var(--font-mono); }
+
+    /* Filter Pills for History & AI Reasoning */
+    .filter-pills { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .f-pill {
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--muted);
+      cursor: pointer; transition: all 0.14s;
+    }
+    .f-pill:hover { color: var(--text); border-color: var(--border-strong); }
+    .f-pill.active { background: var(--text); color: var(--card); border-color: var(--text); }
+
+    /* System Health Strip in Watchlist/Log view */
+    .health-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 8px 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .health-group { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .health-pill { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--text); }
+    .health-pill span.muted { color: var(--muted); font-weight: 600; }
+
+    /* KPI Tooltip indicator */
+    .k-lbl[title] { cursor: help; text-decoration: underline dotted rgba(148,163,184,0.55); text-underline-offset: 3px; }
+
+    /* Responsive laptop 13-14" comfort */
+    @media (max-width: 1360px) {
+      .sidebar { width: 210px; padding: 14px 12px; }
+      .main { padding: 14px 16px; }
+      .chart-grid { grid-template-columns: minmax(0, 1fr) 288px; }
+      .kbd-hint { display: none; }
+    }
+
+    /* =====================================================================
+       NOBLEFINANCE BENTO LAYOUT + 5 MOTION EFFECTS (KEEPING OLD PALETTE)
+       ===================================================================== */
+
+    /* Active Navigation Halo (keeps existing lime + charcoal palette) */
+    .nav-item.active {
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.28),
+        0 0 0 2px rgba(200, 241, 105, 0.42),
+        0 0 18px rgba(200, 241, 105, 0.22);
+    }
+
+    /* Asymmetric 2-Column Bento Grid */
+    .bento-2col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.82fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .bento-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .bento-kpi-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .bento-acct-top {
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) minmax(0, 1.65fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .mini-rib-link {
+      cursor: pointer;
+      padding: 2px 7px;
+      border-radius: 999px;
+      transition: background 0.14s ease;
+    }
+    .mini-rib-link:hover { background: var(--card-soft); }
+    .kpi-link { cursor: pointer; position: relative; }
+    .kpi-link::after {
+      content: "↗";
+      position: absolute; top: 10px; right: 12px;
+      font-size: 11px; color: var(--muted); opacity: 0.55;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .kpi-link:hover::after { opacity: 1; transform: translate(1px, -1px); color: var(--text); }
+    @media (max-width: 1080px) { .bento-acct-top { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .bento-kpi-2 { grid-template-columns: 1fr; } }
+    .bento-stats-visual {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(300px, 1fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    /* Refined KPI Hover Elevation */
+    .kpi {
+      border-radius: 16px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s ease;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .kpi:hover {
+        transform: translateY(-2px);
+        border-color: var(--border-strong);
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    /* 1. Staggered Blur-to-Sharp Entrance (Compositor-Friendly + Reduced-Motion Safe) */
+    @keyframes bentoBlurIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+        filter: blur(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .view.active .bento-anim {
+        animation: bentoBlurIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation-delay: calc(var(--stagger, 0) * 52ms);
+      }
+    }
+
+    /* 2. Rolling Odometer / Slot-Machine KPI Digits */
+    .odo-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      font-variant-numeric: tabular-nums;
+    }
+    .odo-col {
+      display: inline-block;
+      height: 1.15em;
+      line-height: 1.15em;
+      overflow: hidden;
+      vertical-align: bottom;
+    }
+    .odo-strip {
+      display: flex;
+      flex-direction: column;
+      transform: translateY(0);
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .odo-strip {
+        transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+    .odo-strip span {
+      display: block;
+      height: 1.15em;
+      line-height: 1.15em;
+      text-align: center;
+    }
+    .odo-static {
+      display: inline-block;
+      line-height: 1.15em;
+    }
+
+    /* 3. Hero Account Card (Coinest Deep Forest Green Card with Lime-Mint Accents) */
+    .hero-fin-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 20px 22px 18px;
+      background: linear-gradient(135deg, #1d493c 0%, #183d32 58%, #112c24 100%);
+      color: #f3faf5;
+      box-shadow: 0 14px 32px rgba(24, 61, 50, 0.22), inset 0 1px 0 rgba(184, 245, 130, 0.22);
+      border: 1px solid rgba(184, 245, 130, 0.16);
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    html[data-theme="dark"] .hero-fin-card {
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), 0 0 24px rgba(184, 245, 130, 0.10), inset 0 1px 0 rgba(184, 245, 130, 0.25);
+    }
+    .hero-fin-card .hfc-chip {
+      background: rgba(184, 245, 130, 0.14);
+      border-color: rgba(184, 245, 130, 0.35);
+      color: var(--lime-bright);
+    }
+    .hero-fin-card .hfc-mode-pill {
+      background: var(--lime);
+      color: #112c24;
+    }
+    .hero-fin-card .hfc-bal-lbl { color: rgba(243, 250, 245, 0.72); }
+    .hero-fin-card .hfc-bal-val { color: #ffffff; }
+    .hero-fin-card .hfc-meta-grid { border-top-color: rgba(243, 250, 245, 0.14); }
+    .hero-fin-card .hfc-m-lbl { color: rgba(243, 250, 245, 0.65); }
+    .hero-fin-card .hfc-m-val { color: var(--lime-bright); }
+    .hero-fin-card #heroPnlPctSub { color: rgba(243, 250, 245, 0.78) !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-fin-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+    /* Frosted Glass Sheen Pulse */
+    .hero-fin-card::before {
+      content: "";
+      position: absolute;
+      inset: -40% -70%;
+      background: linear-gradient(
+        112deg,
+        transparent 34%,
+        rgba(255, 255, 255, 0.14) 44%,
+        rgba(255, 255, 255, 0.58) 50%,
+        rgba(255, 255, 255, 0.14) 56%,
+        transparent 66%
+      );
+      transform: translateX(-110%);
+      pointer-events: none;
+    }
+    @keyframes heroSheenSweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(110%); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-fin-card.sheen-pulse::before,
+      .hero-fin-card:hover::before {
+        animation: heroSheenSweep 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+    .hero-fin-card::after {
+      content: "";
+      position: absolute;
+      width: 140px; height: 140px;
+      right: -36px; top: -48px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(17, 19, 21, 0.09);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.36), transparent 68%);
+      pointer-events: none;
+    }
+    .hfc-top {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .hfc-chip-row {
+      display: inline-flex; align-items: center; gap: 9px;
+    }
+    .hfc-chip {
+      width: 34px; height: 24px; border-radius: 6px;
+      background: linear-gradient(135deg, rgba(17,19,21,0.16), rgba(17,19,21,0.06));
+      border: 1px solid rgba(17,19,21,0.22);
+      display: grid; place-items: center;
+    }
+    .hfc-mode-pill {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.5px;
+      padding: 3px 9px; border-radius: 999px;
+      background: #111315; color: var(--lime-bright);
+      text-transform: uppercase;
+    }
+    .hfc-bal-lbl {
+      position: relative; z-index: 1;
+      margin-top: 16px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.45px; color: rgba(17, 19, 21, 0.68);
+    }
+    .hfc-bal-val {
+      position: relative; z-index: 1;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+      font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+      color: #111315;
+    }
+    .hfc-meta-grid {
+      position: relative; z-index: 1;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(17, 19, 21, 0.13);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .hfc-m-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: rgba(17, 19, 21, 0.62); }
+    .hfc-m-val { font-family: var(--font-mono); font-size: 12.5px; font-weight: 800; color: #111315; margin-top: 2px; }
+
+    /* 4. Animated Gradient Cashflow Bar Chart ("Cashflow" style in Lime palette) */
+    .cf-card {
+      padding: 14px 16px 12px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .cf-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .cf-head h2 { font-size: 13.5px; font-weight: 800; margin: 0; }
+    .cf-plot {
+      position: relative;
+      height: 174px;
+      padding: 16px 6px 24px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .cf-ref-line {
+      position: absolute;
+      left: 8px; right: 8px;
+      border-top: 1.5px dashed rgba(166, 214, 59, 0.65);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .cf-ref-tag {
+      position: absolute;
+      right: 8px; top: -17px;
+      font-family: var(--font-mono);
+      font-size: 9.5px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .cf-col {
+      flex: 1; min-width: 0; height: 100%;
+      display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      position: relative; z-index: 2;
+      cursor: pointer;
+    }
+    .cf-bar-wrap {
+      width: 100%; max-width: 34px; flex: 1;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .cf-bar {
+      width: 100%;
+      border-radius: 7px 7px 3px 3px;
+      background: linear-gradient(180deg, var(--lime) 0%, rgba(200, 241, 105, 0.32) 72%, rgba(200, 241, 105, 0.08) 100%);
+      border: 1px solid rgba(166, 214, 59, 0.45);
+      transform-origin: bottom center;
+      transition: filter 0.16s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+    .cf-bar.peak {
+      background: linear-gradient(180deg, var(--lime-bright) 0%, var(--lime) 55%, rgba(200, 241, 105, 0.22) 100%);
+      box-shadow: 0 0 14px rgba(200, 241, 105, 0.35);
+    }
+    .cf-bar.neg-bar {
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.78) 0%, rgba(239, 68, 68, 0.18) 100%);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+    .cf-col:hover .cf-bar { filter: brightness(1.12); }
+    .cf-val-tip {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+      margin-bottom: 3px; color: var(--text); white-space: nowrap;
+      opacity: 0.85;
+    }
+    .cf-lbl {
+      position: absolute; bottom: -20px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      color: var(--muted); white-space: nowrap;
+    }
+
+    /* 5. Concentric Dot-Slider Track ("Expenses Categories" Style for 8 Coins) */
+    .coin-slider-card {
+      padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .coin-slider-list {
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .cs-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .cs-row:hover { background: var(--card-soft); }
+    .cs-name {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 800;
+      color: var(--text); white-space: nowrap;
+    }
+    .cs-ico {
+      width: 20px; height: 20px; border-radius: 7px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-size: 9.5px; font-weight: 900; color: var(--muted);
+      flex-shrink: 0;
+    }
+    .cs-row.is-top .cs-ico {
+      background: var(--lime); border-color: transparent; color: #111315;
+    }
+    .cs-track {
+      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: visible;
+    }
+    .cs-fill {
+      position: absolute; inset: 0 auto 0 0;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(200, 241, 105, 0.28), var(--lime));
+      transform-origin: left center;
+      transform: scaleX(var(--pct, 0));
+      transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cs-fill.is-neg {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.25), var(--red));
+    }
+    .cs-node-track {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .cs-node {
+      position: absolute;
+      top: 50%; left: 0;
+      width: 12px; height: 12px;
+      margin-top: -6px; margin-left: -6px;
+      border-radius: 50%;
+      background: var(--lime-bright);
+      border: 2px solid #111315;
+      box-shadow: 0 0 0 3px rgba(200, 241, 105, 0.34), 0 0 10px rgba(200, 241, 105, 0.45);
+      transform: translateX(0);
+      transition: left 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cs-node.is-neg {
+      background: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28);
+    }
+    .cs-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11.5px; font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1120px) {
+      .bento-2col, .bento-stats-visual { grid-template-columns: 1fr; }
+      .bento-kpi-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .bento-kpi-3 { grid-template-columns: 1fr; }
+    }
+
+    /* =====================================================================
+       UPGRADES #1, #3, #4, #5: ICON RAIL + 6/6 GAUGE + AI VISUALS + CTRL+K
+       ===================================================================== */
+
+    /* #1. Collapsible Sidebar Icon Rail (68px NobleFinance Mode) */
+    .sidebar {
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1), min-width 0.24s cubic-bezier(0.22, 1, 0.36, 1), padding 0.24s ease;
+    }
+    .brand { position: relative; }
+    .sb-collapse-btn {
+      margin-left: auto;
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--sidebar-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--sidebar-text);
+      display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0;
+      font-size: 12px; font-weight: 800;
+      transition: background 0.15s, color 0.15s, transform 0.2s;
+    }
+    .sb-collapse-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+    .sidebar.collapsed {
+      width: 70px; min-width: 70px;
+      padding: 16px 10px 14px;
+      align-items: center;
+    }
+    .sidebar.collapsed .brand {
+      flex-direction: column; gap: 8px;
+      padding: 2px 0 14px; width: 100%; justify-content: center;
+    }
+    .sidebar.collapsed .brand-text-wrap { display: none; }
+    .sidebar.collapsed .sb-collapse-btn { margin-left: 0; transform: rotate(180deg); }
+    .sidebar.collapsed .nav { width: 100%; align-items: center; gap: 8px; }
+    .sidebar.collapsed .nav-item {
+      width: 46px; height: 46px; padding: 0;
+      border-radius: 50%; justify-content: center; position: relative;
+    }
+    .sidebar.collapsed .nav-item .nav-left span { display: none; }
+    .sidebar.collapsed .nav-item .nav-badge {
+      position: absolute; top: -3px; right: -4px;
+      min-width: 18px; height: 18px; font-size: 9.5px; padding: 0 4px;
+    }
+    .sidebar.collapsed .lime-card {
+      padding: 10px 6px; border-radius: 18px; width: 50px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .sidebar.collapsed .lime-card h4,
+    .sidebar.collapsed .lime-card p,
+    .sidebar.collapsed .lime-status span:not(.lime-dot),
+    .sidebar.collapsed .lime-scan-row { display: none !important; }
+    .sidebar.collapsed .lime-status {
+      margin-top: 0; padding: 6px; border-radius: 50%;
+      width: 24px; height: 24px; justify-content: center;
+    }
+    .sidebar.collapsed .lime-btn {
+      margin-top: 0; width: 32px; height: 32px; padding: 0;
+      border-radius: 50%; display: grid; place-items: center;
+      font-size: 0;
+    }
+    .sidebar.collapsed .lime-btn::before {
+      content: "⏯"; font-size: 13px; color: #fff;
+    }
+
+    /* #3. Inspector 6/6 Radial Readiness Gauge & Filter Cards + Live Tick Flash */
+    .insp-gauge-box {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .insp-gauge-svg { width: 52px; height: 52px; flex-shrink: 0; transform: rotate(-90deg); }
+    .insp-gauge-bg { fill: none; stroke: var(--border-strong); stroke-width: 5; opacity: 0.55; }
+    .insp-gauge-fg {
+      fill: none; stroke: var(--lime-dark); stroke-width: 5.5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.25s ease;
+    }
+    .insp-gauge-meta { min-width: 0; flex: 1; }
+    .insp-gauge-top { display: flex; align-items: baseline; gap: 6px; }
+    .insp-gauge-score { font-family: var(--font-mono); font-size: 18px; font-weight: 900; color: var(--text); }
+    .insp-gauge-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.3px; color: var(--muted); }
+    .insp-gauge-sub { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .diag-row.st-ok { border-left: 3px solid var(--green); padding-left: 9px; }
+    .diag-row.st-warn { border-left: 3px solid var(--amber); padding-left: 9px; }
+    .diag-row.st-bad { border-left: 3px solid var(--red); padding-left: 9px; }
+
+    @keyframes tickFlashUp {
+      0% { background-color: rgba(16, 185, 129, 0.28); }
+      100% { background-color: transparent; }
+    }
+    @keyframes tickFlashDn {
+      0% { background-color: rgba(239, 68, 68, 0.26); }
+      100% { background-color: transparent; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tick-up { border-radius: 6px; animation: tickFlashUp 0.55s ease-out; }
+      .tick-dn { border-radius: 6px; animation: tickFlashDn 0.55s ease-out; }
+    }
+
+    /* #4. Visual AI Reasoning: Semi-Arc P(Trap) Gauge + Tug-of-War Bar */
+    .ai-viz-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 8px 10px;
+      margin: 6px 0 8px;
+      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+    }
+    .ai-arc-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative;
+    }
+    .ai-arc-svg { width: 78px; height: 44px; overflow: visible; }
+    .ai-arc-val {
+      margin-top: -12px;
+      font-family: var(--font-mono); font-size: 12.5px; font-weight: 900;
+    }
+    .ai-arc-lbl { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .ai-tug-wrap { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .ai-tug-head {
+      display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800;
+      font-family: var(--font-mono);
+    }
+    .ai-tug-track {
+      height: 8px; border-radius: 999px; overflow: hidden;
+      display: flex; background: var(--border);
+    }
+    .ai-tug-pos {
+      background: linear-gradient(90deg, var(--lime-dark), var(--lime));
+      height: 100%; transition: width 0.5s ease;
+    }
+    .ai-tug-neg {
+      background: linear-gradient(90deg, #f97316, var(--red));
+      height: 100%; transition: width 0.5s ease;
+    }
+
+    /* #5. Header Pill Search + Ctrl+K Command Palette + Circular Theme Reveal */
+    .cmd-pill-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit; font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+    .cmd-pill-btn:hover { border-color: var(--border-strong); color: var(--text); box-shadow: var(--shadow-md); }
+    .cmd-pill-btn kbd {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 5px;
+      background: var(--card-soft); border: 1px solid var(--border-strong);
+      color: var(--text);
+    }
+    .cmd-backdrop {
+      position: fixed; inset: 0; z-index: 1100;
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(6px);
+      display: none; align-items: flex-start; justify-content: center;
+      padding-top: min(14vh, 110px);
+    }
+    .cmd-backdrop.open { display: flex; }
+    .cmd-modal {
+      width: min(540px, 94vw);
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .cmd-backdrop.open .cmd-modal { animation: bentoBlurIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+    }
+    .cmd-input-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cmd-input {
+      flex: 1; border: none; outline: none;
+      background: transparent; color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 600;
+    }
+    .cmd-list {
+      max-height: 360px; overflow-y: auto;
+      padding: 8px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .cmd-group-lbl {
+      font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.45px;
+      color: var(--muted); padding: 6px 10px 3px;
+    }
+    .cmd-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 9px 12px; border-radius: 11px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; text-align: left; width: 100%;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .cmd-item:hover, .cmd-item.selected {
+      background: var(--card-soft);
+      border-color: var(--border-strong);
+    }
+    .cmd-item.selected {
+      box-shadow: inset 3px 0 0 var(--lime-dark);
+    }
+    .cmd-item-tag {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      color: var(--muted);
+    }
+    .cmd-foot {
+      padding: 8px 14px; border-top: 1px solid var(--border);
+      background: var(--card-soft);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--muted);
+    }
+
+    .stats-toolbar {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stats-tb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats-tb-left, .stats-tb-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .seg-switch {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.active {
+      background: var(--btn-dark);
+      color: var(--btn-dark-text);
+      box-shadow: 0 2px 8px rgba(17, 19, 21, 0.16);
+    }
+    .stats-tb-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .stats-select {
+      padding: 5px 10px;
+      font-size: 11.5px;
+      border-radius: 999px;
+    }
+
+    /* Circular View Transition for Dark/Light Mode */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
   </style>
 </head>
 <body>
+  <div id="topLoadBar" class="top-load-bar"></div>
   <!-- LEFT SIDEBAR -->
-  <aside class="sidebar">
+  <aside id="appSidebar" class="sidebar">
     <div class="brand">
       <div class="brand-icon">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
       </div>
-      <div>
+      <div class="brand-text-wrap">
         <div class="brand-title">ST+BOS K6-E5</div>
         <div class="brand-sub">Bitget Futures Bot</div>
       </div>
+      <button id="sidebarCollapseBtn" class="sb-collapse-btn" type="button" onclick="toggleSidebarRail()" title="Thu gọn / Mở rộng thanh bên (Icon Rail)">◂</button>
     </div>
 
     <nav class="nav">
-      <button class="nav-item active" data-view="chart" onclick="switchView('chart')">
+      <button class="nav-item active" data-view="chart" title="Biểu đồ & Giám sát" onclick="switchView('chart')">
         <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Biểu đồ</span></span>
         <span id="navOpenBadge" class="nav-badge">0</span>
       </button>
-      <button class="nav-item" data-view="positions" onclick="switchView('positions')">
+      <button class="nav-item" data-view="positions" title="Vị thế & Lịch sử" onclick="switchView('positions')">
         <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span>Vị thế & Lịch sử</span></span>
       </button>
-      <button class="nav-item" data-view="stats" onclick="switchView('stats')">
+      <button class="nav-item" data-view="stats" title="Thống kê K6-E5" onclick="switchView('stats')">
         <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Thống kê K6-E5</span></span>
       </button>
-      <button class="nav-item" data-view="logs" onclick="switchView('logs')">
+      <button class="nav-item" data-view="logs" title="Watchlist & Log" onclick="switchView('logs')">
         <span class="nav-left"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><span>Watchlist & Log</span></span>
       </button>
     </nav>
@@ -1384,11 +2192,11 @@
         <span id="sideDot" class="lime-dot"></span>
         <span id="sideStatusText">Đang quét M15</span>
       </div>
-      <div style="margin-top:6px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
+      <div class="lime-scan-row" style="margin-top:6px;font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
         <span>Nến M15 kế tiếp:</span>
         <span id="nextScan">--:--</span>
       </div>
-      <button id="pauseBtn" class="lime-btn" onclick="togglePause()">Tạm dừng vào lệnh</button>
+      <button id="pauseBtn" class="lime-btn" title="Tạm dừng / Tiếp tục vào lệnh" onclick="togglePause()">Tạm dừng vào lệnh</button>
     </div>
   </aside>
 
@@ -1397,27 +2205,56 @@
     <!-- HEADER -->
     <div class="header-bar">
       <div class="header-title">
-        <h1 id="pageHeading">BIỂU ĐỒ & GIÁM SÁT</h1>
-        <span class="sub">Đồng bộ trực tiếp Bitget API · Khớp 100% logic vào/đóng lệnh K6-E5</span>
+        <h1 id="pageHeading">Biểu đồ & Giám sát</h1>
+        <span class="sub">Đồng bộ trực tiếp Bitget API · Chiến lược K6-E5</span>
       </div>
       <div class="header-actions">
+        <button id="cmdSearchBtn" class="cmd-pill-btn" type="button" onclick="openCmdPalette()" title="Tìm coin, chuyển khung hoặc thao tác nhanh (Ctrl+K)">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Tìm nhanh...</span>
+          <kbd>Ctrl K</kbd>
+        </button>
         <div class="pill-status">
           <span id="connDot" class="dot-live"></span>
           <span id="connText">Đã kết nối máy chủ</span>
         </div>
         <button id="lmToggleBtnHeader" class="theme-btn" onclick="toggleLmFilter()" title="Bật/Tắt bộ lọc AI LM v4 Champion cho Bot Live & Thống kê 8 năm">ML LM v4: TẮT</button>
         <button id="openSettingsBtn" class="theme-btn" onclick="openSettingsDrawer()" title="Đổi thông số K6-E5 & xem thống kê như TradingView">⚙ Thông số</button>
-        <button id="themeBtn" class="theme-btn" onclick="toggleTheme()">☾ Tối</button>
+        <button id="themeBtn" class="theme-btn" onclick="toggleTheme(event)">☾ Tối</button>
       </div>
     </div>
 
     <!-- ================= VIEW 1: CHART & LIVE MONITOR ================= -->
     <section id="view-chart" class="view active">
+      <!-- Mini Account Ribbon (1-line clickable live telemetry -> jumps to Tab 2 / Tab 4) -->
+      <div class="mini-ribbon bento-anim" style="--stagger:0;">
+        <div class="mini-rib-items">
+          <span class="mini-rib-item mini-rib-link" onclick="switchView('positions')" title="Mở Tài khoản & Vị thế"><span class="mini-rib-lbl">Equity</span><span id="miniEq" class="mini-rib-val">--</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="mini-rib-item mini-rib-link" onclick="switchView('positions')" title="Xem chi tiết PnL & Vị thế"><span class="mini-rib-lbl">PnL Mở</span><span id="miniPnl" class="mini-rib-val">$0.00</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="mini-rib-item mini-rib-link" onclick="switchView('positions')" title="Mở quản lý toàn bộ vị thế"><span class="mini-rib-lbl">Vị thế</span><span id="miniPos" class="mini-rib-val">0 lệnh</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="mini-rib-item mini-rib-link" onclick="switchView('positions')" title="Xem Open Risk"><span class="mini-rib-lbl">Open Risk</span><span id="miniRisk" class="mini-rib-val">0.00R</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="mini-rib-item mini-rib-link" onclick="switchView('logs')" title="Xem tình trạng hệ thống & Radar AI"><span class="mini-rib-lbl">WS</span><span id="miniWs" class="mini-rib-val">--</span></span>
+        </div>
+        <div class="kbd-hint" title="Phím tắt nhanh khi xem Biểu đồ">
+          <kbd>1</kbd>-<kbd>4</kbd> Khung · <kbd>[</kbd><kbd>]</kbd> Đổi coin · <kbd>R</kbd> Tải lại · <kbd>F</kbd> Fit · <kbd>S</kbd> Thông số
+        </div>
+      </div>
+
       <!-- White Rounded Toolbar -->
-      <div class="card toolbar">
+      <div class="card toolbar bento-anim" style="--stagger:1;">
         <div class="toolbar-row">
           <div class="tb-left">
-            <select id="symSelect" class="sym-select" onchange="onSelectSymbol(this.value)"></select>
+            <select id="symSelect" class="sym-select" onchange="onSelectSymbol(this.value)" style="display:none;"></select>
+            <div id="coinPillsBar" class="coin-pills"></div>
+          </div>
+          <span id="chartMeta" class="meta-tag">-- nến · -- ms</span>
+        </div>
+        <div class="toolbar-row">
+          <div class="tb-left">
             <div class="tf-group">
               <button class="tf-btn active" data-tf="15m" onclick="onSelectTf('15m')">15m</button>
               <button class="tf-btn" data-tf="1h" onclick="onSelectTf('1h')">1h</button>
@@ -1430,12 +2267,6 @@
               <button id="ovBos" class="ov-pill ov-dark on" onclick="toggleOverlay('bos')">BOS / ★XN</button>
               <button id="ovLevels" class="ov-pill ov-lime on" onclick="toggleOverlay('levels')">Entry / SL / Kép 2H</button>
             </div>
-          </div>
-          <span id="chartMeta" class="meta-tag">-- nến · -- ms</span>
-        </div>
-        <div class="toolbar-row">
-          <div class="tb-left">
-            <span class="src-badge">LIVE · BITGET FUTURES</span>
             <button id="toggleInspBtn" class="btn-dark-pill" onclick="toggleInspector()">Ẩn bảng lọc ▸</button>
           </div>
           <span id="chartUpdated" style="font-size:11.5px;color:var(--muted);">Đang tải nến Bitget...</span>
@@ -1443,7 +2274,7 @@
       </div>
 
       <!-- 2-Column Chart + Inspector -->
-      <div id="chartGrid" class="chart-grid">
+      <div id="chartGrid" class="chart-grid bento-anim" style="--stagger:2;">
         <div class="card chart-shell">
           <div class="tool-rail">
             <button class="rail-btn active" title="Tự động căn chỉnh" onclick="fitChart()">⌖</button>
@@ -1472,93 +2303,104 @@
 
           <div>
             <div class="insp-sec-title">▾ 6 Bộ lọc K6-E5 (M15 đã đóng)</div>
+            <div class="insp-gauge-box">
+              <svg class="insp-gauge-svg" viewBox="0 0 56 56">
+                <circle class="insp-gauge-bg" cx="28" cy="28" r="22"></circle>
+                <circle id="inspGaugeRing" class="insp-gauge-fg" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"></circle>
+              </svg>
+              <div class="insp-gauge-meta">
+                <div class="insp-gauge-top">
+                  <span id="inspGaugeScore" class="insp-gauge-score">0/6</span>
+                  <span id="inspGaugeStatus" class="insp-gauge-lbl">Đang đọc...</span>
+                </div>
+                <div id="inspGaugeSub" class="insp-gauge-sub">Đang kiểm tra 6 bộ lọc nến M15</div>
+              </div>
+            </div>
             <div id="inspDiagList" class="diag-list">
               <div class="diag-row"><span class="lbl">Đang tải chẩn đoán...</span></div>
             </div>
           </div>
 
           <div id="inspPosSection" style="display:none;">
-            <div class="insp-sec-title">▾ Thông số vị thế đang mở</div>
+            <div class="insp-sec-title">▾ Vị thế đang mở của coin này</div>
             <div id="inspPosGrid" class="pos-mini-grid"></div>
+            <div id="inspPosActions" class="act-btns" style="margin-top:8px;"></div>
           </div>
 
           <div class="insp-cta">
-            <button class="btn-dark-pill" style="padding:10px;" onclick="loadChart(selectedSymbol, selectedTf, true)">↻ Tải lại dữ liệu</button>
+            <button class="btn-dark-pill" style="padding:9px;" onclick="loadChart(selectedSymbol, selectedTf, true)">↻ Tải lại nến</button>
+            <button class="ghost-btn" style="padding:9px;font-size:11.5px;" onclick="switchView('positions')" title="Xem tất cả vị thế & lịch sử">Vị thế →</button>
           </div>
         </aside>
       </div>
-
-      <!-- Compact Open Positions Table below chart -->
-      <div class="card table-card">
-        <div class="card-head">
-          <h2>Vị Thế Đang Mở (Bitget + K6-E5)</h2>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span id="lastUpdated" style="font-size:11.5px;color:var(--muted);">--</span>
-            <button id="bulkCloseBtnMini" class="btn-sm btn-sm-red" style="display:none;padding:5px 12px;font-size:11.5px;" onclick="openBulkCloseModal()">Đóng hàng loạt</button>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Cặp Coin</th>
-                <th>Hướng</th>
-                <th>Khối Lượng / Notional</th>
-                <th>Entry / Mark</th>
-                <th>PnL (USDT / R)</th>
-                <th>SL% / SL Gốc → Hiện Tại</th>
-                <th>Trạng Thái / Peak R / Giữ</th>
-                <th>Thao Tác</th>
-              </tr>
-            </thead>
-            <tbody id="positionsBodyMini">
-              <tr><td colspan="8" class="empty">Đang tải dữ liệu...</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </section>
 
-    <!-- ================= VIEW 2: POSITIONS & HISTORY ================= -->
+    <!-- ================= VIEW 2: ACCOUNT, POSITIONS & HISTORY (ZERO DUPLICATION) ================= -->
     <section id="view-positions" class="view">
-      <!-- TOP KPI STRIP (Chỉ hiển thị trong tab Vị thế & Lịch sử) -->
-      <div class="kpi-strip">
-        <div class="kpi">
-          <div class="k-lbl">Equity Futures</div>
-          <div id="kpiEquity" class="k-val">--</div>
-          <div id="kpiFree" class="k-sub">Khả dụng: --</div>
+      <div class="bento-acct-top">
+        <!-- LEFT: Hero Lime Account Card (Single Source of Truth for Equity, Free, uPnL, 1R, Lev) -->
+        <div id="heroAccountCard" class="hero-fin-card bento-anim" style="--stagger:0;display:flex;flex-direction:column;justify-content:space-between;" onclick="triggerHeroSheen()" title="Bấm để quét hiệu ứng làm mới thẻ">
+          <div>
+            <div class="hfc-top">
+              <div class="hfc-chip-row">
+                <div class="hfc-chip">
+                  <svg width="16" height="12" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="14" rx="2"/><line x1="8" y1="2" x2="8" y2="16"/><line x1="16" y1="2" x2="16" y2="16"/><line x1="2" y1="9" x2="22" y2="9"/></svg>
+                </div>
+                <span id="heroModeBadge" class="hfc-mode-pill">BITGET DEMO</span>
+              </div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8f582" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19" r="1" fill="#b8f582"/></svg>
+            </div>
+            <div class="hfc-bal-lbl">Tài Khoản Bitget Futures (Equity)</div>
+            <div id="heroEquityVal" class="hfc-bal-val" data-odo="1">--</div>
+            <div id="heroPnlPctSub" style="position:relative;z-index:1;font-size:11.5px;font-weight:700;color:rgba(17,19,21,0.72);margin-top:3px;">0.00% Equity · 1R = --</div>
+          </div>
+          <div class="hfc-meta-grid">
+            <div>
+              <div class="hfc-m-lbl">Khả Dụng</div>
+              <div id="heroFreeVal" class="hfc-m-val">--</div>
+            </div>
+            <div>
+              <div class="hfc-m-lbl">PnL Chưa Chốt</div>
+              <div id="heroPnlVal" class="hfc-m-val">$0.00</div>
+            </div>
+            <div>
+              <div class="hfc-m-lbl">1R / Đòn Bẩy</div>
+              <div id="heroRiskLev" class="hfc-m-val">--</div>
+            </div>
+          </div>
         </div>
-        <div class="kpi">
-          <div class="k-lbl">PnL Chưa Chốt</div>
-          <div id="kpiPnl" class="k-val">$0.00</div>
-          <div id="kpiPnlPct" class="k-sub">0.00% Equity</div>
-        </div>
-        <div class="kpi">
-          <div class="k-lbl">Vị Thế / Rủi Ro Mở</div>
-          <div id="kpiOpenCount" class="k-val">0 lệnh</div>
-          <div id="kpiOpenRisk" class="k-sub">Open Risk: 0.00R</div>
-        </div>
-        <div class="kpi">
-          <div class="k-lbl">Ký Quỹ / Đòn Bẩy Thực</div>
-          <div id="kpiMarginPct" class="k-val">0.0%</div>
-          <div id="kpiEffLev" class="k-sub">Notional: $0 · 0.00x</div>
-        </div>
-        <div class="kpi">
-          <div class="k-lbl">Tổng R Đã Đóng</div>
-          <div id="kpiHistR" class="k-val">0.00R</div>
-          <div id="kpiHistCount" class="k-sub">0 lệnh · WR 0.0%</div>
-        </div>
-        <div class="kpi">
-          <div class="k-lbl">PF / Kỳ Vọng</div>
-          <div id="kpiPF" class="k-val">0.00</div>
-          <div id="kpiExp" class="k-sub">Exp: 0.00R · MaxDD: 0.0R</div>
+
+        <!-- RIGHT: 2x2 Non-Duplicated Portfolio & Risk KPIs -->
+        <div class="bento-kpi-2 bento-anim" style="--stagger:1;">
+          <div class="kpi kpi-link" onclick="switchView('stats'); setStatsSource('live');" title="Mở thống kê tài khoản Live">
+            <div class="k-lbl">Tổng R Đã Đóng</div>
+            <div id="kpiHistR" class="k-val" data-odo="1">0.00R</div>
+            <div id="kpiHistCount" class="k-sub">0 lệnh · WR 0.0%</div>
+          </div>
+          <div class="kpi kpi-link" onclick="switchView('stats'); setStatsSource('8y');" title="Mở bảng thống kê hiệu suất đầy đủ">
+            <div class="k-lbl">PF / Kỳ Vọng & MaxDD</div>
+            <div id="kpiPF" class="k-val">0.00</div>
+            <div id="kpiExp" class="k-sub">Exp: 0.00R · MaxDD: 0.0R</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Vị Thế / Rủi Ro Mở</div>
+            <div id="kpiOpenCount" class="k-val">0 lệnh</div>
+            <div id="kpiOpenRisk" class="k-sub">Open Risk: 0.00R</div>
+          </div>
+          <div class="kpi">
+            <div class="k-lbl">Ký Quỹ / Đòn Bẩy Thực</div>
+            <div id="kpiMarginPct" class="k-val">0.0%</div>
+            <div id="kpiEffLev" class="k-sub">Notional: $0 · 0.00x</div>
+          </div>
         </div>
       </div>
 
-      <div class="card table-card">
+      <!-- FULL-WIDTH OPEN POSITIONS TABLE (Single Source of Truth · Zero horizontal scroll!) -->
+      <div class="card table-card bento-anim" style="--stagger:2;">
         <div class="card-head">
-          <h2>Toàn Bộ Vị Thế Đang Mở</h2>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h2>Toàn Bộ Vị Thế Đang Mở (Bitget + K6-E5)</h2>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="lastUpdated" style="font-size:11.5px;color:var(--muted);">--</span>
             <button id="bulkCloseBtnFull" class="btn-sm btn-sm-red" style="display:none;padding:6px 13px;font-size:12px;" onclick="openBulkCloseModal()">Đóng hàng loạt</button>
             <button class="ghost-btn" onclick="fetchData(true)">↻ Làm mới</button>
           </div>
@@ -1567,44 +2409,54 @@
           <table>
             <thead>
               <tr>
-                <th>Cặp Coin</th>
-                <th>Hướng</th>
-                <th>Khối Lượng / Notional</th>
+                <th>Cặp / Hướng</th>
+                <th>KL / Notional</th>
                 <th>Entry / Mark</th>
                 <th>PnL (USDT / R)</th>
-                <th>SL% / SL Gốc → Hiện Tại</th>
-                <th>Trạng Thái / Peak R / Giữ</th>
+                <th>SL Gốc → Hiện Tại</th>
+                <th>Trạng Thái / Peak</th>
                 <th>Thao Tác</th>
               </tr>
             </thead>
             <tbody id="positionsBodyFull">
-              <tr><td colspan="8" class="empty">Chưa có vị thế mở.</td></tr>
+              <tr><td colspan="7" class="empty">Chưa có vị thế mở.</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <div class="card table-card">
-        <div class="card-head">
-          <h2>Lịch Sử Lệnh Đã Đóng (100 lệnh gần nhất)</h2>
+      <!-- FULL-WIDTH CLOSED HISTORY TABLE (Zero horizontal scroll!) -->
+      <div class="card table-card bento-anim" style="--stagger:3;">
+        <div class="card-head" style="flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2>Lịch Sử Lệnh Đã Đóng (100 lệnh gần nhất)</h2>
+            <div id="histFilterPills" class="filter-pills">
+              <button class="f-pill active" data-hf="all" onclick="setHistFilter('all')">Tất cả</button>
+              <button class="f-pill" data-hf="win" onclick="setHistFilter('win')">Thắng</button>
+              <button class="f-pill" data-hf="sl" onclick="setHistFilter('sl')">SL</button>
+              <button class="f-pill" data-hf="long" onclick="setHistFilter('long')">LONG</button>
+              <button class="f-pill" data-hf="short" onclick="setHistFilter('short')">SHORT</button>
+            </div>
+            <select id="histCoinFilter" class="sym-select" style="padding:3px 8px;font-size:11.5px;" onchange="setHistCoinFilter(this.value)">
+              <option value="ALL">Tất cả 8 coin</option>
+            </select>
+          </div>
           <span id="histCountSub" style="font-size:11.5px;color:var(--muted);">0 lệnh</span>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Thời Gian Đóng</th>
-                <th>Cặp Coin</th>
-                <th>Hướng</th>
-                <th>Entry → Giá Đóng</th>
-                <th>Trước Phí</th>
-                <th>Phí Sàn (0.12%)</th>
+                <th>Thời Gian</th>
+                <th>Cặp / Hướng</th>
+                <th>Entry → Đóng</th>
+                <th>Trước Phí / Phí</th>
                 <th>Sau Phí (Ròng)</th>
                 <th>Lý Do Thoát</th>
               </tr>
             </thead>
             <tbody id="historyBody">
-              <tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>
+              <tr><td colspan="6" class="empty">Chưa có lệnh nào đóng.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1613,42 +2465,57 @@
 
     <!-- ================= VIEW 3: STATS K6-E5 ================= -->
     <section id="view-stats" class="view">
-      <!-- Source Switcher & Coin Filter Bar -->
-      <div class="card" style="padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button id="src8yBtn" class="btn-dark-pill" onclick="setStatsSource('8y')">Backtest 8 Năm (2018–2026)</button>
-          <button id="srcLiveBtn" class="ghost-btn" onclick="setStatsSource('live')">Thực Chiến / Tháng 12</button>
-          <select id="statsCoinFilter" class="sym-select" onchange="setStatsCoin(this.value)" title="Lọc thống kê theo từng coin">
-            <option value="ALL">Tất cả 16 coin (Danh mục)</option>
-          </select>
-          <button id="resetCoinBtn" class="ghost-btn" style="display:none;" onclick="setStatsCoin('ALL')">↺ Toàn danh mục</button>
-          <button id="lmToggleBtnStats" class="ghost-btn" onclick="toggleLmFilter()" title="Bật/Tắt lọc AI LM v4 Champion — tự động đổi toàn bộ thống kê 8 năm & Bot Live">ML LM v4: TẮT</button>
-          <button class="btn-dark-pill" style="background:#7c3aed;color:#fff;" onclick="openSettingsDrawer()">⚙ Cài đặt thông số (TradingView)</button>
+      <!-- Clean Institutional Filter Toolbar -->
+      <div class="card stats-toolbar">
+        <div class="stats-tb-row">
+          <div class="stats-tb-left">
+            <div class="seg-switch" role="tablist" aria-label="Nguồn dữ liệu thống kê">
+              <button id="src8yBtn" class="seg-btn active" onclick="setStatsSource('8y')">Toàn bộ dữ liệu</button>
+              <button id="srcLiveBtn" class="seg-btn" onclick="setStatsSource('live')">Tài khoản Live</button>
+            </div>
+            <select id="statsYearSelect" class="sym-select stats-select" onchange="setStatsYear(this.value)" title="Lọc theo năm">
+              <option value="ALL">Tất cả năm</option>
+            </select>
+            <select id="statsMonthSelect" class="sym-select stats-select" onchange="setStatsMonth(this.value)" title="Lọc theo tháng">
+              <option value="ALL">Tất cả tháng</option>
+            </select>
+            <select id="statsCoinFilter" class="sym-select stats-select" onchange="setStatsCoin(this.value)" title="Lọc theo cặp coin">
+              <option value="ALL">Tất cả 8 coin</option>
+            </select>
+            <button id="resetCoinBtn" class="ghost-btn" style="display:none;padding:5px 10px;font-size:11.5px;" onclick="resetAllStatsFilters()" title="Đặt lại toàn bộ bộ lọc">↺ Đặt lại</button>
+          </div>
+          <div class="stats-tb-right">
+            <span id="lmStatusBadgeStats" class="chip chip-muted" title="Bật/tắt bộ lọc AI bằng nút trên thanh tiêu đề">AI: Tắt</span>
+            <button class="btn-dark-pill" style="background:var(--purple-strong);color:#fff;padding:6px 13px;font-size:11.5px;" onclick="openSettingsDrawer()">⚙ Thông số</button>
+          </div>
         </div>
-        <span id="statsRangeLabel" class="meta-tag">01/01/2018 → 15/12/2026 · 16 coin · Phí 0.12%/vòng</span>
+        <div class="stats-tb-meta">
+          <span id="statsRangeLabel">Danh mục 8 coin · Toàn bộ giai đoạn · Phí 0.12%/vòng</span>
+          <span style="font-size:11px;">Bấm vào cột biểu đồ hoặc dòng bảng để khoan sâu theo Năm / Tháng</span>
+        </div>
       </div>
       <div id="btDeltaBanner" class="card delta-banner" style="display:none;"></div>
 
       <!-- Group 1: Core Performance -->
       <div class="insp-sec-title" style="margin:2px 4px -4px;">1 · Hiệu Suất & Độ Ổn Định</div>
-      <div class="stats-grid">
+      <div class="stats-grid bento-anim" style="--stagger:0;">
         <div class="kpi">
-          <div class="k-lbl">Tổng R / Expectancy</div>
+          <div class="k-lbl" title="Tổng lợi nhuận ròng theo đơn vị R (1R = 0.5% Equity) và Kỳ vọng trung bình mỗi lệnh (Expectancy)">Tổng R / Expectancy</div>
           <div id="stTotalR" class="k-val">0.00R</div>
           <div id="stExp" class="k-sub">TB: 0.00R / lệnh</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">Profit Factor / Payoff</div>
+          <div class="k-lbl" title="Profit Factor = Tổng lãi / Tổng lỗ (tốt > 1.35). Payoff = Trung bình lệnh thắng / Trung bình lệnh thua">Profit Factor / Payoff</div>
           <div id="stPF" class="k-val">0.00</div>
           <div id="stPayoff" class="k-sub">AvgW 0.00R / AvgL 0.00R</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">Winrate (W thật / BE / SL)</div>
+          <div class="k-lbl" title="Tỷ lệ lệnh có lãi sau phí, tách rõ: Thắng Trailing thật (≥0.5R), Hòa vốn dương BE/TD (<0.5R), và SL gốc">Winrate (W thật / BE / SL)</div>
           <div id="stWR" class="k-val">0.0%</div>
           <div id="stBreak" class="k-sub">0W thật · 0 BE · 0 SL</div>
         </div>
         <div class="kpi">
-          <div class="k-lbl">Drawdown / Recovery</div>
+          <div class="k-lbl" title="Max Drawdown = mức sụt giảm lớn nhất từ đỉnh (tính bằng R). Recovery Factor = Tổng R / Max DD (càng cao càng bền)">Drawdown / Recovery</div>
           <div id="stMaxDD" class="k-val">0.00R</div>
           <div id="stRecov" class="k-sub">CurDD 0.00R · Recov 0.00</div>
         </div>
@@ -1656,7 +2523,7 @@
 
       <!-- Group 2: Distribution & Direction -->
       <div class="insp-sec-title" style="margin:2px 4px -4px;">2 · Phân Phối Lệnh & Hiệu Suất Theo Chiều</div>
-      <div class="stats-grid">
+      <div class="stats-grid bento-anim" style="--stagger:1;">
         <div class="kpi">
           <div class="k-lbl">Chuỗi Thắng / Thua Dài Nhất</div>
           <div id="stStreaks" class="k-val">0W / 0L</div>
@@ -1679,28 +2546,52 @@
         </div>
       </div>
 
-      <!-- Group 3: Equity Curve & Exit Breakdown -->
-      <div class="insp-sec-title" style="margin:2px 4px -4px;">3 · Đường Cong Vốn & Phân Rã Kiểu Thoát</div>
-      <div class="split-2">
-        <div class="card">
-          <div class="card-head">
-            <h2>Đường Cong Vốn Cộng Dồn (Equity Curve · R)</h2>
-            <span id="eqCurveSub" style="font-size:11.5px;color:var(--muted);">Theo tháng</span>
+      <!-- Group 3: Bento Equity Curve + Animated Cashflow Bars & 8-Coin Sliders + Exit Breakdown -->
+      <div class="insp-sec-title" style="margin:2px 4px -4px;">3 · Đường Cong Vốn, Dòng Lợi Nhuận & Phân Bổ 8 Coin</div>
+      <div class="bento-stats-visual">
+        <div class="bento-col">
+          <div class="card bento-anim" style="--stagger:2;">
+            <div class="card-head">
+              <h2>Đường Cong Vốn Cộng Dồn (Equity Curve · R)</h2>
+              <span id="eqCurveSub" style="font-size:11.5px;color:var(--muted);">Theo tháng</span>
+            </div>
+            <div id="eqChartWrap"><div id="eqChart"></div></div>
           </div>
-          <div id="eqChartWrap"><div id="eqChart"></div></div>
+
+          <div class="card cf-card bento-anim" style="--stagger:3;">
+            <div class="cf-head">
+              <h2 id="cashflowTitle">Dòng Lợi Nhuận Theo Năm (Net R)</h2>
+              <span id="cashflowSub" class="meta-tag">TB: -- R</span>
+            </div>
+            <div id="cashflowPlot" class="cf-plot">
+              <div class="empty" style="margin:auto;">Đang tải biểu đồ dòng lợi nhuận...</div>
+            </div>
+          </div>
         </div>
 
-        <div class="card table-card">
-          <div class="card-head"><h2>Phân Rã Theo Kiểu Thoát</h2></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Nhóm Exit</th><th>Số Lệnh</th><th>Tỷ Lệ</th><th>Tổng R</th></tr>
-              </thead>
-              <tbody id="exitBreakBody">
-                <tr><td colspan="4" class="empty">Chưa có dữ liệu.</td></tr>
-              </tbody>
-            </table>
+        <div class="bento-col">
+          <div class="card coin-slider-card bento-anim" style="--stagger:2;">
+            <div class="card-head" style="padding:0;border:none;">
+              <h2>Tỷ Trọng Lợi Nhuận 8 Coin</h2>
+              <span class="meta-tag">Bấm để lọc coin</span>
+            </div>
+            <div id="statsCoinSliderList" class="coin-slider-list">
+              <div class="empty">Đang tải tỷ trọng 8 coin...</div>
+            </div>
+          </div>
+
+          <div class="card table-card bento-anim" style="--stagger:3;">
+            <div class="card-head"><h2>Phân Rã Theo Kiểu Thoát</h2></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Nhóm Exit</th><th>Số Lệnh</th><th>Tỷ Lệ</th><th>Tổng R</th></tr>
+                </thead>
+                <tbody id="exitBreakBody">
+                  <tr><td colspan="4" class="empty">Chưa có dữ liệu.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -1728,19 +2619,17 @@
             <thead style="position:sticky;top:0;z-index:2;">
               <tr>
                 <th>Chu Kỳ</th>
-                <th>Số Lệnh</th>
-                <th>Winrate</th>
+                <th>Lệnh</th>
+                <th>WR%</th>
                 <th>SL / BE / Trail</th>
-                <th>Profit Factor</th>
-                <th>Tổng R</th>
-                <th>TB R/Lệnh</th>
-                <th>Max Drawdown</th>
-                <th>Cao Nhất</th>
-                <th>Thấp Nhất</th>
+                <th>PF</th>
+                <th>Tổng R (TB)</th>
+                <th>Max DD</th>
+                <th>Cao / Thấp</th>
               </tr>
             </thead>
             <tbody id="periodTableBody">
-              <tr><td colspan="10" class="empty">Đang tải dữ liệu...</td></tr>
+              <tr><td colspan="8" class="empty">Đang tải dữ liệu...</td></tr>
             </tbody>
           </table>
         </div>
@@ -1755,18 +2644,17 @@
             <thead>
               <tr>
                 <th>Cặp Coin</th>
-                <th>Số Lệnh</th>
-                <th>Winrate</th>
-                <th>Profit Factor</th>
+                <th>Lệnh</th>
+                <th>WR%</th>
+                <th>PF</th>
                 <th>Tổng R</th>
-                <th>TB R/Lệnh</th>
-                <th>Cao Nhất</th>
-                <th>Thấp Nhất</th>
+                <th>TB R</th>
+                <th>Cao / Thấp</th>
                 <th>Chi Tiết</th>
               </tr>
             </thead>
             <tbody id="coinStatsBody">
-              <tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>
+              <tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>
             </tbody>
           </table>
         </div>
@@ -1775,33 +2663,50 @@
 
     <!-- ================= VIEW 4: WATCHLIST & LOG ================= -->
     <section id="view-logs" class="view">
-      <div class="split-2">
+      <!-- System Health Strip -->
+      <div class="health-strip bento-anim" style="--stagger:0;">
+        <div class="health-group">
+          <span class="health-pill"><span id="hlWsDot" class="dot-live"></span><span class="muted">Bitget WS:</span> <span id="hlWsText">--</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="health-pill"><span class="muted">Candle Cache:</span> <span id="hlCacheText">--</span></span>
+          <span class="mini-rib-sep"></span>
+          <span class="health-pill"><span class="muted">Auto-Retrain:</span> <span id="hlRetrainText">--</span></span>
+        </div>
+        <span id="hlCoinsCount" class="meta-tag">8 coin đang quét</span>
+      </div>
+      <div class="split-2 bento-anim" style="--stagger:1;">
         <div class="card table-card">
           <div class="card-head">
-            <h2>Watchlist 16 Coin · Radar Sắp Nổ Lệnh</h2>
+            <h2>Watchlist 8 Coin · Radar Sắp Nổ Lệnh</h2>
             <span style="font-size:11px;color:var(--muted);">Tự xếp coin sát BOS nhất lên đầu · Bấm để mở Chart</span>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Cặp Coin</th>
-                  <th>Giá M15</th>
+                  <th>Cặp / Giá M15</th>
                   <th>4H · 1H · M15</th>
                   <th>Radar Sắp Nổ Lệnh</th>
                   <th>Trạng Thái</th>
                 </tr>
               </thead>
               <tbody id="watchlistBody">
-                <tr><td colspan="5" class="empty">Đang tải watchlist...</td></tr>
+                <tr><td colspan="4" class="empty">Đang tải watchlist...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
         <div class="card" style="overflow:hidden;">
-          <div class="card-head">
-            <h2>Luồng Suy Luận AI (Sniper S9b + TD0.18)</h2>
-            <span id="aiReasonBadge" class="chip chip-muted">ML đang TẮT</span>
+          <div class="card-head" style="flex-wrap:wrap;gap:6px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h2>Luồng Suy Luận AI (Sniper S9b + TD0.18)</h2>
+              <span id="aiReasonBadge" class="chip chip-muted">ML đang TẮT</span>
+            </div>
+            <div id="aiFilterPills" class="filter-pills">
+              <button class="f-pill active" data-af="all" onclick="setAiFilter('all')">Tất cả</button>
+              <button class="f-pill" data-af="pass" onclick="setAiFilter('pass')">✓ Duyệt</button>
+              <button class="f-pill" data-af="block" onclick="setAiFilter('block')">✕ Chặn SL</button>
+            </div>
           </div>
           <div id="aiReasoningBox" class="ai-reason-box">
             <div class="empty">Đang tải luồng suy luận AI...</div>
@@ -1921,7 +2826,7 @@
         <div style="display:flex;align-items:center;gap:6px;">
           <span style="color:var(--muted);font-weight:700;">Phạm vi test:</span>
           <select id="btScopeSelect" class="sym-select" style="padding:4px 8px;font-size:12px;">
-            <option value="ALL">Tất cả 16 coin (~2-4s)</option>
+            <option value="ALL">Tất cả 8 coin (~1-2s)</option>
           </select>
         </div>
         <label style="display:flex;align-items:center;gap:5px;cursor:pointer;color:var(--muted);">
@@ -1938,6 +2843,21 @@
       </div>
     </div>
   </div>
+  <!-- CTRL+K COMMAND PALETTE -->
+  <div id="cmdPalette" class="cmd-backdrop" onclick="if(event.target===this) closeCmdPalette()">
+    <div class="cmd-modal" role="dialog" aria-modal="true" aria-label="Tìm kiếm & Lệnh nhanh">
+      <div class="cmd-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Gõ tên coin (BTC, SOL...), khung giờ (15m, 4h), ML, Thông số..." oninput="renderCmdList()" onkeydown="onCmdKeydown(event)" autocomplete="off" />
+        <button class="modal-close-x" type="button" onclick="closeCmdPalette()" title="Đóng (Esc)">✕</button>
+      </div>
+      <div id="cmdList" class="cmd-list"></div>
+      <div class="cmd-foot">
+        <span>↑↓ Di chuyển · Enter Chọn · Esc Đóng</span>
+        <span>K6-E5 Quick Command</span>
+      </div>
+    </div>
+  </div>
   <div id="toast" class="toast"><span class="toast-dot"></span><span id="toastText"></span></div>
 
   <script>
@@ -1945,6 +2865,8 @@
     let stats8y = null;
     let statsSource = "8y";
     let statsCoinFilter = "ALL";
+    let statsYearFilter = "ALL";
+    let statsMonthFilter = "ALL";
     let periodTab = "year";
     let selectedSymbol = "";
     let selectedTf = "15m";
@@ -1959,12 +2881,135 @@
 
     function isDark() { return document.documentElement.getAttribute("data-theme") === "dark"; }
 
-    function toggleTheme() {
+    function toggleTheme(ev) {
       const next = isDark() ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      document.getElementById("themeBtn").textContent = next === "dark" ? "☀ Sáng" : "☾ Tối";
-      applyChartTheme();
-      if (eqChart) applyEqTheme();
+      const applyNext = () => {
+        document.documentElement.setAttribute("data-theme", next);
+        document.getElementById("themeBtn").textContent = next === "dark" ? "☀ Sáng" : "☾ Tối";
+        applyChartTheme();
+        if (eqChart) applyEqTheme();
+      };
+      if (typeof document.startViewTransition === "function" && !_prefersReducedMotion()) {
+        const x = ev && typeof ev.clientX === "number" ? ev.clientX : window.innerWidth - 60;
+        const y = ev && typeof ev.clientY === "number" ? ev.clientY : 28;
+        const endR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+        try {
+          const vt = document.startViewTransition(applyNext);
+          vt.ready.then(() => {
+            document.documentElement.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endR}px at ${x}px ${y}px)`] },
+              { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+            );
+          }).catch(() => {});
+          return;
+        } catch (e) {}
+      }
+      applyNext();
+    }
+
+    /* #1. Collapsible Sidebar Icon Rail */
+    function toggleSidebarRail(forceState = null) {
+      const sb = document.getElementById("appSidebar");
+      if (!sb) return;
+      const collapsed = forceState !== null ? Boolean(forceState) : !sb.classList.contains("collapsed");
+      sb.classList.toggle("collapsed", collapsed);
+      try { localStorage.setItem("k6e5_sb_rail", collapsed ? "1" : "0"); } catch (e) {}
+      setTimeout(() => {
+        if (chart) chart.applyOptions({ width: document.getElementById("tvChart").clientWidth });
+        if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth });
+      }, 260);
+    }
+    try {
+      if (localStorage.getItem("k6e5_sb_rail") === "1") {
+        document.getElementById("appSidebar")?.classList.add("collapsed");
+      }
+    } catch (e) {}
+
+    /* #3. Live Tick Micro-Flash Helper */
+    function flashTick(el, curNum) {
+      if (!el || _prefersReducedMotion() || !Number.isFinite(curNum)) return;
+      const prev = el.dataset.lastNum !== undefined ? Number(el.dataset.lastNum) : null;
+      el.dataset.lastNum = String(curNum);
+      if (prev === null || Math.abs(curNum - prev) < 1e-6) return;
+      const cls = curNum > prev ? "tick-up" : "tick-dn";
+      el.classList.remove("tick-up", "tick-dn");
+      void el.offsetWidth;
+      el.classList.add(cls);
+    }
+
+    /* #5. Ctrl+K Quick Command Palette */
+    let cmdItems = [];
+    let cmdSelIdx = 0;
+
+    function buildCmdCatalog() {
+      const syms = (currentState?.symbols?.length ? currentState.symbols : [
+        "BTC/USDT:USDT","ETH/USDT:USDT","SOL/USDT:USDT","BNB/USDT:USDT",
+        "XRP/USDT:USDT","ADA/USDT:USDT","DOGE/USDT:USDT","LINK/USDT:USDT"
+      ]);
+      const items = [];
+      syms.forEach(s => {
+        const sh = shortSym(s);
+        items.push({ grp: "Mở biểu đồ 8 Coin", label: `Mở Chart ${sh}`, kw: `${sh} coin chart`, tag: "CHART", run: () => openChartFor(s) });
+      });
+      ["15m", "1h", "2h", "4h"].forEach(tf => {
+        items.push({ grp: "Khung thời gian", label: `Chuyển khung nến ${tf.toUpperCase()}`, kw: `${tf} tf khung`, tag: tf.toUpperCase(), run: () => { switchView("chart"); onSelectTf(tf); } });
+      });
+      [
+        { label: "Tab: Biểu đồ & Giám sát", kw: "chart bieu do", tag: "TAB", run: () => switchView("chart") },
+        { label: "Tab: Vị thế & Lịch sử", kw: "positions vi the lich su", tag: "TAB", run: () => switchView("positions") },
+        { label: "Tab: Thống kê K6-E5 (8 năm)", kw: "stats thong ke 8y", tag: "TAB", run: () => switchView("stats") },
+        { label: "Tab: Watchlist & Luồng suy luận AI", kw: "watchlist log ai radar", tag: "TAB", run: () => switchView("logs") },
+      ].forEach(x => items.push({ grp: "Điều hướng", ...x }));
+      [
+        { label: `${lmFilterEnabled ? "Tắt" : "Bật"} bộ lọc AI ML Sniper S9b`, kw: "ml ai s9b filter loc", tag: lmFilterEnabled ? "ĐANG BẬT" : "ĐANG TẮT", run: () => toggleLmFilter() },
+        { label: "Mở Cài đặt Thông số K6-E5", kw: "settings thong so cai dat", tag: "S", run: () => openSettingsDrawer() },
+        { label: "Thu gọn / Mở rộng Sidebar (Icon Rail)", kw: "sidebar rail thu gon", tag: "RAIL", run: () => toggleSidebarRail() },
+        { label: `Đổi giao diện ${isDark() ? "Sáng" : "Tối"}`, kw: "theme dark light sang toi", tag: "THEME", run: () => toggleTheme() },
+        { label: "Làm mới dữ liệu Bitget ngay", kw: "refresh lam moi reload", tag: "SYNC", run: () => fetchData(true) },
+      ].forEach(x => items.push({ grp: "Thao tác nhanh", ...x }));
+      return items;
+    }
+
+    function openCmdPalette() {
+      const el = document.getElementById("cmdPalette");
+      if (!el) return;
+      el.classList.add("open");
+      const inp = document.getElementById("cmdInput");
+      if (inp) { inp.value = ""; setTimeout(() => inp.focus(), 20); }
+      cmdSelIdx = 0;
+      renderCmdList();
+    }
+    function closeCmdPalette() {
+      document.getElementById("cmdPalette")?.classList.remove("open");
+    }
+    function renderCmdList() {
+      const q = (document.getElementById("cmdInput")?.value || "").trim().toLowerCase();
+      const all = buildCmdCatalog();
+      cmdItems = q ? all.filter(it => (it.label + " " + it.kw).toLowerCase().includes(q)) : all;
+      if (cmdSelIdx >= cmdItems.length) cmdSelIdx = Math.max(0, cmdItems.length - 1);
+      const box = document.getElementById("cmdList");
+      if (!box) return;
+      if (!cmdItems.length) {
+        box.innerHTML = `<div class="empty" style="padding:20px;">Không tìm thấy lệnh khớp "${esc(q)}"</div>`;
+        return;
+      }
+      let lastGrp = "";
+      box.innerHTML = cmdItems.map((it, idx) => {
+        const hdr = it.grp !== lastGrp ? `<div class="cmd-group-lbl">${esc(it.grp)}</div>` : "";
+        lastGrp = it.grp;
+        return `${hdr}<button type="button" class="cmd-item ${idx === cmdSelIdx ? 'selected' : ''}" onclick="execCmdItem(${idx})"><span>${esc(it.label)}</span><span class="cmd-item-tag">${esc(it.tag)}</span></button>`;
+      }).join("");
+    }
+    function execCmdItem(idx) {
+      const it = cmdItems[idx];
+      closeCmdPalette();
+      if (it && typeof it.run === "function") it.run();
+    }
+    function onCmdKeydown(e) {
+      if (e.key === "Escape") { e.preventDefault(); closeCmdPalette(); return; }
+      if (e.key === "ArrowDown") { e.preventDefault(); cmdSelIdx = (cmdSelIdx + 1) % Math.max(1, cmdItems.length); renderCmdList(); return; }
+      if (e.key === "ArrowUp") { e.preventDefault(); cmdSelIdx = (cmdSelIdx - 1 + Math.max(1, cmdItems.length)) % Math.max(1, cmdItems.length); renderCmdList(); return; }
+      if (e.key === "Enter") { e.preventDefault(); execCmdItem(cmdSelIdx); }
     }
 
     function applyChartTheme() {
@@ -2011,22 +3056,196 @@
     function shortSym(s) { return (s || "").replace(":USDT", ""); }
     function esc(s) { return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
-    function switchView(v) {
-      document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
-      document.getElementById("view-" + v).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
-      const titles = {
-        chart: "BIỂU ĐỒ & GIÁM SÁT",
-        positions: "VỊ THẾ & LỊCH SỬ LỆNH",
-        stats: "THỐNG KÊ ĐỊNH LƯỢNG K6-E5",
-        logs: "WATCHLIST & LUỒNG SUY LUẬN AI",
-      };
-      document.getElementById("pageHeading").textContent = titles[v] || "ST+BOS K6-E5";
-      if (v === "chart" && chart) setTimeout(() => fitChart(), 60);
-      if (v === "stats") {
-        setStatsSource(statsSource);
-        setTimeout(() => { if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth }); }, 80);
+    const _prefersReducedMotion = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function animateOdometer(el, newText) {
+      if (!el) return;
+      const str = String(newText ?? "--");
+      if (el.dataset.odoVal === str) return;
+      el.dataset.odoVal = str;
+      if (_prefersReducedMotion() || str === "--" || !/\d/.test(str)) {
+        el.textContent = str;
+        return;
       }
+      const digitsHtml = Array.from(str).map((ch, idx) => {
+        if (ch >= "0" && ch <= "9") {
+          const d = Number(ch);
+          return `<span class="odo-col"><span class="odo-strip" data-target="${d}" data-delay="${idx * 22}">` +
+            `<span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span>` +
+            `</span></span>`;
+        }
+        return `<span class="odo-static">${esc(ch)}</span>`;
+      }).join("");
+      el.innerHTML = `<span class="odo-wrap">${digitsHtml}</span>`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.querySelectorAll(".odo-strip").forEach(st => {
+            const tgt = Number(st.dataset.target || 0);
+            const delay = Number(st.dataset.delay || 0);
+            st.style.transitionDelay = `${delay}ms`;
+            st.style.transform = `translateY(-${tgt * 10}%)`;
+          });
+        });
+      });
+    }
+
+    function triggerHeroSheen() {
+      const card = document.getElementById("heroAccountCard");
+      if (!card || _prefersReducedMotion()) return;
+      card.classList.remove("sheen-pulse");
+      void card.offsetWidth;
+      card.classList.add("sheen-pulse");
+    }
+
+    function renderCashflowBars(st) {
+      const plot = document.getElementById("cashflowPlot");
+      if (!plot || !st) return;
+      const titleEl = document.getElementById("cashflowTitle");
+      const subEl = document.getElementById("cashflowSub");
+
+      let mode = "year"; // "year" | "month" | "day"
+      let rows = [];
+      if (statsMonthFilter !== "ALL") {
+        mode = "day";
+        rows = (st.by_day || [])
+          .filter(r => String(r.period).startsWith(statsMonthFilter))
+          .slice()
+          .sort((a, b) => String(a.period).localeCompare(String(b.period)))
+          .slice(-16);
+      } else if (statsYearFilter !== "ALL") {
+        mode = "month";
+        rows = (st.by_month || [])
+          .filter(r => String(r.period).startsWith(statsYearFilter + "-"))
+          .slice()
+          .sort((a, b) => String(a.period).localeCompare(String(b.period)));
+      } else {
+        const yrs = (st.by_year || []).slice().sort((a, b) => String(a.period).localeCompare(String(b.period)));
+        if (yrs.length <= 1 && (st.by_month || []).length > 0) {
+          mode = "month";
+          rows = (st.by_month || []).slice().sort((a, b) => String(a.period).localeCompare(String(b.period))).slice(-12);
+        } else {
+          mode = "year";
+          rows = yrs.slice(-12);
+        }
+      }
+
+      if (titleEl) {
+        titleEl.textContent = mode === "day"
+          ? `Dòng Lợi Nhuận Theo Ngày (${statsMonthFilter})`
+          : (mode === "month"
+              ? `Dòng Lợi Nhuận Theo Tháng${statsYearFilter !== "ALL" ? ` (${statsYearFilter})` : ""}`
+              : "Dòng Lợi Nhuận Theo Năm (Bấm cột để lọc)");
+      }
+      if (!rows.length) {
+        plot.innerHTML = `<div class="empty" style="margin:auto;">Không có dữ liệu chu kỳ cho bộ lọc hiện tại.</div>`;
+        if (subEl) subEl.textContent = "TB: -- R";
+        return;
+      }
+      const vals = rows.map(r => Number(r.total_r || 0));
+      const maxAbs = Math.max(5, ...vals.map(v => Math.abs(v)));
+      const peakVal = Math.max(...vals);
+      const avgVal = vals.reduce((a, b) => a + b, 0) / vals.length;
+      if (subEl) subEl.textContent = `TB: ${avgVal >= 0 ? "+" : ""}${avgVal.toFixed(1)}R / kỳ`;
+
+      const refPct = Math.max(12, Math.min(86, (Math.max(0, avgVal) / maxAbs) * 78 + 10));
+      const colsHtml = rows.map((r, i) => {
+        const v = Number(r.total_r || 0);
+        const hPct = Math.max(10, Math.round((Math.abs(v) / maxAbs) * 84));
+        const isNeg = v < 0;
+        const isPeak = !isNeg && v >= peakVal * 0.96 && peakVal > 0;
+        const lbl = mode === "day" ? String(r.period).slice(8) : (mode === "month" ? ("T" + Number(String(r.period).slice(5, 7))) : String(r.period));
+        const clickJs = mode === "year"
+          ? `setStatsYear('${esc(r.period)}')`
+          : (mode === "month" ? `setStatsMonth('${esc(r.period)}')` : "");
+        return `
+          <div class="cf-col" ${clickJs ? `onclick="${clickJs}"` : ""} title="${esc(r.period)}: ${v >= 0 ? '+' : ''}${v.toFixed(1)}R · ${r.n} lệnh · WR ${Number(r.wr||0).toFixed(1)}%${clickJs ? ' (Bấm để lọc)' : ''}">
+            <div class="cf-val-tip ${isNeg ? 'neg' : ''}">${v >= 0 ? '+' : ''}${v.toFixed(0)}R</div>
+            <div class="cf-bar-wrap">
+              <div class="cf-bar ${isPeak ? 'peak' : ''} ${isNeg ? 'neg-bar' : ''}" data-h="${hPct}" style="height:${hPct}%;transform:scaleY(${_prefersReducedMotion() ? 1 : 0});transition-delay:${i * 35}ms;"></div>
+            </div>
+            <span class="cf-lbl">${esc(lbl)}</span>
+          </div>`;
+      }).join("");
+
+      plot.innerHTML = `
+        <div class="cf-ref-line" style="bottom:${refPct}%;">
+          <span class="cf-ref-tag">TB ${avgVal >= 0 ? "+" : ""}${avgVal.toFixed(0)}R</span>
+        </div>
+        ${colsHtml}
+      `;
+      if (!_prefersReducedMotion()) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            plot.querySelectorAll(".cf-bar").forEach(b => { b.style.transform = "scaleY(1)"; });
+          });
+        });
+      }
+    }
+
+    function renderCoinSliders(containerId, items, mode) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      if (!items || !items.length) {
+        box.innerHTML = `<div class="empty">Chưa có dữ liệu 8 coin.</div>`;
+        return;
+      }
+      const key = `${mode}|` + items.map(it => `${it.sym}:${it.pct.toFixed(1)}:${it.valTxt}`).join(",");
+      if (box.dataset.sliderKey === key) return;
+      box.dataset.sliderKey = key;
+
+      box.innerHTML = items.map((it, idx) => {
+        const pctClamped = Math.max(4, Math.min(100, it.pct));
+        const base = shortSym(it.sym).replace("/USDT", "");
+        const clickJs = mode === "stats" ? `setStatsCoin('${esc(it.sym)}', true)` : `openChartFor('${esc(it.sym)}')`;
+        return `
+          <div class="cs-row ${idx === 0 ? 'is-top' : ''}" onclick="${clickJs}" title="${esc(it.tip || base)}">
+            <span class="cs-name"><span class="cs-ico">${idx + 1}</span>${esc(base)}</span>
+            <div class="cs-track">
+              <div class="cs-fill ${it.isNeg ? 'is-neg' : ''}" style="--pct:${_prefersReducedMotion() ? (pctClamped / 100) : 0};transition-delay:${idx * 45}ms;" data-pct="${(pctClamped / 100).toFixed(3)}"></div>
+              <div class="cs-node-track">
+                <div class="cs-node ${it.isNeg ? 'is-neg' : ''}" style="left:${_prefersReducedMotion() ? pctClamped : 0}%;transition-delay:${idx * 45}ms;" data-left="${pctClamped.toFixed(1)}%"></div>
+              </div>
+            </div>
+            <span class="cs-val ${it.isNeg ? 'neg' : 'pos'}">${esc(it.valTxt)}</span>
+          </div>`;
+      }).join("");
+
+      if (!_prefersReducedMotion()) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            box.querySelectorAll(".cs-fill").forEach(f => f.style.setProperty("--pct", f.dataset.pct));
+            box.querySelectorAll(".cs-node").forEach(n => { n.style.left = n.dataset.left; });
+          });
+        });
+      }
+    }
+
+    function switchView(v) {
+      const doSwitch = () => {
+        document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+        const targetEl = document.getElementById("view-" + v);
+        targetEl.classList.add("active");
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+        const titles = {
+          chart: "Biểu đồ & Giám sát",
+          positions: "Vị thế & Lịch sử",
+          stats: "Thống kê hiệu suất",
+          logs: "Watchlist & Suy luận AI",
+        };
+        document.getElementById("pageHeading").textContent = titles[v] || "ST+BOS K6-E5";
+        if (v === "chart" && chart) setTimeout(() => fitChart(), 60);
+        if (v === "positions") {
+          setTimeout(() => triggerHeroSheen(), 220);
+        }
+        if (v === "stats") {
+          setStatsSource(statsSource);
+          setTimeout(() => { if (eqChart) eqChart.applyOptions({ width: document.getElementById("eqChart").clientWidth }); }, 80);
+        }
+      };
+      if (typeof document.startViewTransition === "function" && !_prefersReducedMotion()) {
+        try { document.startViewTransition(doSwitch); return; } catch (e) {}
+      }
+      doSwitch();
     }
 
     function toggleInspector() {
@@ -2117,16 +3336,35 @@
       if (lastChartPayload) applyChartPayload(lastChartPayload, false);
     }
 
+    let _loadBarTimer = null;
+    function setTopLoading(active) {
+      const bar = document.getElementById("topLoadBar");
+      if (!bar) return;
+      clearTimeout(_loadBarTimer);
+      if (active) {
+        bar.className = "top-load-bar active";
+      } else {
+        bar.className = "top-load-bar done";
+        _loadBarTimer = setTimeout(() => { bar.className = "top-load-bar"; }, 260);
+      }
+    }
+
     function onSelectSymbol(sym) {
       selectedSymbol = sym;
+      const sel = document.getElementById("symSelect");
+      if (sel) sel.value = sym;
+      document.querySelectorAll("#coinPillsBar .coin-pill").forEach(b => b.classList.toggle("active", b.dataset.sym === sym));
       loadChart(sym, selectedTf, false);
     }
     function openChartFor(sym) {
       selectedSymbol = sym;
-      document.getElementById("symSelect").value = sym;
+      const sel = document.getElementById("symSelect");
+      if (sel) sel.value = sym;
+      document.querySelectorAll("#coinPillsBar .coin-pill").forEach(b => b.classList.toggle("active", b.dataset.sym === sym));
       switchView("chart");
       loadChart(sym, selectedTf, false);
     }
+    function openSymbolChart(sym) { openChartFor(sym); }
     function onSelectTf(tf) {
       selectedTf = tf;
       document.querySelectorAll(".tf-btn").forEach(b => b.classList.toggle("active", b.dataset.tf === tf));
@@ -2140,6 +3378,7 @@
       if (_chartAbort) { try { _chartAbort.abort(); } catch (e) {} }
       _chartAbort = new AbortController();
       const signal = _chartAbort.signal;
+      setTopLoading(true);
       document.getElementById("chartUpdated").textContent = `Đang tải ${shortSym(sym)} (${tf})...`;
       try {
         const res = await fetch(`/api/chart?symbol=${encodeURIComponent(sym)}&tf=${encodeURIComponent(tf)}&force=${force ? 1 : 0}`, { signal });
@@ -2153,6 +3392,8 @@
       } catch (e) {
         if (e && e.name === "AbortError") return;
         document.getElementById("chartUpdated").textContent = `Lỗi: ${e.message}`;
+      } finally {
+        setTopLoading(false);
       }
     }
 
@@ -2202,13 +3443,37 @@
           `<b>${shortSym(d.symbol)} (${d.tf})</b> · O <b>${fmtPx(lastC.open)}</b> H <b>${fmtPx(lastC.high)}</b> L <b>${fmtPx(lastC.low)}</b> C <b class="${lastC.close>=lastC.open?'pos':'neg'}">${fmtPx(lastC.close)}</b>`;
       }
 
+      const fHtf = Boolean(dg.ok4_bull || dg.ok4_bear || dg.ok1_bull || dg.ok1_bear);
+      const fBos = dg.bos && dg.bos !== "NONE" && dg.bos !== "—";
+      const fVol = Number(dg.vol_ratio || 0) >= 1.2;
+      const fBody = Number(dg.body_pct || 0) >= 45;
+      const fWick = Number(dg.opp_wick_pct ?? 99) <= 35;
+      const fSqz = Number(dg.squeeze ?? 9) <= 1.35;
+      const passCnt = [fHtf, fBos, fVol, fBody, fWick, fSqz].filter(Boolean).length;
+      const gRing = document.getElementById("inspGaugeRing");
+      if (gRing) {
+        const circ = 138.23;
+        gRing.style.strokeDashoffset = String((circ * (1 - passCnt / 6)).toFixed(2));
+        gRing.style.stroke = passCnt >= 5 ? "#10b981" : (passCnt >= 3 ? "#d97706" : "#dc2626");
+        document.getElementById("inspGaugeScore").textContent = `${passCnt}/6`;
+        document.getElementById("inspGaugeStatus").textContent = passCnt === 6 ? "SẴN SÀNG NỔ LỆNH" : (passCnt >= 4 ? "GẦN ĐẠT ĐIỀU KIỆN" : "CHƯA ĐẸP");
+        const misses = [];
+        if (!fHtf) misses.push("HTF");
+        if (!fBos) misses.push("BOS");
+        if (!fVol) misses.push("Vol");
+        if (!fBody) misses.push("Thân");
+        if (!fWick) misses.push("Râu");
+        if (!fSqz) misses.push("Nén");
+        document.getElementById("inspGaugeSub").textContent = misses.length ? `Thiếu: ${misses.join(" · ")}` : "Hội tụ đủ 6/6 điều kiện K6-E5!";
+      }
+
       document.getElementById("inspDiagList").innerHTML = `
-        <div class="diag-row"><span class="lbl">HTF 4H / 1H</span><span class="chip chip-${htfCls}">${htfOk}</span></div>
-        <div class="diag-row"><span class="lbl">ST M15 / BOS</span><b class="${dg.st_dir==='BULL'?'pos':'neg'}">${dg.st_dir==='BULL'?'↑ XANH':'↓ ĐỎ'} · ${dg.bos}</b></div>
-        <div class="diag-row"><span class="lbl">Volume (≥1.2x)</span><b class="${dg.vol_ratio>=1.2?'pos':'warn'}">${dg.vol_ratio}x MA20</b></div>
-        <div class="diag-row"><span class="lbl">Thân nến (≥45%)</span><b class="${dg.body_pct>=45?'pos':'warn'}">${dg.body_pct}%</b></div>
-        <div class="diag-row"><span class="lbl">Râu cản (≤35%)</span><b class="${dg.opp_wick_pct<=35?'pos':'neg'}">${dg.opp_wick_pct}%</b></div>
-        <div class="diag-row"><span class="lbl">Nén ATR (≤1.35)</span><b class="${(dg.squeeze??9)<=1.35?'pos':'neg'}">${dg.squeeze ?? '--'}x</b></div>
+        <div class="diag-row st-${htfCls}"><span class="lbl">HTF 4H / 1H</span><span class="chip chip-${htfCls}">${htfOk}</span></div>
+        <div class="diag-row st-${fBos ? 'ok' : 'warn'}"><span class="lbl">ST M15 / BOS</span><b class="${dg.st_dir==='BULL'?'pos':'neg'}">${dg.st_dir==='BULL'?'↑ XANH':'↓ ĐỎ'} · ${dg.bos}</b></div>
+        <div class="diag-row st-${fVol ? 'ok' : 'warn'}"><span class="lbl">Volume (≥1.2x)</span><b class="${fVol?'pos':'warn'}">${dg.vol_ratio}x MA20</b></div>
+        <div class="diag-row st-${fBody ? 'ok' : 'warn'}"><span class="lbl">Thân nến (≥45%)</span><b class="${fBody?'pos':'warn'}">${dg.body_pct}%</b></div>
+        <div class="diag-row st-${fWick ? 'ok' : 'bad'}"><span class="lbl">Râu cản (≤35%)</span><b class="${fWick?'pos':'neg'}">${dg.opp_wick_pct}%</b></div>
+        <div class="diag-row st-${fSqz ? 'ok' : 'bad'}"><span class="lbl">Nén ATR (≤1.35)</span><b class="${fSqz?'pos':'neg'}">${dg.squeeze ?? '--'}x</b></div>
         <div class="diag-row"><span class="lbl">RSI(14) · SL dự kiến</span><b>${dg.rsi14 ?? '--'} · ${dg.sl_pct}%</b></div>
       `;
 
@@ -2221,6 +3486,14 @@
           <div class="pos-mini-box"><div class="lbl">Mốc BE (+1.4R)</div><div class="val pos">${fmtPx(pos.be_trigger_price)}</div></div>
           <div class="pos-mini-box"><div class="lbl">Peak R / Giữ</div><div class="val">+${(pos.max_r||0).toFixed(2)}R · ${pos.bars_held||0}n</div></div>
         `;
+        const actBox = document.getElementById("inspPosActions");
+        if (actBox) {
+          actBox.innerHTML = `
+            <button class="btn-sm btn-sm-lime" style="flex:1;" onclick="moveSlBE('${esc(d.symbol)}')">Dời BE</button>
+            <button class="btn-sm btn-sm-purple" style="flex:1;" onclick="openSlModal('${esc(d.symbol)}', ${pos.active_sl || pos.entry_price})">Đổi SL</button>
+            <button class="btn-sm btn-sm-red" style="flex:1;" onclick="closePos('${esc(d.symbol)}')">Đóng</button>
+          `;
+        }
       } else {
         ps.style.display = "none";
       }
@@ -2282,12 +3555,10 @@
         hBtn.style.color = lmFilterEnabled ? "#ffffff" : "";
         hBtn.style.borderColor = lmFilterEnabled ? "#059669" : "";
       }
-      const sBtn = document.getElementById("lmToggleBtnStats");
-      if (sBtn) {
-        sBtn.textContent = label;
-        sBtn.className = lmFilterEnabled ? "btn-dark-pill" : "ghost-btn";
-        sBtn.style.background = lmFilterEnabled ? "linear-gradient(135deg,#059669,#10b981)" : "";
-        sBtn.style.color = lmFilterEnabled ? "#ffffff" : "";
+      const sBadge = document.getElementById("lmStatusBadgeStats");
+      if (sBadge) {
+        sBadge.textContent = lmFilterEnabled ? "AI: Sniper S9b ✓" : "AI: Tắt (K6-E5 Gốc)";
+        sBadge.className = lmFilterEnabled ? "chip chip-lime" : "chip chip-muted";
       }
       const chk = document.getElementById("cfg_use_lm_filter");
       if (chk) chk.checked = lmFilterEnabled;
@@ -2342,13 +3613,50 @@
 
     async function setStatsSource(src) {
       statsSource = src;
-      document.getElementById("src8yBtn").className = src === "8y" ? "btn-dark-pill" : "ghost-btn";
-      document.getElementById("srcLiveBtn").className = src === "live" ? "btn-dark-pill" : "ghost-btn";
+      statsYearFilter = "ALL";
+      statsMonthFilter = "ALL";
+      document.getElementById("src8yBtn").className = src === "8y" ? "seg-btn active" : "seg-btn";
+      document.getElementById("srcLiveBtn").className = src === "live" ? "seg-btn active" : "seg-btn";
       if (src === "8y") await ensureStats8y();
       const base = getBaseStats();
       if (statsCoinFilter !== "ALL" && (!base?.by_coin_detail || !base.by_coin_detail[statsCoinFilter])) {
         statsCoinFilter = "ALL";
       }
+      renderStatsView();
+    }
+
+    function setStatsYear(yr) {
+      statsYearFilter = yr || "ALL";
+      if (statsYearFilter !== "ALL" && statsMonthFilter !== "ALL" && !statsMonthFilter.startsWith(statsYearFilter + "-")) {
+        statsMonthFilter = "ALL";
+      }
+      if (statsYearFilter !== "ALL" && periodTab === "year") {
+        periodTab = "month";
+      } else if (statsYearFilter === "ALL" && statsMonthFilter === "ALL") {
+        periodTab = "year";
+      }
+      syncPeriodTabBtns();
+      renderStatsView();
+    }
+
+    function setStatsMonth(mo) {
+      statsMonthFilter = mo || "ALL";
+      if (statsMonthFilter !== "ALL") {
+        statsYearFilter = statsMonthFilter.slice(0, 4);
+        if (periodTab === "year" || periodTab === "month") periodTab = "day";
+      } else if (statsYearFilter !== "ALL") {
+        periodTab = "month";
+      }
+      syncPeriodTabBtns();
+      renderStatsView();
+    }
+
+    function resetAllStatsFilters() {
+      statsCoinFilter = "ALL";
+      statsYearFilter = "ALL";
+      statsMonthFilter = "ALL";
+      periodTab = "year";
+      syncPeriodTabBtns();
       renderStatsView();
     }
 
@@ -2361,13 +3669,18 @@
       }
     }
 
+    function syncPeriodTabBtns() {
+      document.getElementById("perYearBtn").className = periodTab === "year" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perMonthBtn").className = periodTab === "month" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perWeekBtn").className = periodTab === "week" ? "btn-dark-pill" : "ghost-btn";
+      document.getElementById("perDayBtn").className = periodTab === "day" ? "btn-dark-pill" : "ghost-btn";
+      const yfEl = document.getElementById("periodYearFilter");
+      if (yfEl) yfEl.style.display = "none"; // Master Year/Month dropdown on top bar now controls all periods!
+    }
+
     function setPeriodTab(tab) {
       periodTab = tab;
-      document.getElementById("perYearBtn").className = tab === "year" ? "btn-dark-pill" : "ghost-btn";
-      document.getElementById("perMonthBtn").className = tab === "month" ? "btn-dark-pill" : "ghost-btn";
-      document.getElementById("perWeekBtn").className = tab === "week" ? "btn-dark-pill" : "ghost-btn";
-      document.getElementById("perDayBtn").className = tab === "day" ? "btn-dark-pill" : "ghost-btn";
-      document.getElementById("periodYearFilter").style.display = tab === "year" ? "none" : "inline-block";
+      syncPeriodTabBtns();
       renderPeriodTable();
     }
 
@@ -2377,39 +3690,75 @@
       const badge = document.getElementById("periodCountBadge");
       const coinBadge = document.getElementById("periodCoinBadge");
       if (coinBadge) {
-        coinBadge.textContent = statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter);
-        coinBadge.className = statsCoinFilter === "ALL" ? "chip chip-blue" : "chip chip-ok";
+        const parts = [statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter)];
+        if (statsMonthFilter !== "ALL") parts.push(statsMonthFilter);
+        else if (statsYearFilter !== "ALL") parts.push("Năm " + statsYearFilter);
+        coinBadge.textContent = parts.join(" · ");
+        coinBadge.className = (statsCoinFilter === "ALL" && statsYearFilter === "ALL") ? "chip chip-blue" : "chip chip-ok";
       }
       if (!st) {
-        body.innerHTML = `<tr><td colspan="10" class="empty">Chưa có dữ liệu.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>`;
         badge.textContent = "0 dòng";
         return;
       }
       let rows = periodTab === "year" ? (st.by_year || []) : (periodTab === "month" ? (st.by_month || []) : (periodTab === "week" ? (st.by_week || []) : (st.by_day || [])));
-      const yf = document.getElementById("periodYearFilter").value || "ALL";
-      if (periodTab !== "year" && yf !== "ALL") {
-        rows = rows.filter(r => String(r.period).startsWith(yf));
+      if (statsMonthFilter !== "ALL") {
+        if (periodTab === "day" || periodTab === "month") {
+          rows = rows.filter(r => String(r.period).startsWith(statsMonthFilter));
+        } else if (periodTab === "week" || periodTab === "year") {
+          rows = rows.filter(r => String(r.period).startsWith(statsYearFilter));
+        }
+      } else if (statsYearFilter !== "ALL") {
+        rows = rows.filter(r => String(r.period).startsWith(statsYearFilter));
       }
       badge.textContent = `${rows.length} dòng`;
       if (rows.length === 0) {
-        body.innerHTML = `<tr><td colspan="10" class="empty">Không có dữ liệu cho bộ lọc hiện tại.</td></tr>`;
+        body.innerHTML = `<tr><td colspan="8" class="empty">Không có dữ liệu cho bộ lọc hiện tại.</td></tr>`;
         return;
       }
+      const maxAbsR = Math.max(10, ...rows.map(x => Math.abs(Number(x.total_r || 0))));
       body.innerHTML = rows.map(r => {
         const mdd = Number(r.max_dd_r || 0);
-        return `<tr>
-        <td><b>${esc(r.period)}</b></td>
-        <td>${r.n}</td>
-        <td>${Number(r.wr||0).toFixed(1)}%</td>
-        <td><span class="neg">${r.sl||0}</span> / <span class="warn">${r.be||0}</span> / <span class="pos">${r.trail||0}</span></td>
-        <td>${Number(r.pf||0).toFixed(2)}</td>
-        <td class="${r.total_r>=0?'pos':'neg'}"><b>${r.total_r>=0?'+':''}${Number(r.total_r||0).toFixed(2)}R</b></td>
-        <td class="${r.avg_r>=0?'pos':'neg'}">${r.avg_r>=0?'+':''}${Number(r.avg_r||0).toFixed(2)}R</td>
-        <td class="neg"><b>${mdd > 0 ? '-' : ''}${mdd.toFixed(2)}R</b></td>
-        <td class="pos">+${Number(r.max_r||0).toFixed(2)}R</td>
-        <td class="neg">${Number(r.min_r||0).toFixed(2)}R</td>
+        const totR = Number(r.total_r || 0);
+        const avgR = Number(r.avg_r || 0);
+        const alpha = Math.min(0.22, 0.04 + (Math.abs(totR) / maxAbsR) * 0.18).toFixed(3);
+        const rBg = totR >= 0 ? `rgba(16,185,129,${alpha})` : `rgba(239,68,68,${alpha})`;
+        const pClick = periodTab === "year"
+          ? `onclick="setStatsYear('${esc(r.period)}')" style="cursor:pointer;"`
+          : (periodTab === "month" ? `onclick="setStatsMonth('${esc(r.period)}')" style="cursor:pointer;"` : "");
+        return `<tr ${pClick}>
+        <td class="nowrap"><b>${esc(r.period)}</b></td>
+        <td class="nowrap">${r.n}</td>
+        <td class="nowrap">${Number(r.wr||0).toFixed(1)}%</td>
+        <td class="nowrap"><span class="neg">${r.sl||0}</span> / <span class="warn">${r.be||0}</span> / <span class="pos">${r.trail||0}</span></td>
+        <td class="nowrap">${Number(r.pf||0).toFixed(2)}</td>
+        <td class="nowrap"><span class="chip ${totR>=0?'chip-ok':'chip-bad'}" style="border-radius:7px;font-weight:700;">${totR>=0?'+':''}${totR.toFixed(2)}R</span><div class="sub-line ${avgR>=0?'pos':'neg'}">TB ${avgR>=0?'+':''}${avgR.toFixed(2)}R</div></td>
+        <td class="nowrap neg"><b>${mdd > 0 ? '-' : ''}${mdd.toFixed(2)}R</b></td>
+        <td class="nowrap"><span class="pos">+${Number(r.max_r||0).toFixed(1)}R</span><div class="sub-line neg">${Number(r.min_r||0).toFixed(1)}R</div></td>
       </tr>`;
       }).join("");
+    }
+
+    function filterEquityCurveByPeriod(points) {
+      const pts = points || [];
+      if (statsYearFilter === "ALL" && statsMonthFilter === "ALL") return pts;
+      let baseCum = null;
+      const out = [];
+      for (const pt of pts) {
+        const t = Number(pt.time || 0);
+        if (!t) continue;
+        const d = new Date(t * 1000);
+        const yStr = String(d.getUTCFullYear());
+        const mStr = `${yStr}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+        const match = statsMonthFilter !== "ALL" ? (mStr === statsMonthFilter) : (yStr === statsYearFilter);
+        if (!match) {
+          if (out.length === 0) baseCum = Number(pt.cum_r || 0);
+          continue;
+        }
+        if (baseCum === null) baseCum = 0.0;
+        out.push({ time: t, cum_r: Number((Number(pt.cum_r || 0) - baseCum).toFixed(2)) });
+      }
+      return out;
     }
 
     function renderStatsView() {
@@ -2417,90 +3766,195 @@
       const st = getActiveStats();
       if (!base || !st) return;
 
-      const coins = base.by_coin || [];
+      // 1. Populate dynamic Year & Month dropdowns from actual data
+      const allYears = (base.by_year || []).map(y => String(y.period)).sort((a, b) => b.localeCompare(a));
+      const yrSel = document.getElementById("statsYearSelect");
+      if (yrSel) {
+        if (statsYearFilter !== "ALL" && !allYears.includes(statsYearFilter)) statsYearFilter = "ALL";
+        yrSel.innerHTML = `<option value="ALL">Tất cả năm (${allYears.length})</option>` +
+          allYears.map(y => {
+            const yrObj = (st.by_year || []).find(x => String(x.period) === y);
+            const rTag = yrObj ? ` (${yrObj.total_r >= 0 ? "+" : ""}${Number(yrObj.total_r).toFixed(1)}R)` : "";
+            return `<option value="${y}" ${y === statsYearFilter ? "selected" : ""}>Năm ${y}${rTag}</option>`;
+          }).join("");
+        yrSel.value = statsYearFilter;
+      }
+
+      const allMonthsRaw = (base.by_month || []).map(m => String(m.period)).sort((a, b) => b.localeCompare(a));
+      const availMonths = statsYearFilter !== "ALL"
+        ? allMonthsRaw.filter(m => m.startsWith(statsYearFilter + "-"))
+        : allMonthsRaw;
+      const moSel = document.getElementById("statsMonthSelect");
+      if (moSel) {
+        if (statsMonthFilter !== "ALL" && !availMonths.includes(statsMonthFilter)) statsMonthFilter = "ALL";
+        moSel.innerHTML = `<option value="ALL">Tất cả tháng (${availMonths.length})</option>` +
+          availMonths.map(m => {
+            const mObj = (st.by_month || []).find(x => String(x.period) === m);
+            const rTag = mObj ? ` (${mObj.total_r >= 0 ? "+" : ""}${Number(mObj.total_r).toFixed(1)}R)` : "";
+            return `<option value="${m}" ${m === statsMonthFilter ? "selected" : ""}>Tháng ${m}${rTag}</option>`;
+          }).join("");
+        moSel.value = statsMonthFilter;
+      }
+
+      // 2. Compute per-coin list dynamically for the selected Year/Month!
+      const activeSet = (currentState && Array.isArray(currentState.symbols) && currentState.symbols.length)
+        ? new Set(currentState.symbols)
+        : null;
+      const rawCoins = (base.by_coin || []).filter(c => !activeSet || activeSet.has(c.symbol));
+      let coins = rawCoins;
+      if ((statsYearFilter !== "ALL" || statsMonthFilter !== "ALL") && base.by_coin_detail) {
+        coins = rawCoins.map(c => {
+          const det = base.by_coin_detail[c.symbol];
+          if (!det) return null;
+          const row = statsMonthFilter !== "ALL"
+            ? (det.by_month || []).find(x => String(x.period) === statsMonthFilter)
+            : (det.by_year || []).find(x => String(x.period) === statsYearFilter);
+          if (!row) return { symbol: c.symbol, n: 0, wr: 0, pf: 0, total_r: 0, avg_r: 0, best_r: 0, worst_r: 0 };
+          return {
+            symbol: c.symbol,
+            n: row.n || 0,
+            wr: row.wr || 0,
+            pf: row.pf || 0,
+            total_r: row.total_r || 0,
+            avg_r: row.avg_r || 0,
+            best_r: row.max_r || 0,
+            worst_r: row.min_r || 0,
+          };
+        }).filter(Boolean).sort((a, b) => Number(b.total_r) - Number(a.total_r));
+      }
+
       const coinSel = document.getElementById("statsCoinFilter");
       if (coinSel) {
-        coinSel.innerHTML = `<option value="ALL">Tất cả ${coins.length || 16} coin (Danh mục)</option>` +
+        coinSel.innerHTML = `<option value="ALL">Tất cả ${coins.length || 8} coin</option>` +
           coins.map(c => `<option value="${esc(c.symbol)}" ${c.symbol===statsCoinFilter?'selected':''}>${esc(shortSym(c.symbol))} (${c.total_r>=0?'+':''}${Number(c.total_r).toFixed(1)}R · ${c.n} lệnh)</option>`).join("");
         coinSel.value = statsCoinFilter;
       }
+      const hasAnyFilter = statsCoinFilter !== "ALL" || statsYearFilter !== "ALL" || statsMonthFilter !== "ALL";
       const resetBtn = document.getElementById("resetCoinBtn");
-      if (resetBtn) resetBtn.style.display = statsCoinFilter === "ALL" ? "none" : "inline-block";
+      if (resetBtn) resetBtn.style.display = hasAnyFilter ? "inline-block" : "none";
 
-      const scopeTxt = statsCoinFilter === "ALL" ? "Toàn danh mục" : shortSym(statsCoinFilter);
-      document.getElementById("statsRangeLabel").textContent = statsSource === "8y"
-        ? `${scopeTxt} · ${base.range || "01/01/2018 → 15/12/2026"}`
-        : `${scopeTxt} · Lịch sử thực chiến / tháng 12`;
-      document.getElementById("eqCurveSub").textContent = statsSource === "8y"
-        ? `Cộng dồn theo tháng (${scopeTxt})`
-        : `Cộng dồn theo lệnh đã đóng (${scopeTxt})`;
+      // 3. Determine active KPI summary (Full vs Selected Year vs Selected Month!)
+      const scopeTxt = statsCoinFilter === "ALL" ? "Danh mục 8 coin" : shortSym(statsCoinFilter);
+      const rawRange = String(base.range || "2018 → 2026").replace(/\s*·\s*\d+\s*coin/gi, "").trim();
+      const timeTxt = statsMonthFilter !== "ALL"
+        ? `Tháng ${statsMonthFilter}`
+        : (statsYearFilter !== "ALL" ? `Năm ${statsYearFilter}` : (statsSource === "8y" ? rawRange : "Tài khoản Live"));
+      document.getElementById("statsRangeLabel").textContent = `${scopeTxt} · ${timeTxt}`;
+      document.getElementById("eqCurveSub").textContent = `${timeTxt} (${scopeTxt})`;
 
-      document.getElementById("stTotalR").textContent = `${(st.total_r||0)>=0?'+':''}${fmtNum(st.total_r||0,2)}R`;
-      document.getElementById("stTotalR").className = "k-val " + ((st.total_r||0)>=0?'pos':'neg');
-      const stFeeR = Number(st.total_fee_r || 0);
-      const stFeeUsd = Number(st.total_fee_usdt || 0);
-      const stGrossR = Number(st.total_gross_r != null ? st.total_gross_r : ((st.total_r || 0) + stFeeR));
-      document.getElementById("stExp").textContent = stFeeR > 0
-        ? `Trước phí: ${stGrossR>=0?'+':''}${fmtNum(stGrossR, 2)}R · Phí: -${stFeeR.toFixed(2)}R (-$${fmtNum(stFeeUsd, 2)}) · TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R/lệnh`
-        : `TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R / lệnh · Đã trừ phí 0.12%/vòng`;
-      document.getElementById("stPF").textContent = Number(st.profit_factor||0).toFixed(2);
-      document.getElementById("stPayoff").textContent = `AvgW +${Number(st.avg_win_r||0).toFixed(2)}R / AvgL -${Number(st.avg_loss_r||0).toFixed(2)}R`;
-      document.getElementById("stWR").textContent = `${Number(st.win_rate||0).toFixed(1)}%`;
-      document.getElementById("stBreak").textContent = `${st.true_wins||0}W thật · ${st.be_wins||0} BE · ${st.losses||0} SL`;
-      document.getElementById("stMaxDD").textContent = `${Number(st.max_dd_r||0).toFixed(2)}R`;
-      document.getElementById("stRecov").textContent = `CurDD ${Number(st.cur_dd_r||0).toFixed(2)}R · Recov ${Number(st.recovery_factor||0).toFixed(2)}`;
-      document.getElementById("stStreaks").textContent = `${st.max_win_streak||0}W / ${st.max_loss_streak||0}L`;
-      document.getElementById("stTradesTotal").textContent = `Tổng ${fmtNum(st.total_trades||0,0)} lệnh`;
-      document.getElementById("stBestWorst").textContent = `+${Number(st.best_r||0).toFixed(2)}R / ${Number(st.worst_r||0).toFixed(2)}R`;
-      const lg = st.by_side?.long || {n:0, wr:0, r:0};
-      const sh = st.by_side?.short || {n:0, wr:0, r:0};
-      document.getElementById("stLong").textContent = `${lg.r>=0?'+':''}${fmtNum(lg.r,2)}R`;
-      document.getElementById("stLongSub").textContent = `${fmtNum(lg.n,0)} lệnh · WR ${Number(lg.wr||0).toFixed(1)}%`;
-      document.getElementById("stShort").textContent = `${sh.r>=0?'+':''}${fmtNum(sh.r,2)}R`;
-      document.getElementById("stShortSub").textContent = `${fmtNum(sh.n,0)} lệnh · WR ${Number(sh.wr||0).toFixed(1)}%`;
+      const pRow = statsMonthFilter !== "ALL"
+        ? (st.by_month || []).find(x => String(x.period) === statsMonthFilter)
+        : (statsYearFilter !== "ALL" ? (st.by_year || []).find(x => String(x.period) === statsYearFilter) : null);
 
-      const totN = Math.max(1, st.total_trades || 0);
-      const ex = st.by_exit || {sl:{n:0,r:0}, be:{n:0,r:0}, trail:{n:0,r:0}};
-      document.getElementById("exitBreakBody").innerHTML = (st.total_trades||0) > 0 ? `
-        <tr><td><span class="chip chip-bad">SL Gốc</span></td><td>${fmtNum(ex.sl.n,0)}</td><td>${(ex.sl.n/totN*100).toFixed(1)}%</td><td class="neg"><b>${fmtNum(ex.sl.r,2)}R</b></td></tr>
-        <tr><td><span class="chip chip-purple">BE / TD 4h</span></td><td>${fmtNum(ex.be.n,0)}</td><td>${(ex.be.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.be.r,2)}R</b></td></tr>
-        <tr><td><span class="chip chip-lime">Trailing / TP</span></td><td>${fmtNum(ex.trail.n,0)}</td><td>${(ex.trail.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.trail.r,2)}R</b></td></tr>
-      ` : `<tr><td colspan="4" class="empty">Chưa có lệnh nào đóng.</td></tr>`;
+      if (pRow) {
+        const totR = Number(pRow.total_r || 0);
+        const mdd = Number(pRow.max_dd_r || 0);
+        const recov = mdd > 0 ? (totR / mdd) : 0;
+        animateOdometer(document.getElementById("stTotalR"), `${totR>=0?'+':''}${fmtNum(totR,2)}R`);
+        document.getElementById("stTotalR").className = "k-val " + (totR>=0?'pos':'neg');
+        document.getElementById("stExp").textContent = `TB: ${Number(pRow.avg_r||0)>=0?'+':''}${Number(pRow.avg_r||0).toFixed(2)}R / lệnh · ${timeTxt}`;
+        animateOdometer(document.getElementById("stPF"), Number(pRow.pf||0).toFixed(2));
+        document.getElementById("stPayoff").textContent = `Đang lọc theo ${timeTxt}`;
+        animateOdometer(document.getElementById("stWR"), `${Number(pRow.wr||0).toFixed(1)}%`);
+        document.getElementById("stBreak").textContent = `${pRow.trail||0}W thật · ${pRow.be||0} BE · ${pRow.sl||0} SL`;
+        animateOdometer(document.getElementById("stMaxDD"), `${mdd.toFixed(2)}R`);
+        document.getElementById("stRecov").textContent = `Recov ${recov.toFixed(2)} · ${timeTxt}`;
+        document.getElementById("stStreaks").textContent = `${pRow.trail||0}T / ${pRow.sl||0}SL`;
+        document.getElementById("stTradesTotal").textContent = `Tổng ${fmtNum(pRow.n||0,0)} lệnh (${timeTxt})`;
+        document.getElementById("stBestWorst").textContent = `+${Number(pRow.max_r||0).toFixed(2)}R / ${Number(pRow.min_r||0).toFixed(2)}R`;
+        const lg = st.by_side?.long || {n:0, wr:0, r:0};
+        const sh = st.by_side?.short || {n:0, wr:0, r:0};
+        document.getElementById("stLong").textContent = `${lg.r>=0?'+':''}${fmtNum(lg.r,2)}R`;
+        document.getElementById("stLongSub").textContent = `Toàn kỳ: ${fmtNum(lg.n,0)} lệnh · WR ${Number(lg.wr||0).toFixed(1)}%`;
+        document.getElementById("stShort").textContent = `${sh.r>=0?'+':''}${fmtNum(sh.r,2)}R`;
+        document.getElementById("stShortSub").textContent = `Toàn kỳ: ${fmtNum(sh.n,0)} lệnh · WR ${Number(sh.wr||0).toFixed(1)}%`;
 
-      const yfSel = document.getElementById("periodYearFilter");
-      const prevY = yfSel.value || "ALL";
-      const yrs = (st.by_year || []).map(y => String(y.period));
-      yfSel.innerHTML = `<option value="ALL">Tất cả năm</option>` + yrs.map(y => `<option value="${y}" ${y===prevY?'selected':''}>${y}</option>`).join("");
+        const totN = Math.max(1, Number(pRow.n || 0));
+        document.getElementById("exitBreakBody").innerHTML = Number(pRow.n || 0) > 0 ? `
+          <tr><td><span class="chip chip-bad">SL Gốc</span></td><td>${fmtNum(pRow.sl||0,0)}</td><td>${((pRow.sl||0)/totN*100).toFixed(1)}%</td><td class="neg"><b>${timeTxt}</b></td></tr>
+          <tr><td><span class="chip chip-purple">BE / TD 4h</span></td><td>${fmtNum(pRow.be||0,0)}</td><td>${((pRow.be||0)/totN*100).toFixed(1)}%</td><td class="pos"><b>${timeTxt}</b></td></tr>
+          <tr><td><span class="chip chip-lime">Trailing / TP</span></td><td>${fmtNum(pRow.trail||0,0)}</td><td>${((pRow.trail||0)/totN*100).toFixed(1)}%</td><td class="pos"><b>${timeTxt}</b></td></tr>
+        ` : `<tr><td colspan="4" class="empty">Không có lệnh trong ${timeTxt}.</td></tr>`;
+      } else {
+        animateOdometer(document.getElementById("stTotalR"), `${(st.total_r||0)>=0?'+':''}${fmtNum(st.total_r||0,2)}R`);
+        document.getElementById("stTotalR").className = "k-val " + ((st.total_r||0)>=0?'pos':'neg');
+        const stFeeR = Number(st.total_fee_r || 0);
+        const stFeeUsd = Number(st.total_fee_usdt || 0);
+        const stGrossR = Number(st.total_gross_r != null ? st.total_gross_r : ((st.total_r || 0) + stFeeR));
+        document.getElementById("stExp").textContent = stFeeR > 0
+          ? `Trước phí: ${stGrossR>=0?'+':''}${fmtNum(stGrossR, 2)}R · Phí: -${stFeeR.toFixed(2)}R (-$${fmtNum(stFeeUsd, 2)}) · TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R/lệnh`
+          : `TB: ${(st.expectancy_r||0)>=0?'+':''}${Number(st.expectancy_r||0).toFixed(2)}R / lệnh · Đã trừ phí 0.12%/vòng`;
+        animateOdometer(document.getElementById("stPF"), Number(st.profit_factor||0).toFixed(2));
+        document.getElementById("stPayoff").textContent = `AvgW +${Number(st.avg_win_r||0).toFixed(2)}R / AvgL -${Number(st.avg_loss_r||0).toFixed(2)}R`;
+        animateOdometer(document.getElementById("stWR"), `${Number(st.win_rate||0).toFixed(1)}%`);
+        document.getElementById("stBreak").textContent = `${st.true_wins||0}W thật · ${st.be_wins||0} BE · ${st.losses||0} SL`;
+        animateOdometer(document.getElementById("stMaxDD"), `${Number(st.max_dd_r||0).toFixed(2)}R`);
+        document.getElementById("stRecov").textContent = `CurDD ${Number(st.cur_dd_r||0).toFixed(2)}R · Recov ${Number(st.recovery_factor||0).toFixed(2)}`;
+        document.getElementById("stStreaks").textContent = `${st.max_win_streak||0}W / ${st.max_loss_streak||0}L`;
+        document.getElementById("stTradesTotal").textContent = `Tổng ${fmtNum(st.total_trades||0,0)} lệnh`;
+        document.getElementById("stBestWorst").textContent = `+${Number(st.best_r||0).toFixed(2)}R / ${Number(st.worst_r||0).toFixed(2)}R`;
+        const lg = st.by_side?.long || {n:0, wr:0, r:0};
+        const sh = st.by_side?.short || {n:0, wr:0, r:0};
+        document.getElementById("stLong").textContent = `${lg.r>=0?'+':''}${fmtNum(lg.r,2)}R`;
+        document.getElementById("stLongSub").textContent = `${fmtNum(lg.n,0)} lệnh · WR ${Number(lg.wr||0).toFixed(1)}%`;
+        document.getElementById("stShort").textContent = `${sh.r>=0?'+':''}${fmtNum(sh.r,2)}R`;
+        document.getElementById("stShortSub").textContent = `${fmtNum(sh.n,0)} lệnh · WR ${Number(sh.wr||0).toFixed(1)}%`;
+
+        const totN = Math.max(1, st.total_trades || 0);
+        const ex = st.by_exit || {sl:{n:0,r:0}, be:{n:0,r:0}, trail:{n:0,r:0}};
+        document.getElementById("exitBreakBody").innerHTML = (st.total_trades||0) > 0 ? `
+          <tr><td><span class="chip chip-bad">SL Gốc</span></td><td>${fmtNum(ex.sl.n,0)}</td><td>${(ex.sl.n/totN*100).toFixed(1)}%</td><td class="neg"><b>${fmtNum(ex.sl.r,2)}R</b></td></tr>
+          <tr><td><span class="chip chip-purple">BE / TD 4h</span></td><td>${fmtNum(ex.be.n,0)}</td><td>${(ex.be.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.be.r,2)}R</b></td></tr>
+          <tr><td><span class="chip chip-lime">Trailing / TP</span></td><td>${fmtNum(ex.trail.n,0)}</td><td>${(ex.trail.n/totN*100).toFixed(1)}%</td><td class="pos"><b>+${fmtNum(ex.trail.r,2)}R</b></td></tr>
+        ` : `<tr><td colspan="4" class="empty">Chưa có lệnh nào đóng.</td></tr>`;
+      }
+
       renderPeriodTable();
 
+      const maxCoinR = Math.max(10, ...coins.map(x => Math.abs(Number(x.total_r || 0))));
       document.getElementById("coinStatsBody").innerHTML = coins.length === 0
-        ? `<tr><td colspan="9" class="empty">Chưa có dữ liệu.</td></tr>`
+        ? `<tr><td colspan="8" class="empty">Chưa có dữ liệu.</td></tr>`
         : coins.map(c => {
             const active = c.symbol === statsCoinFilter;
+            const cR = Number(c.total_r || 0);
+            const cA = Math.min(0.22, 0.04 + (Math.abs(cR) / maxCoinR) * 0.18).toFixed(3);
+            const cBg = cR >= 0 ? `rgba(16,185,129,${cA})` : `rgba(239,68,68,${cA})`;
             return `<tr class="${active ? 'row-active-lime' : ''}">
-              <td><span class="clickable-sym" onclick="openChartFor('${esc(c.symbol)}')">${esc(shortSym(c.symbol))}</span></td>
-              <td>${fmtNum(c.n,0)}</td><td>${Number(c.wr||0).toFixed(1)}%</td><td>${Number(c.pf||0).toFixed(2)}</td>
-              <td class="${c.total_r>=0?'pos':'neg'}"><b>${c.total_r>=0?'+':''}${fmtNum(c.total_r,2)}R</b></td>
-              <td class="${c.avg_r>=0?'pos':'neg'}">${c.avg_r>=0?'+':''}${Number(c.avg_r).toFixed(2)}R</td>
-              <td class="pos">+${Number(c.best_r).toFixed(2)}R</td><td class="neg">${Number(c.worst_r).toFixed(2)}R</td>
-              <td><button class="${active ? 'btn-dark-pill' : 'ghost-btn'}" style="padding:4px 10px;font-size:11.5px;" onclick="setStatsCoin('${esc(c.symbol)}', true)">${active ? 'Đang xem' : 'Năm/Tháng/Tuần'}</button></td>
+              <td class="nowrap"><span class="clickable-sym" onclick="openChartFor('${esc(c.symbol)}')">${esc(shortSym(c.symbol))}</span></td>
+              <td class="nowrap">${fmtNum(c.n,0)}</td><td class="nowrap">${Number(c.wr||0).toFixed(1)}%</td><td class="nowrap">${Number(c.pf||0).toFixed(2)}</td>
+              <td class="nowrap"><span class="chip ${cR>=0?'chip-ok':'chip-bad'}" style="border-radius:7px;font-weight:700;">${cR>=0?'+':''}${fmtNum(cR,2)}R</span></td>
+              <td class="nowrap ${c.avg_r>=0?'pos':'neg'}">${c.avg_r>=0?'+':''}${Number(c.avg_r).toFixed(2)}R</td>
+              <td class="nowrap"><span class="pos">+${Number(c.best_r).toFixed(1)}R</span><div class="sub-line neg">${Number(c.worst_r).toFixed(1)}R</div></td>
+              <td class="nowrap"><button class="${active ? 'btn-dark-pill' : 'ghost-btn'}" style="padding:4px 9px;font-size:11px;" onclick="setStatsCoin('${esc(c.symbol)}', true)">${active ? 'Đang xem' : 'Chi tiết'}</button></td>
             </tr>`;
           }).join("");
 
       if (document.getElementById("view-stats").classList.contains("active")) {
-        renderEquityCurve(st.equity_curve || []);
+        renderEquityCurve(filterEquityCurveByPeriod(st.equity_curve || []));
+        renderCashflowBars(st);
+        const maxCR = Math.max(5, ...coins.map(c => Math.abs(Number(c.total_r || 0))));
+        renderCoinSliders("statsCoinSliderList", coins.map(c => {
+          const rVal = Number(c.total_r || 0);
+          return {
+            sym: c.symbol,
+            pct: (Math.abs(rVal) / maxCR) * 100,
+            isNeg: rVal < 0,
+            valTxt: `${rVal >= 0 ? "+" : ""}${rVal.toFixed(1)}R`,
+            tip: `${shortSym(c.symbol)} (${timeTxt}): ${rVal >= 0 ? "+" : ""}${rVal.toFixed(2)}R · ${c.n} lệnh · WR ${Number(c.wr || 0).toFixed(1)}%`,
+          };
+        }), "stats");
       }
     }
 
     function buildPosRows(positions) {
       if (!positions || positions.length === 0) {
-        return `<tr><td colspan="8" class="empty">Không có vị thế đang mở.</td></tr>`;
+        return `<tr><td colspan="7" class="empty">Không có vị thế đang mở.</td></tr>`;
       }
       return positions.map(p => {
         const upnl = Number(p.unrealized_pnl || 0);
         const rTxt = p.current_r != null ? `${p.current_r >= 0 ? "+" : ""}${p.current_r.toFixed(2)}R` : "--";
         const cls = upnl >= 0 ? "pos" : "neg";
-        const stBadge = p.trail_on ? `<span class="chip chip-lime">Trailing Kép 2H</span>` : (p.td_triggered ? `<span class="chip chip-purple">TD 4h</span>` : `<span class="chip chip-muted">SL Gốc</span>`);
+        const stBadge = p.trail_on ? `<span class="chip chip-lime">Trailing 2H</span>` : (p.td_triggered ? `<span class="chip chip-purple">TD 4h</span>` : `<span class="chip chip-muted">SL Gốc</span>`);
         const hrs = ((p.bars_held || 0) * 0.25).toFixed(1);
         const ep = Number(p.entry_price || 0);
         const initSl = Number(p.init_sl || 0);
@@ -2511,19 +3965,34 @@
         if (riskU > 0 && actSl > 0 && ep > 0) {
           const slR = p.side === "long" ? ((actSl - ep) / riskU) : ((ep - actSl) / riskU);
           const slRSign = slR >= 0 ? "+" : "";
-          slRTxt = slR >= 0 ? `BE hiện tại: ${slRSign}${slR.toFixed(2)}R` : `SL hiện tại: ${slR.toFixed(2)}R`;
+          slRTxt = slR >= 0 ? `BE ${slRSign}${slR.toFixed(2)}R` : `SL ${slR.toFixed(2)}R`;
           slRCls = slR >= 0 ? "pos" : "muted";
         }
-        const vBadge = p.virtual ? `<span class="modal-pill-purple" style="margin-left:6px;">ẢO</span>` : "";
+        const curRVal = p.current_r != null ? Number(p.current_r) : 0;
+        const clampedR = Math.max(-1.0, Math.min(2.0, curRVal));
+        const zeroPct = 33.33;
+        const curPct = ((clampedR + 1.0) / 3.0) * 100.0;
+        const fillLeft = Math.min(zeroPct, curPct).toFixed(1);
+        const fillWidth = Math.max(2, Math.abs(curPct - zeroPct)).toFixed(1);
+        const fillColor = curRVal >= 1.4 ? "#10b981" : (curRVal >= 0 ? "#38bdf8" : "#ef4444");
+        const rBarHtml = p.current_r != null ? `
+          <div class="r-prog-wrap" title="Tiến độ R: -1.0R (SL) → 0R (Entry) → +1.4R (BE) → +2.0R+ (Trail)">
+            <div class="r-prog-track">
+              <div class="r-prog-fill" style="left:${fillLeft}%;width:${fillWidth}%;background:${fillColor};"></div>
+              <div class="r-prog-zero"></div>
+              <div class="r-prog-be"></div>
+            </div>
+            <div class="r-prog-labels"><span>-1R</span><span>0</span><span>1.4R</span></div>
+          </div>` : "";
+        const vBadge = p.virtual ? `<span class="modal-pill-purple" style="margin-left:4px;">ẢO</span>` : "";
         return `<tr>
-          <td><span class="clickable-sym" onclick="openChartFor('${esc(p.symbol)}')">${esc(shortSym(p.symbol))}</span>${vBadge}</td>
-          <td><span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}">${p.side==='long'?'▲ LONG':'▼ SHORT'}</span></td>
-          <td><b>${fmtNum(p.contracts, 4)}</b><div style="font-size:11px;color:var(--muted);">≈ $${fmtNum(p.notional, 1)}</div></td>
-          <td>${fmtPx(p.entry_price)}<div style="font-size:11px;color:var(--muted);">Mark: ${fmtPx(p.mark_price)}</div></td>
-          <td class="${cls}"><b>${upnl>=0?'+':''}${fmtNum(upnl, 2)} USDT</b><div style="font-size:11px;">(${rTxt})</div></td>
-          <td><span style="color:var(--muted);">${p.sl_dist_pct!=null?p.sl_dist_pct+'% · ':''}</span>${fmtPx(p.init_sl)} → <b class="${slRCls==='pos'?'pos':''}">${fmtPx(p.active_sl)}</b>${slRTxt ? `<div style="font-size:11px;margin-top:2px;${slRCls==='muted'?'color:var(--muted);':''}" class="${slRCls==='pos'?'pos':''}">${slRTxt}</div>` : ""}</td>
-          <td>${stBadge}<div style="font-size:11px;color:var(--muted);margin-top:2px;">Peak +${(p.max_r||0).toFixed(2)}R · ${hrs}h (${p.bars_held||0}n)</div></td>
-          <td><div style="display:flex;gap:5px;">
+          <td class="nowrap"><span class="clickable-sym" onclick="openChartFor('${esc(p.symbol)}')">${esc(shortSym(p.symbol))}</span>${vBadge}<div style="margin-top:3px;"><span class="chip ${p.side==='long'?'chip-ok':'chip-bad'}" style="font-size:10px;padding:1px 6px;">${p.side==='long'?'▲ LONG':'▼ SHORT'}</span></div></td>
+          <td class="nowrap"><b>${fmtNum(p.contracts, 4)}</b><div class="sub-line">≈ $${fmtNum(p.notional, 1)}</div></td>
+          <td class="nowrap">${fmtPx(p.entry_price)}<div class="sub-line">M: ${fmtPx(p.mark_price)}</div></td>
+          <td class="nowrap ${cls}"><b>${upnl>=0?'+':''}${fmtNum(upnl, 2)}</b> <span style="font-size:10.5px;">(${rTxt})</span>${rBarHtml}</td>
+          <td class="nowrap"><span style="color:var(--muted);">${p.sl_dist_pct!=null?p.sl_dist_pct+'% · ':''}</span>${fmtPx(p.init_sl)}<div class="sub-line">→ <b class="${slRCls==='pos'?'pos':''}">${fmtPx(p.active_sl)}</b>${slRTxt ? ` (${slRTxt})` : ""}</div></td>
+          <td class="nowrap">${stBadge}<div class="sub-line">+${(p.max_r||0).toFixed(2)}R · ${hrs}h</div></td>
+          <td><div class="act-btns">
             <button class="btn-sm btn-sm-chart" onclick="openChartFor('${esc(p.symbol)}')">Chart</button>
             <button class="btn-sm btn-sm-lime" onclick="moveSlBE('${esc(p.symbol)}')">BE</button>
             <button class="btn-sm btn-sm-purple" onclick="openSlModal('${esc(p.symbol)}', ${p.active_sl || p.entry_price})">SL</button>
@@ -2533,12 +4002,208 @@
       }).join("");
     }
 
+    let histFilter = "all";
+    let histCoinFilter = "ALL";
+    let aiFilter = "all";
+
+    function setHistFilter(f) {
+      histFilter = f || "all";
+      document.querySelectorAll("#histFilterPills .f-pill").forEach(b => b.classList.toggle("active", b.dataset.hf === histFilter));
+      window._lastHistKey = "";
+      if (currentState) renderHistorySection(currentState);
+    }
+    function setHistCoinFilter(sym) {
+      histCoinFilter = sym || "ALL";
+      window._lastHistKey = "";
+      if (currentState) renderHistorySection(currentState);
+    }
+    function setAiFilter(f) {
+      aiFilter = f || "all";
+      document.querySelectorAll("#aiFilterPills .f-pill").forEach(b => b.classList.toggle("active", b.dataset.af === aiFilter));
+      window._lastAiKey = "";
+      if (currentState) renderAiSection(currentState);
+    }
+
+    function renderHistorySection(data) {
+      const activeSetH = (data.symbols && data.symbols.length) ? new Set(data.symbols) : null;
+      const histRaw = (data.history || []).filter(h => !activeSetH || activeSetH.has(h.symbol));
+      const hCoinSel = document.getElementById("histCoinFilter");
+      if (hCoinSel && data.symbols && hCoinSel.options.length <= 1) {
+        hCoinSel.innerHTML = `<option value="ALL">Tất cả ${data.symbols.length} coin</option>` +
+          data.symbols.map(s => `<option value="${esc(s)}">${esc(shortSym(s))}</option>`).join("");
+      }
+      const histKey = `${histFilter}|${histCoinFilter}|${histRaw.length}:${histRaw.length ? (histRaw[histRaw.length - 1].closed_at + "_" + histRaw[histRaw.length - 1].r_multiple) : ""}`;
+      if (histKey === window._lastHistKey) return;
+      window._lastHistKey = histKey;
+      let hist = [...histRaw].reverse();
+      if (histCoinFilter !== "ALL") hist = hist.filter(h => h.symbol === histCoinFilter);
+      if (histFilter === "win") hist = hist.filter(h => Number(h.r_multiple || 0) > 0);
+      else if (histFilter === "sl") hist = hist.filter(h => Number(h.r_multiple || 0) <= 0);
+      else if (histFilter === "long") hist = hist.filter(h => String(h.side || "").toLowerCase() === "long");
+      else if (histFilter === "short") hist = hist.filter(h => String(h.side || "").toLowerCase() === "short");
+
+      const histFeeUsd = hist.reduce((a, h) => a + Number(h.fee_usdt || 0), 0);
+      const histFeeR = hist.reduce((a, h) => a + Number(h.fee_r || 0), 0);
+      const histNetR = hist.reduce((a, h) => a + Number(h.r_multiple || 0), 0);
+      const histGrossR = hist.reduce((a, h) => a + Number(h.gross_r != null ? h.gross_r : (Number(h.r_multiple || 0) + Number(h.fee_r || 0))), 0);
+      document.getElementById("histCountSub").textContent = hist.length > 0
+        ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
+        : "0 lệnh";
+      document.getElementById("historyBody").innerHTML = hist.length === 0
+        ? `<tr><td colspan="6" class="empty">Không có lệnh nào khớp bộ lọc.</td></tr>`
+        : hist.map(h => {
+            const rv = Number(h.r_multiple || 0);
+            const feeR = Number(h.fee_r || 0);
+            const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
+            const feeUsd = Number(h.fee_usdt || 0);
+            const netUsd = h.net_pnl_usdt != null ? Number(h.net_pnl_usdt) : null;
+            const grossUsd = netUsd != null ? (netUsd + feeUsd) : null;
+            return `<tr>
+              <td class="nowrap" style="font-size:11px;">${esc(h.closed_at)}</td>
+              <td class="nowrap"><span class="clickable-sym" onclick="openChartFor('${esc(h.symbol)}')" title="Mở biểu đồ ${esc(shortSym(h.symbol))}">${esc(shortSym(h.symbol))}</span><div style="margin-top:2px;"><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}" style="font-size:9.5px;padding:1px 6px;">${String(h.side||'').toUpperCase()}</span></div></td>
+              <td class="nowrap">${fmtPx(h.entry_price)}<div class="sub-line">→ ${fmtPx(h.exit_price)}</div></td>
+              <td class="nowrap"><b class="${gv>=0?'pos':'neg'}">${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? ` <span style="font-size:10.5px;color:var(--muted);">(${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)})</span>` : ""}<div class="sub-line">Phí: -$${fmtNum(feeUsd, 2)} (-${feeR.toFixed(2)}R)</div></td>
+              <td class="nowrap ${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div class="sub-line ${rv>=0?'pos':'neg'}">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
+              <td style="font-size:11.5px;">${esc(h.reason)}</td>
+            </tr>`;
+          }).join("");
+    }
+
+    function renderAiSection(data) {
+      const aiBox = document.getElementById("aiReasoningBox");
+      const aiBadge = document.getElementById("aiReasonBadge");
+      if (aiBadge) {
+        if (lmFilterEnabled) {
+          aiBadge.className = "chip chip-lime";
+          aiBadge.textContent = "SNIPER S9b + TD0.18 · BẬT";
+        } else {
+          aiBadge.className = "chip chip-muted";
+          aiBadge.textContent = "ML đang TẮT";
+        }
+      }
+      const activeSetA = (data.symbols && data.symbols.length) ? new Set(data.symbols) : null;
+      const rLogsRaw = (data.lm_reasoning_logs || []).filter(x => !activeSetA || activeSetA.has(x.symbol));
+      const aiKey = `${aiFilter}|${lmFilterEnabled}:${rLogsRaw.length}:${rLogsRaw.length ? (rLogsRaw[rLogsRaw.length - 1].time + "_" + rLogsRaw[rLogsRaw.length - 1].symbol) : ""}`;
+      if (!aiBox || aiKey === window._lastAiKey) return;
+      window._lastAiKey = aiKey;
+      let rLogs = rLogsRaw.slice().reverse();
+      if (aiFilter === "pass") rLogs = rLogs.filter(x => !x.blocked);
+      else if (aiFilter === "block") rLogs = rLogs.filter(x => Boolean(x.blocked));
+      if (!rLogs.length) {
+        aiBox.innerHTML = lmFilterEnabled
+          ? `<div class="empty">${rLogsRaw.length ? "Không có bản ghi nào khớp bộ lọc." : "AI <b>Sniper S9b + TD0.18</b> đang hoạt động (1m + Spot/Perp + Breadth).<br>Luồng suy luận chi tiết sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới."}</div>`
+          : `<div class="empty">Bộ lọc AI đang <b>TẮT</b> (chạy K6-E5 gốc nguyên trạng).<br>Nhấn nút <b>ML LM v4</b> trên thanh tiêu đề để bật <b>Sniper S9b + TD0.18</b>.</div>`;
+        return;
+      }
+      aiBox.innerHTML = rLogs.map(item => {
+        const isBlk = Boolean(item.blocked);
+        const sideUp = String(item.side || "").toUpperCase();
+        const rfHtml = (item.red_flags || []).length
+          ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">${item.red_flags.map(f => `<span class="chip chip-bad" style="font-size:10px;">⚑ ${esc(f)}</span>`).join("")}</div>`
+          : "";
+        const layerBadge = item.layer_hit ? `<span class="chip ${isBlk ? 'chip-bad' : 'chip-muted'}" style="font-size:10px;">${esc(item.layer_hit)}</span>` : "";
+        const risksHtml = (item.risks || []).length
+          ? item.risks.map(r => `<div class="ai-factor"><span>• ${esc(r.label)}</span><span class="fv neg">${r.value !== null && r.value !== undefined ? r.value : "—"} (${r.impact >= 0 ? "+" : ""}${r.impact})</span></div>`).join("")
+          : `<div style="color:var(--muted);">Không phát hiện rủi ro nổi bật</div>`;
+        const strHtml = (item.strengths || []).length
+          ? item.strengths.map(s => `<div class="ai-factor"><span>• ${esc(s.label)}</span><span class="fv pos">${s.value !== null && s.value !== undefined ? s.value : "—"} (${s.impact >= 0 ? "+" : ""}${s.impact})</span></div>`).join("")
+          : `<div style="color:var(--muted);">Bối cảnh trung tính</div>`;
+        const casesHtml = (item.similar_cases || []).length
+          ? `<div class="ai-cases"><div style="font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:0.35px;">Ký ức 8 năm · 3 ca giống nhất (Tỷ lệ SL 35 ca gần nhất: ${item.mem_sl_pct ?? "—"}%)</div>${item.similar_cases.map(c => `<div class="ai-case-row"><span>${esc(c.date)} · <b>${esc(c.symbol)}</b> ${esc(c.side)} (giống ${c.sim_pct}%)</span><span class="${c.net_r >= 0 ? "pos" : "neg"}"><b>${esc(c.outcome)} ${c.net_r >= 0 ? "+" : ""}${c.net_r}R</b> (Peak ${c.max_r}R)</span></div>`).join("")}</div>`
+          : "";
+        const doaPct = Math.max(0, Math.min(100, Number(item.p_doa_trap || 0)));
+        const arcLen = 100.53;
+        const arcOff = (arcLen * (1 - doaPct / 100)).toFixed(1);
+        const arcCol = doaPct >= 35 ? "#ef4444" : (doaPct >= 25 ? "#d97706" : "#84cc16");
+        const sumPos = (item.strengths || []).reduce((a, s) => a + Math.abs(Number(s.impact || 0)), 0);
+        const sumNeg = (item.risks || []).reduce((a, r) => a + Math.abs(Number(r.impact || 0)), 0);
+        const totImp = Math.max(0.001, sumPos + sumNeg);
+        const posShare = Math.round((sumPos / totImp) * 100);
+        const negShare = 100 - posShare;
+
+        return `
+          <div class="ai-card ${isBlk ? "blocked" : ""}">
+            <div class="ai-card-head">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="chip ${isBlk ? "chip-bad" : "chip-lime"}">${isBlk ? "✕ CHẶN BẪY SL" : "✓ DUYỆT 1.0R"}</span>
+                <span class="ai-card-sym clickable-sym" onclick="openSymbolChart('${esc(item.symbol)}')">${esc(item.symbol.replace(':USDT',''))}</span>
+                <span class="chip ${sideUp === 'LONG' ? 'chip-ok' : 'chip-bad'}">${sideUp}</span>
+                ${layerBadge}
+              </div>
+              <span class="meta-tag">${esc(item.time || "")}</span>
+            </div>
+            ${rfHtml}
+            <div class="ai-card-summary">${esc(item.summary_vi || "")}</div>
+            <div class="ai-viz-row">
+              <div class="ai-arc-wrap" title="Xác suất bẫy SL nhanh P(DOA)">
+                <svg class="ai-arc-svg" viewBox="0 0 80 46">
+                  <path d="M 8 40 A 32 32 0 0 1 72 40" fill="none" stroke="var(--border-strong)" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+                  <path d="M 8 40 A 32 32 0 0 1 72 40" fill="none" stroke="${arcCol}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${arcOff}"/>
+                </svg>
+                <span class="ai-arc-val" style="color:${arcCol};">${doaPct.toFixed(0)}%</span>
+                <span class="ai-arc-lbl">Bẫy SL nhanh</span>
+              </div>
+              <div class="ai-tug-wrap">
+                <div class="ai-tug-head">
+                  <span class="pos">[+] Lợi thế ${posShare}%</span>
+                  <span class="neg">Rủi ro ${negShare}% [-]</span>
+                </div>
+                <div class="ai-tug-track">
+                  <div class="ai-tug-pos" style="width:${posShare}%;"></div>
+                  <div class="ai-tug-neg" style="width:${negShare}%;"></div>
+                </div>
+                <div class="ai-metrics" style="margin-top:2px;">
+                  <span class="ai-m-pill">Điểm: <b>${item.score >= 0 ? "+" : ""}${item.score}</b> / ${item.threshold}</span>
+                  <span class="ai-m-pill">SL tổng: <b>${item.p_sl}%</b></span>
+                  <span class="ai-m-pill">SL gốc: <b>${item.sl_pct}%</b></span>
+                </div>
+              </div>
+            </div>
+            <div class="ai-cols">
+              <div class="ai-list"><div class="ai-list-t neg">[-] Rủi ro kéo điểm xuống</div>${risksHtml}</div>
+              <div class="ai-list"><div class="ai-list-t pos">[+] Lợi thế ủng hộ</div>${strHtml}</div>
+            </div>
+            ${casesHtml}
+          </div>`;
+      }).join("");
+    }
+
     function render(data) {
       currentState = data;
       const eq = Number(data.account.equity || 0);
       const upnl = Number(data.account.unrealized_pnl || 0);
       const risk1r = Number(data.account.risk_equity || eq) * Number(data.strategy.risk_pct || 0.5) / 100.0;
       const st = data.stats || {};
+
+      // Mini Account Ribbon (always visible on Chart tab + Live Tick Flash)
+      const mEq = document.getElementById("miniEq");
+      if (mEq) {
+        mEq.textContent = "$" + fmtNum(eq, 2);
+        flashTick(mEq, eq);
+        const mPnl = document.getElementById("miniPnl");
+        mPnl.textContent = (upnl >= 0 ? "+" : "") + "$" + fmtNum(upnl, 2);
+        mPnl.className = "mini-rib-val " + (upnl >= 0 ? "pos" : "neg");
+        flashTick(mPnl, upnl);
+        document.getElementById("miniPos").textContent = `${data.positions.length} lệnh`;
+        document.getElementById("miniRisk").textContent = `${(st.open_risk_r || 0).toFixed(2)}R`;
+        const mWs = document.getElementById("miniWs");
+        mWs.textContent = data.ws_connected ? "LIVE" : "REST";
+        mWs.className = "mini-rib-val " + (data.ws_connected ? "pos" : "warn");
+      }
+
+      // System Health Strip (Watchlist/Log tab)
+      const hlWs = document.getElementById("hlWsText");
+      if (hlWs) {
+        hlWs.textContent = data.ws_connected ? "Realtime ON" : "REST Fallback";
+        document.getElementById("hlWsDot").className = data.ws_connected ? "dot-live" : "dot-warn";
+        const cc = data.candle_cache || {};
+        const totC = Number(cc.hits || 0) + Number(cc.misses || 0);
+        const hitPct = totC > 0 ? Math.round((Number(cc.hits || 0) / totC) * 100) : 0;
+        document.getElementById("hlCacheText").textContent = totC > 0 ? `${hitPct}% hit (${cc.entries || 0} khung)` : "Đang khởi tạo";
+        const ar = data.auto_retrain || {};
+        document.getElementById("hlRetrainText").textContent = ar.running ? "Đang retrain..." : (ar.next_due_at ? `Kế tiếp: ${String(ar.next_due_at).slice(0, 10)}` : "Sẵn sàng (30 ngày)");
+        document.getElementById("hlCoinsCount").textContent = `${(data.symbols || []).length} coin đang quét`;
+      }
 
       document.getElementById("sideModeTitle").textContent = data.mode_label;
       if (typeof data.use_lm_filter === "boolean" && data.use_lm_filter !== lmFilterEnabled) {
@@ -2550,30 +4215,41 @@
       document.getElementById("navOpenBadge").textContent = data.positions.length;
       document.getElementById("lastUpdated").textContent = "Cập nhật: " + data.updated_at;
       const posCnt = data.positions.length;
-      ["bulkCloseBtnMini", "bulkCloseBtnFull"].forEach(id => {
-        const b = document.getElementById(id);
-        if (!b) return;
-        b.style.display = posCnt > 0 ? "inline-flex" : "none";
-        b.textContent = `Đóng hàng loạt (${posCnt})`;
-      });
+      const bulkBtn = document.getElementById("bulkCloseBtnFull");
+      if (bulkBtn) {
+        bulkBtn.style.display = posCnt > 0 ? "inline-flex" : "none";
+        bulkBtn.textContent = `Đóng hàng loạt (${posCnt})`;
+      }
       nextScanSec = Math.max(0, Math.round(data.next_m15_sec || 0));
 
-      // Top KPIs
-      document.getElementById("kpiEquity").textContent = "$" + fmtNum(eq, 2);
-      document.getElementById("kpiFree").textContent = `Khả dụng: $${fmtNum(data.account.free, 2)}`;
-      const pnlEl = document.getElementById("kpiPnl");
-      pnlEl.textContent = (upnl >= 0 ? "+" : "") + "$" + fmtNum(upnl, 2);
-      pnlEl.className = "k-val " + (upnl >= 0 ? "pos" : "neg");
-      document.getElementById("kpiPnlPct").textContent = eq > 0
-        ? `${(upnl/eq*100).toFixed(2)}% · 1R=$${fmtNum(risk1r,2)}`
-        : "--";
+      // Account Hero Card (Single Source of Truth) + 4 Non-Duplicated Portfolio KPIs
+      const eqStr = "$" + fmtNum(eq, 2);
+      const pnlStr = (upnl >= 0 ? "+" : "") + "$" + fmtNum(upnl, 2);
+      const histRStr = `${(st.total_r||0)>=0?'+':''}${(st.total_r||0).toFixed(2)}R`;
+
+      if (window._prevHeroEq && window._prevHeroEq !== eqStr) {
+        triggerHeroSheen();
+      }
+      window._prevHeroEq = eqStr;
+
+      const hMode = document.getElementById("heroModeBadge");
+      if (hMode) {
+        hMode.textContent = data.mode_label || "BITGET DEMO";
+        animateOdometer(document.getElementById("heroEquityVal"), eqStr);
+        document.getElementById("heroFreeVal").textContent = "$" + fmtNum(data.account.free, 1);
+        document.getElementById("heroPnlVal").textContent = pnlStr;
+        document.getElementById("heroRiskLev").textContent = `$${fmtNum(risk1r, 1)} · ${(st.eff_leverage||0).toFixed(1)}x`;
+        const hSub = document.getElementById("heroPnlPctSub");
+        if (hSub) hSub.textContent = eq > 0 ? `${(upnl/eq*100).toFixed(2)}% Equity · 1R = $${fmtNum(risk1r, 2)}` : "--";
+      }
+
       document.getElementById("kpiOpenCount").textContent = `${data.positions.length} lệnh`;
       document.getElementById("kpiOpenRisk").textContent = `Open Risk: ${(st.open_risk_r||0).toFixed(2)}R`;
       document.getElementById("kpiMarginPct").textContent = `${(st.margin_used_pct||0).toFixed(1)}%`;
       document.getElementById("kpiEffLev").textContent = `Notional $${fmtNum(st.total_notional||0, 0)} · ${(st.eff_leverage||0).toFixed(2)}x`;
 
       const hrEl = document.getElementById("kpiHistR");
-      hrEl.textContent = `${(st.total_r||0)>=0?'+':''}${(st.total_r||0).toFixed(2)}R`;
+      animateOdometer(hrEl, histRStr);
       hrEl.className = "k-val " + ((st.total_r||0)>=0 ? "pos" : "neg");
       const feeRTot = Number(st.total_fee_r || 0);
       const grossRTot = Number(st.total_gross_r != null ? st.total_gross_r : ((st.total_r || 0) + feeRTot));
@@ -2582,63 +4258,45 @@
       document.getElementById("kpiPF").textContent = (st.profit_factor||0).toFixed(2);
       document.getElementById("kpiExp").textContent = `Exp ${(st.expectancy_r||0)>=0?'+':''}${(st.expectancy_r||0).toFixed(2)}R · DD ${(st.max_dd_r||0).toFixed(1)}R`;
 
-      // Symbol dropdown (open positions first) — only rebuild DOM when symbol list or open-position tags change
+      // 8-Coin Quick-Switch Pills + hidden select (only rebuild DOM when list/status changes)
       const openMap = new Map(data.positions.map(p => [p.symbol, p]));
+      const wlMap = new Map((data.watchlist || []).map(w => [w.symbol, w]));
       const ordered = [...data.positions.map(p => p.symbol), ...(data.symbols || []).filter(s => !openMap.has(s))];
       const sel = document.getElementById("symSelect");
       if (!selectedSymbol && ordered.length) selectedSymbol = ordered[0];
-      const selKey = ordered.map(s => `${s}:${openMap.get(s)?.side || ""}`).join("|") + "::" + selectedSymbol;
+      const selKey = ordered.map(s => `${s}:${openMap.get(s)?.side || ""}:${wlMap.get(s)?.radar_level || ""}`).join("|") + "::" + selectedSymbol;
       if (selKey !== window._lastSelKey) {
         window._lastSelKey = selKey;
-        sel.innerHTML = ordered.map(s => {
-          const op = openMap.get(s);
-          const tag = op ? ` (${op.side.toUpperCase()})` : "";
-          return `<option value="${esc(s)}" ${s===selectedSymbol?'selected':''}>${esc(shortSym(s))}${tag}</option>`;
-        }).join("");
+        if (sel) {
+          sel.innerHTML = ordered.map(s => {
+            const op = openMap.get(s);
+            const tag = op ? ` (${op.side.toUpperCase()})` : "";
+            return `<option value="${esc(s)}" ${s===selectedSymbol?'selected':''}>${esc(shortSym(s))}${tag}</option>`;
+          }).join("");
+        }
+        const pillsBar = document.getElementById("coinPillsBar");
+        if (pillsBar) {
+          pillsBar.innerHTML = ordered.map(s => {
+            const op = openMap.get(s);
+            const wl = wlMap.get(s);
+            const dotHtml = op
+              ? `<span class="cp-dot ${op.side === 'long' ? 'long' : 'short'}" title="Đang mở ${op.side.toUpperCase()}"></span>`
+              : (wl?.radar_level === "hot" ? `<span class="cp-dot hot" title="Radar sát BOS"></span>` : "");
+            const baseName = shortSym(s).replace("/USDT", "");
+            return `<button class="coin-pill ${s===selectedSymbol?'active':''}" data-sym="${esc(s)}" onclick="onSelectSymbol('${esc(s)}')">${dotHtml}<span>${esc(baseName)}</span></button>`;
+          }).join("");
+        }
       }
 
-      // Positions tables (skip DOM write if unchanged)
+      // Single Open Positions table (Tab 2 · skip DOM write if unchanged)
       const posHtml = buildPosRows(data.positions);
       if (posHtml !== window._lastPosHtml) {
         window._lastPosHtml = posHtml;
-        document.getElementById("positionsBodyMini").innerHTML = posHtml;
         document.getElementById("positionsBodyFull").innerHTML = posHtml;
       }
 
-      // History (skip rebuild if unchanged)
-      const histRaw = data.history || [];
-      const histKey = `${histRaw.length}:${histRaw.length ? (histRaw[histRaw.length - 1].closed_at + "_" + histRaw[histRaw.length - 1].r_multiple) : ""}`;
-      if (histKey !== window._lastHistKey) {
-        window._lastHistKey = histKey;
-        const hist = [...histRaw].reverse();
-        const histFeeUsd = hist.reduce((a, h) => a + Number(h.fee_usdt || 0), 0);
-        const histFeeR = hist.reduce((a, h) => a + Number(h.fee_r || 0), 0);
-        const histNetR = hist.reduce((a, h) => a + Number(h.r_multiple || 0), 0);
-        const histGrossR = hist.reduce((a, h) => a + Number(h.gross_r != null ? h.gross_r : (Number(h.r_multiple || 0) + Number(h.fee_r || 0))), 0);
-        document.getElementById("histCountSub").textContent = hist.length > 0
-          ? `${hist.length} lệnh · Trước phí ${histGrossR>=0?'+':''}${histGrossR.toFixed(2)}R · Phí -${histFeeR.toFixed(2)}R (-$${fmtNum(histFeeUsd, 2)}) · Sau phí ${histNetR>=0?'+':''}${histNetR.toFixed(2)}R`
-          : "0 lệnh";
-        document.getElementById("historyBody").innerHTML = hist.length === 0
-          ? `<tr><td colspan="8" class="empty">Chưa có lệnh nào đóng.</td></tr>`
-          : hist.map(h => {
-              const rv = Number(h.r_multiple || 0);
-              const feeR = Number(h.fee_r || 0);
-              const gv = Number(h.gross_r != null ? h.gross_r : (rv + feeR));
-              const feeUsd = Number(h.fee_usdt || 0);
-              const netUsd = h.net_pnl_usdt != null ? Number(h.net_pnl_usdt) : null;
-              const grossUsd = netUsd != null ? (netUsd + feeUsd) : null;
-              return `<tr>
-                <td>${esc(h.closed_at)}</td>
-                <td><b>${esc(shortSym(h.symbol))}</b></td>
-                <td><span class="chip ${h.side==='long'?'chip-ok':'chip-bad'}">${String(h.side||'').toUpperCase()}</span></td>
-                <td>${fmtPx(h.entry_price)} → ${fmtPx(h.exit_price)}</td>
-                <td class="${gv>=0?'pos':'neg'}"><b>${gv>=0?'+':''}${gv.toFixed(2)}R</b>${grossUsd!=null ? `<div style="font-size:10.5px;">${grossUsd>=0?'+':''}$${fmtNum(grossUsd, 2)}</div>` : ""}</td>
-                <td style="color:var(--muted);">-$${fmtNum(feeUsd, 2)}<div style="font-size:10.5px;">(-${feeR.toFixed(2)}R)</div></td>
-                <td class="${rv>=0?'pos':'neg'}"><b>${rv>=0?'+':''}${rv.toFixed(2)}R</b>${netUsd!=null ? `<div style="font-size:10.5px;">${netUsd>=0?'+':''}$${fmtNum(netUsd, 2)}</div>` : ""}</td>
-                <td>${esc(h.reason)}</td>
-              </tr>`;
-            }).join("");
-      }
+      // History (with instant filter pills)
+      renderHistorySection(data);
 
       // Stats View: only re-render when stats view is active AND live stats actually changed (never redraw 8Y static chart every 5s!)
       const statsViewActive = document.getElementById("view-stats")?.classList.contains("active");
@@ -2668,7 +4326,7 @@
           ? ` · <span style="color:${Number(w.bos_dist_pct)<=0.4 ? '#f97316' : 'var(--muted)'};font-weight:700;">${Number(w.bos_dist_pct).toFixed(2)}% tới BOS</span>`
           : "";
         return `
-          <div style="min-width:148px;">
+          <div style="min-width:112px;">
             <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;margin-bottom:4px;">
               <span style="font-weight:800;color:${lvl==='hot'?'#f97316':(lvl==='warm'?'#eab308':'var(--text)')};">${sc}/${mx} · ${esc(w.radar_label || 'Đang quét')}</span>
             </div>
@@ -2678,86 +4336,21 @@
       };
       const watchHtml = (data.watchlist || []).map(w => `
         <tr style="cursor:pointer;${w.radar_level==='hot' && !w.in_position ? 'background:rgba(249,115,22,0.06);' : ''}" onclick="openChartFor('${esc(w.symbol)}')">
-          <td>
+          <td class="nowrap">
             <span class="clickable-sym">${esc(shortSym(w.symbol))}</span>
-            <div style="font-size:10px;color:var(--muted);">${esc((w.last_bar_time || '--').slice(5))}</div>
+            <div class="sub-line" style="font-weight:700;color:var(--text);">${fmtPx(w.last_close)} <span style="font-weight:500;color:var(--muted);">· ${esc((w.last_bar_time || '--').slice(5))}</span></div>
           </td>
-          <td style="font-weight:700;">${fmtPx(w.last_close)}</td>
-          <td><div style="display:flex;gap:4px;flex-wrap:nowrap;">${tfBadge("4H", w.dir_4h)}${tfBadge("1H", w.dir_1h)}${tfBadge("15m", w.dir_m15)}</div></td>
+          <td class="nowrap"><div style="display:flex;gap:3px;flex-wrap:wrap;">${tfBadge("4H", w.dir_4h)}${tfBadge("1H", w.dir_1h)}${tfBadge("15m", w.dir_m15)}</div></td>
           <td>${radarCell(w)}</td>
-          <td>${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : (w.radar_level==='hot' ? `<span class="chip" style="background:rgba(249,115,22,0.18);color:#f97316;font-weight:800;">⚡ SÁT BOS</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`)}</td>
+          <td class="nowrap">${w.in_position ? `<span class="chip ${w.pos_side==='long'?'chip-ok':'chip-bad'}">${w.pos_side.toUpperCase()}</span>` : (w.radar_level==='hot' ? `<span class="chip" style="background:rgba(249,115,22,0.18);color:#f97316;font-weight:800;">⚡ SÁT BOS</span>` : `<span class="chip chip-muted">Đứng ngoài</span>`)}</td>
         </tr>`).join("");
       if (watchHtml !== window._lastWatchHtml) {
         window._lastWatchHtml = watchHtml;
         document.getElementById("watchlistBody").innerHTML = watchHtml;
       }
 
-      // AI Reasoning Log (Sniper S6 + TD0.18: Funding Physics + TreeSHAP + Red Flags + 8Y Memory)
-      const aiBox = document.getElementById("aiReasoningBox");
-      const aiBadge = document.getElementById("aiReasonBadge");
-      if (aiBadge) {
-        if (lmFilterEnabled) {
-          aiBadge.className = "chip chip-lime";
-          aiBadge.textContent = "SNIPER S9b + TD0.18 · BẬT";
-        } else {
-          aiBadge.className = "chip chip-muted";
-          aiBadge.textContent = "ML đang TẮT";
-        }
-      }
-      const rLogsRaw = data.lm_reasoning_logs || [];
-      const aiKey = `${lmFilterEnabled}:${rLogsRaw.length}:${rLogsRaw.length ? (rLogsRaw[rLogsRaw.length - 1].time + "_" + rLogsRaw[rLogsRaw.length - 1].symbol) : ""}`;
-      if (aiBox && aiKey !== window._lastAiKey) {
-        window._lastAiKey = aiKey;
-        const rLogs = rLogsRaw.slice().reverse();
-        if (!rLogs.length) {
-          aiBox.innerHTML = lmFilterEnabled
-            ? `<div class="empty">AI <b>Sniper S9b + TD0.18</b> đang hoạt động (1m + Spot/Perp + Breadth).<br>Luồng suy luận chi tiết (Cờ Đỏ + TreeSHAP + Ký ức 8 năm) sẽ xuất hiện ngay khi có tín hiệu K6-E5 mới.</div>`
-            : `<div class="empty">Bộ lọc AI đang <b>TẮT</b> (chạy K6-E5 gốc nguyên trạng).<br>Nhấn nút <b>ML LM v4</b> trên thanh tiêu đề để bật <b>Sniper S9b + TD0.18</b> và xem luồng suy luận tại đây.</div>`;
-        } else {
-          aiBox.innerHTML = rLogs.map(item => {
-            const isBlk = Boolean(item.blocked);
-            const sideUp = String(item.side || "").toUpperCase();
-            const rfHtml = (item.red_flags || []).length
-              ? `<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">${item.red_flags.map(f => `<span class="chip chip-bad" style="font-size:10px;">⚑ ${esc(f)}</span>`).join("")}</div>`
-              : "";
-            const layerBadge = item.layer_hit ? `<span class="chip ${isBlk ? 'chip-bad' : 'chip-muted'}" style="font-size:10px;">${esc(item.layer_hit)}</span>` : "";
-            const risksHtml = (item.risks || []).length
-              ? item.risks.map(r => `<div class="ai-factor"><span>• ${esc(r.label)}</span><span class="fv neg">${r.value !== null && r.value !== undefined ? r.value : "—"} (${r.impact >= 0 ? "+" : ""}${r.impact})</span></div>`).join("")
-              : `<div style="color:var(--muted);">Không phát hiện rủi ro nổi bật</div>`;
-            const strHtml = (item.strengths || []).length
-              ? item.strengths.map(s => `<div class="ai-factor"><span>• ${esc(s.label)}</span><span class="fv pos">${s.value !== null && s.value !== undefined ? s.value : "—"} (${s.impact >= 0 ? "+" : ""}${s.impact})</span></div>`).join("")
-              : `<div style="color:var(--muted);">Bối cảnh trung tính</div>`;
-            const casesHtml = (item.similar_cases || []).length
-              ? `<div class="ai-cases"><div style="font-weight:800;font-size:10px;text-transform:uppercase;letter-spacing:0.35px;">Ký ức 8 năm · 3 ca giống nhất (Tỷ lệ SL 35 ca gần nhất: ${item.mem_sl_pct ?? "—"}%)</div>${item.similar_cases.map(c => `<div class="ai-case-row"><span>${esc(c.date)} · <b>${esc(c.symbol)}</b> ${esc(c.side)} (giống ${c.sim_pct}%)</span><span class="${c.net_r >= 0 ? "pos" : "neg"}"><b>${esc(c.outcome)} ${c.net_r >= 0 ? "+" : ""}${c.net_r}R</b> (Peak ${c.max_r}R)</span></div>`).join("")}</div>`
-              : "";
-            return `
-              <div class="ai-card ${isBlk ? "blocked" : ""}">
-                <div class="ai-card-head">
-                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                    <span class="chip ${isBlk ? "chip-bad" : "chip-lime"}">${isBlk ? "✕ CHẶN BẪY SL" : "✓ DUYỆT 1.0R"}</span>
-                    <span class="ai-card-sym clickable-sym" onclick="openSymbolChart('${esc(item.symbol)}')">${esc(item.symbol.replace(':USDT',''))}</span>
-                    <span class="chip ${sideUp === 'LONG' ? 'chip-ok' : 'chip-bad'}">${sideUp}</span>
-                    ${layerBadge}
-                  </div>
-                  <span class="meta-tag">${esc(item.time || "")}</span>
-                </div>
-                ${rfHtml}
-                <div class="ai-card-summary">${esc(item.summary_vi || "")}</div>
-                <div class="ai-metrics">
-                  <span class="ai-m-pill">Điểm: <b>${item.score >= 0 ? "+" : ""}${item.score}</b> (Ngưỡng ${item.threshold})</span>
-                  <span class="ai-m-pill">P(Bẫy SL nhanh): <b class="${item.p_doa_trap >= 35 ? 'neg' : ''}">${item.p_doa_trap}%</b></span>
-                  <span class="ai-m-pill">P(SL tổng): <b>${item.p_sl}%</b></span>
-                  <span class="ai-m-pill">SL gốc: <b>${item.sl_pct}%</b></span>
-                </div>
-                <div class="ai-cols">
-                  <div class="ai-list"><div class="ai-list-t neg">[-] Rủi ro kéo điểm xuống</div>${risksHtml}</div>
-                  <div class="ai-list"><div class="ai-list-t pos">[+] Lợi thế ủng hộ</div>${strHtml}</div>
-                </div>
-                ${casesHtml}
-              </div>`;
-          }).join("");
-        }
-      }
+      // AI Reasoning Log (with filter pills)
+      renderAiSection(data);
 
       if (!lastChartPayload && selectedSymbol) loadChart(selectedSymbol, selectedTf, false);
     }
@@ -3400,6 +4993,7 @@
     async function runSettingsBacktest(isAuto = false) {
       if (btRunning) return;
       btRunning = true;
+      setTopLoading(true);
       const btn = document.getElementById("btRunBtn");
       const orig = btn.textContent;
       btn.disabled = true;
@@ -3424,8 +5018,8 @@
           if (!document.getElementById("view-stats").classList.contains("active")) {
             switchView("stats");
           }
-          document.getElementById("src8yBtn").className = "btn-dark-pill";
-          document.getElementById("srcLiveBtn").className = "ghost-btn";
+          document.getElementById("src8yBtn").className = "seg-btn active";
+          document.getElementById("srcLiveBtn").className = "seg-btn";
           renderStatsView();
           renderDeltaBanner(d, scopeSym);
           if (!isAuto) {
@@ -3436,6 +5030,7 @@
         showToast("Lỗi kết nối backtest: " + e.message, "err");
       } finally {
         btRunning = false;
+        setTopLoading(false);
         btn.disabled = false;
         btn.textContent = orig;
       }
@@ -3480,8 +5075,44 @@
       btAutoTimer = setTimeout(() => runSettingsBacktest(true), 250);
     });
     document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const cmdEl = document.getElementById("cmdPalette");
+        if (cmdEl?.classList.contains("open")) closeCmdPalette();
+        else openCmdPalette();
+        return;
+      }
+      if (document.getElementById("cmdPalette")?.classList.contains("open")) {
+        if (e.key === "Escape") closeCmdPalette();
+        return;
+      }
       if (e.key === "Escape" && document.getElementById("settingsDrawer")?.classList.contains("open")) {
         closeSettingsDrawer();
+        return;
+      }
+      // Ignore keyboard shortcuts when typing in inputs/selects or modal is open
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (document.getElementById("actionModal")?.classList.contains("open")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      const k = e.key.toLowerCase();
+      if (k === "s") { openSettingsDrawer(); return; }
+      const chartActive = document.getElementById("view-chart")?.classList.contains("active");
+      if (!chartActive) return;
+
+      if (k === "1") onSelectTf("15m");
+      else if (k === "2") onSelectTf("1h");
+      else if (k === "3") onSelectTf("2h");
+      else if (k === "4") onSelectTf("4h");
+      else if (k === "r" && selectedSymbol) loadChart(selectedSymbol, selectedTf, true);
+      else if (k === "f") fitChart();
+      else if ((k === "[" || k === "]") && currentState?.symbols?.length) {
+        const pills = Array.from(document.querySelectorAll("#coinPillsBar .coin-pill")).map(b => b.dataset.sym);
+        const list = pills.length ? pills : currentState.symbols;
+        const idx = Math.max(0, list.indexOf(selectedSymbol));
+        const nextIdx = (idx + (k === "]" ? 1 : -1) + list.length) % list.length;
+        onSelectSymbol(list[nextIdx]);
       }
     });
 

@@ -1,62 +1,62 @@
 {
-  "total_trades": 4546,
-  "wins": 2274,
-  "losses": 2272,
-  "true_wins": 598,
-  "be_wins": 1676,
+  "total_trades": 4582,
+  "wins": 2291,
+  "losses": 2291,
+  "true_wins": 604,
+  "be_wins": 1687,
   "win_rate": 50.0,
-  "total_r": 2100.97,
-  "total_gross_r": 2548.88,
-  "total_fee_r": 447.92,
+  "total_r": 2092.59,
+  "total_gross_r": 2543.24,
+  "total_fee_r": 450.65,
   "expectancy_r": 0.46,
-  "profit_factor": 1.88,
-  "payoff_ratio": 1.88,
-  "avg_win_r": 1.97,
+  "profit_factor": 1.87,
+  "payoff_ratio": 1.87,
+  "avg_win_r": 1.96,
   "avg_loss_r": 1.05,
   "best_r": 78.3,
   "worst_r": -1.86,
   "max_dd_r": 110.6,
-  "cur_dd_r": 4.3,
-  "recovery_factor": 19.0,
+  "cur_dd_r": 18.54,
+  "recovery_factor": 18.92,
   "max_win_streak": 13,
   "max_loss_streak": 16,
   "by_side": {
     "long": {
-      "n": 2221,
+      "n": 2224,
       "wr": 48.9,
-      "r": 1439.88
+      "r": 1438.95
     },
     "short": {
-      "n": 2325,
+      "n": 2358,
       "wr": 51.1,
-      "r": 661.09
+      "r": 653.65
     }
   },
   "by_exit": {
     "sl": {
-      "n": 2272,
-      "r": -2388.01
+      "n": 2291,
+      "r": -2408.39
     },
     "be": {
-      "n": 1676,
-      "r": 170.65
+      "n": 1687,
+      "r": 171.83
     },
     "trail": {
-      "n": 598,
-      "r": 4318.33
+      "n": 604,
+      "r": 4329.16
     }
   },
   "by_year": [
     {
       "period": "2026",
-      "n": 814,
-      "wr": 49.6,
-      "sl": 410,
-      "be": 296,
-      "trail": 108,
-      "pf": 1.78,
-      "total_r": 330.23,
-      "avg_r": 0.41,
+      "n": 850,
+      "wr": 49.5,
+      "sl": 429,
+      "be": 307,
+      "trail": 114,
+      "pf": 1.73,
+      "total_r": 321.86,
+      "avg_r": 0.38,
       "max_dd_r": 110.6,
       "max_r": 41.95,
       "min_r": -1.35
@@ -177,17 +177,17 @@
   "by_month": [
     {
       "period": "2026-12",
-      "n": 25,
-      "wr": 48.0,
-      "sl": 13,
-      "be": 6,
-      "trail": 6,
-      "pf": 4.23,
-      "total_r": 44.64,
-      "avg_r": 1.79,
-      "max_dd_r": 5.29,
+      "n": 61,
+      "wr": 47.5,
+      "sl": 32,
+      "be": 17,
+      "trail": 12,
+      "pf": 2.06,
+      "total_r": 36.27,
+      "avg_r": 0.59,
+      "max_dd_r": 18.63,
       "max_r": 16.1,
-      "min_r": -1.08
+      "min_r": -1.1
     },
     {
       "period": "2026-11",
@@ -1676,18 +1676,46 @@
   ],
   "by_week": [
     {
-      "period": "2026-W51",
-      "n": 4,
-      "wr": 0.0,
-      "sl": 4,
-      "be": 0,
+      "period": "2026-W53",
+      "n": 3,
+      "wr": 66.7,
+      "sl": 1,
+      "be": 2,
       "trail": 0,
-      "pf": 0.0,
-      "total_r": -4.3,
-      "avg_r": -1.07,
+      "pf": 0.19,
+      "total_r": -0.86,
+      "avg_r": -0.29,
+      "max_dd_r": 1.06,
+      "max_r": 0.11,
+      "min_r": -1.06
+    },
+    {
+      "period": "2026-W52",
+      "n": 19,
+      "wr": 31.6,
+      "sl": 13,
+      "be": 6,
+      "trail": 0,
+      "pf": 0.04,
+      "total_r": -13.38,
+      "avg_r": -0.7,
+      "max_dd_r": 13.48,
+      "max_r": 0.12,
+      "min_r": -1.1
+    },
+    {
+      "period": "2026-W51",
+      "n": 18,
+      "wr": 50.0,
+      "sl": 9,
+      "be": 3,
+      "trail": 6,
+      "pf": 1.16,
+      "total_r": 1.58,
+      "avg_r": 0.09,
       "max_dd_r": 4.3,
-      "max_r": -1.07,
-      "min_r": -1.08
+      "max_r": 2.57,
+      "min_r": -1.09
     },
     {
       "period": "2026-W50",
@@ -7935,6 +7963,160 @@
     }
   ],
   "by_day": [
+    {
+      "period": "2026-12-28",
+      "n": 3,
+      "wr": 66.7,
+      "sl": 1,
+      "be": 2,
+      "trail": 0,
+      "pf": 0.19,
+      "total_r": -0.86,
+      "avg_r": -0.29,
+      "max_dd_r": 1.06,
+      "max_r": 0.11,
+      "min_r": -1.06
+    },
+    {
+      "period": "2026-12-27",
+      "n": 3,
+      "wr": 33.3,
+      "sl": 2,
+      "be": 1,
+      "trail": 0,
+      "pf": 0.03,
+      "total_r": -2.12,
+      "avg_r": -0.71,
+      "max_dd_r": 2.12,
+      "max_r": 0.07,
+      "min_r": -1.1
+    },
+    {
+      "period": "2026-12-26",
+      "n": 2,
+      "wr": 0.0,
+      "sl": 2,
+      "be": 0,
+      "trail": 0,
+      "pf": 0.0,
+      "total_r": -2.18,
+      "avg_r": -1.09,
+      "max_dd_r": 2.18,
+      "max_r": -1.09,
+      "min_r": -1.1
+    },
+    {
+      "period": "2026-12-24",
+      "n": 2,
+      "wr": 50.0,
+      "sl": 1,
+      "be": 1,
+      "trail": 0,
+      "pf": 0.08,
+      "total_r": -0.97,
+      "avg_r": -0.49,
+      "max_dd_r": 1.06,
+      "max_r": 0.09,
+      "min_r": -1.06
+    },
+    {
+      "period": "2026-12-23",
+      "n": 3,
+      "wr": 0.0,
+      "sl": 3,
+      "be": 0,
+      "trail": 0,
+      "pf": 0.0,
+      "total_r": -3.2,
+      "avg_r": -1.07,
+      "max_dd_r": 3.2,
+      "max_r": -1.06,
+      "min_r": -1.07
+    },
+    {
+      "period": "2026-12-22",
+      "n": 8,
+      "wr": 37.5,
+      "sl": 5,
+      "be": 3,
+      "trail": 0,
+      "pf": 0.06,
+      "total_r": -5.0,
+      "avg_r": -0.63,
+      "max_dd_r": 5.11,
+      "max_r": 0.12,
+      "min_r": -1.09
+    },
+    {
+      "period": "2026-12-21",
+      "n": 1,
+      "wr": 100.0,
+      "sl": 0,
+      "be": 1,
+      "trail": 0,
+      "pf": 99.9,
+      "total_r": 0.09,
+      "avg_r": 0.09,
+      "max_dd_r": 0.0,
+      "max_r": 0.09,
+      "min_r": 0.09
+    },
+    {
+      "period": "2026-12-18",
+      "n": 4,
+      "wr": 0.0,
+      "sl": 4,
+      "be": 0,
+      "trail": 0,
+      "pf": 0.0,
+      "total_r": -4.3,
+      "avg_r": -1.07,
+      "max_dd_r": 4.3,
+      "max_r": -1.06,
+      "min_r": -1.09
+    },
+    {
+      "period": "2026-12-17",
+      "n": 5,
+      "wr": 100.0,
+      "sl": 0,
+      "be": 0,
+      "trail": 5,
+      "pf": 99.9,
+      "total_r": 8.37,
+      "avg_r": 1.67,
+      "max_dd_r": 0.0,
+      "max_r": 2.57,
+      "min_r": 0.96
+    },
+    {
+      "period": "2026-12-16",
+      "n": 2,
+      "wr": 50.0,
+      "sl": 1,
+      "be": 1,
+      "trail": 0,
+      "pf": 0.12,
+      "total_r": -0.94,
+      "avg_r": -0.47,
+      "max_dd_r": 1.06,
+      "max_r": 0.12,
+      "min_r": -1.06
+    },
+    {
+      "period": "2026-12-15",
+      "n": 3,
+      "wr": 100.0,
+      "sl": 0,
+      "be": 2,
+      "trail": 1,
+      "pf": 99.9,
+      "total_r": 2.74,
+      "avg_r": 0.91,
+      "max_dd_r": 0.0,
+      "max_r": 2.46,
+      "min_r": 0.13
+    },
     {
       "period": "2026-12-14",
       "n": 4,
@@ -36726,90 +36908,90 @@
       "cum_r": 2056.32
     },
     {
-      "time": 1797215400,
-      "cum_r": 2100.97
+      "time": 1798500600,
+      "cum_r": 2092.59
     }
   ],
   "label": "Interactive Backtest",
-  "range": "20/02/2018 → 14/12/2026 · 8 coin · Phí 0.12%/vòng",
+  "range": "20/02/2018 → 28/12/2026 · 8 coin · Phí 0.12%/vòng",
   "coins": 8,
   "by_coin": [
     {
       "symbol": "BTC/USDT:USDT",
-      "n": 859,
+      "n": 864,
       "wr": 47.0,
-      "pf": 2.05,
-      "total_r": 492.4,
+      "pf": 2.04,
+      "total_r": 491.84,
       "avg_r": 0.57,
       "best_r": 44.41,
       "worst_r": -1.86
     },
     {
       "symbol": "ETH/USDT:USDT",
-      "n": 754,
+      "n": 757,
       "wr": 49.9,
       "pf": 2.19,
-      "total_r": 470.1,
+      "total_r": 471.13,
       "avg_r": 0.62,
       "best_r": 67.72,
       "worst_r": -1.73
     },
     {
       "symbol": "BNB/USDT:USDT",
-      "n": 560,
+      "n": 564,
       "wr": 48.6,
-      "pf": 1.8,
-      "total_r": 237.43,
+      "pf": 1.79,
+      "total_r": 236.3,
       "avg_r": 0.42,
       "best_r": 35.85,
       "worst_r": -1.38
     },
     {
       "symbol": "XRP/USDT:USDT",
-      "n": 618,
-      "wr": 52.1,
-      "pf": 1.7,
-      "total_r": 221.15,
-      "avg_r": 0.36,
+      "n": 624,
+      "wr": 51.9,
+      "pf": 1.68,
+      "total_r": 218.51,
+      "avg_r": 0.35,
       "best_r": 73.94,
       "worst_r": -1.23
     },
     {
       "symbol": "DOGE/USDT:USDT",
-      "n": 510,
-      "wr": 49.8,
+      "n": 513,
+      "wr": 49.9,
       "pf": 1.75,
-      "total_r": 200.53,
+      "total_r": 200.85,
       "avg_r": 0.39,
       "best_r": 73.67,
       "worst_r": -1.23
     },
     {
       "symbol": "ADA/USDT:USDT",
-      "n": 506,
-      "wr": 52.8,
-      "pf": 1.73,
-      "total_r": 186.33,
+      "n": 510,
+      "wr": 52.7,
+      "pf": 1.72,
+      "total_r": 186.76,
       "avg_r": 0.37,
       "best_r": 37.42,
       "worst_r": -1.21
     },
     {
       "symbol": "SOL/USDT:USDT",
-      "n": 326,
-      "wr": 51.2,
-      "pf": 1.95,
-      "total_r": 163.12,
-      "avg_r": 0.5,
+      "n": 332,
+      "wr": 50.9,
+      "pf": 1.91,
+      "total_r": 159.07,
+      "avg_r": 0.48,
       "best_r": 78.3,
       "worst_r": -1.35
     },
     {
       "symbol": "LINK/USDT:USDT",
-      "n": 413,
-      "wr": 51.3,
-      "pf": 1.61,
-      "total_r": 129.91,
+      "n": 418,
+      "wr": 51.4,
+      "pf": 1.59,
+      "total_r": 128.13,
       "avg_r": 0.31,
       "best_r": 39.11,
       "worst_r": -1.16
@@ -36817,25 +36999,25 @@
   ],
   "by_coin_detail": {
     "BTC/USDT:USDT": {
-      "total_trades": 859,
-      "wins": 404,
-      "losses": 455,
-      "true_wins": 124,
-      "be_wins": 280,
+      "total_trades": 864,
+      "wins": 406,
+      "losses": 458,
+      "true_wins": 125,
+      "be_wins": 281,
       "win_rate": 47.0,
-      "total_r": 492.4,
-      "total_gross_r": 600.52,
-      "total_fee_r": 108.11,
+      "total_r": 491.84,
+      "total_gross_r": 600.36,
+      "total_fee_r": 108.52,
       "expectancy_r": 0.57,
-      "profit_factor": 2.05,
-      "payoff_ratio": 2.31,
+      "profit_factor": 2.04,
+      "payoff_ratio": 2.3,
       "avg_win_r": 2.38,
       "avg_loss_r": 1.03,
       "best_r": 44.41,
       "worst_r": -1.86,
       "max_dd_r": 33.15,
-      "cur_dd_r": 1.06,
-      "recovery_factor": 14.86,
+      "cur_dd_r": 3.13,
+      "recovery_factor": 14.84,
       "max_win_streak": 9,
       "max_loss_streak": 12,
       "by_side": {
@@ -36845,36 +37027,36 @@
           "r": 394.73
         },
         "short": {
-          "n": 388,
+          "n": 393,
           "wr": 44.8,
-          "r": 97.67
+          "r": 97.11
         }
       },
       "by_exit": {
         "sl": {
-          "n": 455,
-          "r": -469.45
+          "n": 458,
+          "r": -472.69
         },
         "be": {
-          "n": 280,
-          "r": 24.04
+          "n": 281,
+          "r": 24.15
         },
         "trail": {
-          "n": 124,
-          "r": 937.81
+          "n": 125,
+          "r": 940.38
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 114,
-          "wr": 44.7,
-          "sl": 63,
-          "be": 33,
-          "trail": 18,
-          "pf": 2.19,
-          "total_r": 72.58,
-          "avg_r": 0.64,
+          "n": 119,
+          "wr": 44.5,
+          "sl": 66,
+          "be": 34,
+          "trail": 19,
+          "pf": 2.12,
+          "total_r": 72.02,
+          "avg_r": 0.61,
           "max_dd_r": 14.13,
           "max_r": 41.95,
           "min_r": -1.31
@@ -36995,17 +37177,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 3,
-          "wr": 33.3,
-          "sl": 2,
-          "be": 0,
-          "trail": 1,
-          "pf": 5.71,
-          "total_r": 10.02,
-          "avg_r": 3.34,
-          "max_dd_r": 1.07,
+          "n": 8,
+          "wr": 37.5,
+          "sl": 5,
+          "be": 1,
+          "trail": 2,
+          "pf": 2.76,
+          "total_r": 9.46,
+          "avg_r": 1.18,
+          "max_dd_r": 3.24,
           "max_r": 12.15,
-          "min_r": -1.07
+          "min_r": -1.1
         },
         {
           "period": "2026-11",
@@ -38493,6 +38675,48 @@
         }
       ],
       "by_week": [
+        {
+          "period": "2026-W53",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.11,
+          "avg_r": 0.11,
+          "max_dd_r": 0.0,
+          "max_r": 0.11,
+          "min_r": 0.11
+        },
+        {
+          "period": "2026-W52",
+          "n": 2,
+          "wr": 0.0,
+          "sl": 2,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -2.16,
+          "avg_r": -1.08,
+          "max_dd_r": 2.16,
+          "max_r": -1.07,
+          "min_r": -1.1
+        },
+        {
+          "period": "2026-W51",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 1,
+          "pf": 2.39,
+          "total_r": 1.5,
+          "avg_r": 0.75,
+          "max_dd_r": 1.07,
+          "max_r": 2.57,
+          "min_r": -1.07
+        },
         {
           "period": "2026-W50",
           "n": 2,
@@ -44011,6 +44235,76 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-28",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.11,
+          "avg_r": 0.11,
+          "max_dd_r": 0.0,
+          "max_r": 0.11,
+          "min_r": 0.11
+        },
+        {
+          "period": "2026-12-26",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.1,
+          "avg_r": -1.1,
+          "max_dd_r": 1.1,
+          "max_r": -1.1,
+          "min_r": -1.1
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.07,
+          "avg_r": -1.07,
+          "max_dd_r": 1.07,
+          "max_r": -1.07,
+          "min_r": -1.07
+        },
+        {
+          "period": "2026-12-18",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.07,
+          "avg_r": -1.07,
+          "max_dd_r": 1.07,
+          "max_r": -1.07,
+          "min_r": -1.07
+        },
+        {
+          "period": "2026-12-17",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 2.57,
+          "avg_r": 2.57,
+          "max_dd_r": 0.0,
+          "max_r": 2.57,
+          "min_r": 2.57
+        },
         {
           "period": "2026-12-12",
           "n": 1,
@@ -55848,31 +56142,31 @@
           "cum_r": 482.38
         },
         {
-          "time": 1797038100,
-          "cum_r": 492.4
+          "time": 1798463700,
+          "cum_r": 491.84
         }
       ]
     },
     "ETH/USDT:USDT": {
-      "total_trades": 754,
-      "wins": 376,
-      "losses": 378,
-      "true_wins": 103,
-      "be_wins": 273,
+      "total_trades": 757,
+      "wins": 378,
+      "losses": 379,
+      "true_wins": 104,
+      "be_wins": 274,
       "win_rate": 49.9,
-      "total_r": 470.1,
-      "total_gross_r": 545.46,
-      "total_fee_r": 75.36,
+      "total_r": 471.13,
+      "total_gross_r": 546.7,
+      "total_fee_r": 75.57,
       "expectancy_r": 0.62,
       "profit_factor": 2.19,
       "payoff_ratio": 2.2,
-      "avg_win_r": 2.3,
+      "avg_win_r": 2.29,
       "avg_loss_r": 1.05,
       "best_r": 67.72,
       "worst_r": -1.73,
       "max_dd_r": 43.01,
-      "cur_dd_r": 4.14,
-      "recovery_factor": 10.93,
+      "cur_dd_r": 3.11,
+      "recovery_factor": 10.95,
       "max_win_streak": 9,
       "max_loss_streak": 9,
       "by_side": {
@@ -55882,36 +56176,36 @@
           "r": 342.85
         },
         "short": {
-          "n": 335,
-          "wr": 50.1,
-          "r": 127.25
+          "n": 338,
+          "wr": 50.3,
+          "r": 128.28
         }
       },
       "by_exit": {
         "sl": {
-          "n": 378,
-          "r": -395.01
+          "n": 379,
+          "r": -396.08
         },
         "be": {
-          "n": 273,
-          "r": 27.73
+          "n": 274,
+          "r": 27.84
         },
         "trail": {
-          "n": 103,
-          "r": 837.39
+          "n": 104,
+          "r": 839.37
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 105,
-          "wr": 57.1,
-          "sl": 45,
-          "be": 48,
-          "trail": 12,
-          "pf": 3.08,
-          "total_r": 85.63,
-          "avg_r": 0.82,
+          "n": 108,
+          "wr": 57.4,
+          "sl": 46,
+          "be": 49,
+          "trail": 13,
+          "pf": 3.05,
+          "total_r": 86.66,
+          "avg_r": 0.8,
           "max_dd_r": 8.0,
           "max_r": 40.17,
           "min_r": -1.27
@@ -56032,16 +56326,16 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 4,
-          "wr": 25.0,
-          "sl": 3,
-          "be": 1,
-          "trail": 0,
-          "pf": 0.04,
-          "total_r": -3.07,
-          "avg_r": -0.77,
+          "n": 7,
+          "wr": 42.9,
+          "sl": 4,
+          "be": 2,
+          "trail": 1,
+          "pf": 0.52,
+          "total_r": -2.04,
+          "avg_r": -0.29,
           "max_dd_r": 3.19,
-          "max_r": 0.12,
+          "max_r": 1.98,
           "min_r": -1.07
         },
         {
@@ -57517,17 +57811,31 @@
       ],
       "by_week": [
         {
+          "period": "2026-W52",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 1,
+          "trail": 0,
+          "pf": 0.11,
+          "total_r": -0.95,
+          "avg_r": -0.48,
+          "max_dd_r": 1.07,
+          "max_r": 0.12,
+          "min_r": -1.07
+        },
+        {
           "period": "2026-W51",
-          "n": 1,
-          "wr": 0.0,
+          "n": 2,
+          "wr": 50.0,
           "sl": 1,
           "be": 0,
-          "trail": 0,
-          "pf": 0.0,
-          "total_r": -1.07,
-          "avg_r": -1.07,
+          "trail": 1,
+          "pf": 1.85,
+          "total_r": 0.91,
+          "avg_r": 0.45,
           "max_dd_r": 1.07,
-          "max_r": -1.07,
+          "max_r": 1.98,
           "min_r": -1.07
         },
         {
@@ -62502,6 +62810,48 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-23",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.07,
+          "avg_r": -1.07,
+          "max_dd_r": 1.07,
+          "max_r": -1.07,
+          "min_r": -1.07
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.12,
+          "avg_r": 0.12,
+          "max_dd_r": 0.0,
+          "max_r": 0.12,
+          "min_r": 0.12
+        },
+        {
+          "period": "2026-12-17",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 1.98,
+          "avg_r": 1.98,
+          "max_dd_r": 0.0,
+          "max_r": 1.98,
+          "min_r": 1.98
+        },
         {
           "period": "2026-12-14",
           "n": 1,
@@ -73075,53 +73425,53 @@
           "cum_r": 473.17
         },
         {
-          "time": 1797215400,
-          "cum_r": 470.1
+          "time": 1798063200,
+          "cum_r": 471.13
         }
       ]
     },
     "SOL/USDT:USDT": {
-      "total_trades": 326,
-      "wins": 167,
-      "losses": 159,
+      "total_trades": 332,
+      "wins": 169,
+      "losses": 163,
       "true_wins": 42,
-      "be_wins": 125,
-      "win_rate": 51.2,
-      "total_r": 163.12,
-      "total_gross_r": 190.0,
-      "total_fee_r": 26.88,
-      "expectancy_r": 0.5,
-      "profit_factor": 1.95,
-      "payoff_ratio": 1.86,
-      "avg_win_r": 2.0,
+      "be_wins": 127,
+      "win_rate": 50.9,
+      "total_r": 159.07,
+      "total_gross_r": 186.38,
+      "total_fee_r": 27.31,
+      "expectancy_r": 0.48,
+      "profit_factor": 1.91,
+      "payoff_ratio": 1.84,
+      "avg_win_r": 1.98,
       "avg_loss_r": 1.07,
       "best_r": 78.3,
       "worst_r": -1.35,
       "max_dd_r": 23.59,
-      "cur_dd_r": 2.12,
-      "recovery_factor": 6.92,
+      "cur_dd_r": 6.17,
+      "recovery_factor": 6.74,
       "max_win_streak": 7,
       "max_loss_streak": 6,
       "by_side": {
         "long": {
-          "n": 139,
-          "wr": 48.9,
-          "r": 124.82
+          "n": 140,
+          "wr": 49.3,
+          "r": 124.91
         },
         "short": {
-          "n": 187,
-          "wr": 52.9,
-          "r": 38.3
+          "n": 192,
+          "wr": 52.1,
+          "r": 34.16
         }
       },
       "by_exit": {
         "sl": {
-          "n": 159,
-          "r": -170.84
+          "n": 163,
+          "r": -175.11
         },
         "be": {
-          "n": 125,
-          "r": 13.09
+          "n": 127,
+          "r": 13.32
         },
         "trail": {
           "n": 42,
@@ -73131,14 +73481,14 @@
       "by_year": [
         {
           "period": "2026",
-          "n": 111,
-          "wr": 47.7,
-          "sl": 58,
-          "be": 37,
+          "n": 117,
+          "wr": 47.0,
+          "sl": 62,
+          "be": 39,
           "trail": 16,
-          "pf": 1.67,
-          "total_r": 42.08,
-          "avg_r": 0.38,
+          "pf": 1.57,
+          "total_r": 38.03,
+          "avg_r": 0.33,
           "max_dd_r": 23.59,
           "max_r": 19.65,
           "min_r": -1.35
@@ -73217,17 +73567,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 5,
-          "wr": 40.0,
-          "sl": 3,
-          "be": 1,
+          "n": 11,
+          "wr": 36.4,
+          "sl": 7,
+          "be": 3,
           "trail": 1,
-          "pf": 2.48,
-          "total_r": 4.71,
-          "avg_r": 0.94,
-          "max_dd_r": 2.12,
+          "pf": 1.09,
+          "total_r": 0.66,
+          "avg_r": 0.06,
+          "max_dd_r": 6.17,
           "max_r": 7.77,
-          "min_r": -1.07
+          "min_r": -1.09
         },
         {
           "period": "2026-11",
@@ -74058,17 +74408,45 @@
       ],
       "by_week": [
         {
-          "period": "2026-W51",
+          "period": "2026-W53",
           "n": 1,
           "wr": 0.0,
           "sl": 1,
           "be": 0,
           "trail": 0,
           "pf": 0.0,
-          "total_r": -1.07,
-          "avg_r": -1.07,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-W52",
+          "n": 4,
+          "wr": 25.0,
+          "sl": 3,
+          "be": 1,
+          "trail": 0,
+          "pf": 0.03,
+          "total_r": -3.12,
+          "avg_r": -0.78,
+          "max_dd_r": 3.12,
+          "max_r": 0.09,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-W51",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 1,
+          "trail": 0,
+          "pf": 0.13,
+          "total_r": -0.93,
+          "avg_r": -0.46,
           "max_dd_r": 1.07,
-          "max_r": -1.07,
+          "max_r": 0.14,
           "min_r": -1.07
         },
         {
@@ -76495,6 +76873,90 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-28",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-27",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.09,
+          "avg_r": -1.09,
+          "max_dd_r": 1.09,
+          "max_r": -1.09,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-12-24",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.09,
+          "avg_r": 0.09,
+          "max_dd_r": 0.0,
+          "max_r": 0.09,
+          "min_r": 0.09
+        },
+        {
+          "period": "2026-12-23",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-15",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.14,
+          "avg_r": 0.14,
+          "max_dd_r": 0.0,
+          "max_r": 0.14,
+          "min_r": 0.14
+        },
         {
           "period": "2026-12-14",
           "n": 1,
@@ -81116,70 +81578,70 @@
           "cum_r": 158.41
         },
         {
-          "time": 1797215400,
-          "cum_r": 163.12
+          "time": 1798488000,
+          "cum_r": 159.07
         }
       ]
     },
     "BNB/USDT:USDT": {
-      "total_trades": 560,
-      "wins": 272,
-      "losses": 288,
-      "true_wins": 76,
-      "be_wins": 196,
+      "total_trades": 564,
+      "wins": 274,
+      "losses": 290,
+      "true_wins": 77,
+      "be_wins": 197,
       "win_rate": 48.6,
-      "total_r": 237.43,
-      "total_gross_r": 301.85,
-      "total_fee_r": 64.43,
+      "total_r": 236.3,
+      "total_gross_r": 301.09,
+      "total_fee_r": 64.78,
       "expectancy_r": 0.42,
-      "profit_factor": 1.8,
-      "payoff_ratio": 1.91,
-      "avg_win_r": 1.96,
+      "profit_factor": 1.79,
+      "payoff_ratio": 1.9,
+      "avg_win_r": 1.95,
       "avg_loss_r": 1.03,
       "best_r": 35.85,
       "worst_r": -1.38,
       "max_dd_r": 26.71,
-      "cur_dd_r": 0.0,
-      "recovery_factor": 8.89,
+      "cur_dd_r": 2.09,
+      "recovery_factor": 8.85,
       "max_win_streak": 10,
       "max_loss_streak": 10,
       "by_side": {
         "long": {
-          "n": 321,
-          "wr": 45.5,
-          "r": 138.87
+          "n": 322,
+          "wr": 45.7,
+          "r": 138.94
         },
         "short": {
-          "n": 239,
-          "wr": 52.7,
-          "r": 98.56
+          "n": 242,
+          "wr": 52.5,
+          "r": 97.37
         }
       },
       "by_exit": {
         "sl": {
-          "n": 288,
-          "r": -296.67
+          "n": 290,
+          "r": -298.83
         },
         "be": {
-          "n": 196,
-          "r": 18.8
+          "n": 197,
+          "r": 18.87
         },
         "trail": {
-          "n": 76,
-          "r": 515.3
+          "n": 77,
+          "r": 516.26
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 102,
-          "wr": 52.0,
-          "sl": 49,
-          "be": 37,
-          "trail": 16,
-          "pf": 2.75,
-          "total_r": 83.47,
-          "avg_r": 0.82,
+          "n": 106,
+          "wr": 51.9,
+          "sl": 51,
+          "be": 38,
+          "trail": 17,
+          "pf": 2.65,
+          "total_r": 82.34,
+          "avg_r": 0.78,
           "max_dd_r": 15.84,
           "max_r": 35.66,
           "min_r": -1.28
@@ -81286,17 +81748,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 1,
-          "wr": 100.0,
-          "sl": 0,
-          "be": 0,
-          "trail": 1,
-          "pf": 99.9,
-          "total_r": 16.1,
-          "avg_r": 16.1,
-          "max_dd_r": 0.0,
+          "n": 5,
+          "wr": 60.0,
+          "sl": 2,
+          "be": 1,
+          "trail": 2,
+          "pf": 7.96,
+          "total_r": 14.98,
+          "avg_r": 3.0,
+          "max_dd_r": 2.15,
           "max_r": 16.1,
-          "min_r": 16.1
+          "min_r": -1.09
         },
         {
           "period": "2026-11",
@@ -82434,6 +82896,34 @@
         }
       ],
       "by_week": [
+        {
+          "period": "2026-W52",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 1,
+          "trail": 0,
+          "pf": 0.06,
+          "total_r": -1.02,
+          "avg_r": -0.51,
+          "max_dd_r": 1.09,
+          "max_r": 0.07,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-W51",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 1,
+          "pf": 0.9,
+          "total_r": -0.1,
+          "avg_r": -0.05,
+          "max_dd_r": 1.06,
+          "max_r": 0.96,
+          "min_r": -1.06
+        },
         {
           "period": "2026-W50",
           "n": 1,
@@ -86356,6 +86846,62 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-27",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.07,
+          "avg_r": 0.07,
+          "max_dd_r": 0.0,
+          "max_r": 0.07,
+          "min_r": 0.07
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.09,
+          "avg_r": -1.09,
+          "max_dd_r": 1.09,
+          "max_r": -1.09,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-12-18",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-17",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 0.96,
+          "avg_r": 0.96,
+          "max_dd_r": 0.0,
+          "max_r": 0.96,
+          "min_r": 0.96
+        },
         {
           "period": "2026-12-12",
           "n": 1,
@@ -94201,31 +94747,31 @@
           "cum_r": 221.33
         },
         {
-          "time": 1797085800,
-          "cum_r": 237.43
+          "time": 1798378200,
+          "cum_r": 236.3
         }
       ]
     },
     "XRP/USDT:USDT": {
-      "total_trades": 618,
-      "wins": 322,
-      "losses": 296,
-      "true_wins": 72,
-      "be_wins": 250,
-      "win_rate": 52.1,
-      "total_r": 221.15,
-      "total_gross_r": 277.13,
-      "total_fee_r": 55.98,
-      "expectancy_r": 0.36,
-      "profit_factor": 1.7,
+      "total_trades": 624,
+      "wins": 324,
+      "losses": 300,
+      "true_wins": 73,
+      "be_wins": 251,
+      "win_rate": 51.9,
+      "total_r": 218.51,
+      "total_gross_r": 274.96,
+      "total_fee_r": 56.45,
+      "expectancy_r": 0.35,
+      "profit_factor": 1.68,
       "payoff_ratio": 1.56,
-      "avg_win_r": 1.67,
+      "avg_win_r": 1.66,
       "avg_loss_r": 1.07,
       "best_r": 73.94,
       "worst_r": -1.23,
       "max_dd_r": 32.62,
-      "cur_dd_r": 15.41,
-      "recovery_factor": 6.78,
+      "cur_dd_r": 18.06,
+      "recovery_factor": 6.7,
       "max_win_streak": 8,
       "max_loss_streak": 7,
       "by_side": {
@@ -94235,36 +94781,36 @@
           "r": 126.57
         },
         "short": {
-          "n": 351,
-          "wr": 53.8,
-          "r": 94.58
+          "n": 357,
+          "wr": 53.5,
+          "r": 91.94
         }
       },
       "by_exit": {
         "sl": {
-          "n": 296,
-          "r": -316.18
+          "n": 300,
+          "r": -320.48
         },
         "be": {
-          "n": 250,
-          "r": 25.86
+          "n": 251,
+          "r": 25.95
         },
         "trail": {
-          "n": 72,
-          "r": 511.47
+          "n": 73,
+          "r": 513.03
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 109,
-          "wr": 48.6,
-          "sl": 56,
-          "be": 40,
-          "trail": 13,
-          "pf": 1.04,
-          "total_r": 2.64,
-          "avg_r": 0.02,
+          "n": 115,
+          "wr": 47.8,
+          "sl": 60,
+          "be": 41,
+          "trail": 14,
+          "pf": 1.0,
+          "total_r": -0.0,
+          "avg_r": -0.0,
           "max_dd_r": 23.98,
           "max_r": 15.66,
           "min_r": -1.22
@@ -94385,17 +94931,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 3,
-          "wr": 66.7,
-          "sl": 1,
-          "be": 2,
-          "trail": 0,
-          "pf": 0.19,
-          "total_r": -0.88,
-          "avg_r": -0.29,
-          "max_dd_r": 1.08,
-          "max_r": 0.12,
-          "min_r": -1.08
+          "n": 9,
+          "wr": 44.4,
+          "sl": 5,
+          "be": 3,
+          "trail": 1,
+          "pf": 0.34,
+          "total_r": -3.52,
+          "avg_r": -0.39,
+          "max_dd_r": 4.3,
+          "max_r": 1.56,
+          "min_r": -1.1
         },
         {
           "period": "2026-11",
@@ -95744,17 +96290,45 @@
       ],
       "by_week": [
         {
-          "period": "2026-W51",
+          "period": "2026-W53",
           "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.09,
+          "avg_r": 0.09,
+          "max_dd_r": 0.0,
+          "max_r": 0.09,
+          "min_r": 0.09
+        },
+        {
+          "period": "2026-W52",
+          "n": 3,
           "wr": 0.0,
-          "sl": 1,
+          "sl": 3,
           "be": 0,
           "trail": 0,
           "pf": 0.0,
-          "total_r": -1.08,
+          "total_r": -3.23,
           "avg_r": -1.08,
+          "max_dd_r": 3.23,
+          "max_r": -1.06,
+          "min_r": -1.1
+        },
+        {
+          "period": "2026-W51",
+          "n": 3,
+          "wr": 33.3,
+          "sl": 2,
+          "be": 0,
+          "trail": 1,
+          "pf": 0.73,
+          "total_r": -0.59,
+          "avg_r": -0.2,
           "max_dd_r": 1.08,
-          "max_r": -1.08,
+          "max_r": 1.56,
           "min_r": -1.08
         },
         {
@@ -100197,6 +100771,90 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-28",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.09,
+          "avg_r": 0.09,
+          "max_dd_r": 0.0,
+          "max_r": 0.09,
+          "min_r": 0.09
+        },
+        {
+          "period": "2026-12-27",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.1,
+          "avg_r": -1.1,
+          "max_dd_r": 1.1,
+          "max_r": -1.1,
+          "min_r": -1.1
+        },
+        {
+          "period": "2026-12-23",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.07,
+          "avg_r": -1.07,
+          "max_dd_r": 1.07,
+          "max_r": -1.07,
+          "min_r": -1.07
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-18",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.07,
+          "avg_r": -1.07,
+          "max_dd_r": 1.07,
+          "max_r": -1.07,
+          "min_r": -1.07
+        },
+        {
+          "period": "2026-12-17",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 1.56,
+          "avg_r": 1.56,
+          "max_dd_r": 0.0,
+          "max_r": 1.56,
+          "min_r": 1.56
+        },
         {
           "period": "2026-12-14",
           "n": 1,
@@ -108970,70 +109628,70 @@
           "cum_r": 222.03
         },
         {
-          "time": 1797214500,
-          "cum_r": 221.15
+          "time": 1798500600,
+          "cum_r": 218.51
         }
       ]
     },
     "ADA/USDT:USDT": {
-      "total_trades": 506,
-      "wins": 267,
-      "losses": 239,
-      "true_wins": 68,
-      "be_wins": 199,
-      "win_rate": 52.8,
-      "total_r": 186.33,
-      "total_gross_r": 226.33,
-      "total_fee_r": 40.0,
+      "total_trades": 510,
+      "wins": 269,
+      "losses": 241,
+      "true_wins": 69,
+      "be_wins": 200,
+      "win_rate": 52.7,
+      "total_r": 186.76,
+      "total_gross_r": 227.06,
+      "total_fee_r": 40.3,
       "expectancy_r": 0.37,
-      "profit_factor": 1.73,
+      "profit_factor": 1.72,
       "payoff_ratio": 1.54,
       "avg_win_r": 1.66,
       "avg_loss_r": 1.07,
       "best_r": 37.42,
       "worst_r": -1.21,
       "max_dd_r": 16.5,
-      "cur_dd_r": 4.49,
-      "recovery_factor": 11.29,
+      "cur_dd_r": 4.05,
+      "recovery_factor": 11.32,
       "max_win_streak": 8,
       "max_loss_streak": 6,
       "by_side": {
         "long": {
-          "n": 202,
-          "wr": 51.0,
-          "r": 78.42
+          "n": 203,
+          "wr": 50.7,
+          "r": 77.34
         },
         "short": {
-          "n": 304,
-          "wr": 53.9,
-          "r": 107.9
+          "n": 307,
+          "wr": 54.1,
+          "r": 109.42
         }
       },
       "by_exit": {
         "sl": {
-          "n": 239,
-          "r": -256.79
+          "n": 241,
+          "r": -258.93
         },
         "be": {
-          "n": 199,
-          "r": 23.06
+          "n": 200,
+          "r": 23.17
         },
         "trail": {
-          "n": 68,
-          "r": 420.06
+          "n": 69,
+          "r": 422.53
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 74,
-          "wr": 45.9,
-          "sl": 40,
-          "be": 24,
-          "trail": 10,
-          "pf": 0.93,
-          "total_r": -3.08,
-          "avg_r": -0.04,
+          "n": 78,
+          "wr": 46.2,
+          "sl": 42,
+          "be": 25,
+          "trail": 11,
+          "pf": 0.94,
+          "total_r": -2.65,
+          "avg_r": -0.03,
           "max_dd_r": 16.5,
           "max_r": 8.96,
           "min_r": -1.15
@@ -109154,17 +109812,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 1,
-          "wr": 100.0,
-          "sl": 0,
-          "be": 0,
-          "trail": 1,
-          "pf": 99.9,
-          "total_r": 5.53,
-          "avg_r": 5.53,
-          "max_dd_r": 0.0,
+          "n": 5,
+          "wr": 60.0,
+          "sl": 2,
+          "be": 1,
+          "trail": 2,
+          "pf": 3.78,
+          "total_r": 5.96,
+          "avg_r": 1.19,
+          "max_dd_r": 2.03,
           "max_r": 5.53,
-          "min_r": 5.53
+          "min_r": -1.09
         },
         {
           "period": "2026-11",
@@ -110470,6 +111128,34 @@
         }
       ],
       "by_week": [
+        {
+          "period": "2026-W52",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 1,
+          "trail": 0,
+          "pf": 0.1,
+          "total_r": -0.97,
+          "avg_r": -0.49,
+          "max_dd_r": 1.09,
+          "max_r": 0.11,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-W51",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 1,
+          "pf": 2.33,
+          "total_r": 1.41,
+          "avg_r": 0.7,
+          "max_dd_r": 1.06,
+          "max_r": 2.46,
+          "min_r": -1.06
+        },
         {
           "period": "2026-W50",
           "n": 1,
@@ -114560,6 +115246,62 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-26",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.09,
+          "avg_r": -1.09,
+          "max_dd_r": 1.09,
+          "max_r": -1.09,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.11,
+          "avg_r": 0.11,
+          "max_dd_r": 0.0,
+          "max_r": 0.11,
+          "min_r": 0.11
+        },
+        {
+          "period": "2026-12-16",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-15",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 2.46,
+          "avg_r": 2.46,
+          "max_dd_r": 0.0,
+          "max_r": 2.46,
+          "min_r": 2.46
+        },
         {
           "period": "2026-12-09",
           "n": 1,
@@ -121711,31 +122453,31 @@
           "cum_r": 180.8
         },
         {
-          "time": 1796827500,
-          "cum_r": 186.33
+          "time": 1798256700,
+          "cum_r": 186.76
         }
       ]
     },
     "DOGE/USDT:USDT": {
-      "total_trades": 510,
-      "wins": 254,
-      "losses": 256,
-      "true_wins": 63,
-      "be_wins": 191,
-      "win_rate": 49.8,
-      "total_r": 200.53,
-      "total_gross_r": 245.4,
-      "total_fee_r": 44.87,
+      "total_trades": 513,
+      "wins": 256,
+      "losses": 257,
+      "true_wins": 64,
+      "be_wins": 192,
+      "win_rate": 49.9,
+      "total_r": 200.85,
+      "total_gross_r": 245.95,
+      "total_fee_r": 45.1,
       "expectancy_r": 0.39,
       "profit_factor": 1.75,
-      "payoff_ratio": 1.76,
-      "avg_win_r": 1.85,
+      "payoff_ratio": 1.75,
+      "avg_win_r": 1.84,
       "avg_loss_r": 1.05,
       "best_r": 73.67,
       "worst_r": -1.23,
       "max_dd_r": 30.4,
-      "cur_dd_r": 1.06,
-      "recovery_factor": 6.6,
+      "cur_dd_r": 0.98,
+      "recovery_factor": 6.61,
       "max_win_streak": 9,
       "max_loss_streak": 9,
       "by_side": {
@@ -121745,36 +122487,36 @@
           "r": 128.32
         },
         "short": {
-          "n": 301,
-          "wr": 50.8,
-          "r": 72.21
+          "n": 304,
+          "wr": 51.0,
+          "r": 72.53
         }
       },
       "by_exit": {
         "sl": {
-          "n": 256,
-          "r": -268.45
+          "n": 257,
+          "r": -269.54
         },
         "be": {
-          "n": 191,
-          "r": 20.19
+          "n": 192,
+          "r": 20.31
         },
         "trail": {
-          "n": 63,
-          "r": 448.79
+          "n": 64,
+          "r": 450.09
         }
       },
       "by_year": [
         {
           "period": "2026",
-          "n": 93,
-          "wr": 50.5,
-          "sl": 46,
-          "be": 36,
-          "trail": 11,
-          "pf": 1.78,
-          "total_r": 38.76,
-          "avg_r": 0.42,
+          "n": 96,
+          "wr": 51.0,
+          "sl": 47,
+          "be": 37,
+          "trail": 12,
+          "pf": 1.77,
+          "total_r": 39.08,
+          "avg_r": 0.41,
           "max_dd_r": 25.46,
           "max_r": 28.36,
           "min_r": -1.19
@@ -121881,17 +122623,17 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 4,
-          "wr": 50.0,
-          "sl": 2,
-          "be": 1,
-          "trail": 1,
-          "pf": 3.68,
-          "total_r": 5.66,
-          "avg_r": 1.41,
-          "max_dd_r": 1.06,
+          "n": 7,
+          "wr": 57.1,
+          "sl": 3,
+          "be": 2,
+          "trail": 2,
+          "pf": 2.87,
+          "total_r": 5.98,
+          "avg_r": 0.85,
+          "max_dd_r": 1.09,
           "max_r": 7.65,
-          "min_r": -1.06
+          "min_r": -1.09
         },
         {
           "period": "2026-11",
@@ -123071,6 +123813,34 @@
         }
       ],
       "by_week": [
+        {
+          "period": "2026-W52",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.11,
+          "avg_r": 0.11,
+          "max_dd_r": 0.0,
+          "max_r": 0.11,
+          "min_r": 0.11
+        },
+        {
+          "period": "2026-W51",
+          "n": 2,
+          "wr": 50.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 1,
+          "pf": 1.2,
+          "total_r": 0.21,
+          "avg_r": 0.11,
+          "max_dd_r": 1.09,
+          "max_r": 1.3,
+          "min_r": -1.09
+        },
         {
           "period": "2026-W50",
           "n": 3,
@@ -126811,6 +127581,48 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.11,
+          "avg_r": 0.11,
+          "max_dd_r": 0.0,
+          "max_r": 0.11,
+          "min_r": 0.11
+        },
+        {
+          "period": "2026-12-18",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.09,
+          "avg_r": -1.09,
+          "max_dd_r": 1.09,
+          "max_r": -1.09,
+          "min_r": -1.09
+        },
+        {
+          "period": "2026-12-17",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 0,
+          "trail": 1,
+          "pf": 99.9,
+          "total_r": 1.3,
+          "avg_r": 1.3,
+          "max_dd_r": 0.0,
+          "max_r": 1.3,
+          "min_r": 1.3
+        },
         {
           "period": "2026-12-11",
           "n": 2,
@@ -133996,31 +134808,31 @@
           "cum_r": 194.87
         },
         {
-          "time": 1797011100,
-          "cum_r": 200.53
+          "time": 1797927300,
+          "cum_r": 200.85
         }
       ]
     },
     "LINK/USDT:USDT": {
-      "total_trades": 413,
-      "wins": 212,
-      "losses": 201,
+      "total_trades": 418,
+      "wins": 215,
+      "losses": 203,
       "true_wins": 50,
-      "be_wins": 162,
-      "win_rate": 51.3,
-      "total_r": 129.91,
-      "total_gross_r": 162.2,
-      "total_fee_r": 32.29,
+      "be_wins": 165,
+      "win_rate": 51.4,
+      "total_r": 128.13,
+      "total_gross_r": 160.76,
+      "total_fee_r": 32.62,
       "expectancy_r": 0.31,
-      "profit_factor": 1.61,
-      "payoff_ratio": 1.52,
-      "avg_win_r": 1.63,
+      "profit_factor": 1.59,
+      "payoff_ratio": 1.5,
+      "avg_win_r": 1.6,
       "avg_loss_r": 1.07,
       "best_r": 39.11,
       "worst_r": -1.16,
       "max_dd_r": 28.64,
-      "cur_dd_r": 8.51,
-      "recovery_factor": 4.54,
+      "cur_dd_r": 10.28,
+      "recovery_factor": 4.47,
       "max_win_streak": 6,
       "max_loss_streak": 8,
       "by_side": {
@@ -134030,19 +134842,19 @@
           "r": 105.3
         },
         "short": {
-          "n": 220,
-          "wr": 52.7,
-          "r": 24.61
+          "n": 225,
+          "wr": 52.9,
+          "r": 22.84
         }
       },
       "by_exit": {
         "sl": {
-          "n": 201,
-          "r": -214.61
+          "n": 203,
+          "r": -216.74
         },
         "be": {
-          "n": 162,
-          "r": 17.87
+          "n": 165,
+          "r": 18.22
         },
         "trail": {
           "n": 50,
@@ -134052,14 +134864,14 @@
       "by_year": [
         {
           "period": "2026",
-          "n": 106,
-          "wr": 50.0,
-          "sl": 53,
-          "be": 41,
+          "n": 111,
+          "wr": 50.5,
+          "sl": 55,
+          "be": 44,
           "trail": 12,
-          "pf": 1.14,
-          "total_r": 8.14,
-          "avg_r": 0.08,
+          "pf": 1.11,
+          "total_r": 6.37,
+          "avg_r": 0.06,
           "max_dd_r": 17.29,
           "max_r": 11.63,
           "min_r": -1.16
@@ -134166,15 +134978,15 @@
       "by_month": [
         {
           "period": "2026-12",
-          "n": 4,
-          "wr": 50.0,
-          "sl": 2,
-          "be": 1,
+          "n": 9,
+          "wr": 55.6,
+          "sl": 4,
+          "be": 4,
           "trail": 1,
-          "pf": 4.07,
-          "total_r": 6.56,
-          "avg_r": 1.64,
-          "max_dd_r": 2.07,
+          "pf": 2.12,
+          "total_r": 4.79,
+          "avg_r": 0.53,
+          "max_dd_r": 3.84,
           "max_r": 8.63,
           "min_r": -1.08
         },
@@ -135245,17 +136057,31 @@
       ],
       "by_week": [
         {
-          "period": "2026-W51",
-          "n": 1,
-          "wr": 0.0,
-          "sl": 1,
-          "be": 0,
+          "period": "2026-W52",
+          "n": 3,
+          "wr": 33.3,
+          "sl": 2,
+          "be": 1,
           "trail": 0,
-          "pf": 0.0,
-          "total_r": -1.08,
-          "avg_r": -1.08,
+          "pf": 0.04,
+          "total_r": -2.03,
+          "avg_r": -0.68,
+          "max_dd_r": 2.12,
+          "max_r": 0.09,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-W51",
+          "n": 3,
+          "wr": 66.7,
+          "sl": 1,
+          "be": 2,
+          "trail": 0,
+          "pf": 0.24,
+          "total_r": -0.83,
+          "avg_r": -0.28,
           "max_dd_r": 1.08,
-          "max_r": -1.08,
+          "max_r": 0.13,
           "min_r": -1.08
         },
         {
@@ -138368,6 +139194,76 @@
         }
       ],
       "by_day": [
+        {
+          "period": "2026-12-24",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-22",
+          "n": 1,
+          "wr": 0.0,
+          "sl": 1,
+          "be": 0,
+          "trail": 0,
+          "pf": 0.0,
+          "total_r": -1.06,
+          "avg_r": -1.06,
+          "max_dd_r": 1.06,
+          "max_r": -1.06,
+          "min_r": -1.06
+        },
+        {
+          "period": "2026-12-21",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.09,
+          "avg_r": 0.09,
+          "max_dd_r": 0.0,
+          "max_r": 0.09,
+          "min_r": 0.09
+        },
+        {
+          "period": "2026-12-16",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.12,
+          "avg_r": 0.12,
+          "max_dd_r": 0.0,
+          "max_r": 0.12,
+          "min_r": 0.12
+        },
+        {
+          "period": "2026-12-15",
+          "n": 1,
+          "wr": 100.0,
+          "sl": 0,
+          "be": 1,
+          "trail": 0,
+          "pf": 99.9,
+          "total_r": 0.13,
+          "avg_r": 0.13,
+          "max_dd_r": 0.0,
+          "max_r": 0.13,
+          "min_r": 0.13
+        },
         {
           "period": "2026-12-14",
           "n": 1,
@@ -144191,13 +145087,13 @@
           "cum_r": 123.35
         },
         {
-          "time": 1797214500,
-          "cum_r": 129.91
+          "time": 1798076700,
+          "cum_r": 128.13
         }
       ]
     }
   },
-  "elapsed_sec": 4.63,
+  "elapsed_sec": 7.29,
   "config_used": {
     "use_ema200_m15": true,
     "ema200_m15_len": 200,
@@ -144261,7 +145157,5 @@
     "td_min_close_rr": 0.2,
     "td_floor_rr": 0.1,
     "taker_fee_rate": 0.0006
-  },
-  "lm_enabled": true,
-  "lm_model_name": "Sniper S9b + TD0.18"
+  }
 }

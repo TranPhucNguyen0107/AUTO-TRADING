@@ -528,17 +528,22 @@ def _load_preview_history_cached(ctx: DashboardContext) -> tuple[float, list[dic
 def _build_status_payload(ctx: DashboardContext) -> dict[str, Any]:
     _refresh_exchange_snapshot(ctx, force=False)
 
+    active_syms = set(ctx.valid_symbols)
+    def _is_active_sym(s: Any) -> bool:
+        return (not active_syms) or (str(s or "") in active_syms)
+
     with ctx.lock:
         bot_positions = dict(ctx.state.get("positions", {}))
         watchlist_map = dict(ctx.state.get("watchlist", {}))
-        live_history = list(ctx.state.get("history", []))
+        live_history = [h for h in ctx.state.get("history", []) if _is_active_sym(h.get("symbol"))]
         paused = bool(ctx.state.get("paused", False))
-        lm_blocked_tail = list(ctx.state.get("lm_blocked", []))[-20:]
-        lm_reason_tail = list(ctx.state.get("lm_reasoning_logs", []))[-50:]
+        lm_blocked_tail = [x for x in ctx.state.get("lm_blocked", []) if _is_active_sym(x.get("symbol"))][-20:]
+        lm_reason_tail = [x for x in ctx.state.get("lm_reasoning_logs", []) if _is_active_sym(x.get("symbol"))][-50:]
 
     # Gộp tạm dữ liệu mô phỏng tháng này (nếu có file preview_month_history.json) chỉ để hiển thị,
     # tuyệt đối không ghi đè vào bot_state.json. Xóa file này để quay lại 100% lịch sử thật.
-    preview_mtime, preview_history = _load_preview_history_cached(ctx)
+    preview_mtime, preview_history_raw = _load_preview_history_cached(ctx)
+    preview_history = [h for h in preview_history_raw if _is_active_sym(h.get("symbol"))]
     live_last_key = (
         len(live_history),
         str(live_history[-1].get("closed_at") or "") if live_history else "",

@@ -1,38 +1,5 @@
 {
   "positions": {
-    "TRX/USDT:USDT": {
-      "side": "long",
-      "entry_price": 0.28029,
-      "init_sl": 0.27851,
-      "active_sl": 0.28272831700286455,
-      "risk_unit": 0.00178,
-      "qty": 28090.0,
-      "trail_on": true,
-      "td_triggered": false,
-      "max_r": 3.88,
-      "bars_held": 151,
-      "entry_order_id": "VIRTUAL_TV_SYNC",
-      "sl_order_id": "VIRTUAL_SL",
-      "opened_at_utc": "2026-12-23T18:00:00+00:00",
-      "virtual": true,
-      "bars_since_peak": 66
-    },
-    "BTC/USDT:USDT": {
-      "side": "long",
-      "entry_price": 47451.967957746485,
-      "init_sl": 46837.6,
-      "active_sl": 47562.55419014085,
-      "risk_unit": 614.3679577464864,
-      "qty": 0.0852,
-      "trail_on": true,
-      "td_triggered": true,
-      "max_r": 5.232258619157942,
-      "bars_held": 126,
-      "entry_order_id": "1519865966052409345",
-      "sl_order_id": "1520205708250345472",
-      "opened_at_utc": "2026-12-24T05:30:06.118994+00:00",
-      "bars_since_peak": 42
-    },
     "LTC/USDT:USDT": {
       "side": "long",
       "entry_price": 43.945174013922,
@@ -52,28 +19,11 @@
       "opened_at_utc": "2026-12-24T08:45:08.314078+00:00",
       "bars_since_peak": 86
     },
-    "VET/USDT:USDT": {
-      "side": "long",
-      "entry_price": 0.004306,
-      "init_sl": 0.004258,
-      "active_sl": 0.004315,
-      "risk_unit": 4.8e-05,
-      "qty": 1041667.0,
-      "trail_on": true,
-      "td_triggered": false,
-      "max_r": 8.04,
-      "bars_held": 40,
-      "entry_order_id": "VIRTUAL_TV_SYNC",
-      "sl_order_id": "VIRTUAL_SL",
-      "opened_at_utc": "2026-12-25T02:00:00+00:00",
-      "virtual": true,
-      "bars_since_peak": 0
-    },
     "DOGE/USDT:USDT": {
       "side": "short",
       "entry_price": 0.04993,
       "init_sl": 0.05079,
-      "active_sl": 0.05079,
+      "active_sl": 0.04929074547335928,
       "risk_unit": 0.0008599999999999997,
       "qty": 54870.0,
       "lm_mult": 1.0,
@@ -101,25 +51,27 @@
         "mkt_sl_rate_24h": 0.375
       },
       "entry_ts_ms": 1798211700000,
-      "trail_on": false,
-      "td_triggered": false,
-      "max_r": 0.44186046511628546,
-      "bars_held": 25,
+      "trail_on": true,
+      "td_triggered": true,
+      "max_r": 3.802325581395353,
+      "bars_held": 117,
       "entry_order_id": "1520375603688275969",
-      "sl_order_id": "1520375607190908928",
+      "sl_order_id": "1521628836297994240",
       "opened_at_utc": "2026-12-25T15:15:12.366805+00:00",
-      "bars_since_peak": 2
+      "bars_since_peak": 19,
+      "ml_trail_mode": "base",
+      "ml_trail_score": -0.1337
     }
   },
   "last_bar_ts": {
-    "BTC/USDT:USDT": 1798255800000,
-    "ETH/USDT:USDT": 1798255800000,
-    "SOL/USDT:USDT": 1798255800000,
-    "BNB/USDT:USDT": 1798255800000,
-    "XRP/USDT:USDT": 1798255800000,
-    "ADA/USDT:USDT": 1798255800000,
-    "DOGE/USDT:USDT": 1798255800000,
-    "LINK/USDT:USDT": 1798255800000,
+    "BTC/USDT:USDT": 1798513200000,
+    "ETH/USDT:USDT": 1798513200000,
+    "SOL/USDT:USDT": 1798513200000,
+    "BNB/USDT:USDT": 1798513200000,
+    "XRP/USDT:USDT": 1798513200000,
+    "ADA/USDT:USDT": 1798513200000,
+    "DOGE/USDT:USDT": 1798513200000,
+    "LINK/USDT:USDT": 1798513200000,
     "DOT/USDT:USDT": 1798213500000,
     "UNI/USDT:USDT": 1798213500000,
     "AVAX/USDT:USDT": 1798213500000,
@@ -131,124 +83,124 @@
   },
   "watchlist": {
     "BTC/USDT:USDT": {
-      "last_close": 49442.4,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
+      "last_close": 48900.5,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
       "dir_4h": "down",
       "dir_1h": "up",
-      "dir_m15": "flat",
-      "radar_score": 3,
+      "dir_m15": "up",
+      "radar_score": 4,
       "radar_max": 5,
-      "radar_label": "Đang gom sóng",
-      "radar_level": "cool",
-      "bos_price": null,
-      "bos_dist_pct": null,
-      "sl_pct": 1.31
+      "radar_label": "Sẵn sàng (Long)",
+      "radar_level": "warm",
+      "bos_price": 49290.4,
+      "bos_dist_pct": 0.8,
+      "sl_pct": 0.93
     },
     "ETH/USDT:USDT": {
-      "last_close": 1573.55,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
+      "last_close": 1577.09,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
       "dir_4h": "down",
       "dir_1h": "up",
-      "dir_m15": "flat",
-      "radar_score": 3,
-      "radar_max": 5,
-      "radar_label": "Đang gom sóng",
-      "radar_level": "cool",
-      "bos_price": null,
-      "bos_dist_pct": null,
-      "sl_pct": 1.19
-    },
-    "SOL/USDT:USDT": {
-      "last_close": 60.538,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
-      "dir_4h": "down",
-      "dir_1h": "up",
-      "dir_m15": "down",
-      "radar_score": 4,
-      "radar_max": 5,
-      "radar_label": "Sẵn sàng (Short)",
-      "radar_level": "warm",
-      "bos_price": null,
-      "bos_dist_pct": null,
-      "sl_pct": 1.2
-    },
-    "BNB/USDT:USDT": {
-      "last_close": 463.59,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
-      "dir_4h": "down",
-      "dir_1h": "up",
-      "dir_m15": "flat",
-      "radar_score": 3,
-      "radar_max": 5,
-      "radar_label": "Đang gom sóng",
-      "radar_level": "cool",
-      "bos_price": null,
-      "bos_dist_pct": null,
-      "sl_pct": 0.92
-    },
-    "XRP/USDT:USDT": {
-      "last_close": 0.8096,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
-      "dir_4h": "down",
-      "dir_1h": "up",
-      "dir_m15": "flat",
-      "radar_score": 3,
-      "radar_max": 5,
-      "radar_label": "Đang gom sóng",
-      "radar_level": "cool",
-      "bos_price": null,
-      "bos_dist_pct": null,
-      "sl_pct": 1.24
-    },
-    "ADA/USDT:USDT": {
-      "last_close": 0.1295,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
-      "dir_4h": "down",
-      "dir_1h": "up",
-      "dir_m15": "down",
+      "dir_m15": "up",
       "radar_score": 5,
       "radar_max": 5,
-      "radar_label": "Sắp phá BOS ↓",
+      "radar_label": "Sắp phá BOS ↑",
       "radar_level": "hot",
-      "bos_price": 0.1292,
-      "bos_dist_pct": 0.23,
-      "sl_pct": 1.0
+      "bos_price": 1584.75,
+      "bos_dist_pct": 0.49,
+      "sl_pct": 1.47
     },
-    "DOGE/USDT:USDT": {
-      "last_close": 0.04986,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
+    "SOL/USDT:USDT": {
+      "last_close": 60.074,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
       "dir_4h": "down",
       "dir_1h": "up",
-      "dir_m15": "down",
-      "radar_score": 4,
+      "dir_m15": "up",
+      "radar_score": 5,
       "radar_max": 5,
-      "radar_label": "Sẵn sàng (Short)",
-      "radar_level": "warm",
+      "radar_label": "Sắp phá BOS ↑",
+      "radar_level": "hot",
+      "bos_price": 60.196,
+      "bos_dist_pct": 0.2,
+      "sl_pct": 1.23
+    },
+    "BNB/USDT:USDT": {
+      "last_close": 462.38,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
+      "dir_4h": "down",
+      "dir_1h": "up",
+      "dir_m15": "up",
+      "radar_score": 5,
+      "radar_max": 5,
+      "radar_label": "Sắp phá BOS ↑",
+      "radar_level": "hot",
+      "bos_price": 463.89,
+      "bos_dist_pct": 0.33,
+      "sl_pct": 0.81
+    },
+    "XRP/USDT:USDT": {
+      "last_close": 0.7694,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
+      "dir_4h": "down",
+      "dir_1h": "down",
+      "dir_m15": "flat",
+      "radar_score": 2,
+      "radar_max": 5,
+      "radar_label": "Chờ xu hướng",
+      "radar_level": "muted",
+      "bos_price": 0.7748,
+      "bos_dist_pct": 0.7,
+      "sl_pct": 0.74
+    },
+    "ADA/USDT:USDT": {
+      "last_close": 0.1248,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
+      "dir_4h": "down",
+      "dir_1h": "down",
+      "dir_m15": "up",
+      "radar_score": 2,
+      "radar_max": 5,
+      "radar_label": "Chờ xu hướng",
+      "radar_level": "muted",
       "bos_price": null,
       "bos_dist_pct": null,
-      "sl_pct": 1.0
+      "sl_pct": 1.8
+    },
+    "DOGE/USDT:USDT": {
+      "last_close": 0.04753,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
+      "dir_4h": "down",
+      "dir_1h": "down",
+      "dir_m15": "flat",
+      "radar_score": 3,
+      "radar_max": 5,
+      "radar_label": "Đang gom sóng",
+      "radar_level": "cool",
+      "bos_price": 0.04765,
+      "bos_dist_pct": 0.25,
+      "sl_pct": 1.33
     },
     "LINK/USDT:USDT": {
-      "last_close": 7.907,
-      "last_bar_time": "2026-12-26 10:45",
-      "bias": "short",
+      "last_close": 7.617,
+      "last_bar_time": "2026-12-29 10:15",
+      "bias": "long",
       "dir_4h": "down",
-      "dir_1h": "up",
-      "dir_m15": "flat",
-      "radar_score": 4,
+      "dir_1h": "down",
+      "dir_m15": "up",
+      "radar_score": 2,
       "radar_max": 5,
-      "radar_label": "Sẵn sàng (Short)",
-      "radar_level": "warm",
-      "bos_price": 7.908,
-      "bos_dist_pct": 0.0,
-      "sl_pct": 0.89
+      "radar_label": "Chờ xu hướng",
+      "radar_level": "muted",
+      "bos_price": null,
+      "bos_dist_pct": null,
+      "sl_pct": 1.85
     },
     "DOT/USDT:USDT": {
       "last_close": 0.561,
@@ -757,6 +709,81 @@
       "fee_included": true,
       "reason": "Chạm SL Gốc",
       "closed_at": "2026-12-26 06:17"
+    },
+    {
+      "symbol": "VET/USDT:USDT",
+      "side": "long",
+      "qty": 1041667.0,
+      "entry_price": 0.004306,
+      "exit_price": 0.004678,
+      "gross_r": 7.75,
+      "fee_r": 0.11,
+      "r_multiple": 7.64,
+      "fee_usdt": 5.62,
+      "net_pnl_usdt": 381.89,
+      "fee_included": true,
+      "reason": "Đóng thủ công từ UI (Ảo)",
+      "closed_at": "2026-12-27 18:00"
+    },
+    {
+      "symbol": "TRX/USDT:USDT",
+      "side": "long",
+      "qty": 28090.0,
+      "entry_price": 0.28029,
+      "exit_price": 0.28554,
+      "gross_r": 2.95,
+      "fee_r": 0.19,
+      "r_multiple": 2.76,
+      "fee_usdt": 9.54,
+      "net_pnl_usdt": 137.94,
+      "fee_included": true,
+      "reason": "Đóng thủ công từ UI (Ảo)",
+      "closed_at": "2026-12-27 20:48"
+    },
+    {
+      "symbol": "SOL/USDT:USDT",
+      "side": "short",
+      "qty": 60.4,
+      "entry_price": 59.804,
+      "exit_price": 60.724,
+      "gross_r": -1.0,
+      "fee_r": 0.08,
+      "r_multiple": -1.08,
+      "fee_usdt": 4.37,
+      "net_pnl_usdt": -59.94,
+      "fee_included": true,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-28 06:49"
+    },
+    {
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "qty": 446.0,
+      "entry_price": 7.689,
+      "exit_price": 7.8,
+      "gross_r": -1.0,
+      "fee_r": 0.08,
+      "r_multiple": -1.08,
+      "fee_usdt": 4.14,
+      "net_pnl_usdt": -53.65,
+      "fee_included": true,
+      "reason": "Chạm SL Gốc",
+      "closed_at": "2026-12-28 06:49"
+    },
+    {
+      "symbol": "BTC/USDT:USDT",
+      "side": "long",
+      "qty": 0.0852,
+      "entry_price": 47451.967957746485,
+      "exit_price": 48637.7,
+      "gross_r": 1.93,
+      "fee_r": 0.09,
+      "r_multiple": 1.84,
+      "fee_usdt": 4.91,
+      "net_pnl_usdt": 96.11,
+      "fee_included": true,
+      "reason": "Khóa Kép 2H",
+      "closed_at": "2026-12-28 09:30"
     }
   ],
   "paused": false,
@@ -1304,6 +1331,188 @@
         }
       ],
       "summary_vi": "Duyệt 1.0R nhờ lợi thế rõ (Sức mạnh xu hướng BTC 1H (ADX), Funding Rate theo hướng lệnh); Điểm -0.20 > -0.39, E[R]=-0.13R."
+    },
+    {
+      "ts_ms": 1798379123833,
+      "time": "27/12 20:45",
+      "symbol": "SOL/USDT:USDT",
+      "side": "short",
+      "verdict": "DUYỆT 1.0R",
+      "blocked": false,
+      "model": "Sniper S9b + TD0.18",
+      "layer_hit": "ĐẠT CHUẨN",
+      "red_flags": [
+        "Basis lệch nóng (+6.7 bps)"
+      ],
+      "score": -0.303,
+      "threshold": -0.393,
+      "p_doa_trap": 28.3,
+      "p_sl": 28.3,
+      "p_sup": 5.4,
+      "exp_r": -0.214,
+      "sl_pct": 1.37,
+      "mem_sl_pct": 36.2,
+      "risks": [
+        {
+          "feature": "oi_chg_1h",
+          "label": "Biến động Open Interest 1h",
+          "value": 0.003,
+          "impact": -0.0177
+        },
+        {
+          "feature": "crowded_ls_squeeze",
+          "label": "Áp lực đám đông Funding × L/S",
+          "value": 0.231,
+          "impact": -0.0139
+        },
+        {
+          "feature": "taker_ratio_dir",
+          "label": "Tỷ lệ Taker Buy/Sell 15m",
+          "value": -0.124,
+          "impact": -0.0118
+        }
+      ],
+      "strengths": [
+        {
+          "feature": "m1_last1_taker_dir",
+          "label": "Lực Taker phút 14 cuối nến (1m)",
+          "value": 0.789,
+          "impact": 0.0286
+        },
+        {
+          "feature": "btc_adx_1h",
+          "label": "Sức mạnh xu hướng BTC 1H (ADX)",
+          "value": null,
+          "impact": 0.0194
+        },
+        {
+          "feature": "btc_pos_24h_dir",
+          "label": "Vị trí giá BTC 24h",
+          "value": null,
+          "impact": 0.0149
+        }
+      ],
+      "similar_cases": [
+        {
+          "date": "26/03/2023",
+          "symbol": "OG/USDT",
+          "side": "SHORT",
+          "sim_pct": 76.8,
+          "net_r": -1.1,
+          "max_r": 0.68,
+          "outcome": "SL"
+        },
+        {
+          "date": "26/03/2023",
+          "symbol": "AAVE/USDT",
+          "side": "SHORT",
+          "sim_pct": 72.6,
+          "net_r": -1.07,
+          "max_r": 0.25,
+          "outcome": "SL"
+        },
+        {
+          "date": "08/12/2023",
+          "symbol": "QNT/USDT",
+          "side": "LONG",
+          "sim_pct": 71.8,
+          "net_r": -1.12,
+          "max_r": 0.37,
+          "outcome": "SL"
+        }
+      ],
+      "summary_vi": "Duyệt 1.0R nhờ lợi thế rõ (Lực Taker phút 14 cuối nến (1m), Sức mạnh xu hướng BTC 1H (ADX)); Điểm -0.30 > -0.39, E[R]=-0.21R."
+    },
+    {
+      "ts_ms": 1798379133269,
+      "time": "27/12 20:45",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "verdict": "DUYỆT 1.0R",
+      "blocked": false,
+      "model": "Sniper S9b + TD0.18",
+      "layer_hit": "ĐẠT CHUẨN",
+      "red_flags": [
+        "Basis lệch nóng (+10.2 bps)"
+      ],
+      "score": -0.284,
+      "threshold": -0.393,
+      "p_doa_trap": 26.8,
+      "p_sl": 26.8,
+      "p_sup": 5.5,
+      "exp_r": -0.207,
+      "sl_pct": 1.42,
+      "mem_sl_pct": 32.0,
+      "risks": [
+        {
+          "feature": "oi_chg_1h",
+          "label": "Biến động Open Interest 1h",
+          "value": 0.004,
+          "impact": -0.0181
+        },
+        {
+          "feature": "crowded_ls_squeeze",
+          "label": "Áp lực đám đông Funding × L/S",
+          "value": 0.073,
+          "impact": -0.0107
+        },
+        {
+          "feature": "bybit_fr_btc_dir",
+          "label": "Funding BTC sàn Bybit",
+          "value": -0.255,
+          "impact": -0.0097
+        }
+      ],
+      "strengths": [
+        {
+          "feature": "taker_ratio_dir",
+          "label": "Tỷ lệ Taker Buy/Sell 15m",
+          "value": 0.378,
+          "impact": 0.0356
+        },
+        {
+          "feature": "btc_adx_1h",
+          "label": "Sức mạnh xu hướng BTC 1H (ADX)",
+          "value": null,
+          "impact": 0.0293
+        },
+        {
+          "feature": "dist_e200_1h_r",
+          "label": "dist_e200_1h_r",
+          "value": -1.17,
+          "impact": 0.0171
+        }
+      ],
+      "similar_cases": [
+        {
+          "date": "16/10/2020",
+          "symbol": "XTZ/USDT",
+          "side": "SHORT",
+          "sim_pct": 75.9,
+          "net_r": 0.02,
+          "max_r": 1.31,
+          "outcome": "BE"
+        },
+        {
+          "date": "23/04/2022",
+          "symbol": "FIL/USDT",
+          "side": "SHORT",
+          "sim_pct": 75.6,
+          "net_r": -1.09,
+          "max_r": 0.18,
+          "outcome": "SL"
+        },
+        {
+          "date": "16/05/2023",
+          "symbol": "ZEN/USDT",
+          "side": "SHORT",
+          "sim_pct": 73.8,
+          "net_r": -1.14,
+          "max_r": 0.08,
+          "outcome": "SL"
+        }
+      ],
+      "summary_vi": "Duyệt 1.0R nhờ lợi thế rõ (Tỷ lệ Taker Buy/Sell 15m, Sức mạnh xu hướng BTC 1H (ADX)); Điểm -0.28 > -0.39, E[R]=-0.21R."
     }
   ],
   "lm_blocked": [
