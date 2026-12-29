@@ -3779,13 +3779,17 @@
         },
         kineticScroll: { touch: true, mouse: true },
         handleScroll: { mouseWheel: true, pressedMouseMove: true, horzTouchDrag: true, vertTouchDrag: true },
-        handleScale: { axisPressedMouseMove: { time: true, price: true }, mouseWheel: true, pinch: true },
+        handleScale: { axisPressedMouseMove: { time: true, price: false }, mouseWheel: true, pinch: true },
         localization: { priceFormatter: p => fmtPx(p) },
       });
+      const _nullWhenManual = (original) => manualPriceRange ? null : original();
       candleSeries = chart.addCandlestickSeries({
         upColor: "#059669", downColor: "#dc2626",
         borderUpColor: "#059669", borderDownColor: "#dc2626",
         wickUpColor: "#059669", wickDownColor: "#dc2626",
+        autoscaleInfoProvider: (original) => manualPriceRange
+          ? { priceRange: { minValue: manualPriceRange.min, maxValue: manualPriceRange.max } }
+          : original(),
       });
       volSeries = chart.addHistogramSeries({
         priceFormat: { type: "volume" },
@@ -3794,9 +3798,9 @@
         lastValueVisible: false,
       });
       chart.priceScale("vol").applyOptions({ scaleMargins: { top: 0.80, bottom: 0 } });
-      emaSeries = chart.addLineSeries({ color: "#7c3aed", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
-      stBullSeries = chart.addLineSeries({ color: "#059669", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
-      stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false });
+      emaSeries = chart.addLineSeries({ color: "#7c3aed", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false, autoscaleInfoProvider: _nullWhenManual });
+      stBullSeries = chart.addLineSeries({ color: "#059669", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false, autoscaleInfoProvider: _nullWhenManual });
+      stBearSeries = chart.addLineSeries({ color: "#dc2626", lineWidth: 1.8, title: "", priceLineVisible: false, lastValueVisible: false, autoscaleInfoProvider: _nullWhenManual });
       applyChartTheme();
       initDrawCanvasEngine();
 
@@ -3841,33 +3845,91 @@
         if (range.from < 80) loadMoreChartHistory();
       });
 
-      // Keep canvas synced during vertical price-axis drag & TradingView price-axis wheel zoom!
-      container.addEventListener("pointermove", (e) => {
+      // TRUE TradingView Vertical Price-Axis Engine:
+      // 1) Mouse wheel over right price axis -> unlimited smooth vertical zoom in/out (Normal & Log)
+      // 2) Click & drag UP/DOWN on right price axis -> unlimited smooth vertical zoom in/out
+      // 3) Click & drag on main chart when Auto-Scale is OFF -> 4-way free pan (X + Y)
+      // 4) Double-click right price axis -> restore Auto-Scale
+      let _tvAxisDrag = null;
+      let _tvChartPanY = null;
+
+      function _getPlotMetrics() {
+        const rect = container.getBoundingClientRect();
+        const pScaleW = (chart && chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
+          ? Math.max(52, chart.priceScale("right").width())
+          : 68;
+        const plotW = Math.max(80, rect.width - pScaleW);
+        const plotH = Math.max(80, rect.height - 28);
+        return { rect, pScaleW, plotW, plotH };
+      }
+
+      container.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || !chart || !candleSeries) return;
+        const { rect, plotW, plotH } = _getPlotMetrics();
+        const relX = e.clientX - rect.left;
+        const relY = e.clientY - rect.top;
+        if (relY > plotH) return; // bottom time axis
+        if (relX >= plotW) {
+          // Start vertical drag on right price axis
+          const rng = _captureCurrentPriceRange(plotH);
+          if (!rng) return;
+          e.preventDefault();
+          e.stopPropagation();
+          _tvAxisDrag = { startY: e.clientY, startRange: { ...rng }, plotH };
+          document.body.style.cursor = "ns-resize";
+        } else if (manualPriceRange && activeDrawTool === "cursor") {
+          // Start 4-way Y pan on main chart (LightweightCharts handles X pan natively)
+          _tvChartPanY = { lastY: e.clientY, plotH };
+        }
+      }, { capture: true });
+
+      window.addEventListener("pointermove", (e) => {
+        if (_tvAxisDrag && chart && candleSeries) {
+          const dy = e.clientY - _tvAxisDrag.startY;
+          // Drag UP (dy < 0) => zoom IN (narrow range); Drag DOWN (dy > 0) => zoom OUT (widen range)
+          const factor = Math.exp(dy * 0.0065);
+          const next = _scalePriceRange(_tvAxisDrag.startRange, factor);
+          if (next) _applyManualPriceRange(next);
+          return;
+        }
+        if (_tvChartPanY && manualPriceRange && chart && candleSeries) {
+          const dy = e.clientY - _tvChartPanY.lastY;
+          _tvChartPanY.lastY = e.clientY;
+          if (Math.abs(dy) >= 0.5) {
+            const shifted = _panPriceRange(manualPriceRange, dy, _tvChartPanY.plotH);
+            if (shifted) _applyManualPriceRange(shifted);
+          }
+          return;
+        }
         if (e.buttons) scheduleDrawOverlay();
       }, { passive: true });
 
+      window.addEventListener("pointerup", () => {
+        if (_tvAxisDrag) {
+          _tvAxisDrag = null;
+          document.body.style.cursor = "";
+        }
+        _tvChartPanY = null;
+        if (chart) scheduleDrawOverlay();
+      }, { passive: true });
+
       container.addEventListener("wheel", (e) => {
-        const rect = container.getBoundingClientRect();
+        if (!chart || !candleSeries) return;
+        const { rect, plotW, plotH } = _getPlotMetrics();
         const relX = e.clientX - rect.left;
-        const pScaleW = (chart && chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
-          ? chart.priceScale("right").width()
-          : 68;
-        const plotW = rect.width - Math.max(52, pScaleW);
-        // TradingView behavior: scrolling mouse wheel directly over right price axis scales Y-axis & unlocks 4-way drag!
-        if (relX >= plotW && chart && candleSeries) {
+        const relY = e.clientY - rect.top;
+        // Mouse wheel directly over right price axis -> TradingView vertical zoom!
+        if (relX >= plotW && relY <= plotH) {
           e.preventDefault();
           e.stopPropagation();
-          const ps = chart.priceScale("right");
-          const curOpts = ps.options();
-          const sm = curOpts.scaleMargins || { top: 0.08, bottom: 0.22 };
-          // Smooth, gradual vertical scaling like TradingView (normalized for both mouse wheel & trackpad)
-          const normDelta = Math.sign(e.deltaY) * Math.min(Math.abs(e.deltaY), 100) / 100;
-          const step = normDelta * 0.011;
-          const nextTop = Math.max(0.02, Math.min(0.34, sm.top + step));
-          const nextBot = Math.max(0.04, Math.min(0.38, sm.bottom + step));
-          ps.applyOptions({ autoScale: false, scaleMargins: { top: nextTop, bottom: nextBot } });
-          _syncAutoScaleBtn(false);
-          scheduleDrawOverlay();
+          if (Math.abs(e.deltaY) < 0.01) return;
+          const cur = manualPriceRange || _captureCurrentPriceRange(plotH);
+          if (!cur) return;
+          // Wheel UP (deltaY < 0) => zoom IN (candles taller); Wheel DOWN (deltaY > 0) => zoom OUT
+          const norm = Math.max(-1.6, Math.min(1.6, e.deltaY / 100));
+          const factor = Math.pow(1.15, norm);
+          const next = _scalePriceRange(cur, factor);
+          if (next) _applyManualPriceRange(next);
           return;
         }
         scheduleDrawOverlay();
@@ -3875,15 +3937,11 @@
 
       // TradingView double-click on right price axis -> restore Auto-Scale cleanly
       container.addEventListener("dblclick", (e) => {
-        const rect = container.getBoundingClientRect();
+        if (!chart) return;
+        const { rect, plotW } = _getPlotMetrics();
         const relX = e.clientX - rect.left;
-        const pScaleW = (chart && chart.priceScale("right") && typeof chart.priceScale("right").width === "function")
-          ? chart.priceScale("right").width()
-          : 68;
-        if (relX >= rect.width - Math.max(52, pScaleW) && chart) {
-          chart.priceScale("right").applyOptions({ autoScale: true, scaleMargins: { top: 0.08, bottom: 0.22 } });
-          _syncAutoScaleBtn(true);
-          scheduleDrawOverlay();
+        if (relX >= plotW) {
+          _restoreChartAutoScale();
         }
       });
 
@@ -3920,7 +3978,9 @@
     function resetChartView() {
       if (!chart || !lastChartPayload || !(lastChartPayload.candles || []).length) return;
       const n = lastChartPayload.candles.length;
-      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 6 });
+      _restoreChartAutoScale();
+      chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 130), to: n + 14 });
+      scheduleDrawOverlay();
     }
 
     function zoomChart(factor) {
@@ -4121,18 +4181,89 @@
       });
     }
 
+    let manualPriceRange = null;
+
+    function _captureCurrentPriceRange(plotH) {
+      if (!candleSeries) return null;
+      const h = Math.max(80, plotH || 360);
+      const topPx = candleSeries.coordinateToPrice(0);
+      const botPx = candleSeries.coordinateToPrice(h);
+      if (topPx == null || botPx == null || !isFinite(topPx) || !isFinite(botPx) || Math.abs(topPx - botPx) < 1e-12) {
+        return null;
+      }
+      return { min: Math.min(topPx, botPx), max: Math.max(topPx, botPx) };
+    }
+
+    function _scalePriceRange(rng, factor) {
+      if (!rng || !isFinite(factor) || factor <= 0) return null;
+      if (chartLogScale && rng.min > 0 && rng.max > 0) {
+        const lMin = Math.log(rng.min);
+        const lMax = Math.log(rng.max);
+        const lMid = (lMin + lMax) * 0.5;
+        const lHalf = Math.max(1e-5, Math.min(12, (lMax - lMin) * 0.5 * factor));
+        return { min: Math.exp(lMid - lHalf), max: Math.exp(lMid + lHalf) };
+      }
+      const mid = (rng.min + rng.max) * 0.5;
+      const minSpan = Math.max(Math.abs(mid) * 1e-5, 1e-8);
+      const half = Math.max(minSpan, (rng.max - rng.min) * 0.5 * factor);
+      return { min: mid - half, max: mid + half };
+    }
+
+    function _panPriceRange(rng, dy, plotH) {
+      if (!rng || !plotH) return null;
+      const frac = dy / Math.max(80, plotH);
+      if (chartLogScale && rng.min > 0 && rng.max > 0) {
+        const lMin = Math.log(rng.min);
+        const lMax = Math.log(rng.max);
+        const shift = frac * (lMax - lMin);
+        return { min: Math.exp(lMin + shift), max: Math.exp(lMax + shift) };
+      }
+      const shift = frac * (rng.max - rng.min);
+      return { min: rng.min + shift, max: rng.max + shift };
+    }
+
+    function _applyManualPriceRange(rng) {
+      if (!chart || !candleSeries || !rng) return;
+      manualPriceRange = { min: rng.min, max: rng.max };
+      chart.priceScale("right").applyOptions({ autoScale: true, scaleMargins: { top: 0, bottom: 0 } });
+      // Passing a fresh provider reference forces LightweightCharts 4.2 to immediately recompute the price scale
+      candleSeries.applyOptions({
+        autoscaleInfoProvider: (original) => manualPriceRange
+          ? { priceRange: { minValue: manualPriceRange.min, maxValue: manualPriceRange.max } }
+          : original(),
+      });
+      _syncAutoScaleBtn(false);
+      scheduleDrawOverlay();
+    }
+
+    function _restoreChartAutoScale() {
+      manualPriceRange = null;
+      if (!chart || !candleSeries) return;
+      chart.priceScale("right").applyOptions({ autoScale: true, scaleMargins: { top: 0.08, bottom: 0.22 } });
+      candleSeries.applyOptions({
+        autoscaleInfoProvider: (original) => manualPriceRange
+          ? { priceRange: { minValue: manualPriceRange.min, maxValue: manualPriceRange.max } }
+          : original(),
+      });
+      _syncAutoScaleBtn(true);
+      scheduleDrawOverlay();
+    }
+
     function _syncAutoScaleBtn(isAuto) {
       const b = document.getElementById("tvAutoBtn");
       if (b) b.classList.toggle("active", Boolean(isAuto));
     }
 
     function toggleChartAutoScale() {
-      if (!chart) return;
-      const ps = chart.priceScale("right");
-      const next = !(ps.options().autoScale);
-      ps.applyOptions(next ? { autoScale: true, scaleMargins: { top: 0.08, bottom: 0.22 } } : { autoScale: false });
-      _syncAutoScaleBtn(next);
-      scheduleDrawOverlay();
+      if (!chart || !candleSeries) return;
+      if (manualPriceRange) {
+        _restoreChartAutoScale();
+      } else {
+        const container = document.getElementById("tvChart");
+        const plotH = Math.max(80, (container ? container.clientHeight : 400) - 28);
+        const rng = _captureCurrentPriceRange(plotH);
+        if (rng) _applyManualPriceRange(rng);
+      }
     }
 
     let chartLogScale = false;
@@ -4191,9 +4322,9 @@
       // 1. Red Risk Zone (Entry <-> Init SL)
       const rTop = Math.min(yEntry, yInitSl);
       const rH = Math.max(2, Math.abs(yInitSl - yEntry));
-      ctx.fillStyle = "rgba(239, 68, 68, 0.16)";
+      ctx.fillStyle = "rgba(239, 68, 68, 0.12)";
       ctx.fillRect(x1, rTop, bw, rH);
-      ctx.strokeStyle = "rgba(239, 68, 68, 0.75)";
+      ctx.strokeStyle = "rgba(239, 68, 68, 0.72)";
       ctx.lineWidth = 1.25;
       ctx.strokeRect(x1, rTop, bw, rH);
 
@@ -4201,43 +4332,86 @@
       if (yTarget != null) {
         const gTop = Math.min(yEntry, yTarget);
         const gH = Math.max(2, Math.abs(yTarget - yEntry));
-        ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+        ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
         ctx.fillRect(x1, gTop, bw, gH);
-        ctx.strokeStyle = "rgba(16, 185, 129, 0.78)";
+        ctx.strokeStyle = "rgba(16, 185, 129, 0.75)";
         ctx.lineWidth = 1.25;
         ctx.strokeRect(x1, gTop, bw, gH);
       }
 
       // 3. Blue Entry Line
       ctx.strokeStyle = "#2563eb";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(x1, yEntry);
       ctx.lineTo(x2, yEntry);
       ctx.stroke();
 
       // 4. Active SL / Trailing 2H Dashed Amber Line (if moved from init_sl)
+      let yAct = null;
       if (activeSl && Math.abs(activeSl - initSl) / entryPrice > 0.0003) {
-        const yAct = candleSeries.priceToCoordinate(activeSl);
+        yAct = candleSeries.priceToCoordinate(activeSl);
         if (yAct != null) {
           ctx.save();
           ctx.strokeStyle = "#f59e0b";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.setLineDash([6, 4]);
           ctx.beginPath();
           ctx.moveTo(x1, yAct);
           ctx.lineTo(x2, yAct);
           ctx.stroke();
           ctx.restore();
-          _drawPill(ctx, `${trailOn ? "KÉP 2H" : "SL"} ${fmtPx(activeSl)}`, x2 - 4, yAct, "#d97706", "#ffffff", "right", plotW);
         }
       }
 
-      // Clean non-overlapping pills clamped strictly inside plotW
-      _drawPill(ctx, `SL GỐC -1.0R · ${fmtPx(initSl)} (-${slPct.toFixed(2)}%)`, x1 + 6, isLong ? (yInitSl + 12) : (yInitSl - 12), "#e11d48", "#ffffff", "left", plotW);
-      _drawPill(ctx, `ENTRY ${fmtPx(entryPrice)}`, x1 + 6, yEntry, "#2563eb", "#ffffff", "left", plotW);
+      // 5. Place pills cleanly to the RIGHT of the box (never covering live candles) with vertical collision-avoidance
+      const pills = [];
       if (yTarget != null && targetLabel) {
-        _drawPill(ctx, targetLabel, x1 + 6, isLong ? (yTarget - 12) : (yTarget + 12), "#059669", "#ffffff", "left", plotW);
+        pills.push({ text: targetLabel, rawY: yTarget, bg: "#059669" });
+      }
+      pills.push({ text: `ENTRY ${fmtPx(entryPrice)}`, rawY: yEntry, bg: "#2563eb" });
+      if (yAct != null) {
+        pills.push({ text: `${trailOn ? "KÉP 2H" : "SL"} ${fmtPx(activeSl)}`, rawY: yAct, bg: "#d97706" });
+      }
+      pills.push({ text: `SL GỐC -1.0R · ${fmtPx(initSl)} (-${slPct.toFixed(2)}%)`, rawY: yInitSl, bg: "#e11d48" });
+
+      pills.sort((a, b) => a.rawY - b.rawY);
+      const minGap = 22;
+      for (let i = 0; i < pills.length; i++) {
+        pills[i].y = Math.max(14, Math.min(plotH - 14, pills[i].rawY));
+        if (i > 0 && pills[i].y - pills[i - 1].y < minGap) {
+          pills[i].y = pills[i - 1].y + minGap;
+        }
+      }
+      // If pushed past bottom, shift group back up
+      const overflow = pills[pills.length - 1].y - (plotH - 14);
+      if (overflow > 0) {
+        for (let i = pills.length - 1; i >= 0; i--) {
+          pills[i].y = Math.max(14, pills[i].y - overflow);
+          if (i < pills.length - 1 && pills[i + 1].y - pills[i].y < minGap) {
+            pills[i].y = Math.max(14, pills[i + 1].y - minGap);
+          }
+        }
+      }
+
+      const placeRightOfBox = (plotW - x2) >= 165;
+      const pillX = placeRightOfBox ? (x2 + 10) : (plotW - 6);
+      const pillAlign = placeRightOfBox ? "left" : "right";
+
+      for (const p of pills) {
+        if (placeRightOfBox) {
+          ctx.save();
+          ctx.strokeStyle = p.bg;
+          ctx.globalAlpha = 0.55;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(x2, p.rawY);
+          ctx.lineTo(pillX - 2, p.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+        _drawPill(ctx, p.text, pillX, p.y, p.bg, "#ffffff", pillAlign, plotW);
       }
     }
 
@@ -4565,6 +4739,7 @@
       if (!chart || !d) return;
       const prec = d.meta?.precision ?? 4;
       const minMove = d.meta?.min_move ?? 0.0001;
+      _restoreChartAutoScale();
       candleSeries.applyOptions({ priceFormat: { type: "price", precision: prec, minMove } });
       candleSeries.setData(d.candles || []);
       volSeries.setData(overlays.vol ? (d.volumes || []) : []);
